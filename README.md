@@ -1,10 +1,10 @@
 # The Full 3D Theory: the energy cost of curvature in two- and three-dimensional crystals
 
 - **Author:** Daniel O'Keeffe ([ORCID 0009-0003-1160-8898](https://orcid.org/0009-0003-1160-8898))
-- **Status:** preprint, 28 December 2026, not peer reviewed
+- **Status:** preprint, second version of 28 December 2026, not peer reviewed
 - **Paper:** [The_Full_3D_Theory.pdf](The_Full_3D_Theory.pdf) (421 pages)
+- **Permanent record:** [doi:10.5281/zenodo.25718421](https://doi.org/10.5281/zenodo.25718421) (all versions)
 - **Website:** [crystal-curvature-atlas.lovable.app](https://crystal-curvature-atlas.lovable.app), with the full paper as web pages and a search box for its 341 numbered statements
-- **Permanent record:** [doi:10.5281/zenodo.25718422](https://doi.org/10.5281/zenodo.25718422)
 
 A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces.
 
@@ -38,7 +38,7 @@ No. The Thomson problem asks for the best arrangement of N electric charges on a
 
 ## Abstract
 
-A crystal on a curved surface or in a curved space must in general break into grains, and the grain boundaries cost energy. We determine when this cost vanishes, how large it is near a curved point, and which convex shapes can avoid it. A crystal on a Riemannian d-manifold (triangular for d = 2, cubic for d = 3) is modelled by a field of frames, modulo the point group G of the lattice, that is parallel away from its jumps; a jump of misorientation angle t costs t log(eπ/t), the Read–Shockley profile. We prove that the least cost vanishes exactly when the Levi-Civita holonomy lies in one conjugate of G, and that near a point where the curvature has size k > 0 the cost of a ball of radius r is comparable to k r^(d+1) log(eπ/(k r²)). Under an area constraint and a volume floor, smooth convex surfaces in R³ can shed the cost in the limit exactly at the polytopes whose vertex deficits are multiples of π/3, and smooth convex hypersurfaces in R⁴ exactly at three explicit families: the orthogonal boxes, one right simplex, and the prisms over one disphenoid. For N particles with the Riesz energy, the sum of |x − y|^(−s) (on the sphere, the generalized Thomson problem), this cost gives, up to constant factors, the first geometry-dependent term of the minimal energy, and ground states on a curved surface have defects of both signs, each of order √N. For surfaces this is proved given sharp Gaussian minorants for the triangular lattice (energy: s > 3; defects: s > 2 with chord distance); for three-manifolds and convex shells in R⁴ the energy statement is proved for all s above an absolute threshold, which is not computed, given six statements from Hales' proof of the Kepler conjecture. The three-dimensional comparison develops a scheme of D. Goel for flat space. The proofs were written and checked with AI tools and have not been peer reviewed.
+A crystal on a curved surface or in a curved space must in general break into grains, and the grain boundaries cost energy. We determine when this cost vanishes, how large it is near a curved point, and which convex shapes can avoid it. A crystal on a Riemannian d-manifold (triangular for d = 2, cubic for d = 3) is modelled by a field of frames, modulo the point group G of the lattice, that is parallel away from its jumps; a jump of misorientation angle t costs t log(eπ/t), the Read–Shockley profile. We prove that the least cost vanishes exactly when the Levi-Civita holonomy lies in one conjugate of G, and that near a point where the curvature has size k > 0 the cost of a ball of radius r is comparable to k r^(d+1) log(eπ/(k r²)). Under an area constraint and a volume floor, smooth convex surfaces in R³ can shed the cost in the limit exactly at the polytopes whose vertex deficits are multiples of π/3, and smooth convex hypersurfaces in R⁴ exactly at three explicit families: the orthogonal boxes, one right simplex, and the prisms over one disphenoid. For N particles with the Riesz energy, the sum of |x − y|^(−s), on a fixed smooth compact manifold (on the sphere, the generalized Thomson problem), this cost gives, up to constant factors, the first geometry-dependent term of the minimal energy: on surfaces for s > 3, given sharp Gaussian minorants for the triangular lattice, and on three-manifolds for all s above an absolute threshold, which is not computed, given six statements from Hales' proof of the Kepler conjecture. Given the same minorants, ground states on a curved surface have defects of both signs, each of order √N (s > 2, chord distance). For convex shells in R⁴ that may vary with N we compare relaxed quantities, for the same s and given the same six statements: the relaxed excess energies of the particles lie between zero and the relaxed fixed-manifold limit, this limit is comparable to the relaxed geometric cost, and all of them vanish exactly at the three families; at positive values no lower bound of the relaxed particle energies by the geometric cost is proved. If the volume floor admits one of these polytopes, minimisers over shells and particles exist, their scaled excess energy tends to zero, and every limit of the minimising shells is such a polytope; at the largest such floor it is the regular four-cube. The three-dimensional particle argument develops a scheme of D. Goel for flat space. The proofs were written and checked with AI tools and have not been peer reviewed.
 
 ## What is proved, and what it rests on
 
@@ -46,7 +46,8 @@ A crystal on a curved surface or in a curved space must in general break into gr
 |---|---|
 | Geometry: when the cost vanishes, how large it is, which shapes avoid it (Theorem A) | Proved in full from textbook theorems and a finite computer enumeration |
 | Particles on surfaces: energy for every s > 3, number of defects for every s > 2 with straight-line distance | Proved assuming that sharp Gaussian minorants exist for the triangular lattice. OpenAI announced this in September 2026 with a formal proof in Lean, which was not examined here |
-| Particles in three-dimensional spaces and on convex shells in R⁴ | Proved for all s above a threshold that is not computed, assuming six statements quoted from Hales' published proof of the Kepler conjecture |
+| Particles in a fixed three-dimensional space: energy | Proved for all s above a threshold that is not computed, assuming six statements quoted from Hales' published proof of the Kepler conjecture |
+| Convex shells in R⁴ that may change with the number of particles | Under the same assumptions: upper and lower bounds for the relaxed energies, exactly when they vanish, and the limits of the energy-minimising shells. Not proved: a lower bound of the relaxed particle energies by the grain boundary cost at positive values (Theorem B(B3), (B4) and Remark 23.2) |
 
 ## How it was made and checked
 
@@ -56,7 +57,14 @@ If you find a mistake, please open an issue.
 
 ## Relation to earlier work
 
-The three-dimensional crystal argument builds on a method from D. Goel's preprint [3D crystallization proved for steep Lennard-Jones potentials; pressure flips hexagonal crystals to cubic](https://doi.org/10.5281/zenodo.25432981) (December 2026), which treats flat space. This work extends it to curved spaces and to the energy of grain boundaries. The physical theory of defects in curved crystals goes back to [Bowick, Nelson and Travesset (2000)](https://doi.org/10.1103/PhysRevB.62.8738). Section 1.7 of the paper lists the other earlier work.
+The three-dimensional crystal argument builds on a method from D. Goel's preprint [3D crystallization proved for steep Lennard-Jones potentials; pressure flips hexagonal crystals to cubic](https://doi.org/10.5281/zenodo.25432981) (December 2026), which treats flat space. This work extends it to curved spaces and to the energy of grain boundaries. The physical theory of defects in curved crystals goes back to [Bowick, Nelson and Travesset (2000)](https://doi.org/10.1103/PhysRevB.62.8738).
+
+The picture of a crystal that sheds curvature by becoming faceted also comes from physics. [Lidmar, Mirny and Nelson (2003)](https://doi.org/10.1103/PhysRevE.68.051910) explained the faceted shape of large viruses in this way. [Zaanen, Balm and Beekman (2022)](https://doi.org/10.21468/SciPostPhys.13.2.039) described how a crystal can confine the curvature of a sphere to the corners of a cube, and that of a three-dimensional sphere to the edges of a four-dimensional cube. The polyhedra whose corner deficits are multiples of 60 degrees belong to those studied by [Thurston (1998)](https://doi.org/10.2140/gtm.1998.1.511). Section 1.7 of the paper lists the other earlier work.
+
+## Versions
+
+- **Second version, 28 December 2026.** The abstract of the first version stated the comparison with the energy too broadly for convex shells in R⁴. It is now stated for fixed smooth manifolds, and the results on shells are described separately, as in Theorem B(B3) and (B4). Three references were added in Section 1.7. No theorem and no proof was changed.
+- **First version, 28 December 2026.** [doi:10.5281/zenodo.25718422](https://doi.org/10.5281/zenodo.25718422)
 
 ## What is in this repository
 
@@ -71,15 +79,15 @@ To typeset the paper, run `pdflatex The_Full_3D_Theory.tex` three times in this 
 
 ## How to cite
 
-O'Keeffe, D. (2026). *The Full 3D Theory: the energy cost of curvature in two- and three-dimensional crystals*. Preprint, 28 December 2026. https://doi.org/10.5281/zenodo.25718422
+O'Keeffe, D. (2026). *The Full 3D Theory: the energy cost of curvature in two- and three-dimensional crystals*. Preprint, second version, 28 December 2026. https://doi.org/10.5281/zenodo.25718421
 
 ```bibtex
 @misc{OKeeffe2026EnergyCostOfCurvature,
   author = {O'Keeffe, Daniel},
   title  = {The {Full 3D Theory}: the energy cost of curvature in two- and three-dimensional crystals},
   year   = {2026},
-  doi    = {10.5281/zenodo.25718422},
-  note   = {Preprint, 28 December 2026, not peer reviewed}
+  doi    = {10.5281/zenodo.25718421},
+  note   = {Preprint, second version, 28 December 2026, not peer reviewed}
 }
 ```
 
