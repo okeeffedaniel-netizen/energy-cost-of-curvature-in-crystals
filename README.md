@@ -4,6 +4,7 @@
 - **Status:** preprint, second version of 28 December 2026, not peer reviewed
 - **Paper:** [The_Full_3D_Theory.pdf](The_Full_3D_Theory.pdf) (421 pages)
 - **Permanent record:** [doi:10.5281/zenodo.25718421](https://doi.org/10.5281/zenodo.25718421) (all versions)
+- **On Hexagon:** [hexagon:2612.10383](https://hexagonmath.org/2612.10383)
 - **Website:** [crystal-curvature-atlas.lovable.app](https://crystal-curvature-atlas.lovable.app), with the full paper as web pages and a search box for its 341 numbered statements
 
 A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces.
