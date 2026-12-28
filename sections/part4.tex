@@ -1,0 +1,212 @@
+% =====================================================================
+\clearpage
+\part{The particle theorem}\label{part:particles}
+The preceding parts did not use particles. This part states what the programme asserts about them, isolates the three assertions on which everything rests, proves that Theorem~B follows from these assertions and from Theorem~A, and records the result of the audit. The three assertions, called the inputs, enter this part only through their statements. They are proved in Parts~VI and~VII, from external statements that are displayed there as hypotheses (Theorem~C, \cref{sec:thmC}).
+
+% ---------------------------------------------------------------------
+\section{The particle problem and its inputs}\label{sec:particles}
+\subsection{Energies and normalisation}
+Let $s>d$. For a finite set $X$ in a metric space the Riesz energy is $E_s(X)=\sum_{x\ne y\in X}\dist(x,y)^{-s}$, each pair being counted twice. On a compact Riemannian $d$-manifold $M$ of volume $A$ the distance is either the geodesic distance or the chord length of a fixed smooth isometric embedding; on the boundary of a convex body in $\R^{d+1}$ it is the chord length. The quantities $\cM_{d,s}(M,N)$, $h=(A/N)^{1/d}$, $D_{d,s,N}(M)$ and $Z_{d,s}$ were defined in \eqref{eq:D}. The minimum defining $\cM_{d,s}$ exists: the energy is continuous on the open set of configurations of distinct points and tends to $+\infty$ at its boundary.
+
+\begin{lemma}[Reference lattices]\label{lem:lattices}
+The lattices of \cref{sec:intro-def} have the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $L_2$ has covolume one and six shortest vectors, and the rotations preserving $L_2$ form $G_2$.
+\item $L_3=2^{-1/3}D_3$ has covolume one, twelve shortest vectors $2^{-1/3}(\pm e_i\pm e_j)$, of length $2^{1/6}$, and six vectors $\pm2^{2/3}e_i$ in its second shell. The rotations preserving $L_3$ form $G_3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The lattice $\Z(1,0)+\Z(\frac12,\frac{\sqrt3}2)$ has covolume $b_\triangle$ and six vectors of length one, at angles that are multiples of $\pi/3$. A rotation preserving it permutes them; conversely the rotation by $\pi/3$ maps the two generators to $(\frac12,\frac{\sqrt3}2)$ and $(-\frac12,\frac{\sqrt3}2)$, which belong to the lattice. (b) $D_3$ has index two in $\Z^3$. The squared lengths of its vectors are even; the vectors of squared length $2$ are the twelve $\pm e_i\pm e_j$, and those of squared length $4$ are the six $\pm2e_i$. A rotation preserving $D_3$ permutes the latter, so it is a signed permutation matrix; conversely signed permutations preserve the parity of the coordinate sum.
+\end{proof}
+\begin{lemma}[Pressure]\label{lem:pressure}
+For an invertible matrix $S$ let $Z_{d,s}(S)=\sum_{v\in L_d\setminus\{0\}}|Sv|^{-s}$. For every matrix $B$,
+\[
+ \frac{\dd}{\dd t}Z_{d,s}(I+tB)\Big|_{t=0}=-p_{d,s}\,\tr B,\qquad p_{d,s}=\frac{s\,Z_{d,s}}{d}.
+\]
+Consequently $t\mapsto\det(I+tB)^{s/d}Z_{d,s}(I+tB)$ is stationary at $t=0$: at fixed density the lattice $L_d$ is a critical point of the energy per particle among homogeneous deformations.
+\end{lemma}
+\begin{proof}
+The series may be differentiated termwise for $s>d$, with $\frac{\dd}{\dd t}|(I+tB)v|^{-s}=-s|v|^{-s-2}\langle v,Bv\rangle$ at $t=0$. The symmetric matrix $\sum_v|v|^{-s-2}v\otimes v$ commutes with $G_d$. For $d=2$ a rotation by $\pi/3$ has no real eigenvector, and for $d=3$ a symmetric matrix commuting with all proper signed permutations is diagonal with equal entries. So the matrix is scalar, with trace $Z_{d,s}$, and the derivative is $-(s/d)Z_{d,s}\tr B$. The second statement follows since $\frac{\dd}{\dd t}\det(I+tB)^{s/d}=(s/d)\tr B$ at $t=0$.
+\end{proof}
+The lemma explains the normalisation of \eqref{eq:D}. A configuration that is locally a slightly deformed copy of $hL_d$ has, to first order, the energy $h^{-s}Z_{d,s}$ per particle corrected by $-h^{-s}p_{d,s}$ times the relative change of the volume per particle. At exact population the volumes per particle sum to $A$, so the corrections cancel in the sum. What remains at the scale $h^{-(s+d-1)}$ is the energy of the places where no single lattice fits, and $D_{d,s,N}(M)$ measures it in units in which an interface of unit area and fixed misorientation counts as a quantity of order one.
+
+\subsection{Shells: compactness and existence}
+\begin{lemma}[Diameter]\label{lem:diameter}
+Every convex body $K\subset\R^4$ with $\HH^3(\partial K)=A$ and $|K|\ge v_0$ satisfies
+\[
+ \diam K\le\frac{3A^3}{4\pi v_0^2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $D$ be the diameter, realised by a segment along the first coordinate axis from $x_1=0$ to $x_1=D$; then $K\subset\{0\le x_1\le D\}$. Let $b(t)$ be the three-volume of the section $K_t=K\cap\{x_1=t\}$ and $b^*=b(t^*)$ its maximum. By the Brunn--Minkowski inequality $b^{1/3}$ is concave on $[0,D]$, hence
+\[
+ b(t)^{1/3}\ \ge\ (b^*)^{1/3}\,m(t),\qquad m(t)=\min\Big(\frac t{t^*},\frac{D-t}{D-t^*}\Big),
+\]
+where a quotient with vanishing denominator is read as $1$; in every case $\int_0^Dm^2\,\dd t=D/3$. For $0<t<D$ the section $K_t$ is a convex body in its hyperplane, and its relative boundary lies in $\partial K$. The boundary $\partial K$ is a Lipschitz hypersurface and the restriction of $x_1$ to it is $1$-Lipschitz, so the coarea formula for rectifiable sets \cite[Thm.~2.93]{AFP} and the isoperimetric inequality in $\R^3$ give
+\[
+ A\ge\int_0^D\HH^2\big(\partial K\cap\{x_1=t\}\big)\,\dd t\ge(36\pi)^{1/3}\int_0^Db(t)^{2/3}\,\dd t\ge(36\pi)^{1/3}\,\frac D3\,(b^*)^{2/3}.
+\]
+Since $v_0\le|K|\le Db^*$, we get $A\ge(36\pi)^{1/3}D^{1/3}v_0^{2/3}/3$, which is the claim.
+\end{proof}
+\begin{lemma}[Existence of joint minimisers]\label{lem:joint}
+Let $\cK_{A,v_0}$ be nonempty, $s>0$ and $N\ge2$. The infimum of $E_s(X)$ over all $K\in\cK_{A,v_0}$ and all $N$-point sets $X\subset\partial K$, with chord distances, is attained.
+\end{lemma}
+\begin{proof}
+Take a minimising sequence $(K_m,X_m)$ and translate so that $0\in K_m$. By \cref{lem:diameter} and the Blaschke selection theorem a subsequence converges in the Hausdorff distance to a compact convex set $K$. The volume is continuous on compact convex sets, so $|K|\ge v_0>0$, and $K$ is a convex body; the surface area is continuous under Hausdorff convergence to a convex body \cite[Sect.~1.8 and 4.2]{Sch}, so $\HH^3(\partial K)=A$. Along a further subsequence the points of $X_m$ converge, and their limits lie on $\partial K$ by \cref{lem:normals}. If two limit points coincided, the energies would tend to infinity. Hence the limit configuration consists of $N$ distinct points of $\partial K$ and its energy is the limit of the energies.
+\end{proof}
+
+\subsection{The three inputs}
+Let $\omega$ be the gauge \eqref{eq:omega}. A \emph{tension} is a Borel function $\tau$ that assigns a number in $[0,\infty]$ to every triple $(c^-,c^+,\nu)$ consisting of two classes of oriented orthonormal frames of an oriented Euclidean $d$-space modulo $G_d$ and a unit vector, and that is invariant under simultaneous rotation of the triple and under $(c^-,c^+,\nu)\mapsto(c^+,c^-,-\nu)$. For an admissible field $U$ on a Riemannian manifold, $\tau(U^-,U^+,\nu_U)$ is then a well-defined function on $J_U$.
+
+\begin{inputP}
+\begin{description}[leftmargin=3.4em,labelwidth=3em,labelsep=.4em,font=\normalfont]
+\item[\textup{(P2)}] For every $s>3$ there are a tension $\tau_{2,s}$ and constants $0<c_{2,s}\le C_{2,s}$ such that
+\begin{equation}\label{eq:RS}
+ c_{d,s}\,\omega\big(\dG(c^-,c^+)\big)\le\tau_{d,s}(c^-,c^+,\nu)\le C_{d,s}\,\omega\big(\dG(c^-,c^+)\big)
+\end{equation}
+holds for $d=2$, and such that for every smooth compact connected oriented Riemannian surface $M$, with either distance, the limit
+\begin{equation}\label{eq:Pd}
+ \cI_{d,s}(M)=\lim_{N\to\infty}D_{d,s,N}(M)=\min_{U\in\cA_d(M)}\int_{J_U}\tau_{d,s}(U^-,U^+,\nu_U)\,\dd\HH^{d-1}
+\end{equation}
+exists and the minimum is attained, for $d=2$.
+\item[\textup{(P3)}] There is $s_0<\infty$ such that for every $s\ge s_0$ there are a tension $\tau_{3,s}$ and constants $0<c_{3,s}\le C_{3,s}$ with \eqref{eq:RS} for $d=3$, and such that \eqref{eq:Pd} holds with $d=3$ for every smooth compact connected oriented Riemannian three-manifold $M$, with either distance.
+\item[\textup{(P3$'$)}] With $s_0$ as in \textup{(P3)}: for every $s\ge s_0$, all $A,v_0>0$, every increasing sequence of integers $N_m\to\infty$ and all convex bodies $K_m\in\cK_{A,v_0}$ in $\R^4$ converging in the Hausdorff distance to $K$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\liminf_mD_{N_m}(K_m)\ge0$;
+\item if $D_{N_m}(K_m)\to0$, then $K$ is a compatible polytope.
+\end{enumerate}
+\end{description}
+\end{inputP}
+We write \textup{(P$d$)} for \textup{(P2)} or \textup{(P3)}. In each case the exponent is fixed before $N\to\infty$. The words \emph{with either distance} are part of the inputs: \textup{(P2)} and \textup{(P3)} assert in particular that the limit and the tension are the same for the geodesic distance and for the chord distance of every smooth isometric embedding into a Euclidean space. Theorem~B uses the chord distance for hypersurfaces in $\R^4$.
+
+\paragraph{Where the inputs come from}
+\textup{(P2)} is Theorems~1 and~2 of the planar paper \cite{OKP}, in the units of \eqref{eq:D}; there the tension is called the line tension and the bounds \eqref{eq:RS} are its Read--Shockley bounds. The planar paper proves them under one hypothesis, its Theorem~A: the existence of sharp radial Gaussian minorants for the triangular lattice, a statement which implies the universal optimality of that lattice in the sense of Cohn and Kumar \cite{CK}. A computer-verified certificate for this statement was announced in 2026 \cite{OAI}. Part~VII writes out the proof of \textup{(P2)} for every $s>3$ from this hypothesis, which is called \textup{(GM)} there.
+\textup{(P3)} is part~(i) of Theorem~1.1 of the Unified edition \cite{OKU}, where the tension is the relaxed two-lattice plate energy $\sigma_s$ and $s_0>18$ is a finite threshold whose existence is asserted but whose value is not computed. \textup{(P3$'$)} is contained in part~(ii) of the same theorem: (i) is its lower bound and (ii) its necessity statement, in the form in which they are applied to minimisers in its Section~7.
+
+\paragraph{How the inputs are proved}
+The proof of \textup{(P2)} is outlined in \cref{sec:p2-plan}. The argument of \cite{OKU} for \textup{(P3)} and \textup{(P3$'$)} is written out in Part~VI. The following outline is a guide to it, in the notation of the source; Part~VI writes $r_i$, $e_s$ and $P_s$ for the quantities $h_i$, $e$ and $P$ below (\cref{sec:p3-units}). In contact units, with $e$ half the lattice row and $v$ the cell volume, each site $i$ is given the \emph{row} $h_i=\frac12\sum_j\ell_{ij}^{-s}-e+P(u_i-v)$, where $u_i$ is the volume of its intrinsic Voronoi cell and $P=se/(3v)$ is the corresponding pressure, which is $v^{-s/3}p_{3,s}/(2v)$ with the number $p_{3,s}$ of \cref{lem:pressure}: the first factor comes from the change to contact units, and $e$ counts each pair once.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item \emph{Weighted comparison} (Theorem~3.1 there). On separated and covering configurations, for $s\ge s_0$, there are charges $q_i\ge0$, chosen before any test, such that $\sum_if_ih_i$ is bounded below by $c\sum_if_iq_i$ and above by $C\sum_if_iq_i$, up to oscillation and metric error terms, for every weight $0\le f\le1$ (\cref{thm:p3-W}). The charges dominate the contact strains and the neighbour deficiencies. The proof decomposes the excess of each Voronoi cell volume into a nonnegative credit and an antisymmetric current of bounded range (Lemma~3.2 there, \cref{lem:p3-credit}); this step rests on the local theorems of Hales's proof of the Kepler conjecture \cite{Hal,HalRev}. The source uses the classification of packings with kissing number twelve \cite{HalFT} as well; it is not needed here (\cref{rem:p3-variant}). The steepness of the potential converts volume credits into energy.
+\item \emph{Recognition and windows} (the remainder of Section~3 there). Where the charges are small the configuration is matched, in both directions, with a patch of one face-centred cubic lattice; a site whose neighbourhood is hexagonal close-packed carries a charge, paid by the pairs at distance $\sqrt{8/3}$ contact lengths, which the cubic lattice does not have. On converging convex shells the metric errors of the comparison windows are summable at the interface scale (Proposition~3.3 there). These are \cref{prop:p3-recognition,prop:p3-window}.
+\item \emph{Fixed geometry} (Theorems~4.1 and~5.1 there). The matched lattices define a coframe field whose circulation is quantised. A compactness theorem gives a limit of bounded variation with no diffuse covariant derivative and a logarithmic lower bound on its jumps; a cell problem between two half-lattices defines the plate tension $\sigma_s$; lower bound and recovery at the exact count give \eqref{eq:Pd}, and the angular law gives \eqref{eq:RS}. These are \cref{thm:p3-coframe,thm:p3-plate,prop:p3-tension,prop:p3-upper,prop:p3-lower}, assembled in \cref{prop:p3-P3}.
+\item \emph{Moving geometry} (Theorem~6.1 and Section~7 there). On a converging sequence of shells the scaled excess is bounded below by $c\,h^2\sum_iq_i+h^{2+s}(E_{\rm chord}-E_{\rm int})-o(1)$, both terms being nonnegative. If it tends to zero, the local fits and the vanishing chord surplus produce flat charts with cubic transition maps on the regular part of the limit, and a closure argument, which contains a balance identity for the curvature measures of the singular strata, shows that the limit is a polytope. These are \cref{cor:p3-null,prop:p3-fit-from-energy,prop:p3-atlas,thm:p3-polytope}, assembled in \cref{prop:p3-P3prime}. At one place the source quotes a statement of Lebedeva and Petrunin \cite[Claim~4.9]{LP}; here \cref{prop:flatsigma} replaces it.
+\end{enumerate}
+The audit of these steps is reported in \cref{sec:audit}, and the statements are listed in \cref{sec:p3-register}.
+
+% ---------------------------------------------------------------------
+\section{Proof of Theorem B}\label{sec:thmB}
+Throughout this section the inputs named in each statement are assumed.
+\begin{proof}[Proof of \textup{(B1)} and \textup{(B2)}]
+Let $O$ be an open subset of an oriented Riemannian $d$-manifold. For every $U\in\cA_d(O)$, integrating \eqref{eq:RS} over $J_U\cap O$ gives
+\[
+ c_{d,s}\,J_\omega(U;O)\le\int_{J_U\cap O}\tau_{d,s}(U^-,U^+,\nu_U)\,\dd\HH^{d-1}\le C_{d,s}\,J_\omega(U;O),
+\]
+where all three terms may be infinite. Taking the infimum over $U$ we obtain
+\begin{equation}\label{eq:compareinf}
+ c_{d,s}\,\FF_d(O)\le\inf_{U\in\cA_d(O)}\int_{J_U\cap O}\tau_{d,s}\,\dd\HH^{d-1}\le C_{d,s}\,\FF_d(O).
+\end{equation}
+For $O=M$ compact the middle term is $\cI_{d,s}(M)$ by \eqref{eq:Pd}, and $\FF_d(M)<\infty$ by \cref{prop:finite}. The equivalences in (B1) follow from \cref{thm:criterion}, and the expansion of $\cM_{d,s}(M,N)$ is the definition \eqref{eq:D} of $D_{d,s,N}$ together with the existence of the limit. For $O=B_r(p)$, \eqref{eq:compareinf} and \cref{thm:local} give (B2).
+\end{proof}
+For two exponents $s,t$ in the range of \textup{(P$d$)}, \eqref{eq:compareinf} gives $(c_{d,s}/C_{d,t})\,\cI_{d,t}(M)\le\cI_{d,s}(M)\le(C_{d,s}/c_{d,t})\,\cI_{d,t}(M)$: the coefficients at different exponents are comparable, although neither the optimal fields nor the tensions need agree.
+
+\begin{proof}[Proof of \textup{(B3)}]
+If $K\notin\cK_{A,v_0}$, then no sequence in $\cK_{A,v_0}$ converges to $K$, because area and volume are continuous, and all four quantities are $+\infty$. Let $K\in\cK_{A,v_0}$.
+
+\emph{The chain.} $\cR_s(K)\ge0$ by \textup{(P3$'$)(i)}, and $\cR_s(K)\le\cR_s^{\infty,+}(K)$ because $\cK^\infty_{A,v_0}\subset\cK_{A,v_0}$ and a lower limit does not exceed the upper limit. To prove $\cR_s^{\infty,+}(K)\le\overline\cI_s(K)$ let $K_j\in\cK^\infty_{A,v_0}$ with $K_j\to K$ and $\liminf_j\cI_{3,s}(\partial K_j)=L<\infty$; passing to a subsequence, $\cI_{3,s}(\partial K_j)\to L$. For each fixed $j$ the boundary $\partial K_j$ is a smooth compact connected oriented three-manifold with the chord distance of its embedding, so by \textup{(P3)} there is $N_j$, which we choose strictly increasing in $j$, with
+\[
+ |D_N(K_j)-\cI_{3,s}(\partial K_j)|\le1/j\qquad\text{for all }N\ge N_j .
+\]
+Put $K'_N=K_j$ for $N_j\le N<N_{j+1}$ and $K'_N=K_1$ for $N<N_1$. Then $K'_N\in\cK^\infty_{A,v_0}$, $K'_N\to K$ and $D_N(K'_N)\to L$. Hence $\cR^{\infty,+}_s(K)\le L$, and the infimum over the sequences $(K_j)$ gives the inequality. No rate of convergence uniform in $j$ was used.
+
+\emph{The comparison.} By \eqref{eq:compareinf}, $c_{3,s}\FF_3(\partial K_j)\le\cI_{3,s}(\partial K_j)\le C_{3,s}\FF_3(\partial K_j)$ for every $K_j\in\cK^\infty_{A,v_0}$. Taking lower limits along sequences and then infima gives $c_{3,s}\Fbar_3(K)\le\overline\cI_s(K)\le C_{3,s}\Fbar_3(K)$.
+
+\emph{The zero set.} By \cref{thm:closure}, $\Fbar_3(K)=0$ if and only if $K$ is a compatible polytope, and by the comparison the same holds for $\overline\cI_s$; for these two quantities \textup{(P3)} suffices. If $K$ is a compatible polytope, then $\cR^{\infty,+}_s(K)=\cR_s(K)=0$ by the chain. Conversely $\cR^{\infty,+}_s(K)=0$ implies $\cR_s(K)=0$. Let $\cR_s(K)=0$. For every $m$ there is a sequence $K^{(m)}_N\to K$ in $\cK_{A,v_0}$ with $\liminf_ND_N(K^{(m)}_N)<1/m$. Choose inductively $N_m>N_{m-1}$ such that the Hausdorff distance of $K_m:=K^{(m)}_{N_m}$ to $K$ is less than $1/m$ and $D_{N_m}(K_m)<1/m$. By \textup{(P3$'$)(i)}, $D_{N_m}(K_m)\to0$, and by \textup{(P3$'$)(ii)}, $K$ is a compatible polytope. By \cref{thm:families} these are the members of the three families.
+\end{proof}
+\begin{proof}[Proof of \textup{(B4)}]
+Let $v_0\le A^{4/3}/16$. The regular four-cube $Q$ of side $(A/8)^{1/3}$ has $\HH^3(\partial Q)=A$ and $|Q|=A^{4/3}/16$, so $Q\in\cK_{A,v_0}$, and joint minimisers $(K^*_N,X^*_N)$ exist for every $N$ by \cref{lem:joint}. Let $D^*_N=D_N(K^*_N)$; by minimality $D_N^*\le D_N(K_N)$ for every $K_N\in\cK_{A,v_0}$. Since $Q$ is compatible, $\cR^{\infty,+}_s(Q)=0$ by (B3): for every $\eps>0$ there are $K_N\to Q$ in $\cK^\infty_{A,v_0}$ with $\limsup_ND_N(K_N)\le\eps$. Hence $\limsup_ND^*_N\le0$. On the other hand, by \cref{lem:diameter} and the Blaschke selection theorem every subsequence of $(K^*_N)$ has a further subsequence whose translates converge to some $K\in\cK_{A,v_0}$; the excess is invariant under translations, so \textup{(P3$'$)(i)} gives a nonnegative lower limit along it. Thus $D^*_N\to0$, and by \textup{(P3$'$)(ii)} every Hausdorff limit of translates of a subsequence of $(K_N^*)$ is a compatible polytope in $\cK_{A,v_0}$. If $v_0=A^{4/3}/16$, such a limit has $\eta\ge1/16$ and is a regular four-cube by \cref{prop:ratios}. Since every subsequence has a subsequence converging, after translation, to a rotated copy of $Q$, the distance of $K^*_N$ to the set of images of $Q$ under rigid motions tends to zero.
+\end{proof}
+\begin{corollary}[Planar reversal]\label{cor:planar}
+Assume \textup{(P2)} and let $s>3$. For a convex body $K\in\cK_{A,v_0}$ in $\R^3$ let $\overline\cI_{2,s}(K)$ be the infimum of $\liminf_j\cI_{2,s}(\partial K_j)$ over sequences $K_j\in\cK^\infty_{A,v_0}$ converging to $K$. Then $c_{2,s}\Fbar_2(K)\le\overline\cI_{2,s}(K)\le C_{2,s}\Fbar_2(K)$, and $\overline\cI_{2,s}(K)=0$ if and only if $K$ is a polytope whose vertex deficits are multiples of $\pi/3$.
+\end{corollary}
+\begin{proof}
+\eqref{eq:compareinf} on each $\partial K_j$, and \cref{thm:facet2}.
+\end{proof}
+\subsection{Proof of Theorem C}\label{sec:thmC}
+\begin{proof}[Proof of \textup{Theorem C}]
+(a) is \cref{prop:p2-P2}, and (b) is \cref{prop:p3-P3,prop:p3-P3prime}. The proofs of these propositions occupy Parts~VI and~VII. They do not use Theorem~B, nor any other statement of this part except the elementary \cref{lem:lattices,lem:pressure,lem:diameter,lem:joint}; from Parts~I--III they use results on admissible fields, on polytopes and on converging convex bodies, which involve no particles. So the reasoning is not circular. The threshold in (b) is that of \cref{thm:p3-W}, which is one absolute constant for all manifolds and all convex bodies. The consequences follow from Theorem~B.
+\end{proof}
+\begin{remark}[What Theorem B does not assert]\label{rem:notasserted}
+Part \textup{(B2)} uses only the bounds \eqref{eq:RS} and \cref{thm:local}; it concerns the interface functional, and no asymptotics of particle energies on a ball is asserted. No equality between positive values of the four relaxed quantities is asserted, and the inequalities give no upper bound for $\Fbar_3$ in terms of $\cR_s$ away from the zero set. Vanishing of the coefficient at the scale $h^{-(s+d-1)}$ allows excess of lower order, finitely many defects and a nonzero total energy. No value of $s_0$ is known. In \textup{(B3)} the zero set of $\Fbar_3$ is \cref{thm:closure}, and that of $\overline\cI_s$ follows from it and \textup{(P3)}. The assertions that $\cR_s$ is nonnegative and that it vanishes for compatible polytopes only are the input \textup{(P3$'$)} in another form; what is proved from the inputs is the chain of inequalities, the comparison with the geometric cost, and the recovery. Below the threshold $v_0=A^{4/3}/16$ the vanishing of the coefficient does not select one shape.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{Audit register}\label{sec:audit}
+\subsection{Method}
+Every statement of the source edition \cite{OKU} that enters Theorem~A, Theorem~B or Theorem~C, and every numbered statement of its particle chapters and of the planar paper \cite{OKP}, was treated in one of the following ways.
+\begin{description}[leftmargin=1.5em,font=\normalfont\bfseries]
+\item[Re-proved.] A complete proof is given in this manuscript. It was written from the definitions, compared with the source, and its computable parts were recomputed.
+\item[Recomputed.] A finite computation was repeated with the programs shipped with the source and with an independent program written for this edition (\cref{app:comp}).
+\item[Quoted.] Two groups of statements from the literature are used as hypotheses and are not verified: \textup{(K1)--(K6)} and \textup{(GM)}. They are displayed where they are introduced, and the statements that rest on them say so in their headings.
+\item[Not examined.] The material was not read or not used.
+\end{description}
+\emph{How the proofs were written and checked.} The author describes his part as follows: the intuition and the ideas came from him, and the mathematics was done by AI. The text and the proofs of this edition were written by an AI system, Claude (Anthropic), starting from the definitions, statements and arguments of the source. Each proof was checked line by line by the same system after it had been written. In addition all proofs were given, in thirty portions, to separate runs of this system that had not taken part in the writing, with the instruction to look for false statements, gaps and counterexamples, to rederive the estimates, and to test identities numerically where possible: four portions for Parts~I to~V, two for the proof of \cref{thm:closure}, seventeen for Part~VI, some of whose sections were read twice, and seven for Part~VII, the explicit constants of \cref{sec:p3-explicit} and the statements added last (\cref{sec:existence,sec:p2-complements}). Every finding was examined, and the text was repaired where the finding was right.
+
+These readings found no theorem to be false. One theorem had been stated under a hypothesis that fails in its intended application: \cref{thm:instant} assumed differentiable functionals, although minimal energies are not differentiable at flat slices; it was reformulated and proved again. Three auxiliary inequalities of Parts~VI and~VII were false as worded and were replaced, without a change of the results that use them, and two side remarks to the proof of \cref{thm:closure} were corrected. The other findings concerned missing reasons, notation and wording. One reading led to a new theorem: the reader of Part~III observed that the last part of the argument for moving shells applies to orientation fields of small cost themselves, and that the external statement which it used can be avoided by an integrated form of the Gauss equation. This is the origin of \cref{thm:closure,prop:flatsigma}, which were then written out and read independently.
+
+This procedure is not a peer review. Separate runs of one system may share its blind spots. No human specialist has checked the proofs, and they have not been formalised.
+
+In addition, counterexamples were sought by computer for the geometric statements: the compatibility of a list of control polytopes was decided by computing their holonomy groups, and all convex hulls of subsets of the vertices of the four-cube were tested (\cref{app:comp}).
+
+\newpage
+\subsection{Register}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}@{}}
+\toprule
+\textbf{Source item \cite{OKU}}&\textbf{Here}&\textbf{Status}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Step 3 of the proof of Thm.~A; Prop.~9.5 (first part) & \cref{thm:criterion} & Re-proved.\\[3pt]
+Step 4; Lemma~9.1 (ordered loop law) & \cref{lem:path}, \cref{thm:loop} & Re-proved, with the slicing argument and the convergence of the ordered product written out.\\[3pt]
+Steps 5--6; Prop.~9.2, Cor.~9.3, 9.4 & \cref{lem:hol,lem:onescale,lem:dyadic}, \cref{thm:local}, \cref{prop:concave} & Re-proved. The absence of a Cantor part in the dyadic limit is derived from the structure theorem for $BV$.\\[3pt]
+Steps 8--9; Prop.~9.5 (polytopes) & \cref{sec:smoothing}, \cref{thm:facet3} & Re-proved, including the volume floor at equality.\\[3pt]
+Zero set of the relaxed geometric cost on arbitrary convex bodies in $\R^4$ (part of Thm.~A) & \cref{thm:closure} & Proved for the geometric cost itself, without particles and without a quoted hypothesis. The source obtains it through the particle limit.\\[3pt]
+Thm.~12.3 (convex surfaces) & \cref{thm:facet2}, \cref{cor:planar} & Re-proved for the geometric cost and the volume floor (\cref{thm:facet2}); the particle form (\cref{cor:planar}) holds given \textup{(P2)}, hence given \textup{(GM)}. The variant with prescribed exact volume is proved in \cref{thm:p3-exactvol}, for $d=2$ and for $d=3$.\\[3pt]
+Thm.~8.1, Cor.~8.2 (classification, selection) & \cref{thm:families}, \cref{prop:ratios} & Re-proved. Enumerations recomputed by three programs; exhaustive search over subpolytopes of the four-cube.\\[3pt]
+Examples of the front matter; Cor.~10.4 (first part) & \cref{ex:screw,ex:triangles,ex:sphere} & Re-proved. For the round sphere the elementary constant is proved in \cref{ex:sphere} and the sharper constant of the source in \cref{prop:p3-sphere}.\\[3pt]
+Step 7 (order of relaxation); Cor.~7.1 & Theorem~B (B3), (B4) & Re-proved as a reduction to \textup{(P3)}, \textup{(P3$'$)}.\\[3pt]
+Step 1 (pressure); compactness of shells & \cref{lem:pressure,lem:diameter,lem:joint} & Re-proved.\\[3pt]
+\midrule
+Thm.~1.1(i); Thm.~3.1, Lemma~3.2 and the transfer to the original sites; Thm.~4.1, 5.1; Prop.~5.2, Cor.~5.3, 5.4 & Input \textup{(P3)}; written out in \cref{sec:p3-W} to \cref{sec:p3-fields} and \cref{prop:p3-P3} & Thm.~3.1 with Lemma~3.2 and the transfer are re-proved from six statements quoted from \cite{Hal} (\cref{thm:p3-W}). Thm.~4.1, and Thm.~5.1 with Prop.~5.2 and Cor.~5.3, are re-proved, given \cref{thm:p3-W} (\cref{thm:p3-coframe,thm:p3-plate,prop:p3-gamma,cor:p3-lsc}); the threshold is an absolute constant, the same for all manifolds (\cref{lem:p3-counting}). So the input \textup{(P3)} is proved, given the six statements quoted from \cite{Hal} (\cref{prop:p3-P3}). Cor.~5.4, a complement that is not used, is re-proved as well, given \cref{thm:p3-W} (\cref{cor:p3-allarrays}). See \cref{sec:p3-register}.\\[3pt]
+Thm.~1.1(ii); Prop.~3.3; Thm.~6.1; Sect.~7 (moving geometry), Cor.~7.1--7.3 & Input \textup{(P3$'$)}; written out in \cref{sec:p3-W4} and \cref{sec:p3-moving} to \cref{sec:p3-assembly} & Re-proved, given \cref{thm:p3-W} (\cref{prop:p3-P3prime}). Prop.~3.3 is re-proved (\cref{prop:p3-window}), and so are the recognition, the lower bound on converging shells and the passage from the energy to the fits, given \cref{thm:p3-W} (\cref{prop:p3-recognition,cor:p3-null,prop:p3-fit-from-energy}). Thm.~6.1 is divided into the construction of flat charts with cubic transitions from the fits (\cref{prop:p3-atlas}) and the passage from these charts to a compatible polytope (\cref{thm:p3-polytope}); both are re-proved without hypotheses. The statement \cite[Claim~4.9]{LP}, which the source quotes in the second step, is not needed (\cref{prop:flatsigma}). Cor.~7.3 is re-proved, given \cref{thm:p3-W} (\cref{cor:p3-unconstrained}).\\[3pt]
+Thm.~12.1, Lemma~12.2; the planar paper \cite{OKP} & Input \textup{(P2)}; written out in Part~VII, \cref{prop:p2-P2} & Re-proved for every $s>3$, given the Gaussian premise \textup{(GM)} of the planar paper; so are its theorems for chord distances and $2<s\le3$, for the defects and for the angle law. Several proofs differ from those of \cite{OKP}; the differences are listed in \cref{sec:p2-table}. \textup{(GM)} was not verified.\\[3pt]
+Prop.~6.2 (recovery by parallel bodies, $s>4$) & \cref{prop:p3-recovery} & Re-proved in full for all $s>4$, with the mollified polytopes of \cref{sec:smoothing} in place of the parallel bodies (\cref{lem:p3-rcharts,lem:p3-rsites}). Not used for Theorem~B, which obtains recovery from \cref{thm:facet3} and \textup{(P3)}.\\[3pt]
+Prop.~2.1 (leading term) & \cref{prop:p3-leading} & Re-proved, with \cite{HS} used as published. Not used for Theorem~B.\\[3pt]
+Thm.~11.1 (search for $s_0$), Cor.~11.2, Prop.~11.3 & \cref{thm:p3-effective,cor:p3-periodic,prop:p3-affine} & Thm.~11.1: re-proved for the present form of the comparison proof, with explicit constants and explicit tests; the search has not been run. Cor.~11.2: re-proved for all periodic configurations, given \cref{thm:p3-W}. Prop.~11.3: re-proved with explicit constants and tested numerically (\cref{app:comp}).\\[3pt]
+Prop.~10.1, Cor.~10.2, Thm.~10.3, Cor.~10.4 & \cref{prop:p3-chord,cor:p3-c1,thm:p3-finite,cor:p3-round} & Prop.~10.1, Thm.~10.3 and Cor.~10.4: re-proved. Cor.~10.2: re-proved, given \cref{thm:p3-W} (\cref{cor:p3-c1}). For the geometric cost the corresponding statement is contained in \cref{thm:closure}, without a hypothesis.\\[3pt]
+Example of a curved hinge (Sect.~10) & \cref{cor:smoothpositive}(c) & Re-proved and extended: the relaxed geometric cost of every such body is positive, without particle inputs.\\[3pt]
+Thm.~13.1 & Theorems~A and~B & Restatement.\\[3pt]
+Sections 13--14 (tests, experiments), Prop.~14.1 & \cref{sec:p3-tests,sec:p3-finite} & Written out. The benchmarks for the flat torus (upper bound) and the round sphere, the vertex balance, the area polynomial and Prop.~14.1 are re-proved; the lattice sums and identities were recomputed (\cref{app:comp}). The particle experiments are reported from the source and were not re-run.\\[3pt]
+Earlier editions and working drafts (\texttt{history}) & \cref{rem:closure}(d) & Lists of statements compared with \cite{OKU}. The closure argument of one working draft differs from that of \cite{OKU}; its first part was read and not verified. Otherwise not examined; superseded by \cite{OKU}.\\
+\end{longtable}}
+
+\subsection{The status of the particle inputs}\label{sec:whynot}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Strength.} \textup{(P3)} applied to a flat torus gives $\cI_{3,s}=0$, hence $\cM_{3,s}=NZ_{3,s}h^{-s}+o(h^{-s-2})$: for $s\ge s_0$ the face-centred cubic lattice would be asymptotically optimal for the Riesz energy in $\R^3$ to within an error of surface order, which in particular identifies the Hardin--Saff constant \cite{HS} of the cube with $Z_{3,s}$. As far as this audit could determine, no such statement has been established in the published literature. However, a preprint of Goel, first posted on 20 December 2026, announces crystallisation for steep Lennard-Jones potentials among periodic configurations and, for inverse powers with sufficiently large exponents, the optimality of the face-centred cubic lattice and this value of the constant \cite[Thm.~1.3]{Goel}. The weighted comparison takes over the scheme of its proof (\cref{sec:credits}). So these consequences of \textup{(P3)} for the leading term are not claimed here to be new; the interface term is not treated there. The preprint is not peer reviewed; its author reports that its main theorems were checked with the proof assistant Lean, the statements cited from the literature being assumed. Only a summary of it was read for this edition, and its proofs were not examined. An assertion of this strength needs verification of every step.
+\item \emph{External hypotheses.} There are two groups. The weighted comparison uses six statements from the proof of the Kepler conjecture \cite{Hal}: the score bound and its equality cases, the modified cells, the cancellation over the vertices of a simplex and the bounds for quarters and for standard regions. They are quoted in \cref{sec:p3-hales}, and the comparison theorem is proved from them in Part~VI; the statements themselves were read in the published paper and are not verified here. \textup{(P2)} rests on the Gaussian minorants for the triangular lattice, \textup{(GM)}; of the announced certificate \cite{OAI} only the description of its scope was read, and \cref{sec:p2-GM} says what is known about it. If one of these hypotheses should fail, the statements that carry it in their headings lose their proofs, and no others.
+\item \emph{Length and density of the argument.} The proofs of the inputs occupy more than half of this manuscript and contain many interlocking choices of constants and scales. Every statement of Parts~VI and~VII is proved in full, and the order of the choices is stated where it matters. An argument of this length needs an independent reading by specialists before it can be regarded as established; the checks that were made are described above and do not replace it.
+\item \emph{The threshold.} No numerical value of the exponent $s_0$ is available: the proof of \cref{thm:p3-W} given here uses compactness arguments. The threshold is computable in principle, by a search that is described in \cref{thm:p3-effective} and that terminates, given \textup{(K1)--(K6)}; the search has not been run and is not feasible in practice. The threshold is an absolute constant: \cref{thm:p3-W} is proved for all spaces that satisfy a volume bound and a counting bound with fixed constants, and these hold on $\R^3$, on flat tori, on the boundaries of all convex bodies in $\R^4$ and, for small spacing, on all manifolds (\cref{lem:p3-counting}). So the inputs have one threshold for all manifolds and for all classes of shells, as they assert.
+\end{enumerate}
+No statement in this manuscript outside \cref{sec:thmB} depends on the inputs.
+
+\subsection{What the audit found}
+No counterexample and no definite error was found in any statement of the source that could be checked. The differences between this edition and the source are of organisation and of completeness and, in one place, of content: the zero set of the relaxed cost on arbitrary convex bodies in $\R^4$ is determined here for the geometric cost alone.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The source states one theorem combining geometric and particle assertions under standing hypotheses. Here the two are separated, and the geometric assertions are shown to need no hypothesis.
+\item The zero set of the relaxed geometric cost on \emph{arbitrary} convex bodies in $\R^4$ is obtained in the source through the particle limit, and with it under the hypotheses on particles. Here it is a theorem on orientation fields (\cref{thm:closure}). Its proof has the plan of the last part of the particle argument of the source, with two new steps. The field of frame classes on the limit body is the limit of the fields of small cost themselves (\cref{prop:limitfield}), and the tangent cones are reached by dilation of these fields (\cref{prop:atlas0}). And the curvature measure of a convex hypersurface vanishes on every intrinsically flat piece (\cref{prop:flatsigma}); this is proved by an integrated form of the Gauss equation, and it replaces the statement of Lebedeva and Petrunin on limits of Riemannian manifolds which the source quotes at this point \cite[Claim~4.9]{LP}. The same proposition removes this quotation from the particle argument, so that \textup{(P3$'$)} rests on the same six statements as \textup{(P3)}. Independently of this, the loop law is carried to the limit body (\cref{thm:limitloop}), which shows directly that every body with boundary of class $C^{1,1}$, and every body of the family used in the source to illustrate curved singular sets, has positive relaxed cost (\cref{cor:smoothpositive}).
+\item The geometric proofs of the source are condensed. The following steps are written out here with explicit arguments: the convergence of the infinite ordered product in the loop law and the removal of all jumps (\cref{lem:path}); the exclusion of a Cantor part in the limit of the dyadic construction (\cref{lem:dyadic}); the uniform geometry of the rounded polytope near its faces of low dimension, including the intersections of non-adjacent facets (\cref{lem:locality,lem:scale}); the passage of the frame class across a rounded ridge (\cref{lem:gaussframe} and \cref{thm:facet3}); and the determination of the link at a vertex with five edges (\cref{prop:five}).
+\item Writing out the three-dimensional particle argument (Part~VI) led to the following additions. The closure theorem of the source is divided into a statement about configurations, the convergence of the lattice orientations to a parallel field and the existence of flat charts with cubic transitions (\cref{prop:p3-shelltensor,prop:p3-atlas}), and a theorem of convex geometry (\cref{thm:p3-polytope}), for which a complete proof is given in Part~III: the structure of the tangent cones, the links at points of rank four as branched coverings of the quotient $S^2/G_3$, the finiteness of these points, a balance identity for the second curvature measure, and the straightness of the set of rank three. The proof applies to every finite rotation group (\cref{thm:p3-finite}). The estimate for the comparison windows (\cref{prop:p3-window}), the coercivity of the pressure-corrected energy on affine lattices with explicit constants (\cref{prop:p3-affine}), the recovery on rounded polytopes at every count (\cref{prop:p3-recovery}), and the recovery with prescribed area and volume for $d=2$ and $d=3$ (\cref{thm:p3-exactvol}) are proved without external hypotheses. For the corollary on periodic configurations the source claims more than its argument gives without a further reduction (\cref{cor:p3-periodic}). One numerical statement of the source was reproduced only up to a constant factor, which we attribute to a normalisation that the source does not state (the flux test of \cref{sec:p3-finite}).
+\item Writing out the planar argument (Part~VII) confirmed the theorems of the planar paper \cite{OKP}, given \textup{(GM)}. Several proofs are different; the differences are listed in \cref{sec:p2-table}. A question that the paper mentions and does not carry out, the compactness of the sublevel sets and the lower semicontinuity of the limit functional on a curved surface, is settled by the argument through the particles that is indicated there (\cref{cor:p2-lsc}).
+\item In Part~V the stationarity theorem of the notes is proved for functionals that need not be differentiable, which covers minimal energies (\cref{thm:instant}), and the error term in the expansion of the six-point probe is shown to be of the order $\rho^4$ (\cref{prop:probe4}).
+\end{enumerate}

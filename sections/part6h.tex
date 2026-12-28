@@ -1,0 +1,311 @@
+% ---------------------------------------------------------------------
+\section{Fixed geometry III: the lower bound on a curved manifold}\label{sec:p3-lower}
+The flat lower bound (\cref{prop:p3-flat-lower}) and the lower semicontinuity at a step (\cref{prop:p3-steps}) are statements about $\R^3$. On a manifold the configuration is flattened in boxes of side $r=h^{2/5}$. In each box the flat lower bound provides a Euclidean field which is close to the observed orientation and whose energy is bounded by the positive rows of the box; these local fields are joined along the faces of a grid, rounded, and compared with the step at a jump point of the limit. This is the architecture of \cite[Sect.~5.4, 5.5]{OKU}; the proofs are written out here, with the changes that are listed in the note at the end of \cref{sec:p3-reassembly}.
+
+\paragraph{Setting} Throughout this section $M$ is the manifold of \cref{thm:p3-plate} with one of its two distances, and $s\ge s_0$, the threshold of \cref{thm:p3-W}; the spacing is at most the number $h_M$ of \cref{sec:p3-W}, so that $M$ is a comparison space in contact units. A \emph{configuration} is a set $X\subset M$ of $N$ sites which is $c_0$-separated and $R_0$-covering in contact units, with $h=(A/N)^{1/3}$; $Y$ and the charges $q_k$ are those of \cref{thm:p3-W}, $\widetilde w_k$ are positive representatives of the rows as in \cref{prop:p3-positive}, fixed for each configuration, $U_h$ is the observed orientation field (\cref{sec:p3-measured}), and
+\[
+ \lambda_h=h^2\sum_k\widetilde w_k\,\delta_{x_k},\qquad\vartheta_h=h^2\sum_kq_k\,\delta_{x_k},\qquad c\,\vartheta_h\le\lambda_h\le C\,\vartheta_h .
+\]
+Further
+\[
+ r=h^{2/5},\qquad\eps=\frac hr=h^{3/5},\qquad\varrho=r^2,\qquad\text{so that}\qquad\frac{r^3}h=\frac h{r^2}=h^{1/5}.
+\]
+Constants $C$ depend on $M$, on the embedding, on $c_0$, $R_0$, $s$ and on the constants fixed in the proof of \cref{thm:p3-W}; ``for small $h$'' means for $h\le h_1$ with a constant $h_1$ of this kind.
+
+\subsection{Flattening a box}\label{sec:p3-flatten}
+Let $c\in M$. We use the chart of $c$ at the radius $r$ of \cref{sec:p3-measured}: the rescaled normal coordinates $y=v/r$ on the cube $Q_{12}$, in an orthonormal frame at $c$, in which the metric satisfies \eqref{eq:p3-chartmetric} with $\varrho=r^2$. As there, $y_k$ is the position of a site and $\mathsf m=\eps^2\sum_{y_k\in Q_{12}}q_k$. By \cref{lem:p3-normal}, for the geodesic distance and for chords,
+\begin{equation}\label{eq:p3-chartdist}
+ \big|d(p,p')-r\,|y(p)-y(p')|\big|\le C\varrho\,r\,|y(p)-y(p')|\qquad\text{for the points $p,p'$ of the chart.}
+\end{equation}
+The \emph{flattening} of $X$ at $c$ is the set $X^\flat\subset\R^3$ which consists of the points $y_k\in Q_{11}$ and of a maximal set of points of $\R^3\setminus Q_{11}$ at distance at least $\frac12c_0b\eps$ from one another and from the points $y_k\in Q_{11}$. For small $h$ it is a flat configuration with spacing $\eps$ in the sense of \cref{sec:p3-flatlower}, with the constants $\frac12c_0$ and $2R_0+1$ in the place of $c_0$ and $R_0$: the points $y_k$ have mutual distances at least $(1-C\varrho)c_0b\eps$ by \eqref{eq:p3-chartdist}; a point of $Q_{11}$ has a site of $X$ within $(1+C\varrho)R_0b\eps$ in the chart, which belongs to $X^\flat$ or, by the maximality, has a point of $X^\flat$ within $\frac12c_0b\eps$; and a point outside $Q_{11}$ has a point of $X^\flat$ within $\frac12c_0b\eps$. The rows, the charges, the site errors and the observed orientation of $X^\flat$ as a flat configuration are denoted by $w_k(X^\flat)$, $q^\flat_k$, $t^\flat_k$ and $V^\flat$; the sites of $X^\flat$ in $Q_{11}$ are indexed by the sites of $X$.
+\begin{lemma}[Flattening \stR, given \cref{thm:p3-W}]\label{lem:p3-flatten}
+For small $h$ the following holds, uniformly in $c$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|w_k(X)-w_k(X^\flat)|\le C(\varrho+\eps^{s-3})$ for every site with $y_k\in Q_{10}$.
+\item $\eps^2\sum_{y_k\in Q_8}q^\flat_k\le C(\mathsf m+1)$, the sum being over the sites of $X^\flat$ and of its modification in $Q_8$.
+\item For every Lipschitz function $f$ on $\R^3$ with support in $Q_5$,
+\[
+ \Big|\eps^2\sum_kf(y_k)\,w_k(X^\flat)-r^{-2}\!\int f\circ y\,\dd\lambda_h\Big|\le C\big(\sup|f|+\Lip(f)\big)\Big(h^{1/5}+\sqrt{\eps\,\mathsf m}\Big).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $y_k\in Q_{10}$. For a site $l$ with $y_l\in Q_{11}$ the numbers $d(x_k,x_l)/h$ and $|y_k-y_l|/\eps$ differ by a relative error of at most $C\varrho$, by \eqref{eq:p3-chartdist}; so the corresponding pair terms of the two rows differ by at most $C\varrho\,(|y_k-y_l|/\eps)^{-s}$, and the sum of these differences is at most $C\varrho$, the sites being separated. All other sites of $X$, and all other points of $X^\flat$, are at distance at least $c/\eps$ spacings from the site, and their pair terms add up to at most $C\eps^{s-3}$ in each of the two rows, by the count in dyadic shells. The Voronoi cells of the site in $M$ and in $X^\flat$ are determined by the sites within $C\eps$ in the chart, which lie in $Q_{11}$. A point $y$ which belongs to one of the two cells and not to the other satisfies $\big||y-y_k|-|y-y_l|\big|\le C\varrho\eps$ for one of these sites $l$, by \eqref{eq:p3-chartdist}. On the set of these points, within $C\eps$ of $y_k$, the gradient of the function $\mathsf g(y)=|y-y_k|-|y-y_l|$ has a norm of at least a constant $c>0$: if $\rho_k,\rho_l\le C\eps$ are the two distances and $e_k,e_l$ the unit vectors from the two sites to $y$, then $2\rho_k\rho_l(1-e_k\cdot e_l)=|y_k-y_l|^2-(\rho_k-\rho_l)^2\ge c\,\eps^2$, and $|\nabla\mathsf g|^2=2(1-e_k\cdot e_l)$. The level sets of $\mathsf g$ are sheets of hyperboloids of revolution, or a plane, and bound convex sets; so their parts in a ball of radius $C\eps$ have area at most $C\eps^2$, and by the coarea formula the set in question has volume at most $C\varrho\eps^3$. There are boundedly many sites $l$, and the volume element of the metric in the chart is $1+O(\varrho)$. Hence the volumes of the two cells, in spacing units, differ by at most $C\varrho$.
+
+(c) By (a), $\eps^2\sum_k|f(y_k)|\,|w_k(X^\flat)-w_k(X)|\le C\sup|f|\,\eps^{-1}(\varrho+\eps^{s-3})\le C\sup|f|\,h^{1/5}$, because $\varrho/\eps=r^3/h$. By \cref{prop:p3-positive}, applied to the function $f\circ y$ on the sites of $M$, extended by zero,
+\[
+ \Big|\sum_kf(y_k)\big(w_k(X)-\widetilde w_k\big)\Big|\le C\big(\flux(f\circ y)+\cE\,\sup|f|\big),
+\]
+and $\eps^2\cE\le Ch/r^2=Ch^{1/5}$ by \eqref{eq:p3-E-smooth}. In the flux, the oscillation of $f\circ y$ over a ball of radius $CD$ contact lengths is at most $CD\eps\Lip(f)$, and it vanishes unless the ball meets the set $\{y\in Q_5\}$. For $CDb\eps\le1$ such balls belong to sites with $y_i\in Q_7$; there are at most $C\eps^{-3}$ of them, and the sum of $\sqrt{q_i}$ over them is at most $(C\eps^{-3}\cdot\eps^{-2}\mathsf m)^{1/2}$. For the larger $D$ there are at most $CD^3$ such sites, and the oscillation is at most $2\sup|f|$. So
+\[
+ \eps^2\flux(f\circ y)\le C\Lip(f)\sqrt{\eps\,\mathsf m}+C\sup|f|\,\eps^{s-15}.
+\]
+Finally $\eps^2\sum_kf(y_k)\widetilde w_k=r^{-2}\int f\circ y\,\dd\lambda_h$.
+
+(b) Let $g$ be a Lipschitz function with values in $[0,1]$ which is equal to one on $Q_8$ and vanishes outside $Q_9$, with $\Lip(g)\le1$. By the first inequality of \eqref{eq:p3-flatW} for the flat configuration $X^\flat$,
+\[
+ c\sum_ig(y_i)\,q^\flat_i\le\sum_kg(y_k)\,w_k(X^\flat)+C\flux^\flat(g).
+\]
+By the proof of (c), which applies to functions with support in $Q_9$ as well, and by $\widetilde w_k\le Cq_k$, the first term on the right is at most $C\eps^{-2}(\mathsf m+1)$. In the flux of the flat configuration the oscillation of $g$ over a ball of radius $CD$ contact lengths is at most $\min\{1,CD\eps\}$, the charges are bounded, and the balls with $CDb\eps\le1$ which meet $Q_9$ belong to at most $C\eps^{-3}$ sites; so $\flux^\flat(g)\le C\eps^{-2}$.
+\end{proof}
+\begin{lemma}[The observed orientation of a flattening \stR, given \cref{thm:p3-W}]\label{lem:p3-flatobs}
+Let $\mathsf T_h(y)$ be the tensor of the observed orientation $U_h$ in the chart, in the frame $E$; it is the tensor $\mathsf T_{\rm obs}$ of \cref{sec:p3-measured}. For small $h$
+\[
+ \int_{Q_4}\big|\mathsf T_h-T_3(V^\flat)\big|\,\dd y\le C\big(\sqrt{\eps(\mathsf m+1)}+\varrho\big).
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\eps(\mathsf m+1)\le1$. For $y\in Q_4$ let $k(y)$ be the site of $X$ nearest to the point with the coordinate $y$, for the distance of $M$, and $k^\flat(y)$ the point of $X^\flat$ nearest to $y$; both lie within $C\eps$ of $y$, in $Q_5$.
+
+\emph{Exceptional sets.} If $k(y)\ne k^\flat(y)$, then $y$ lies in one of the sets of volume at most $C\varrho\eps^3$ of the proof of \cref{lem:p3-flatten}(a), for the two sites; so the set of these $y$ has volume at most $C\varrho$. By \cref{prop:p3-recognition}(a) for $X$ and for $X^\flat$, and by \cref{lem:p3-flatten}(b),
+\[
+ \sum_{y_k\in Q_5}\big(t_k^2+(t^\flat_k)^2\big)\le C\eps^{-2}(\mathsf m+1),
+\]
+so at most $C\eps^{-2}(\mathsf m+1)$ sites in $Q_5$ are bad for $X$ or for $X^\flat$, and the set of the $y$ whose nearest site, in one of the two senses, is one of them has volume at most $C\eps(\mathsf m+1)$.
+
+\emph{Sites that are good for both.} Let $y_k\in Q_5$, $t_k\le\eps_{\rm g}$ and $t^\flat_k\le\eps_{\rm g}$. Let $U_k$, $\mathsf z_k$ be the frame and the labels of \cref{lem:p3-mesh}(a) for $X$ in the chart, with the estimate \eqref{eq:p3-meshfit}, and $U^\flat_k$, $\mathsf z^\flat_k$ those of the flat configuration, with \eqref{eq:p3-flatframe}. Near $k$ the sets $X$, $Y$, $X^\flat$ and the modification of $X^\flat$ have the same sites. Consider the sites with labels $\mathsf z_k$ of norm at most $9$. Two of them whose labels are at distance one are in contact in $M$, with a strain of absolute value at most $t_k$; by \eqref{eq:p3-chartdist} their distance in the chart is within $C(\eps_{\rm g}+\varrho)$ contact lengths of one, so they are in contact in $X^\flat$, because $(1+\zeta)(1+\eps_{\rm g}+C\varrho)\le1+\delta$. Two of them whose labels are not at distance one have a distance of at least $1.3$ contact lengths in $M$, by \eqref{eq:p3-meshfit}, hence at least $1.29$ in the chart, and are not in contact in $X^\flat$. So among these sites the contacts of $M$ and of $X^\flat$ coincide, and they are the pairs with labels $\mathsf z_k$ at distance one. Let $\mathcal T$ be the set of the sites with $|\mathsf z_k(l)|\le3$. They are joined to $k$ by chains of at most nine such contacts (\cref{lem:p3-patch}(c)); so they have labels $\mathsf z^\flat_k$, of norm at most $9$, and the contacts among them are the pairs with labels $\mathsf z^\flat_k$ at distance one (\cref{lem:p3-mesh}(a) for $X^\flat$). By \cref{lem:p3-relabel} with $R=2$ there is $A\in\mathsf G$ with $\mathsf z^\flat_k=A\mathsf z_k$ on the sites with $|\mathsf z_k|\le2$. For the twelve sites in contact with $k$, \eqref{eq:p3-meshfit} and \eqref{eq:p3-flatframe} give $|E(y_k)^{-1}U_ku-U^\flat_kAu|\le C(t_k+t^\flat_k+\eps\varrho)$ for the twelve spokes $u$, hence $|U_k-U^\flat_kA|\le C(t_k+t^\flat_k+\varrho)$. The class of $U^\flat_k$ has the tensor $P((U^\flat_k)^\top)=P((U^\flat_kA)^\top)$. By \cref{lem:p3-obs}, for the points $y$ with $k(y)=k^\flat(y)=k$,
+\[
+ \big|\mathsf T_h(y)-T_3(V^\flat)(y)\big|\le C\big(t_k+t^\flat_k+\varrho\big).
+\]
+
+\emph{Conclusion.} The set of the points with a given nearest site has volume at most $C\eps^3$. The tensors are bounded, so the integral of the statement is at most
+\[
+ C\varrho+C\eps(\mathsf m+1)+C\eps^3\!\!\sum_{y_k\in Q_5}\!\!\big(t_k+t^\flat_k+\varrho\big)\le C\varrho+C\eps(\mathsf m+1)+C\eps^{3/2}\Big(\sum_{y_k\in Q_5}\big(t_k^2+(t^\flat_k)^2\big)\Big)^{1/2},
+\]
+by the Cauchy--Schwarz inequality, and the last term is at most $C\sqrt{\eps(\mathsf m+1)}$.
+\end{proof}
+
+\subsection{Local fields}\label{sec:p3-localfields}
+\paragraph{The macroscopic chart} Let $x_0\in M$, and let $u$ be the normal coordinates at $x_0$ in an orthonormal frame, on the ball $\{|u|<3d_1\}$, where $d_1>0$ is a small constant depending on $M$. Let $g$ be the metric in these coordinates and $E=g^{1/2}$; then $|E(u)-I|\le C|u|^2$. A \emph{Euclidean field} on an open set $G$ of the chart is an element of $\cA_3(G)$ for the Euclidean structure of the coordinates $u$: a field of classes whose tensor is of bounded variation with a pure jump derivative. For an orientation field $U$ on $M$, a field of classes of frames that are orthonormal for $g$, let $U^u$ be the field of the classes of the frames $E\mathsf f$, where $\mathsf f$ is the matrix of the frame in the coordinates $u$; its tensor $\mathsf T^u$ is the tensor of $U$ in the frame $E$, with values in the orbit $\cO_3$, and $\dG(U^u,V^u)=\dG(U,V)$ pointwise. The energy $I(W;B)$ of a Euclidean field is that of \cref{sec:p3-complements}.
+
+\paragraph{Changes of variables} Let $V$ be a Euclidean field on an open set $G'\subset\R^3$ and $\Theta$ a diffeomorphism of class $C^1$ of an open set $G$ onto $G'$ with $|D\Theta-I|\le a\le\frac12$. Then $V\circ\Theta$ is a Euclidean field on $G$, and for every Borel set $B\subset G'$
+\begin{equation}\label{eq:p3-diffeoI}
+ \big|I\big(V\circ\Theta;\Theta^{-1}(B)\big)-I(V;B)\big|\le C\int_{J_V\cap B}\min\big\{\omega(\theta_V),\,\bar\omega(Ca)\big\}\,\dd\HH^2 .
+\end{equation}
+Here the two energies are finite or infinite together, and the left-hand side is read as zero if they are infinite. Indeed, the composition with a diffeomorphism preserves the decomposition \ref{bv:structure} (\ref{bv:leibniz}); the jump set of $V\circ\Theta$ is $\Theta^{-1}(J_V)$, with the same traces, with the normal $D\Theta^\top\nu/|D\Theta^\top\nu|$ at the angle at most $Ca$ from $\nu=\nu_V$, and with the area element $|\det D\Theta|^{-1}|D\Theta^\top\nu|=1+O(a)$ relative to that of $J_V$. By \cref{prop:p3-tension}(c),(d) the integrand changes by at most $C\min\{\omega(\theta_V),\omega(Ca)\}+Ca\,\omega(\theta_V)$. For an invertible matrix $A$, a Euclidean field $W$ on $G$ and a Borel set $B\subset G$ let
+\[
+ I^A(W;B)=I\big(W\circ A^{-1};AB\big).
+\]
+This is the energy of $W$ for the constant metric $A^\top A$, in which the frames $A^{-1}W$ are orthonormal. If $|A-I|\le a\le\frac14$, then by \eqref{eq:p3-diffeoI}, with the same convention for infinite energies,
+\begin{equation}\label{eq:p3-IA}
+ \big|I^A(W;B)-I(W;B)\big|\le C\int_{J_W\cap B}\min\big\{\omega(\theta_W),\,\bar\omega(Ca)\big\}\,\dd\HH^2,\qquad J_\omega(W;B)\le C\,I^A(W;B).
+\end{equation}
+
+\paragraph{Boxes} Let $\chi_0$ be a Lipschitz function on $\R^3$ with values in $[0,1]$ which is equal to one on the cube $[-\frac12-3\eta,\frac12+3\eta]^3$ and vanishes outside $[-\frac12-4\eta,\frac12+4\eta]^3$, where $0<\eta\le\frac1{40}$. For a point $\mathsf c$ of the chart with $|\mathsf c|\le2d_1$ let
+\[
+ B(\mathsf c)=\mathsf c+r[-\tfrac12,\tfrac12)^3,\qquad B^t(\mathsf c)=\mathsf c+r\big(-\tfrac12-t,\tfrac12+t\big)^3,\qquad\chi_{\mathsf c}(u)=\chi_0\Big(\frac{u-\mathsf c}r\Big),\qquad A_{\mathsf c}=E(\mathsf c).
+\]
+The chart of the point $c\in M$ with the coordinate $\mathsf c$ at the radius $r$ is taken in the orthonormal frame whose vectors have the components $A_{\mathsf c}^{-1}e_j$ in the coordinates $u$; $v_{\mathsf c}$ are its normal coordinates, $\Psi_{\mathsf c}=v_{\mathsf c}\circ u^{-1}$ is the transition map, $\mathsf m(\mathsf c)$ is the number $\mathsf m$ of this chart, and $\mathsf T^{(\mathsf c)}_h(y)$ is the tensor of $U_h$ in this chart, in its frame, as in \cref{lem:p3-flatobs}.
+\begin{lemma}[Transition \stR]\label{lem:p3-transition}
+For small $h$, for $|\mathsf c|\le2d_1$ and $|u-\mathsf c|\le30r$,
+\[
+ \Psi_{\mathsf c}(\mathsf c)=0,\qquad|D\Psi_{\mathsf c}(u)-A_{\mathsf c}|\le Cr,\qquad\Big|\mathsf T^{(\mathsf c)}_h\Big(\frac{\Psi_{\mathsf c}(u)}r\Big)-\mathsf T^u_h(u)\Big|\le Cr .
+\]
+In particular $\Psi_{\mathsf c}/r$ maps $B^{4\eta}(\mathsf c)$ into $Q_1$, and $\vartheta_h(\{\chi_{\mathsf c}>0\})\le r^2\,\mathsf m(\mathsf c)$.
+\end{lemma}
+\begin{proof}
+The inverse of $\Psi_{\mathsf c}$ is $v\mapsto u(\exp_c(\mathsf f_{\mathsf c}v))$, where $\mathsf f_{\mathsf c}$ is the frame; it depends smoothly on $\mathsf c$ and $v$, its value at $v=0$ is $\mathsf c$ and its differential there is $A_{\mathsf c}^{-1}$. Its second derivatives are bounded uniformly in $\mathsf c$ and $x_0$, by compactness. This gives the first two assertions. Let $E_{\mathsf c}$ be the square root of the metric in the coordinates $v_{\mathsf c}$; $|E_{\mathsf c}-I|\le Cr^2$ on the set in question. A frame with the matrix $\mathsf f$ in the coordinates $u$ has the matrix $D\Psi_{\mathsf c}\mathsf f$ in the coordinates $v_{\mathsf c}$, so the tensors in the two frames are those of the Euclidean frames $E\mathsf f$ and $E_{\mathsf c}D\Psi_{\mathsf c}\mathsf f=O\,E\mathsf f$ with $O=E_{\mathsf c}D\Psi_{\mathsf c}E^{-1}$. This matrix is orthogonal, and
+\[
+ |O-I|\le C|E_{\mathsf c}-I|+C|D\Psi_{\mathsf c}-A_{\mathsf c}|+C|E(u)-E(\mathsf c)|\le Cr .
+\]
+The tensor is a smooth function of the frame; this gives the third assertion. For $u\in B^{4\eta}(\mathsf c)$ we get $|\Psi_{\mathsf c}(u)-(u-\mathsf c)|\le C(d_1^2+r)r$, so the largest coordinate of $\Psi_{\mathsf c}(u)$ is at most $(\frac12+4\eta+Cd_1^2+Cr)r<r$ in absolute value, if $d_1$ is small; and the sites in $\{\chi_{\mathsf c}>0\}$ are among those with $y_k\in Q_{12}$.
+\end{proof}
+\begin{lemma}[Local fields \stR, given \cref{thm:p3-W}]\label{lem:p3-newinter}
+Let $0<\eta\le\frac1{40}$ and $0<\xi\le\delta\le\mathsf M$. There is $h_2>0$, which depends on these numbers and on the constants of the setting, such that for every configuration with $h\le h_2$, every $x_0\in M$ and every $\mathsf c$ with $|\mathsf c|\le2d_1$ and $\delta\le\mathsf m(\mathsf c)\le\mathsf M$ there is a Euclidean field $W$ on $B^{2\eta}(\mathsf c)$ with
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\int_{B^{2\eta}(\mathsf c)}\dG(W,U^u_h)\,\dd u\le\xi\,r^3$;
+\item $I^{A_{\mathsf c}}\big(W;B^{2\eta}(\mathsf c)\big)\le\int\chi_{\mathsf c}\,\dd\lambda_h+\xi\,r^2$;
+\item $J_\omega\big(W;B^{2\eta}(\mathsf c)\big)\le C\,\mathsf m(\mathsf c)\,r^2$, with a constant $C$ which does not depend on $\eta$, $\xi$, $\delta$, $\mathsf M$.
+\end{enumerate}
+Here $\chi_{\mathsf c}$ is regarded as a function on $M$, through the chart $u$.
+\end{lemma}
+\begin{proof}
+\textup{(iii)} follows from \textup{(ii)}: by \eqref{eq:p3-IA}, by $\lambda_h\le C\vartheta_h$ and by \cref{lem:p3-transition}, $J_\omega(W;B^{2\eta}(\mathsf c))\le C(\vartheta_h(\{\chi_{\mathsf c}>0\})+\xi r^2)\le C(\mathsf m(\mathsf c)+\xi)r^2$, and $\xi\le\delta\le\mathsf m(\mathsf c)$. Suppose that the lemma fails. Then there are configurations $X_n$ with spacings $h_n\to0$, points $x_{0,n}$ and $\mathsf c_n$ with $\delta\le\mathsf m(\mathsf c_n)\le\mathsf M$ such that no Euclidean field on $B^{2\eta}(\mathsf c_n)$ satisfies \textup{(i)} and \textup{(ii)}. We write $r_n$, $\eps_n$, $\Psi_n$, $A_n$, $\chi_n$ for the quantities of the $n$-th configuration and of $\mathsf c_n$, $y_n=\Psi_n\circ u/r_n$ for the rescaled chart of the point with the coordinate $\mathsf c_n$, and pass to a subsequence along which $A_n\to A$; $|A-I|\le Cd_1^2$.
+
+\emph{The limit field.} Let $X^\flat_n$ be the flattening of $X_n$ in this chart. By \cref{lem:p3-flatten}(b) these are flat configurations with spacings $\eps_n\to0$ and with bounded scaled charges on $Q_8$. By \cref{cor:p3-I3}(c) a subsequence of their observed orientation fields $V^\flat_n$ converges in $L^1(Q_5)$ to a field $V\in\cA_3(Q_5)$. By \cref{prop:p3-flat-lower} on $O=Q_5$ and by \cref{lem:p3-flatten}(c), for every Lipschitz function $f\colon\R^3\to[0,1]$ with compact support in $Q_5$
+\begin{equation}\label{eq:p3-ni1}
+ \int_{J_V}f\,\tau_{3,s}(V^-,V^+,\nu_V)\,\dd\HH^2\le\liminf_{n\to\infty}\eps_n^2\sum_kf(y_k)\,w_k(X^\flat_n)=\liminf_{n\to\infty}r_n^{-2}\int f\circ y_n\,\dd\lambda_{h_n};
+\end{equation}
+in particular $J_\omega(V;Q_4)<\infty$, by \cref{prop:p3-tension}(b). By \cref{lem:p3-flatobs},
+\begin{equation}\label{eq:p3-ni2}
+ \int_{Q_4}\big|\mathsf T^{(\mathsf c_n)}_{h_n}-T_3(V)\big|\,\dd y\longrightarrow0 .
+\end{equation}
+
+\emph{The fields $W_n$.} Let $W_n=V\circ(\Psi_n/r_n)$ on $B^{2\eta}(\mathsf c_n)$. By \cref{lem:p3-transition} this is the composition of a Euclidean field on $Q_1$ with a diffeomorphism, hence a Euclidean field. By the same lemma and \eqref{eq:p3-ni2}, by \cref{lem:compare} and by the change of variables $y=\Psi_n(u)/r_n$, whose Jacobian is bounded,
+\[
+ \int_{B^{2\eta}(\mathsf c_n)}\dG(W_n,U^u_{h_n})\,\dd u\le C\int_{B^{2\eta}(\mathsf c_n)}\Big|T_3(V)\Big(\frac{\Psi_n(u)}{r_n}\Big)-\mathsf T^{(\mathsf c_n)}_{h_n}\Big(\frac{\Psi_n(u)}{r_n}\Big)\Big|\,\dd u+Cr_n^4=o(r_n^3).
+\]
+So \textup{(i)} holds for large $n$.
+
+\emph{The energy.} Let $\mathsf P_n=A_n(-\frac12-2\eta,\frac12+2\eta)^3$ and $\Theta_n(\zeta)=\Psi_n(\mathsf c_n+r_nA_n^{-1}\zeta)/r_n$ for $\zeta\in\mathsf P_n$. Then $W_n\circ A_n^{-1}$, at the point $A_n\mathsf c_n+r_n\zeta$, is $V\circ\Theta_n(\zeta)$, so
+\[
+ I^{A_n}\big(W_n;B^{2\eta}(\mathsf c_n)\big)=r_n^2\,I\big(V\circ\Theta_n;\mathsf P_n\big),
+\]
+and $\Theta_n(0)=0$, $|D\Theta_n-I|\le Cr_n$ by \cref{lem:p3-transition}. Let $\kappa=\eta/4$ and $\mathsf P^+=A[-\frac12-2\eta-\kappa,\frac12+2\eta+\kappa]^3$, a compact subset of $Q_1$; for large $n$ it contains $\Theta_n(\mathsf P_n)$. By \eqref{eq:p3-diffeoI},
+\[
+ I\big(V\circ\Theta_n;\mathsf P_n\big)\le I(V;\mathsf P^+)+C\int_{J_V\cap\mathsf P^+}\min\big\{\omega(\theta_V),\bar\omega(Cr_n)\big\}\,\dd\HH^2 ,
+\]
+and the last integral tends to zero by dominated convergence, because $J_\omega(V;Q_4)<\infty$. Let $f$ be a Lipschitz function with values in $[0,1]$ which is equal to one on $\mathsf P^+$ and has its support in $A[-\frac12-3\eta+\kappa,\frac12+3\eta-\kappa]^3$. If $f(y_n(p))>0$ at a point $p$, then by \cref{lem:p3-transition} the point $(u(p)-\mathsf c_n)/r_n$ lies within $Cr_n$ of $A_n^{-1}y_n(p)\in A_n^{-1}A[-\frac12-3\eta+\kappa,\frac12+3\eta-\kappa]^3$, hence in the cube on which $\chi_0=1$, if $n$ is large. So $f\circ y_n\le\chi_n$ for large $n$, and by \eqref{eq:p3-ni1} and the positivity of the measures $\lambda_{h_n}$
+\[
+ I(V;\mathsf P^+)\le\int_{J_V}f\,\tau_{3,s}\,\dd\HH^2\le\liminf_{n\to\infty}r_n^{-2}\int\chi_n\,\dd\lambda_{h_n}.
+\]
+Altogether $I^{A_n}(W_n;B^{2\eta}(\mathsf c_n))\le\int\chi_n\,\dd\lambda_{h_n}+o(r_n^2)$ along a subsequence, so \textup{(ii)} holds for infinitely many $n$, together with \textup{(i)}. This contradicts the choice of the sequence.
+\end{proof}
+
+\subsection{Rounding}\label{sec:p3-rounding}
+Jumps of a size far below a threshold $\mathsf l$ are removed, at a controlled price, by rounding the values of a field to a grid. Let $\mathsf V\cong\R^{\mathsf D}$ be the space of the tensors, with an orthonormal basis, in which $T_3$ takes its values in the compact orbit $\cO_3$. For $0<\mathsf l\le1$ and $\mathsf a\in[0,\mathsf l)^{\mathsf D}$ the \emph{bins} are the cubes $\mathsf a+\mathsf l(\mathsf k+[0,1)^{\mathsf D})$, $\mathsf k\in\Z^{\mathsf D}$. For every bin that meets $\cO_3$ a point of the orbit in the bin is chosen, and $\mathsf R=\mathsf R_{\mathsf l,\mathsf a}$ maps a class $c$ to the class whose tensor is the chosen point of the bin of $T_3(c)$. By \cref{lem:compare}
+\begin{equation}\label{eq:p3-round1}
+ \dG(\mathsf Rc,c)\le C\,\mathsf l,\qquad\operatorname{Prob}_{\mathsf a}\big\{\mathsf Rc\ne\mathsf Rc'\big\}\le\min\Big\{1,\frac{C\,\dG(c,c')}{\mathsf l}\Big\}
+\end{equation}
+for all classes $c,c'$, where $\mathsf a$ is uniformly distributed: two tensors lie in different bins only if a hyperplane of the grid separates them in one of the $\mathsf D$ coordinates, which has the probability $|T_3(c)_\alpha-T_3(c')_\alpha|/\mathsf l$ for the coordinate $\alpha$, if this is less than one.
+\begin{lemma}[Rounding \stR]\label{lem:p3-rounding}
+Let $G\subset\R^3$ be a bounded open set and $W\in\cA_3(G)$ a Euclidean field. For every $\mathsf l\in(0,1]$ and almost every $\mathsf a$ the field $\mathsf RW$ belongs to $\cA_3(G)$; its jump set is, up to an $\HH^2$-null set, the set of the points of $J_W$ with $\mathsf RW^+\ne\mathsf RW^-$, and there its traces are $\mathsf RW^\pm$ and its normal is $\nu_W$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf T=T_3(W)\in BV(G;\mathsf V)$, with the components $\mathsf T_\alpha$; its derivative is concentrated on $J_W$. By the coarea formula \cite[Thm.~3.40]{AFP}, $\int_\R P(\{\mathsf T_\alpha>t\};B)\,\dd t=|D\mathsf T_\alpha|(B)$ for every Borel set $B\subset G$, where $P(\cdot\,;B)$ is the perimeter in $B$. With $B=G$ and with $B=G\setminus J_W$ this shows: for almost every $t$ the set $\{\mathsf T_\alpha>t\}$ has finite perimeter in $G$, and its reduced boundary lies in $J_W$ up to an $\HH^2$-null set; and for all but countably many $t$ the set $\{\mathsf T_\alpha=t\}$ is a null set. For almost every $\mathsf a$ this holds for all $\alpha$ and all $t\in\mathsf a_\alpha+\mathsf l\Z$. Moreover, by Fubini's theorem on $J_W\times[0,\mathsf l)^{\mathsf D}$, for almost every $\mathsf a$ the traces $\mathsf T^\pm(x)$ lie on no hyperplane of the grid for $\HH^2$-almost every $x\in J_W$. Fix such an $\mathsf a$. The orbit meets finitely many bins. For each of them the set $E_\beta$ of the points of $G$ at which $\mathsf T$ lies in the bin is, up to a null set, a finite intersection of sets $\{\mathsf T_\alpha>t\}$ and of complements of such sets; so it has finite perimeter, and its reduced boundary lies in $J_W$ up to a null set. Hence the tensor $\mathsf T'=\sum_\beta\mathsf v_\beta\ind_{E_\beta}$ of $\mathsf RW$, where $\mathsf v_\beta$ is the chosen point, is of bounded variation, and its derivative is concentrated on $J_W$; by \ref{bv:structure} it has no absolutely continuous part and no Cantor part. Let $x\in J_W$ be a point at which $\mathsf T^\pm(x)$ lie in the interiors of their bins. On the two half balls at $x$ the function $\mathsf T$ converges in the mean to $\mathsf T^\pm(x)$, so the part of each half ball on which $\mathsf T$ lies outside the bin of its trace has a vanishing fraction of the volume; so $\mathsf T'$ has the one-sided approximate limits $\mathsf v_\beta$ of these two bins. This gives the description of the jump set and of the traces.
+\end{proof}
+The rounding is applied with the thresholds $\mathsf l_n=\exp(-2^n)$. The following inequality is the reason for this choice: for $0<j\le\pi$,
+\begin{equation}\label{eq:p3-log-sum}
+ \sum_{n\ge1}\min\{j,\mathsf l_n\}\,(1+2^n)\le C\,\omega(j).
+\end{equation}
+\begin{proof}[Proof of \eqref{eq:p3-log-sum}]
+Let $n_0$ be the last index with $\mathsf l_{n_0}\ge j$ ($n_0=0$ if there is none). For $n\le n_0$ the terms are $j(1+2^n)$, with sum at most $j(n_0+2^{n_0+1})\le3j\,2^{n_0}\le3j\log(1/j)$, since $2^{n_0}\le\log(1/j)$. For $n>n_0$ the terms $\mathsf l_n(1+2^n)=\mathsf l_n(1+\log(1/\mathsf l_n))$ decrease at least geometrically, because $\mathsf l_{n+1}=\mathsf l_n^2$; their sum is at most twice the first one, and $t\mapsto t(1+\log(1/t))$ is increasing on $(0,1)$, so for $j<1$ the first one is at most $j(1+\log(1/j))$; for $j\ge1$ the whole sum is bounded by a constant. Both parts are at most $C\omega(j)$.
+\end{proof}
+
+\subsection{Reassembly}\label{sec:p3-reassembly}
+\begin{proposition}[Lower bound \stR, given \cref{thm:p3-W}]\label{prop:p3-lower}
+Let $X_n$ be configurations with spacings $h_n\to0$ such that $\vartheta_{h_n}(M)$ is bounded, the measures $\lambda_{h_n}$ converge weakly to a measure $\lambda$, and the observed orientation fields $U_{h_n}$ converge in $L^1(M)$ to a field $U\in\cA_3(M)$. Then
+\[
+ \lambda\ \ge\ \tau_{3,s}(U^-,U^+,\nu_U)\,\HH^2\res J_U .
+\]
+\end{proposition}
+\begin{proof}
+We write $h$ for $h_n$ and pass to a subsequence along which $\vartheta_h$ converges weakly to a measure $\vartheta$.
+
+\emph{Step 1: reduction to a density.} Let $x_0\in J_U$, and let $u$ be the normal coordinates at $x_0$ in an orthonormal frame whose third vector is $\nu_U(x_0)$; let $c^\pm$ be the classes $U^\pm(x_0)$ in this frame, $V_0$ the Euclidean field which is equal to $c^\pm$ for $\pm u_3>0$, and $\tau(x_0)=\tau_{3,s}(c^-,c^+,e_3)$. The tensor $\mathsf T^u$ of $U^u$ consists of the components of the tensor of $U$ in the orthonormal frame with the matrix $E^{-1}$, and $E(0)=I$; so by the definition of the jump set
+\begin{equation}\label{eq:p3-lb-kappa}
+ \kappa(d):=d^{-3}\int_{\{|u|<d\}}\dG(U^u,V_0)\,\dd u\longrightarrow0\qquad(d\to0).
+\end{equation}
+We call $x_0$ \emph{good} if moreover $\Theta_0:=\limsup_{\rho\to0}\vartheta(\bar B(x_0,\rho))/(\pi\rho^2)<\infty$; $\HH^2$-almost every point of $J_U$ is good \cite[Thm.~2.56]{AFP}. We shall prove that at every good point
+\begin{equation}\label{eq:p3-density}
+ \liminf_{d\to0}\frac{\lambda(\bar B(x_0,d))}{\pi d^2}\ \ge\ \tau(x_0).
+\end{equation}
+This implies the proposition. Indeed, let $\gamma>0$, and consider a coordinate chart of $M$ in which the metric lies between $(1+\gamma)^{-2}$ and $(1+\gamma)^2$ times the Euclidean one. A small Euclidean ball of radius $\rho$ in the chart contains the geodesic ball of radius $\rho/(1+\gamma)$ with the same centre; so by \eqref{eq:p3-density} the upper density of $\lambda$ with respect to the Euclidean balls is at least $(1+\gamma)^{-2}\tau$ at the good points. By \cite[Thm.~2.56]{AFP}, for every Borel set $B'$ of good points in the chart on which $t\le\tau<(1+\gamma)t$, we get $\lambda(B')\ge(1+\gamma)^{-2}t$ times the Euclidean measure $\HH^2(B')$, hence $\lambda(B')\ge(1+\gamma)^{-5}\int_{B'}\tau\,\dd\HH^2$ for the measure $\HH^2$ of $M$. Adding over $t=(1+\gamma)^m$, $m\in\Z$, and over finitely many charts which cover $M$, and letting $\gamma\to0$, we obtain the assertion.
+
+\emph{Step 2: parameters.} Fix a good point $x_0$ and the chart $u$ of Step~1; it is the macroscopic chart of \cref{sec:p3-localfields}. Let $C_0=4\pi(\Theta_0+1)$ and let $d_2\le\frac12d_1$ be so small that $\vartheta(\bar B(x_0,2d))\le C_0d^2$ for $d\le d_2$. The following numbers are fixed while $h\to0$: $d\in(0,d_2]$; $\eta\in(0,\frac1{40}]$; $\sigma\in(0,\frac1{16}]$; numbers $0<\xi\le\delta\le\mathsf M$ with $\delta\le\delta_0$, where $2\delta_0$ is a bound for the number $\mathsf b$ below which \cref{cor:p3-I3}(a) applies; an integer $p\ge1$; and $\mathsf h\in(0,\frac1{10}]$ with $k=\lfloor1/(6\mathsf h)\rfloor$. Let
+\[
+ \Gamma_h=\vartheta_h\big(\{|u|<d+30r\}\big),\qquad\limsup_{h\to0}\Gamma_h\le\vartheta(\bar B(x_0,2d))\le C_0d^2 .
+\]
+
+\emph{Step 3: boxes and local fields.} For $o\in[0,r)^3$ let $\mathsf c_i=o+r(i+(\frac12,\frac12,\frac12))$, $i\in\Z^3$, and let $\mathcal I$ be the set of the $i$ with $B^{4\eta}(\mathsf c_i)\subset\{|u|<d\}$. We write $\chi_i$, $A_i$, $\mathsf m_i$ for $\chi_{\mathsf c_i}$, $A_{\mathsf c_i}$, $\mathsf m(\mathsf c_i)$. The mean over $o$ of $\sum_{i\in\Z^3}\chi_i(u)$ is $\int\chi_0\le(1+8\eta)^3$ at every point $u$; so we can fix $o$ such that
+\begin{equation}\label{eq:p3-origin}
+ \sum_{i\in\mathcal I}\int\chi_i\,\dd\lambda_h\le(1+8\eta)^3\,\lambda_h\big(\{|u|<d\}\big).
+\end{equation}
+The set $\mathcal I$ has at most $Cd^3r^{-3}$ elements, and a site lies in the cube $Q_{12}$ of the chart of $\mathsf c_i$ for at most $C$ indices $i$; so
+\[
+ \sum_{i\in\mathcal I}r^2\,\mathsf m_i\le C\,\Gamma_h .
+\]
+Let $\mathcal I_1$, $\mathcal I_2$, $\mathcal I_3$ be the sets of the $i\in\mathcal I$ with $\mathsf m_i<\delta$, with $\delta\le\mathsf m_i\le\mathsf M$ and with $\mathsf m_i>\mathsf M$; then $\#\mathcal I_2\le C\Gamma_h/(\delta r^2)$ and $\#\mathcal I_3\le C\Gamma_h/(\mathsf Mr^2)$. For every $i\in\mathcal I$ we choose a Euclidean field $W_i$ on $B^{2\eta}(\mathsf c_i)$ and put
+\[
+ \mathsf e_i=r^{-3}\int_{B^{2\eta}(\mathsf c_i)}\dG(W_i,U^u_h)\,\dd u .
+\]
+For $i\in\mathcal I_2$ let $W_i$ be a field as in \cref{lem:p3-newinter}; then $\mathsf e_i\le\xi$. For $i\in\mathcal I_3$ let $W_i$ be an arbitrary constant; $\mathsf e_i\le C$. For $i\in\mathcal I_1$ and small $h$ the number $\mathsf b_i=\mathsf m_i+r+\eps$ is at most $2\delta$, and \cref{cor:p3-I3}(a) gives a constant class in the chart of $\mathsf c_i$; let $W_i$ be the constant Euclidean field with the same tensor. By \cref{lem:p3-transition} and \cref{lem:compare},
+\[
+ \mathsf e_i\le C\Big[\frac{\mathsf b_i}{\log(e/\mathsf b_i)}+\sqrt{\eps\,\mathsf b_i}+r\Big]\qquad(i\in\mathcal I_1).
+\]
+The function $t/\log(e/t)$ increases, $\sum_{\mathcal I_1}\mathsf b_i\le Cr^{-2}(\Gamma_h+d^3(1+\eps/r))$, and $\sum_{\mathcal I_1}\sqrt{\eps\mathsf b_i}\le(\#\mathcal I\cdot\eps\sum\mathsf b_i)^{1/2}$. Adding the three classes we obtain
+\begin{equation}\label{eq:p3-esum}
+ r^2\sum_{i\in\mathcal I}\mathsf e_i\le C\,\mathsf E_h,\qquad\mathsf E_h=\Gamma_h\Big(\frac\xi\delta+\frac1{\mathsf M}\Big)+\frac{\Gamma_h+d^3(1+\eps/r)}{\log(e/(2\delta))}+\sqrt{\frac{\eps\,d^3(\Gamma_h+d^3)}r}+d^3 .
+\end{equation}
+As $h\to0$ we have $\eps/r=h^{1/5}\to0$, so
+\begin{equation}\label{eq:p3-Elim}
+ \limsup_{h\to0}\mathsf E_h\le\mathsf E:=C_0d^2\Big(\frac\xi\delta+\frac1{\mathsf M}\Big)+\frac{C_0d^2+d^3}{\log(e/(2\delta))}+d^3 .
+\end{equation}
+
+\emph{Step 4: cuts.} For $\mathsf s\in[-\eta r,\eta r]^3$ let $E_i=B(\mathsf c_i)+\mathsf s$, $i\in\mathcal I$; these cubes are disjoint, the closure of $E_i$ lies in $B^{2\eta}(\mathsf c_i)$, and the interior $\mathsf D'$ of the union of their closures contains $\{|u|<d-3r\}$. Every point of $\mathsf D'$ lies in one of the cubes $E_i$, $i\in\mathcal I$: if $p\in\mathsf D'$ lies in the half-open cube $E_j$ of the translated grid, $j\in\Z^3$, then points of the interior of $E_j$ arbitrarily near $p$ lie in the union of the closures of the cubes $E_i$, $i\in\mathcal I$, and the interior of $E_j$ does not meet the closure of $E_i$ for $i\ne j$; so $j\in\mathcal I$. Let $\tilde U$ be the field on $\mathsf D'$ which is equal to $W_i$ on $E_i\cap\mathsf D'$. By \cref{lem:glue}, applied to these disjoint Borel sets, it is a Euclidean field. As in the proof of \cref{prop:p3-steps}, for almost every $\mathsf s$ its jump set consists, up to null sets, of the jump sets of the fields $W_i$ in the interiors $E_i^\circ$, with their traces, and of subsets of the common faces of the cubes $E_i$, $E_j$ of neighbouring indices of $\mathcal I$, on which the two traces are the values of $W_i$ and of $W_j$ almost everywhere. Let $\mathsf J(\mathsf s)$ be the sum over these faces of the integrals of $\dG(W_i,W_j)$. For a face orthogonal to the $a$-th axis and for fixed other components of $\mathsf s$, the integral of its term over $\mathsf s_a\in[-\eta r,\eta r]$ is the integral of $\dG(W_i,W_j)\le\dG(W_i,U^u_h)+\dG(U^u_h,W_j)$ over a slab which lies in $B^{2\eta}(\mathsf c_i)\cap B^{2\eta}(\mathsf c_j)$. A cube has six faces; so the mean of $\mathsf J$ over $\mathsf s$ is at most $\frac{C}{\eta r}\sum_ir^3\mathsf e_i$, and by \eqref{eq:p3-esum} we can fix $\mathsf s$ such that the description of the jump set holds and
+\begin{equation}\label{eq:p3-J}
+ \mathsf J\le\frac C\eta\,\mathsf E_h .
+\end{equation}
+The field $\tilde U$ has the following properties, by \cref{lem:p3-newinter}, \eqref{eq:p3-origin} and the bounds for the numbers of the boxes:
+\begin{gather}
+ \int_{\mathsf D'}\dG(\tilde U,U^u_h)\,\dd u\le\sum_{i\in\mathcal I}r^3\mathsf e_i\le Cr\,\mathsf E_h,\label{eq:p3-u1}\\
+ \sum_{i\in\mathcal I}I^{A_i}(\tilde U;E_i^\circ)\le\sum_{i\in\mathcal I_2}\Big(\int\chi_i\,\dd\lambda_h+\xi r^2\Big)\le(1+8\eta)^3\lambda_h\big(\{|u|<d\}\big)+\frac{C\xi\,\Gamma_h}\delta,\label{eq:p3-u2}\\
+ \sum_{i\in\mathcal I}J_\omega(\tilde U;E_i^\circ)\le C\sum_{i\in\mathcal I_2}\mathsf m_ir^2\le C\,\Gamma_h ;\label{eq:p3-u3}
+\end{gather}
+the constant fields have no energy, and the measures $\lambda_h$ are positive.
+
+\emph{Step 5: rounding.} Let $n$ be uniformly distributed in $\{p,\dots,2p-1\}$ and, given $n$, let $\mathsf a$ be uniformly distributed in $[0,\mathsf l_n)^{\mathsf D}$, $\mathsf l_n=\exp(-2^n)$; let $\mathsf R=\mathsf R_{\mathsf l_n,\mathsf a}$ and $\bar U=\mathsf R\tilde U$. By \cref{lem:p3-rounding}, almost surely $\bar U$ is a Euclidean field on $\mathsf D'$ whose jump set is the set of the points $x\in J_{\tilde U}$ with $\mathsf R\tilde U^+\ne\mathsf R\tilde U^-$, with the traces $\mathsf R\tilde U^\pm$ and the same normal. Let $\ind_{\rm s}(x)$ be the indicator of this event and $\theta(x)=\theta_{\tilde U}(x)$. The event occurs exactly if the tensors of the two traces lie in different bins; so $\ind_{\rm s}$ does not depend on the points chosen in the bins, and it is a Borel function of $x$, $n$ and $\mathsf a$ jointly. The measure $\HH^2\res J_{\tilde U}$ is $\sigma$-finite. Hence the three quantities $\mathsf X_1$, $\mathsf X_2$, $\mathsf X_3$ defined below, which are integrals of nonnegative Borel functions of $\ind_{\rm s}$, $\theta$ and $n$ over parts of $J_{\tilde U}$, are measurable in $(n,\mathsf a)$, and their means are computed by Tonelli's theorem. By \eqref{eq:p3-round1}, $\dG(\mathsf R\tilde U^\pm,\tilde U^\pm)\le C\mathsf l_n$ and the conditional mean of $\ind_{\rm s}(x)$, given $n$, is at most $\min\{1,C\theta(x)/\mathsf l_n\}$. Note that $\bar\omega(C\mathsf l_n)\le C\mathsf l_n(1+2^n)$.
+
+\emph{Interior jumps.} At a point of $J_{\tilde U}\cap E_i^\circ$ the density of $I^{A_i}$ increases by at most $C\ind_{\rm s}\bar\omega(C\mathsf l_n)$, by the continuity of the tension in the traces (\cref{prop:p3-tension}(d)). So $\sum_iI^{A_i}(\bar U;E_i^\circ)\le\sum_iI^{A_i}(\tilde U;E_i^\circ)+\mathsf X_1$, where $\mathsf X_1$ is the integral of $C\ind_{\rm s}\,\bar\omega(C\mathsf l_n)$ over the interior jumps, and by \eqref{eq:p3-log-sum} and \eqref{eq:p3-u3}
+\[
+ \mathbb E\,\mathsf X_1\le\frac Cp\int\sum_{n\ge1}\min\{\mathsf l_n,C\theta\}(1+2^n)\,\dd\HH^2\le\frac Cp\sum_iJ_\omega(\tilde U;E_i^\circ)\le\frac{C\,\Gamma_h}p ,
+\]
+the integral being over the interior jumps.
+
+\emph{Cuts.} At a point of a cut the density of the Euclidean energy of $\bar U$ is at most $C\ind_{\rm s}\,\bar\omega(\theta+C\mathsf l_n)$, by \cref{prop:p3-tension}(c). Its conditional mean is at most $C\theta(1+2^n)$: if $\theta\le\mathsf l_n$ by the bound for the mean of $\ind_{\rm s}$, and if $\theta>\mathsf l_n$ because $\bar\omega(C\theta)\le C\theta\log(e\pi/\theta)$. So the energy of $\bar U$ on the cuts is at most the integral $\mathsf X_2$ of $C\ind_{\rm s}\,\bar\omega(\theta+C\mathsf l_n)$ over the cuts, and $\mathbb E\,\mathsf X_2\le C4^p\,\mathsf J$.
+
+\emph{Area.} The area $\HH^2(J_{\bar U})$ is at most the integral $\mathsf X_3$ of $\ind_{\rm s}$ over $J_{\tilde U}$, and $\min\{1,C\theta/\mathsf l_n\}\le C\exp(4^p)\,\theta$; the integral of $\theta$ over the cuts is $\mathsf J$, and $\theta\le\omega(\theta)$ on the interior jumps. So $\mathbb E\,\mathsf X_3\le C\exp(4^p)(\Gamma_h+\mathsf J)$ by \eqref{eq:p3-u3}.
+
+We fix $n$ and $\mathsf a$ such that $\bar U$ is a Euclidean field with the jump set described and such that each of $\mathsf X_1$, $\mathsf X_2$, $\mathsf X_3$ is at most four times the bound for its mean. By \eqref{eq:p3-IA} with $|A_i-I|\le Cd^2$, in which the integrand is at most $\bar\omega(Cd^2)$, and by \eqref{eq:p3-u2}, \eqref{eq:p3-J},
+\begin{equation}\label{eq:p3-r2}
+\begin{aligned}
+ I(\bar U;\mathsf D')&\le\sum_iI^{A_i}(\bar U;E_i^\circ)+C\bar\omega(Cd^2)\,\mathsf X_3+\mathsf X_2\\
+ &\le(1+8\eta)^3\lambda_h\big(\{|u|<d\}\big)+C\Gamma_h\Big(\frac\xi\delta+\frac1p\Big)+\frac{C4^p}\eta\mathsf E_h+C\bar\omega(Cd^2)\,e^{4^p}\Big(\Gamma_h+\frac{\mathsf E_h}\eta\Big),
+\end{aligned}
+\end{equation}
+and by \eqref{eq:p3-u1}
+\begin{equation}\label{eq:p3-r1}
+ \int_{\mathsf D'}\dG(\bar U,U^u_h)\,\dd u\le C\,\mathsf l_p\,d^3+Cr\,\mathsf E_h .
+\end{equation}
+
+\emph{Step 6: comparison with the step.} Let $\ell=\sigma d$, let $\mathcal J$ be the set of the $j\in\Z^2$ for which the square $\ell(j+[-\frac12,\frac12)^2)$ lies in the disc $|u'|\le(1-2\sigma)d$, and $Q'_j=(\ell j,0)+\ell Q$. These open cubes are disjoint, they lie in $\{|u|<(1-\sigma)d\}\subset\mathsf D'$ for small $h$, and their number $\mathsf n$ satisfies $(1-8\sigma)\pi d^2\le\mathsf n\ell^2\le\pi d^2$, so that $\mathsf n\ell^3\ge\sigma d^3$. By \cref{rem:p3-steps} on each of them, with the step $V_0$, and by the concavity of $\bar\omega$,
+\begin{equation}\label{eq:p3-stepsum}
+\begin{gathered}
+ I(\bar U;\mathsf D')\ge\sum_{j\in\mathcal J}I(\bar U;Q'_j)\ge\mathsf n\ell^2\Big[S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)-C\mathsf h-C\bar\omega\Big(\frac{2\,\mathsf e}{\sigma\mathsf h\,d^3}\Big)\Big],\\
+ \mathsf e=\int_{\{|u|<d\}\cap\mathsf D'}\dG(\bar U,V_0)\,\dd u .
+\end{gathered}
+\end{equation}
+By \eqref{eq:p3-r1}, by $\dG(U^u_h,U^u)=\dG(U_h,U)$ and by \eqref{eq:p3-lb-kappa},
+\[
+ \mathsf e\le C\,\mathsf l_p\,d^3+Cr\,\mathsf E_h+C\int_M\dG(U_h,U)\,\dd\Vol+\kappa(d)\,d^3 .
+\]
+
+\emph{Step 7: limits.} Let $h\to0$ in \eqref{eq:p3-r2} and \eqref{eq:p3-stepsum}. The upper limit of $\lambda_h(\{|u|<d\})$ is at most $\lambda(\bar B(x_0,d))$, and those of $\Gamma_h$, $\mathsf E_h$ and $\mathsf e$ are at most $C_0d^2$, $\mathsf E$ and $(C\mathsf l_p+\kappa(d))d^3$. Hence, whenever the bracket below is nonnegative,
+\begin{multline*}
+ (1-8\sigma)\,\pi d^2\Big[S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)-C\mathsf h-C\bar\omega\Big(\frac{C\,\mathsf l_p+2\kappa(d)}{\sigma\mathsf h}\Big)\Big]\\
+ \le(1+8\eta)^3\lambda(\bar B(x_0,d))+CC_0d^2\Big(\frac\xi\delta+\frac1p\Big)+\frac{C4^p}\eta\mathsf E+C\bar\omega(Cd^2)\,e^{4^p}\Big(C_0d^2+\frac{\mathsf E}\eta\Big).
+\end{multline*}
+Let $0<\gamma\le\frac1{40}$ with $10\gamma<\tau(x_0)$, and choose the parameters in the following order: $\sigma=\eta=\gamma$; then $\mathsf h$ with $C\mathsf h\le\gamma$ so small that $S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)\ge\tau(x_0)-\gamma$ for $k=\lfloor1/(6\mathsf h)\rfloor$ (\cref{prop:p3-tension}(a)); then $p$ with $CC_0/p\le\gamma$ and $C\bar\omega(C\mathsf l_p/(\sigma\mathsf h))\le\frac12\gamma$; then $\mathsf M$ and $\delta\le\delta_0$ with $C4^p\eta^{-1}\big(C_0/\mathsf M+(C_0+1)/\log(e/(2\delta))\big)\le\gamma$; and then $\xi\le\delta$ with $(CC_0+C4^p\eta^{-1}C_0)\,\xi/\delta\le\gamma$. By \eqref{eq:p3-Elim} and \eqref{eq:p3-lb-kappa}, for all sufficiently small $d$ the remaining terms are small as well: $C4^p\eta^{-1}d\le\gamma$, $C\bar\omega(Cd^2)e^{4^p}(C_0+\mathsf E/(\eta d^2))\le\gamma$ and $C\bar\omega(2\kappa(d)/(\sigma\mathsf h))\le\frac12\gamma$; recall that $\bar\omega$ is subadditive. For these $d$ the inequality reads
+\[
+ (1-8\gamma)\big(\tau(x_0)-3\gamma\big)\le(1+8\gamma)^3\,\frac{\lambda(\bar B(x_0,d))}{\pi d^2}+5\gamma .
+\]
+As $\gamma$ is arbitrary, this proves \eqref{eq:p3-density}.
+\end{proof}
+\checked{The architecture of this section is that of \cite[Sect.~5.4, 5.5]{OKU}: local fields in boxes with positive budgets, cuts with random offsets, rounding at the thresholds $\exp(-2^n)$, and the comparison with a step. The proofs given here differ from the source in the following points. The boxes have the side $h^{2/5}$ instead of $h^{3/10}$; then the crude comparison of the rows of a box and of its flattening, \cref{lem:p3-flatten}(a), with an error of order $r^2$ for every site, is sufficient, because $r^3/h\to0$, and the refined comparison of the source, with its formula for the volume of a cell under a constant deformation, is not needed. The local fields are obtained from the weighted flat lower bound (\cref{prop:p3-flat-lower}) and from the compactness of the observed orientation of the flattened configurations (\cref{cor:p3-I3}(c), \cref{lem:p3-flatobs}); the frames of the box charts are chosen such that the local fields need not be rotated. The cutting cost is estimated with the term $d^3$ in the place of $d^4$, which suffices. The comparison with the step uses \cref{prop:p3-steps} on a family of small cubes, so that the density is obtained for balls.}
+
+\subsection{Conclusion of the plate identification}\label{sec:p3-plateproof}
+\begin{proof}[Proof of \cref{thm:p3-plate}]
+Let $s\ge s_0$, the threshold of \cref{thm:p3-W}, as in the setting of this section; only spacings $h\le h_M$ matter for the limit. All statements used below hold for the geodesic distance and for the chords of a fixed smooth isometric embedding, with the same limit functional.
+
+\emph{Existence and net bounds.} The energy is lower semicontinuous on the compact space of the $N$-point subsets, so minimisers $X_N$ exist. By \cref{lem:p3-net}, applied with the volume of $M$ and with either distance (\cref{lem:p3-geometry}(a)), they are separated and covering in contact units, with constants that do not depend on $N$. So they are configurations in the sense of this section, and $D_{3,s,N}(M)=h^2\sum_iw_i(X_N)$ by \eqref{eq:p3-sumrows}.
+
+\emph{Upper bound.} By \cref{prop:p3-upper}, for every $V\in\cA_3(M)$ with $J_\omega(V;M)<\infty$,
+\[
+ \limsup_{N\to\infty}D_{3,s,N}(M)\le\int_{J_V}\tau_{3,s}(V^-,V^+,\nu_V)\,\dd\HH^2 ,
+\]
+the sets of that proposition having exactly $N$ points. For the other fields of $\cA_3(M)$ the right-hand side is infinite, by \cref{prop:p3-tension}(b). Fields of finite energy exist (\cref{sec:local}), so the upper limit is finite.
+
+\emph{Compactness.} By \cref{prop:p3-positive} with $f\equiv1$, whose flux vanishes, and by \eqref{eq:p3-E-smooth},
+\[
+ \lambda_h(M)=h^2\sum_i\widetilde w_i\le D_{3,s,N}(M)+Ch^2\cE\le D_{3,s,N}(M)+Ch
+\]
+for the minimisers, and $\vartheta_h\le C\lambda_h$. Choose a sequence of $N$ along which $D_{3,s,N}(M)$ converges to its lower limit. By \cref{cor:p3-I3}(b) a subsequence of the observed orientation fields converges in $L^1(M)$ to a field $U\in\cA_3(M)$, and along a further subsequence the measures $\lambda_h$ converge weakly to a measure $\lambda$.
+
+\emph{Lower bound.} By \cref{prop:p3-lower}, and again by \cref{prop:p3-positive} with $f\equiv1$,
+\[
+ \liminf_{N\to\infty}D_{3,s,N}(M)=\lim\big(\lambda_h(M)+O(h)\big)=\lambda(M)\ \ge\ \int_{J_U}\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2 .
+\]
+
+\emph{Conclusion.} The lower limit of $D_{3,s,N}(M)$ is at least the energy of $U$, and its upper limit is at most the energy of every admissible field. Hence the limit exists, it is the infimum of the energy over $\cA_3(M)$, and the infimum is attained at $U$. The two-sided bound for $\tau_{3,s}$ is \cref{prop:p3-tension}(b),(c).
+\end{proof}
+The proof uses no lower semicontinuity of the energy on $\cA_3(M)$ and no bound for the area of the jump sets; the existence of a minimiser of the limit functional is a consequence of the particle argument. With this, \cref{thm:p3-plate} is proved from the statements \textup{(K1)--(K6)}, for the exponents $s\ge s_0$. The threshold $s_0$ is that of \cref{thm:p3-W}, an absolute constant: the hypotheses of that theorem on the space involve constants only through the conditions \textup{(G1)} and \textup{(G2)}, which hold in contact units with the constants \eqref{eq:p3-UK} as soon as $h\le h_M$ (\cref{lem:p3-counting}(c)). So one threshold serves all manifolds, as the input \textup{(P3)} asserts.

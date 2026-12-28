@@ -1,0 +1,410 @@
+% ---------------------------------------------------------------------
+\section{Moving shells I: from local fits to an intrinsic cubic atlas}\label{sec:p3-moving}
+This section contains the necessity part of \textup{(P3$'$)}: if the scaled excess of separated and covering configurations on converging convex shells tends to zero, the limit body is a compatible polytope. It is the particle counterpart of \cref{thm:closure}, and its proof has the same last part: the lattice orientations of the configurations converge to a parallel cubic tensor field on the limit body, and \cref{sec:p3-flatchart,sec:atlas,sec:p3-singular,sec:p3-straight} apply to such a field. What has to be proved here is the convergence. The argument follows the plan of \cite[Sect.~6]{OKU}.
+
+\subsection{Statement}
+Let $K_n\to K$ be convex bodies in $\R^4$ with nonempty interior, and $X_n\subset\partial K_n$ sets of sites that are $c_{\mathsf X}h_n$-separated and $C_{\mathsf X}h_n$-covering for the chord distance, $h_n\to0$; write $h=h_n$.
+
+\paragraph{Graph charts} A \emph{graph chart} consists of a rotation of $\R^4$, an open ball $\mathsf B\subset\R^3$, a compact interval $\mathsf I$ and convex functions $f_n$, $f$ on a neighbourhood of $\overline{\mathsf B}$ with values in the interior of $\mathsf I$ and Lipschitz constant at most $M$, such that after the rotation, for large $n$, the part of $\partial K_n$ in $\mathsf B\times\mathsf I$ is the graph of $f_n$, the part of $\partial K$ is the graph of $f$, the bodies lie above the graphs, and $f_n\to f$ uniformly. Every boundary point of $K$ lies in the graph of such a chart; these are the charts of \cref{sec:closure} with the axis reversed. A \emph{patch} is a compact subset $\mathsf P$ of $\mathsf B$. The \emph{sites of the chart} are the sites $x_i=(y_i,f_n(y_i))$ with $y_i\in\mathsf B$, and $y_i$ is the \emph{projection} of the site. For $\mathsf L\ge1$ the \emph{slope oscillation} is
+\[
+ \alpha_i(\mathsf L)=\diam\bigcup_{|y-y_i|\le\mathsf Lh}\partial f_n(y) .
+\]
+\paragraph{Fits} A \emph{fit} at the site $i$, the \emph{anchor}, with the padding $\mathsf L$ consists of a slope $p_i\in\partial f_n(y_i)$, a matrix $L_i$ with $L_i^\top L_i=I+p_ip_i^\top$ and $\det L_i>0$, and an injective map $\phi$ from a set $\mathcal S_i$ of sites of the chart into $L_3$, such that $i\in\mathcal S_i$, $\phi(i)=0$, $\mathcal S_i$ contains every site $j$ with $|L_i(y_j-y_i)|\le\mathsf Lh$, and $\phi(\mathcal S_i)$ contains every point of $L_3$ of norm at most $\mathsf L$. Its \emph{error} is the largest of the numbers $|L_i(y_j-y_i)/h-\phi(j)|$, $j\in\mathcal S_i$. Let $e_i(\mathsf L)\in[0,1]$ be the smaller of $1$ and the least error of a fit at $i$ with the padding $\mathsf L$; the least error is attained, because $\partial f_n(y_i)$ and the set of the matrices $L_i$ are compact and only finitely many maps $\phi$ have error at most one. Thus a fit matches the sites near the anchor, in the metric of a supporting hyperplane, with the lattice $L_3$ in both directions, partners being allowed outside the ball of radius $\mathsf L$.
+\begin{theorem}[Closure from local fits \stR]\label{thm:p3-closure}
+Suppose that on every compact inner patch of one covering family of graph charts, for every fixed $\mathsf L$,
+\begin{equation}\label{eq:p3-geofit}
+ h^2\sum_i\big(e_i(\mathsf L)^2+\alpha_i(\mathsf L)^2\big)\longrightarrow0 .
+\end{equation}
+Then $K$ is a polytope, and the regular part of its boundary has the common frame property $\PG_{G_3}$: $K$ is compatible.
+\end{theorem}
+The proof has two parts. The first, in this section, shows that the lattice orientations of the configurations have a limit on the graph of $f$, for a subsequence, and that this limit is a parallel cubic tensor field in the sense of \cref{def:p3-parallel} (\cref{prop:p3-shelltensor}); the same holds for the tangent cones, by dilation. With \cref{lem:p3-tensoratlas} this gives flat charts with transitions in $G_3$ on the limit body and on its tangent cones (\cref{prop:p3-atlas}). The second part is \cref{thm:p3-polytope}: a convex body with such charts is a compatible polytope. The notation is that of \cref{sec:p3-gauges,sec:p3-flatchart,sec:atlas}.
+
+\subsection{The hypotheses hold along null sequences}
+\begin{proposition}[From the energy to the fit \stR, given \cref{thm:p3-W}]\label{prop:p3-fit-from-energy}
+Let $s\ge s_0$, let $X_n$ be as above, and let $q_i$ be the charges of \cref{thm:p3-W} for the sets $X_n$ in the spaces $\partial K_n$ with the intrinsic distance. Suppose that
+\begin{equation}\label{eq:p3-zero}
+ h^2\sum_iq_i\longrightarrow0,\qquad\mathsf D_h=h^{2+s}\big(E^{\rm ch}_s-E^{\rm int}_s\big)(X_n)\longrightarrow0 .
+\end{equation}
+Then \eqref{eq:p3-geofit} holds for every graph chart, every patch and every $\mathsf L$. If the bodies $K_n$ belong to $\cK_{A,v_0}$ and $X_n$ has $N_n$ points, $h^3=A/N_n$, then by \cref{cor:p3-null} the hypothesis holds whenever $h^2(h^sE^{\rm ch}_s(X_n)-N_nZ_{3,s})\to0$, in particular for minimisers with $D_N(K_N)\to0$.
+\end{proposition}
+\begin{proof}
+For large $n$ the bodies contain a fixed ball and lie in a fixed ball, so \cref{lem:p3-geometry}(b) applies uniformly: chords and intrinsic distances are comparable, the sets $X_n$ are separated and covering for the intrinsic distance, and \eqref{eq:p3-ahlfors} holds with uniform constants; the boundaries are comparison spaces by \cref{lem:p3-counting}(b). So \cref{thm:p3-W,prop:p3-recognition,prop:p3-window} apply with constants independent of $n$; the contact length is $b=hv^{-1/3}$. Fix a graph chart, a patch $\mathsf P$ and $\mathsf L\ge1$. Constants $C$ depend on these, on $s$ and on the sequence, not on $n$; all statements are for large $n$. The sites $i$ considered are the sites of the chart with $y_i\in\mathsf P$; all other sites that occur lie within $Ch$ of one of them, hence are sites of the chart, and their projections lie in a fixed patch.
+
+\emph{Step 1: intrinsic distances.} Let $\mathsf r=2\mathsf L+4$, and use the notation of \cref{prop:p3-recognition} with this matching radius. For a site $i$ let $\varsigma_i=t_i+\eta_i(D_{\mathsf r})$ if this number is at most $\eps_{\mathsf r}$, and $\varsigma_i=1$ otherwise, where $\eta_i=0$ if $i\notin Y$. Then $\varsigma_i^2\le2\eps_{\mathsf r}^{-2}(t_i^2+\eta_i(D_{\mathsf r})^2)$ in both cases, and by \cref{prop:p3-recognition}(a) and \eqref{eq:p3-marks}
+\[
+ h^2\sum_i\varsigma_i^2\le C\,h^2\Big(\sum_kq_k+\cE+\sum_{k\in Y}\eta_k(D_{\mathsf r})\Big)\longrightarrow0 ,
+\]
+because $h^2\cE\to0$, as in the proof of \cref{cor:p3-null}, and $h^2\sum_{k\in Y}\eta_k(D_{\mathsf r})\to0$ by \cref{prop:p3-window}. Let $\varsigma_i<1$, and let $\omega$, $\Psi^0$, $U$, $\mathcal S$, $\mathsf z$ be as in \cref{prop:p3-recognition}(b); the sites of $\mathcal S$ that occur below are original sites. Let $\mathcal T$ be the set of the sites $k\in\mathcal S$ with $|\mathsf z(k)|\le\mathsf r+1$. For $k,k'\in\mathcal T$ the developed distance $|\Psi^0(k)-\Psi^0(k')|$ differs from $|\mathsf z(k)-\mathsf z(k')|$ by at most $2C_{\mathsf r}\varsigma_i$, and from the intrinsic distance $\ell_{kk'}$ in contact units by at most $\eta'\ell_{kk'}\le C\varsigma_i$, by \eqref{eq:p3-dev0}. Hence
+\begin{equation}\label{eq:p3-fit1}
+ \big|\ell_{kk'}-|\mathsf z(k)-\mathsf z(k')|\big|\le C\varsigma_i\qquad(k,k'\in\mathcal T).
+\end{equation}
+
+\emph{Step 2: the slope oscillation is paid by the chords.} Let $Q=C_{\mathsf X}$; every point of $\mathsf B$ near $\mathsf P$ is within $Qh$ of the projection of a site, because the point of the graph over it has a site within the chord distance $Qh$. Let $\mathsf H\ge Q$ and $\mathsf R=16(\mathsf H+Q)$. We claim
+\begin{equation}\label{eq:p3-fit2}
+ h^2\sum_{i:\,y_i\in\mathsf P}\alpha_i(\mathsf H)^2\le C_{\mathsf H}\,\mathsf D_h .
+\end{equation}
+Let $\alpha=\alpha_i(\mathsf H)>0$. Choose points $x_\pm\in\overline B(y_i,\mathsf Hh)$ and slopes $p_\pm\in\partial f_n(x_\pm)$ with $|p_+-p_-|\ge\alpha/2$, let $\nu=(p_+-p_-)/|p_+-p_-|$, and choose sites $j_\pm$ whose projections $v_\pm$ are within $Qh$ of $y_i\pm\mathsf Rh\nu$. Let $\mathsf m=\frac12(v_++v_-)$ and $q\in\partial f_n(\mathsf m)$. Then $|\mathsf m-y_i|\le Qh\le\mathsf Hh$, so $|p_\pm-q|\le\alpha$. By the inequalities $f_n(v_\pm)\ge f_n(x_\pm)+p_\pm\cdot(v_\pm-x_\pm)$ and $f_n(x_\pm)\ge f_n(\mathsf m)+q\cdot(x_\pm-\mathsf m)$,
+\begin{align*}
+ \Delta&:=\tfrac12\big(f_n(v_+)+f_n(v_-)\big)-f_n(\mathsf m)\ \ge\ \tfrac12(p_+-q)\cdot(v_+-x_+)+\tfrac12(p_--q)\cdot(v_--x_-)\\
+ &\ =\ \tfrac14(p_+-p_-)\cdot(v_+-v_-)+\tfrac12(p_+-q)\cdot(\mathsf m-x_+)+\tfrac12(p_--q)\cdot(\mathsf m-x_-)\\
+ &\ \ge\ \tfrac\alpha4(\mathsf R-Q)h-\alpha(\mathsf H+Q)h\ \ge\ \tfrac18\,\mathsf R\,\alpha\,h ;
+\end{align*}
+in the first step the terms with $q$ cancel because $v_++v_-=2\mathsf m$, and in the second $v_\pm-\mathsf m=\pm\frac12(v_+-v_-)$.
+The midpoint $\mathsf c=(\mathsf m,f_n(\mathsf m)+\Delta)$ of the chord between the two sites $x_{j_\pm}$ lies in $K_n$. A point $(y,f_n(y))$ of the graph is at distance at least $\Delta/\sqrt{1+M^2}=:r$ from $\mathsf c$, because $f_n(y)\le f_n(\mathsf m)+M|y-\mathsf m|$ and $\min_{t\ge0}\big(t^2+(\Delta-Mt)_+^2\big)=\Delta^2/(1+M^2)$; the points of $\partial K_n$ outside $\mathsf B\times\mathsf I$ are farther, since $r\le Ch$. So the open ball $B(\mathsf c,r)$ does not meet $\partial K_n$. A curve in $\partial K_n$ between the two sites meets the hyperplane through $\mathsf c$ orthogonal to the chord, at a point $\mathsf w$ with $|\mathsf w-\mathsf c|\ge r$; if $d$ is the length of the chord, the curve has length at least $2(\frac14d^2+|\mathsf w-\mathsf c|^2)^{1/2}$. Hence the intrinsic distance of the two sites is at least $(d^2+4r^2)^{1/2}$. Here $d\le\sqrt{1+M^2}\,|v_+-v_-|\le3\sqrt{1+M^2}\,\mathsf Rh$, so $4r^2/d^2\ge x_0:=\alpha^2/(144(1+M^2)^2)$, and $x_0\le1$ because $\alpha\le2M$. As $1-(1+x_0)^{-s/2}\ge1-(1+x_0)^{-1}\ge x_0/2$, the pair contributes at least
+\[
+ d^{-s}\Big(1-\big(1+x_0\big)^{-s/2}\Big)\ \ge\ c_{\mathsf H}\,h^{-s}\alpha^2
+\]
+to $E^{\rm ch}_s-E^{\rm int}_s$, all of whose terms are nonnegative. The pair $\{j_+,j_-\}$ is obtained from at most $C$ anchors, namely from sites whose projections are within $Qh$ of $\mathsf m$. Summation over the anchors gives \eqref{eq:p3-fit2}.
+
+\emph{Step 3: the frozen metric.} Let $i$ be a site with $y_i\in\mathsf P$, $p\in\partial f_n(y_i)$, and $E$ the symmetric positive square root of $I+pp^\top$, so that $|Ew|^2=|w|^2+(p\cdot w)^2$. Let $\mathsf H=4\mathsf r$ and $\alpha=\alpha_i(\mathsf H)$. For two sites $k,k'$ with projections in $B(y_i,2\mathsf rh)$ and $w=y_k-y_{k'}$,
+\begin{equation}\label{eq:p3-fit3}
+ \big|d_{\partial K_n}(x_k,x_{k'})-|Ew|\big|\le\alpha|w| .
+\end{equation}
+Indeed, the convex function $\varphi(t)=f_n(y_{k'}+tw)$ on $[0,1]$ has at almost every $t$ the derivative $q\cdot w$ for every $q\in\partial f_n(y_{k'}+tw)$, and $|q-p|\le\alpha$. So $|\varphi'-p\cdot w|\le\alpha|w|$ almost everywhere. The intrinsic distance is at most the length $\int_0^1(|w|^2+\varphi'^2)^{1/2}\dd t\le|Ew|+\alpha|w|$ of the lift of the segment, and at least the chord $(|w|^2+(\varphi(1)-\varphi(0))^2)^{1/2}\ge|Ew|-\alpha|w|$.
+
+\emph{Step 4: the fit.} Let $\varsigma_i<1$ and $\alpha=\alpha_i(4\mathsf r)\le1$. By \eqref{eq:p3-fit1} the sites $k\in\mathcal T$ have intrinsic distance at most $(\mathsf r+2)b$ from $x_i$, so their projections lie in $B(y_i,2\mathsf rh)$. Put $a_k=E(y_k-y_i)/h$ and $z_k=v^{-1/3}\mathsf z(k)\in L_3$. By \eqref{eq:p3-fit1} and \eqref{eq:p3-fit3}, with $b=hv^{-1/3}$,
+\[
+ \big||a_k-a_{k'}|-|z_k-z_{k'}|\big|\le C(\varsigma_i+\alpha)=:\mathsf b\qquad(k,k'\in\mathcal T),
+\]
+and $a_i=z_i=0$. All these vectors have norm at most $C$, so $|a_k\cdot a_{k'}-z_k\cdot z_{k'}|\le C\mathsf b$ by polarisation. Let $k_1,k_2,k_3\in\mathcal T$ be the sites whose labels are $v^{-1/3}$ times the three spokes $(1,1,0)/\sqrt2$, $(1,0,1)/\sqrt2$, $(0,1,1)/\sqrt2$, and let $\mathsf Z$, $\mathsf D$ be the matrices with the columns $z_{k_m}$ and $a_{k_m}$. As in the proof of \cref{lem:p3-table}, $\mathsf D^\top\mathsf D=\mathsf Z^\top\mathsf Z+O(\mathsf b)$; if $\mathsf b$ is at most a constant $\mathsf b_0>0$, the matrix $\mathsf D\mathsf Z^{-1}$ is within $C\mathsf b$ of an orthogonal matrix $U'$, and $\mathsf D^\top a_k=\mathsf Z^\top z_k+O(\mathsf b)$ gives $|a_k-U'z_k|\le C\mathsf b$ for all $k\in\mathcal T$. If $\det U'<0$, replace $U'$ by $-U'$ and the labels $z_k$ by $-z_k$; the lattice $L_3$ is symmetric. Then $L_i=U'^\top E$ satisfies $L_i^\top L_i=I+pp^\top$ and $\det L_i>0$, and
+\[
+ \big|L_i(y_k-y_i)/h-z_k\big|\le C\mathsf b\qquad(k\in\mathcal T).
+\]
+The map $\phi(k)=z_k$ on $\mathcal T$ is injective. If $j$ is a site with $|L_i(y_j-y_i)|\le\mathsf Lh$, then $|y_j-y_i|\le\mathsf Lh$, the intrinsic distance of $x_j$ from $x_i$ is at most $2\mathsf Lh\le\mathsf rb$ by \eqref{eq:p3-fit3}, so $j\in\mathcal S$; its label has norm at most $\mathsf r+1$ by the estimate of \cref{prop:p3-recognition}(b), so $j\in\mathcal T$. If $z\in L_3$ has norm at most $\mathsf L$, then $v^{1/3}z\in L$ has norm at most $\mathsf r+1$ and is the label $\mathsf z(k)$ of a site $k\in\mathcal T$. So this is a fit with the padding $\mathsf L$, and $e_i(\mathsf L)\le C\mathsf b$. If $\varsigma_i=1$, or $\alpha>1$, or $\mathsf b>\mathsf b_0$, we use $e_i(\mathsf L)\le1$. In all cases $e_i(\mathsf L)^2\le C(\varsigma_i^2+\alpha_i(4\mathsf r)^2)$, and with $\alpha_i(\mathsf L)\le\alpha_i(4\mathsf r)$, Step~1 and \eqref{eq:p3-fit2} we obtain \eqref{eq:p3-geofit}.
+\end{proof}
+The source obtains the fits in one family of charts and transfers them to all others by a change of projection \cite[Sect.~6]{OKU}. This step is not needed here, because Steps~1 to~4 apply to every chart.
+
+\subsection{The mesh of a fitted chart}\label{sec:p3-shellmesh}
+The proof uses a sequence of configurations only through its fits in one chart. We isolate this situation, because it occurs three times: for the body $K$, for its tangent cones and for their tangent cones.
+\begin{definition}[Fitted chart sequences]\label{def:p3-fitted}
+A \emph{fitted chart sequence} on an open ball $\mathsf B\subset\R^3$, with the constants $M$, $c_{\mathsf X}$, $C_{\mathsf X}$, consists of convex functions $f_n$, $f$ on a convex neighbourhood of $\overline{\mathsf B}$ with Lipschitz constants at most $M$, of numbers $h=h_n\to0$, and of finite sets of points $y_i\in\mathsf B$, the \emph{projections} of the \emph{sites} $x_i=\Phi_n(y_i)$, $\Phi_n(y)=(y,f_n(y))$, such that $f_n\to f$ uniformly and
+\begin{enumerate}[label=\textup{(S\arabic*)},nosep]
+\item $|x_i-x_j|\ge c_{\mathsf X}h$ for any two distinct sites;
+\item for every compact set $\mathsf P\subset\mathsf B$ and all large $n$, every point of $\Phi_n(\mathsf P)$ has a site at distance at most $C_{\mathsf X}h$;
+\item for every compact set $\mathsf P\subset\mathsf B$ and every $\mathsf L\ge1$ the sums \eqref{eq:p3-geofit}, extended over the sites with $y_i\in\mathsf P$, tend to zero.
+\end{enumerate}
+Here the fits, their errors $e_i(\mathsf L)$ and the slope oscillations $\alpha_i(\mathsf L)$ are those defined at the beginning of this section, the sites of the chart being the sites $x_i$.
+\end{definition}
+Both $e_i(\mathsf L)$ and $\alpha_i(\mathsf L)$ are nondecreasing in $\mathsf L$: a fit with the padding $\mathsf L'\ge\mathsf L$ is a fit with the padding $\mathsf L$. Under the hypotheses of \cref{thm:p3-closure} every graph chart of the covering family, with the sites of the chart, is a fitted chart sequence on its ball: \textup{(S1)} and \textup{(S3)} are assumed, and \textup{(S2)} holds because the points of $\partial K_n$ outside $\mathsf B\times\mathsf I$ have a distance from $\Phi_n(\mathsf P)$ which is bounded below, so that for large $n$ the site of $X_n$ nearest to a point of $\Phi_n(\mathsf P)$ is a site of the chart. For the same reason the sites of $X_n$ within a distance $Ch$ of a site of the chart with projection in $\mathsf P$ are sites of the chart.
+
+Throughout this and the next subsection a fitted chart sequence on $\mathsf B$ is fixed, $\lambda_n=\Delta f_n$, $\lambda=\Delta f$, and all statements are for large $n$. Constants $C$ depend only on $M$, $c_{\mathsf X}$ and $C_{\mathsf X}$. We use the lattice $L_3$ with its least distance $b_3=2^{1/6}$; recall that $L_3=b_3L$ for the lattice $L$ of \cref{sec:p3-measured}, whose least distance is one, and that the squared distances in $L_3$ lie in $2^{1/3}\Z$. Let $\mathcal K_3=b_3\mathcal K_L$ be the complex of the Delaunay cells of $L_3$, regular tetrahedra and octahedra of edge $b_3$ and diameter at most $\sqrt2\,b_3<1.6$, and $\mathcal K_3'=b_3\mathcal K_L'$ its subdivision, in which every octahedron is divided into eight simplices from its centre. A piecewise affine map on $\mathcal K_3'$ that moves the vertices and the centres by at most $\varsigma$ changes the gradient on every simplex by at most $C_\triangle\varsigma$; in this section $C_\triangle$ denotes this absolute constant, which differs from the constant of \cref{sec:p3-measured} by the scaling and by the inclusion of the centres.
+
+\paragraph{Contacts, cells and good sites} Let
+\[
+ \Lambda_M=\sqrt{1+M^2},\qquad\varrho_{\rm d}=2\Lambda_M^2+4\Lambda_M+2,\qquad\mathsf L_0=2\Lambda_M^2+9\Lambda_M+6,\qquad\vartheta_{\rm c}=\tfrac12(1+\sqrt2)\,b_3 ,
+\]
+and let $\eps_{\rm g}\in(0,1)$ be a small number depending only on $M$; it is subject to the conditions $(2+2\mathsf L_0)\eps_{\rm g}\le\frac15$ and $C_\triangle\eps_{\rm g}\le\frac14$, and to two further conditions of this kind, which are stated after \cref{lem:p3-shellframe}: $C_{\rm p}\eps_{\rm g}\le\frac14$, and a bound which keeps the strains of the simplices below the threshold of the expansions in the proof of \cref{lem:p3-shellflux}. All these conditions involve only constants depending on $M$, and none is used before it is imposed. Two distinct sites $i,j$ are \emph{in contact} if $|x_i-x_j|<\vartheta_{\rm c}h$. Since $1.2<\vartheta_{\rm c}<1.4$, the projections of two sites in contact are at distance less than $1.4\,h$. A \emph{tetrahedral cell} is a set of four sites that are mutually in contact. An \emph{octahedral cell} is a set of six sites that can be divided into three pairs such that two sites of the set are in contact exactly if they do not form one of the pairs. The \emph{simplices} of a tetrahedral cell consist of the one simplex with the vertices $y_k$, $k$ in the cell; those of an octahedral cell $\sigma$ are the eight simplices spanned by the point $\mathsf c_\sigma=\frac16\sum_{k\in\sigma}y_k$ and the projections of three sites of $\sigma$ that are mutually in contact.
+
+Write $e_i=e_i(\mathsf L_0)$ and $\alpha_i=\alpha_i(\mathsf L_0)$. A site $i$ is \emph{good} if $e_i\le\eps_{\rm g}$ and $\alpha_i\le\eps_{\rm g}$, and \emph{bad} otherwise. For every good site we fix a fit $(p_i,L_i,\mathcal S_i,\phi_i)$ with the padding $\mathsf L_0$ and the error $e_i$. As $L_i^\top L_i=I+p_ip_i^\top$,
+\begin{equation}\label{eq:p3-Lnorm}
+ |a|\le|L_ia|=|X(p_i)a|\le\Lambda_M|a|\qquad(a\in\R^3).
+\end{equation}
+Finally we fix a compact set $\mathsf P\subset\mathsf B$, a number $\varrho_+>0$ such that $\mathsf P'=\{y:\dist(y,\mathsf P)\le\varrho_+\}$ lies in $\mathsf B$, and call a cell \emph{admitted} if all its sites are good and have their projections in $\mathsf P'$. Let $\mathfrak M=\mathfrak M_n$ be the set of the simplices of the admitted cells and $\mathsf G_{\mathfrak M}$ their union. A triangular face of a simplex of $\mathfrak M$ is \emph{interior} if it is a face of two simplices of $\mathfrak M$, and \emph{exposed} otherwise. By \textup{(S3)} for $\mathsf P'$ and $\mathsf L_0$, the number $\mathsf b_n$ of the bad sites with projections in $\mathsf P'$ satisfies
+\begin{equation}\label{eq:p3-shellbad}
+ h^2\,\mathsf b_n\le\eps_{\rm g}^{-2}\,h^2\!\!\sum_{y_i\in\mathsf P'}\!\big(e_i^2+\alpha_i^2\big)\longrightarrow0 .
+\end{equation}
+By \textup{(S1)} the projections of two sites are at distance at least $c_{\mathsf X}h/\Lambda_M$; so a ball of radius $\mathsf rh$ in $\mathsf B$ contains the projections of at most $(1+2\mathsf r\Lambda_M/c_{\mathsf X})^3$ sites.
+\begin{lemma}[The mesh of a fitted chart \stR]\label{lem:p3-shellmesh}
+For large $n$ the following holds; in \textup{(a)--(d)} the sites $i$, $i'$ are good with projections in $\mathsf P'$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Patches.)} Every site $k$ with $|y_k-y_i|\le\mathsf L_0h/\Lambda_M$ belongs to $\mathcal S_i$, and $|y_k-y_i|\le(|\phi_i(k)|+e_i)h$ for $k\in\mathcal S_i$. For $k,k'\in\mathcal S_i$ with $|\phi_i(k)|,|\phi_i(k')|\le\mathsf L_0-1$,
+\begin{equation}\label{eq:p3-chordfit}
+ \Big|\frac{|x_k-x_{k'}|}h-|\phi_i(k)-\phi_i(k')|\Big|\le2e_i+2\mathsf L_0\alpha_i\le\frac15 ,
+\end{equation}
+and $\{k,k'\}$ is a contact exactly if $|\phi_i(k)-\phi_i(k')|=b_3$.
+\item \textup{(Cells.)} A set $\sigma$ of sites of $\mathcal S_i$ with labels $\phi_i$ of norm at most $\mathsf L_0-1$ is a tetrahedral, respectively octahedral, cell exactly if $\phi_i(\sigma)$ is the vertex set of a tetrahedron, respectively of an octahedron, of $\mathcal K_3$.
+\item \textup{(The patch map.)} Let $\mathcal K^i$ be the set of the simplices of $\mathcal K_3'$ whose cells have all vertices of norm at most $\mathsf L_0-1$; their union contains $B(0,\mathsf L_0-3)$. Let $\Phi_i$ be the map on this union which is affine on each simplex of $\mathcal K^i$, maps a vertex $\phi_i(k)$ to $y_k$ and the centre of an octahedron to the mean of the images of its six vertices. With $\mathbb A_i(a)=y_i+hL_i^{-1}a$,
+\[
+ \Phi_i=\mathbb A_i\circ(\mathrm{id}+\psi_i),\qquad\psi_i(0)=0,\qquad|D\psi_i|\le C_\triangle e_i\le\tfrac14\quad\text{on every simplex},
+\]
+and $\det D\Phi_i>0$.
+On $B(0,\mathsf L_0-3)$ the map $\Phi_i$ is injective,
+\begin{equation}\label{eq:p3-patchlip}
+ \frac{3h}{4\Lambda_M}\,|a-a'|\le|\Phi_i(a)-\Phi_i(a')|\le\frac{5h}4\,|a-a'| ,
+\end{equation}
+and $\Phi_i(B(0,\mathsf L_0-3))\supset\overline B(y_i,4h)$.
+\item \textup{(Transitions.)} If $i'\in\mathcal S_i$ and $|\phi_i(i')|\le\varrho_{\rm d}$, there is $A\in G_3$ such that $\phi_i(k)=\phi_i(i')+A\,\phi_{i'}(k)$ for all $k\in\mathcal S_{i'}$ with $|\phi_{i'}(k)|\le2b_3$; these sites belong to $\mathcal S_i$; and $|L_i-AL_{i'}|\le C(e_i+e_{i'})$. Consequently $\Phi_i(a)=\Phi_{i'}\big(A^{-1}(a-\phi_i(i'))\big)$ for $a$ in the cells of $\mathcal K_3$ with the vertex $\phi_i(i')$.
+\item \textup{(The mesh.)} If $j$ is a site of an admitted cell $\sigma$, then $\phi_j(\sigma)$ is the vertex set of a cell of $\mathcal K_3$ with the vertex $0$, and the simplices of $\sigma$ are the images under $\Phi_j$ of the simplices of this cell. Every simplex of $\mathfrak M$ has diameter less than $2h$, and every site of its cell is within $4h$ of each of its points. If $i$ is a good site with $y_i\in\mathsf P'$, every simplex of $\mathfrak M$ that meets $\overline B(y_i,4h)$ is the image under $\Phi_i$ of a simplex of $\mathcal K^i$ contained in $B(0,\mathsf L_0-3)$. Two distinct simplices of $\mathfrak M$ have disjoint interiors, and if they meet, their intersection is a common face.
+\item \textup{(Holes.)} Let $C_{\rm h}=4\Lambda_M+C_{\mathsf X}+12$. Every point of $\mathsf P\setminus\mathsf G_{\mathfrak M}$ and every exposed face that meets $\mathsf P$ lies in the ball $B(y_k,C_{\rm h}h)$ of a bad site $k$ with $y_k\in\mathsf P'$. Consequently $|\mathsf P\setminus\mathsf G_{\mathfrak M}|\le Ch^3\,\mathsf b_n=o(h)$, and the exposed faces that meet $\mathsf P$ have total area at most $Ch^2\,\mathsf b_n=o(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{\textup{(a)}} The first assertion is part of the definition of a fit, by \eqref{eq:p3-Lnorm}; the second follows from $|L_i(y_k-y_i)/h-\phi_i(k)|\le e_i$ and \eqref{eq:p3-Lnorm}. Let $k,k'$ be as in the third. Then $y_k,y_{k'}\in\overline B(y_i,\mathsf L_0h)$. Let $w=y_k-y_{k'}$ and $\gamma(t)=y_{k'}+tw$. By \cref{lem:p3-convexbv}(d), for almost every $t$ the derivative of $f_n\circ\gamma$ is $q\cdot w$ for every $q\in\partial f_n(\gamma(t))$, and $|q-p_i|\le\alpha_i$ by the definition of the slope oscillation. Hence $|f_n(y_k)-f_n(y_{k'})-p_i\cdot w|\le\alpha_i|w|$, and
+\begin{equation}\label{eq:p3-chordL}
+ \big||x_k-x_{k'}|-|L_iw|\big|\le\alpha_i|w|\le2\mathsf L_0\alpha_i\,h ,
+\end{equation}
+because $|x_k-x_{k'}|$ and $|L_iw|=|X(p_i)w|$ are the norms of the vectors $(w,f_n(y_k)-f_n(y_{k'}))$ and $(w,p_i\cdot w)$. With $|L_iw/h-(\phi_i(k)-\phi_i(k'))|\le2e_i$ this gives \eqref{eq:p3-chordfit}. The distances of distinct points of $L_3$ are $b_3$ or at least $\sqrt2\,b_3$, the number $\vartheta_{\rm c}$ is the mean of these two numbers, and $\frac12(\sqrt2-1)b_3>\frac15$. So $|x_k-x_{k'}|<\vartheta_{\rm c}h$ exactly if the labels are at distance $b_3$.
+
+\emph{\textup{(b)}} By (a) the contacts in $\sigma$ correspond to the pairs of labels at distance $b_3$. Four points of $L_3$ at mutual distance $b_3$ are the vertices of a tetrahedron of $\mathcal K_3$ (\cref{lem:p3-barlow-cells}). In an octahedral cell let $k,k'$ be one of the three pairs; their labels are not at distance $b_3$ and have four common neighbours at distance $b_3$. Two points of $L_3$ at distance $\sqrt3\,b_3$ have two common neighbours and two points at distance $2b_3$ have one, as in the proof of \cref{lem:p3-mesh}(b); so the distance is $\sqrt2\,b_3$, and the four common neighbours are the other vertices of the octahedron with this diagonal. The converse is clear.
+
+\emph{\textup{(c)}} A point of $B(0,\mathsf L_0-3)$ lies in a cell of $\mathcal K_3$, whose vertices have norm less than $\mathsf L_0-3+1.6$; so the union contains this ball. The vertices of the cells of $\mathcal K^i$ are labels of sites of $\mathcal S_i$, by the definition of a fit; so $\Phi_i$ is defined. The map $\psi_i=\mathbb A_i^{-1}\circ\Phi_i-\mathrm{id}$ is affine on the simplices of $\mathcal K^i$; at a vertex $\phi_i(k)$ its value is $L_i(y_k-y_i)/h-\phi_i(k)$, of norm at most $e_i$, and its value at the centre of an octahedron is the mean of its values at the six vertices. Hence $|D\psi_i|\le C_\triangle e_i\le\frac14$, and $\psi_i(0)=0$ because $\phi_i(i)=0$. The differential $D\Phi_i=hL_i^{-1}(I+D\psi_i)$ has a positive determinant. On the convex set $B(0,\mathsf L_0-3)$ the continuous map $\psi_i$ has the Lipschitz constant $\frac14$; with \eqref{eq:p3-Lnorm} this gives \eqref{eq:p3-patchlip} and the injectivity. If $|\mathsf p|<\frac34(\mathsf L_0-3)$, the map $a\mapsto\mathsf p-\psi_i(a)$ is a contraction of a closed ball $\overline B(0,\varrho)$, $\varrho<\mathsf L_0-3$, into itself, and its fixed point is a preimage of $\mathsf p$ under $\mathrm{id}+\psi_i$. So $\Phi_i(B(0,\mathsf L_0-3))$ contains $\mathbb A_i(B(0,\frac34(\mathsf L_0-3)))$, which contains the ball of radius $\frac34(\mathsf L_0-3)h/\Lambda_M>4h$ about $y_i$.
+
+\emph{\textup{(d)}} Let $\mathcal T$ be the set of the $k\in\mathcal S_{i'}$ with $\phi_{i'}(k)/b_3\in L\cap\overline B(0,3)$; the map $\phi_{i'}/b_3$ is a bijection of $\mathcal T$ onto $L\cap\overline B(0,3)$, by the definition of a fit, as $3b_3\le\mathsf L_0$. For $k\in\mathcal T$, by (a) for $i'$ and \eqref{eq:p3-Lnorm},
+\[
+ |L_i(y_k-y_i)|\le\Lambda_M|y_k-y_{i'}|+|L_i(y_{i'}-y_i)|\le\big(\Lambda_M(3b_3+1)+\varrho_{\rm d}+1\big)h\le(\mathsf L_0-2)h .
+\]
+So $k\in\mathcal S_i$ and $|\phi_i(k)|\le\mathsf L_0-1$. By (a) for both sites, two sites $k,k'\in\mathcal T$ are in contact exactly if $|\phi_{i'}(k)-\phi_{i'}(k')|=b_3$, and exactly if $|\phi_i(k)-\phi_i(k')|=b_3$. \Cref{lem:p3-relabel} with $R=2$, applied to the labels $\phi_{i'}/b_3$ and $\phi_i/b_3$ on $\mathcal T$, gives $A\in\mathsf G$ with $\phi_i(k)=\phi_i(i')+A\phi_{i'}(k)$ for $|\phi_{i'}(k)|\le2b_3$. For the twelve sites $k$ with $\phi_{i'}(k)=z$, $|z|=b_3$, let $w=(y_k-y_{i'})/h$. Then $|L_{i'}w-z|\le e_{i'}$ and $|L_iw-Az|\le2e_i$, hence $|(L_iL_{i'}^{-1}-A)z|\le\Lambda_Me_{i'}+2e_i$. As $\sum z\otimes z=4b_3^2I$ over these twelve vectors,
+\[
+ |L_iL_{i'}^{-1}-A|\le\frac{12\,b_3}{4b_3^2}\big(\Lambda_Me_{i'}+2e_i\big)\le3\big(\Lambda_Me_{i'}+2e_i\big)<1 ,
+\]
+the last by the first condition on $\eps_{\rm g}$. So $A^{-1}L_iL_{i'}^{-1}=I+N$ with a matrix $N$ of norm less than one; its determinant is positive, and so is that of $L_iL_{i'}^{-1}$; hence $\det A=1$ and $A\in G_3$. The bound for $L_i-AL_{i'}$ follows with \eqref{eq:p3-Lnorm}. A cell of $\mathcal K_3$ with the vertex $\phi_i(i')$ is the image under $a\mapsto\phi_i(i')+Aa$ of a cell with the vertex $0$, whose vertices have norm at most $\sqrt2\,b_3\le2b_3$; its vertices have norm at most $\varrho_{\rm d}+2\le\mathsf L_0-1$. On it the two maps of the last assertion are affine on the simplices of $\mathcal K_3'$, and they agree at the vertices and at the centre.
+
+\emph{\textup{(e)}} Let $\sigma$ be an admitted cell and $j\in\sigma$. Every site of $\sigma$ is joined to $j$ by at most two contacts, so its projection is within $2.8\,h$ of $y_j$; by (a) it belongs to $\mathcal S_j$, and its label has norm at most $2.8\Lambda_M+1\le\mathsf L_0-1$. By (b), $\phi_j(\sigma)$ is the vertex set of a cell of $\mathcal K_3$, and it contains $\phi_j(j)=0$. The map $\Phi_j$ takes the vertices of this cell to the projections of the sites of $\sigma$, the centre of an octahedron to $\mathsf c_\sigma$, and the triples of vertices at mutual distance $b_3$ to the triples of sites mutually in contact, by (a). So it maps the simplices of the cell onto the simplices of $\sigma$. By \eqref{eq:p3-patchlip} their diameters are at most $\frac54\sqrt2\,b_3h<2h$. A site of $\sigma$ is a vertex of a simplex of $\sigma$ which has a point in common with any given simplex of $\sigma$; so it is within $4h$ of each point of the latter.
+
+Let $i$ be a good site with $y_i\in\mathsf P'$, and let $\tau\in\mathfrak M$, with the cell $\sigma$, meet $\overline B(y_i,4h)$. The sites of $\sigma$ have projections within $8h$ of $y_i$. As $8\le\mathsf L_0/\Lambda_M$, they belong to $\mathcal S_i$ by (a), with labels of norm at most $8\Lambda_M+1\le\mathsf L_0-1$. By (b), $\phi_i(\sigma)$ is the vertex set of a cell of $\mathcal K_3$, and as before $\tau$ is the image under $\Phi_i$ of a simplex of this cell; it belongs to $\mathcal K^i$ and lies in $\overline B(0,8\Lambda_M+1)\subset B(0,\mathsf L_0-3)$.
+
+If two simplices of $\mathfrak M$ meet, let $i$ be a site of the cell of the first. Both simplices meet $\overline B(y_i,4h)$, so they are the images under $\Phi_i$ of two simplices of the complex $\mathcal K_3'$ in $B(0,\mathsf L_0-3)$, where $\Phi_i$ is injective. Their intersection is the image of the intersection of these two simplices, which is a common face.
+
+\emph{\textup{(f)}} Let $y\in\mathsf B$ with $\dist(y,\mathsf P)\le\varrho_+/2$, and suppose that all sites $k$ with $|y_k-y|\le(C_{\rm h}-3)h$ are good; their projections lie in $\mathsf P'$. We show $y\in\mathsf G_{\mathfrak M}$. By \textup{(S2)} there is a site $k_1$ with $|x_{k_1}-\Phi_n(y)|\le C_{\mathsf X}h$, so $|y_{k_1}-y|\le C_{\mathsf X}h$. Let $y(t)=y_{k_1}+t(y-y_{k_1})$, and let $\mathsf T$ be the set of the $t\in[0,1]$ such that $y(t)\in\Phi_k(\overline B(0,2))$ for a site $k$ with $|y_k-y(t)|\le3h$. All such $k$ are good. The set $\mathsf T$ contains $0$ and is closed. Let $t\in\mathsf T$, with the site $k$, and let $y'$ be a point of the segment with $|y'-y(t)|\le h/2$. By \eqref{eq:p3-patchlip}, $|y(t)-y_k|\le2.5\,h$, so $|y'-y_k|\le3h$. By (c), $y'=\Phi_k(a)$ with $a\in B(0,\mathsf L_0-3)$, and $|a|\le4\Lambda_M$ by \eqref{eq:p3-patchlip}. The point $a$ lies in a cell of $\mathcal K_3$; let $z$ be one of its vertices. The vertices of this cell have norm less than $4\Lambda_M+1.6\le\mathsf L_0-1$, so they are the labels $\phi_k$ of a set $\sigma$ of sites of $\mathcal S_k$, and $z=\phi_k(k')$ with $k'\in\sigma$. The projections of these sites are within $(4\Lambda_M+2.6)h$ of $y_k$ by (a), hence within $(C_{\rm h}-3)h$ of $y$; so they are good. By (b) the set $\sigma$ is a cell; it is admitted; and as in (e) its simplices are the images under $\Phi_k$ of the simplices of the cell of $a$. Hence $y'\in\mathsf G_{\mathfrak M}$. Moreover $|\phi_k(k')|\le4\Lambda_M+1.6\le\varrho_{\rm d}$, so by (d), $y'=\Phi_{k'}\big(A^{-1}(a-z)\big)\in\Phi_{k'}(\overline B(0,2))$, and $|y_{k'}-y'|\le2.5\,h$. So $\mathsf T$ is open in $[0,1]$, hence $\mathsf T=[0,1]$, and the argument with $t=1$ and $y'=y$ shows $y\in\mathsf G_{\mathfrak M}$.
+
+Thus every point of $\{\dist(\cdot,\mathsf P)\le\varrho_+/2\}\setminus\mathsf G_{\mathfrak M}$ is within $(C_{\rm h}-3)h$ of the projection of a bad site, which lies in $\mathsf P'$. Let $\Sigma$ be an exposed face of $\tau\in\mathfrak M$ that meets $\mathsf P$, and $y$ a point of its relative interior. If a neighbourhood of $y$ were contained in $\mathsf G_{\mathfrak M}$, the points of this neighbourhood on the side of $\Sigma$ opposite to $\tau$ would lie in finitely many simplices of $\mathfrak M$ different from $\tau$; one of them, $\tau'$, would contain $y$, and by (e) the set $\tau\cap\tau'$ would be a common face which contains the relatively interior point $y$ of $\Sigma$, hence $\Sigma$ itself. Then $\Sigma$ would not be exposed. So there are points outside $\mathsf G_{\mathfrak M}$ arbitrarily near $y$; they are within $2h$ of $\mathsf P$, and the first assertion follows because $\Sigma$ has diameter less than $2h$. The balls $B(y_k,C_{\rm h}h)$ of the bad sites have volume at most $Ch^3$ each, and each of them meets a bounded number of simplices of $\mathfrak M$, by \textup{(S1)}: a simplex is determined by its cell and a bounded choice, a cell consists of sites whose projections are within $2.8\,h$ of each other, and every simplex is within $4h$ of the sites of its cell. The faces have area at most $2h^2$. With \eqref{eq:p3-shellbad} this gives the two bounds.
+\end{proof}
+
+\subsection{The tensor of a configuration}\label{sec:p3-shelltensor}
+We keep the fitted chart sequence, the sets $\mathsf P\subset\mathsf P'$ and the mesh $\mathfrak M$ of the last subsection.
+
+\paragraph{Slopes and frames of the simplices} Let $\hat f_n$ be the function on $\mathsf G_{\mathfrak M}$ which is affine on every simplex of $\mathfrak M$, equal to $f_n(y_k)$ at the projection of a site $k$, and equal to the mean of the six values $f_n(y_k)$, $k\in\sigma$, at the point $\mathsf c_\sigma$ of an octahedral cell. It is continuous by \cref{lem:p3-shellmesh}(e). For a simplex $\mathsf C\in\mathfrak M$ let $p_{\mathsf C}=\nabla\hat f_n$ on $\mathsf C$. Let $i$ be a site of the cell $\sigma$ of $\mathsf C$. By \cref{lem:p3-shellmesh}(e), $\mathsf C$ is the image under $\Phi_i$ of a simplex of the cell $\phi_i(\sigma)$; let
+\[
+ F_{\mathsf C}=F^i_{\mathsf C}=h\,(D\Phi_i)^{-1}\quad\text{on }\mathsf C ,
+\]
+the differential of the affine map $h\Phi_i^{-1}$, which takes the vertices of $\mathsf C$ to the scaled labels. By \cref{lem:p3-shellmesh}(c), $F^i_{\mathsf C}=(I+D\psi_i)^{-1}L_i$, so $\det F^i_{\mathsf C}>0$ and $|F^i_{\mathsf C}-L_i|\le Ce_i$. For another site $i'$ of $\sigma$, $F^i_{\mathsf C}=AF^{i'}_{\mathsf C}$ with $A\in G_3$, by \cref{lem:p3-shellmesh}(d).
+
+Let $J$ be a gauge on a convex open set $\mathcal U$ which contains $p_{\mathsf C}$, and $E_{\mathsf C}=E(p_{\mathsf C})$. The matrix $F_{\mathsf C}E_{\mathsf C}^{-1}$ has a positive determinant; let
+\begin{equation}\label{eq:p3-shellpolar}
+ F_{\mathsf C}E_{\mathsf C}^{-1}=R_{\mathsf C}\big(I+S_{\mathsf C}\big),\qquad R_{\mathsf C}\in\SO(3),\quad S_{\mathsf C}\ \text{symmetric},\quad I+S_{\mathsf C}\ \text{positive definite},
+\end{equation}
+be its polar decomposition, and
+\[
+ \mathsf W_{\mathsf C}=J(p_{\mathsf C})R_{\mathsf C}^\top,\qquad\widehat{\mathcal P}_{\mathsf C}(z)=\mathsf Q_0\big(\mathsf W_{\mathsf C}^\top z\big)\quad(z\in\R^4).
+\]
+$\mathsf W_{\mathsf C}$ is a frame of $\nu(p_{\mathsf C})^\perp$, the \emph{frame of the simplex}, and $\widehat{\mathcal P}_{\mathsf C}$ is its quartic. The frame does not depend on the gauge: for $J'=JO$ we have $E'=O^\top E$ by \cref{lem:p3-gauge}(c), so $F_{\mathsf C}E_{\mathsf C}'^{-1}=R_{\mathsf C}O\,(I+O^\top S_{\mathsf C}O)$ with $O=O(p_{\mathsf C})$; thus $R'_{\mathsf C}=R_{\mathsf C}O$, $S'_{\mathsf C}=O^\top S_{\mathsf C}O$ and $J'R_{\mathsf C}'^\top=JR_{\mathsf C}^\top$. If the site $i$ is replaced by $i'$, then $R_{\mathsf C}$ is replaced by $A^{-1}R_{\mathsf C}$ and the frame by $\mathsf W_{\mathsf C}A$, and $S_{\mathsf C}$ is unchanged. So the quartic $\widehat{\mathcal P}_{\mathsf C}$ and the norm $|S_{\mathsf C}|$ depend neither on the gauge nor on the site, and by \eqref{eq:p3-pullback}
+\begin{equation}\label{eq:p3-shellT}
+ J(p_{\mathsf C})^*\widehat{\mathcal P}_{\mathsf C}=P(R_{\mathsf C}) .
+\end{equation}
+\begin{lemma}[Slopes and frames \stR]\label{lem:p3-shellframe}
+Let $\mathsf C\in\mathfrak M$, and let $i$ be a site of its cell. Then, with $C_{\rm p}=4\Lambda_MC_\triangle$,
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|p_{\mathsf C}-p_i|\le C_{\rm p}\alpha_i$, and $|\nabla f_n(y)-p_i|\le\alpha_i$ for almost every $y\in\mathsf C$;
+\item $|S_{\mathsf C}|\le C(e_i+\alpha_i)$;
+\item $|\mathsf W_{\mathsf C}-\mathsf W^0_i|\le C(e_i+\alpha_i)$ for the frame $\mathsf W_{\mathsf C}$ defined with the site $i$, where $\mathsf W^0_i=X(p_i)L_i^{-1}$ is a frame of $\nu(p_i)^\perp$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\ell(y)=f_n(y_i)+p_i\cdot(y-y_i)$. A site $k$ of the cell has $|y_k-y_i|\le2.8\,h$, and as in the proof of \cref{lem:p3-shellmesh}(a), $|f_n(y_k)-\ell(y_k)|\le\alpha_i|y_k-y_i|\le2.8\,\alpha_ih$; the same bound holds for the means at $\mathsf c_\sigma$. So $(\hat f_n-\ell)\circ\Phi_i$ is an affine function on a simplex of $\mathcal K_3'$ with values of modulus at most $2.8\,\alpha_ih$ at the vertices, and its gradient is at most $2.8\,C_\triangle\alpha_ih$. By \eqref{eq:p3-patchlip} the inverse of $D\Phi_i$ has norm at most $4\Lambda_M/(3h)$; hence $|p_{\mathsf C}-p_i|\le C_{\rm p}\alpha_i$. The points of $\mathsf C$ are within $4h$ of $y_i$, and $\nabla f_n(y)\in\partial f_n(y)$; this gives the second assertion.
+
+(b) Write $F=F_{\mathsf C}$, $E=E_{\mathsf C}$, $S=S_{\mathsf C}$. By \cref{lem:p3-gauge}(a) and (a), $E^\top E=I+p_{\mathsf C}p_{\mathsf C}^\top$ differs from $I+p_ip_i^\top=L_i^\top L_i$ by at most $C\alpha_i$, and $F^\top F$ differs from $L_i^\top L_i$ by at most $Ce_i$. As $|E^{-1}a|\le|a|$,
+\[
+ \big|(I+S)^2-I\big|=\big|E^{-\top}\big(F^\top F-E^\top E\big)E^{-1}\big|\le C(e_i+\alpha_i),
+\]
+and $|S|\le|(I+S)^2-I|$ for a symmetric matrix $S$ with $I+S$ positive definite.
+
+(c) The columns of $\mathsf W^0_i$ lie in the range of $X(p_i)$, they are orthonormal because $L_i^{-\top}X(p_i)^\top X(p_i)L_i^{-1}=I$, and $\det(\mathsf W^0_i,\nu(p_i))=\det(X(p_i),\nu(p_i))/\det L_i>0$. By \eqref{eq:p3-shellpolar}, with $R=R_{\mathsf C}$ and $J=J(p_{\mathsf C})$,
+\[
+ F=R(I+S)J^\top X(p_{\mathsf C})=\big(I+RSR^\top\big)\,\mathsf W_{\mathsf C}^\top X(p_{\mathsf C}),\qquad\text{so}\qquad\mathsf W_{\mathsf C}^\top X(p_{\mathsf C})=L_i+O(e_i+\alpha_i)
+\]
+by (b); and $(\mathsf W^0_i)^\top X(p_i)=L_i^{-\top}L_i^\top L_i=L_i$. With $|X(p_{\mathsf C})-X(p_i)|\le C_{\rm p}\alpha_i$ we get $|(\mathsf W_{\mathsf C}-\mathsf W^0_i)^\top X(p_i)a|\le C(e_i+\alpha_i)|a|\le C(e_i+\alpha_i)|X(p_i)a|$. On the normal, $(\mathsf W^0_i)^\top\nu(p_i)=0$ and $|\mathsf W_{\mathsf C}^\top\nu(p_i)|=|\mathsf W_{\mathsf C}^\top(\nu(p_i)-\nu(p_{\mathsf C}))|\le C_{\rm p}\alpha_i$.
+\end{proof}
+We require $C_{\rm p}\eps_{\rm g}\le\frac14$, and that $\eps_{\rm g}$ is so small that the bound $C(e_i+\alpha_i)\le2C\eps_{\rm g}$ of (b) is below the threshold of the expansions used in the proof of \cref{lem:p3-shellflux}.
+
+\paragraph{The first moment} Let $\mathsf P_0\subset\mathsf B$ be compact and $\mathsf L\ge1$; let $n$ be so large that the balls of radius $6\mathsf Lh$ about the points of $\mathsf P_0$ lie in $\mathsf B$. Let $i$ be a site with $y_i\in\mathsf P_0$, good or not, and $p_i$ any element of $\partial f_n(y_i)$. By \cref{lem:p3-tilt}, applied to the function $y\mapsto f_n(y_i+y)-f_n(y_i)-p_i\cdot y$ on the ball of radius $5\mathsf Lh$, every subgradient $q$ of $f_n$ at a point of $\overline B(y_i,\mathsf Lh)$ satisfies $|q-p_i|\le C(\mathsf Lh)^{-2}\lambda_n(\overline B(y_i,5\mathsf Lh))$. So $\alpha_i(\mathsf L)$, which is at most twice the largest of these numbers, is at most $C(\mathsf Lh)^{-2}\lambda_n(\overline B(y_i,5\mathsf Lh))$, and since a ball of radius $5\mathsf Lh$ contains the projections of at most $C_{\mathsf L}$ sites, for every continuous function $\varphi\ge0$ with support in $\mathsf P_0$
+\begin{equation}\label{eq:p3-first-moment}
+ h^2\sum_i\alpha_i(\mathsf L)\,\varphi(y_i)\le C_{\mathsf L}\int\sup_{|z-y|\le5\mathsf Lh}\varphi(z)\,\dd\lambda_n(y),
+\end{equation}
+with a constant $C_{\mathsf L}$ depending only on $\mathsf L$, $M$ and $c_{\mathsf X}$. The measures $\lambda_n$ converge weakly to $\lambda$ on $\mathsf B$, because $f_n\to f$ uniformly and $\lambda_n(B(y,r))\le4\pi Mr^2$ (\cref{lem:p3-convexbv}(a)). Hence the right-hand side of \eqref{eq:p3-first-moment} converges to $C_{\mathsf L}\int\varphi\,\dd\lambda$. This is the only place where the measure $\lambda$ enters: the total oscillation of the slopes at the scale of the spacing is controlled by the Laplacian.
+
+\paragraph{The flux identity} Let $L_R(W)=\frac{\dd}{\dd\varsigma}P(R\exp(\varsigma W))|_{\varsigma=0}$ for skew $W$, and $x\wedge x'=x\otimes x'-x'\otimes x$, as in the proof of \cref{prop:p3-measured}. The norm $|\Omega(q)|$ of a connection is the norm of the linear map $\dot q\mapsto\Omega(q)[\dot q]$.
+\begin{lemma}[Flux identity for a fitted chart \stR]\label{lem:p3-shellflux}
+Let $\mathcal W\subset\mathsf P$ be open, $\mathcal N=\partial f(\overline{\mathcal W})$, and let $J$ be a gauge on a convex open set $\mathcal U$ which contains the closed $\frac12$-neighbourhood $\mathcal N_{1/2}$ of $\mathcal N$. Let $\omega=\max_{q\in\mathcal N}|\Omega(q)|$. For large $n$ every simplex $\mathsf C\in\mathfrak M$ that meets $\mathcal W$ has $p_{\mathsf C}\in\mathcal N_{1/2}$. With $R_{\mathsf C}$, $S_{\mathsf C}$, $E_{\mathsf C}$ taken in the gauge $J$ let
+\[
+ T_n=P(R_{\mathsf C}),\qquad V_{n,ab}=L_{R_{\mathsf C}}\big((S_{\mathsf C}E_{\mathsf C}e_a)\wedge E_{\mathsf C}^{-\top}e_b\big)\quad(a,b=1,2,3)\qquad\text{on }\mathsf C\cap\mathcal W ,
+\]
+and $T_n=0$, $V_n=0$ on $\mathcal W\setminus\mathsf G_{\mathfrak M}$; these fields do not depend on the site used for $R_{\mathsf C}$, because $P(AR)=P(R)$ for $A\in G_3$. Then, in $\mathcal W$ and for every component of the tensor,
+\begin{equation}\label{eq:p3-geoflux}
+ \partial_aT_n=\sum_b\partial_bV_{n,ab}+\mu_{n,a},\qquad\int_{\mathcal W}|V_n|^2=o(h),\qquad\limsup_{n\to\infty}\int\varphi\,\dd|\mu_n|\le C_{\mathsf F}\,\omega\int\varphi\,\dd\lambda
+\end{equation}
+for every continuous function $\varphi\ge0$ with compact support in $\mathcal W$, where $\mu_n$ is a measure and the constant $C_{\mathsf F}$ depends only on $M$ and $c_{\mathsf X}$.
+\end{lemma}
+\noindent The constant $C_{\mathsf F}$ does not depend on the gauge; this is essential, because the lemma will be applied to gauges whose connection is small on $\mathcal N$.
+\begin{proof}
+In this proof $C_J$ denotes constants which depend on $M$, $c_{\mathsf X}$ and on the number $\mathsf c_J=\sup_{\mathcal N_{1/2}}(|\Omega|+|D\Omega|)$, which is finite because $\mathcal N_{1/2}$ is compact; $C$ denotes constants depending only on $M$ and $c_{\mathsf X}$.
+
+\emph{Step 1: slopes.} By \cref{lem:p3-convexbv}(b) for the compact set $\overline{\mathcal W}$, the number
+\[
+ \eta_n=\sup\big\{\dist(q,\mathcal N):\ q\in\partial f_n(z),\ \dist(z,\overline{\mathcal W})\le4h\big\}
+\]
+tends to zero. Let $\mathsf C\in\mathfrak M$ meet $\mathcal W$, and let $i$ be a site of its cell. Then $y_i$ is within $4h$ of $\mathcal W$, so $\dist(p_i,\mathcal N)\le\eta_n$, and $|p_{\mathsf C}-p_i|\le C_{\rm p}\alpha_i\le\frac14$. If $\eta_n\le\frac14$, the ball $\overline B(p_i,C_{\rm p}\alpha_i)$ lies in $\mathcal N_{1/2}$, and for $q$ in this ball the segment from $q$ to the nearest point of $\mathcal N$ lies in $\mathcal N_{1/2}$; hence
+\begin{equation}\label{eq:p3-Omegaball}
+ |\Omega(q)|\le\omega+\mathsf c_J\big(\eta_n+C_{\rm p}\alpha_i\big)\qquad\text{for }|q-p_i|\le C_{\rm p}\alpha_i .
+\end{equation}
+By \eqref{eq:p3-gaugeid}, $|D_{\dot q}E|\le C_J|\dot q|$ on $\mathcal N_{1/2}$, whose points have norm at most $M+\frac12$.
+
+\emph{Step 2: the flux is small.} The map $W\mapsto L_R(W)$ is linear with a norm bounded by an absolute constant, and $|E_{\mathsf C}|\le C$, $|E_{\mathsf C}^{-1}|\le\sqrt3$. So $|V_n|\le C|S_{\mathsf C}|\le C(e_i+\alpha_i)$ on $\mathsf C$, by \cref{lem:p3-shellframe}(b), for a site $i$ of the cell. A simplex of $\mathfrak M$ has volume at most $Ch^3$, and a site belongs to at most fourteen admitted cells, the admitted cells of a good site corresponding to the cells of $\mathcal K_3$ with the vertex $0$ (\cref{lem:p3-shellmesh}(e)), hence to the cells of at most $56$ simplices. Therefore
+\[
+ \int_{\mathcal W}|V_n|^2\le Ch^3\!\!\sum_{y_i\in\mathsf P'}\!(e_i+\alpha_i)^2=o(h)
+\]
+by \textup{(S3)}, the sum being over the good sites.
+
+\emph{Step 3: the measure.} The fields $T_n$ and $V_n$ are constant on every simplex and vanish outside $\mathsf G_{\mathfrak M}$. By the divergence theorem on the simplices, the distribution $\mu_{n,a}=\partial_aT_n-\sum_b\partial_bV_{n,ab}$ in $\mathcal W$ is the measure
+\[
+ \mu_{n,a}=\sum_\Sigma\Big(\xi_a[T_n]-\sum_b\xi_b[V_{n,ab}]\Big)\HH^2\res(\Sigma\cap\mathcal W),
+\]
+the sum being over the faces $\Sigma$ of the simplices of $\mathfrak M$, where $\xi$ is a unit normal of $\Sigma$ and $[\,\cdot\,]$ is the value on the side to which $\xi$ points minus the value on the other side. On an exposed face the density is bounded by a constant $C$.
+
+\emph{Step 4: interior faces.} Let $\Sigma$ be an interior face of $\mathsf C^-$ and $\mathsf C^+$ which meets $\mathcal W$, with $\xi$ pointing to $\mathsf C^+$. At least two of its vertices are projections of sites; let $i$ be one of these sites, a site of the cell of $\mathsf C^-$. By \cref{lem:p3-shellmesh}(e) both simplices are images under $\Phi_i$ of simplices of $\mathcal K^i$ with a common face, of which the label $0$ of $i$ is a vertex; so $i$ belongs to the cells of both simplices. We use the site $i$ for both; write $F^\pm$, $p^\pm$, $E^\pm$, $R^\pm$, $S^\pm$ for the quantities of $\mathsf C^\pm$. The map $h\Phi_i^{-1}$ and the function $\hat f_n$ are continuous across $\Sigma$ and affine on both sides. So
+\[
+ F^+-F^-=\mathsf a\otimes\xi,\qquad p^+-p^-=\kappa\,\xi
+\]
+for a vector $\mathsf a$ and a number $\kappa$, and $|p^+-p^-|\le2C_{\rm p}\alpha_i$ by \cref{lem:p3-shellframe}(a). The segment from $p^-$ to $p^+$ lies in the ball of \eqref{eq:p3-Omegaball}. Let $Q=Q(p^-,p^+)$ be the unfolding of \cref{lem:p3-gauge}(b), and
+\[
+ \mathsf n=(E^-)^{-\top}\xi,\qquad\widehat R=R^+Q,\qquad\widehat S=Q^\top S^+Q ;
+\]
+then $(2\Lambda_M)^{-1}\le|\mathsf n|\le1$, because $|p^-|\le M+\frac14$. Let $v\perp\mathsf n$. The vector $a=(E^-)^{-1}v$ is orthogonal to $\xi$, hence to $p^+-p^-$; so $Qv=QE^-a=E^+a$ by \eqref{eq:p3-unfold}, and $F^+a=F^-a$. Hence $F^+(E^+)^{-1}Qv=F^-(E^-)^{-1}v$ for all $v\perp\mathsf n$, that is, by \eqref{eq:p3-shellpolar},
+\begin{equation}\label{eq:p3-faceid}
+ \widehat R\big(I+\widehat S\big)-R^-\big(I+S^-\big)=\mathsf a'\otimes\mathsf n
+\end{equation}
+for a vector $\mathsf a'$. This is the relation of Step~2 of the proof of \cref{prop:p3-measured}, with $\widehat R$, $\widehat S$ in place of the quantities of the plus side. Let $\mathsf t=|S^+|+|S^-|=|\widehat S|+|S^-|$; by \cref{lem:p3-shellframe}(b), $\mathsf t\le C(e_i+\alpha_i)$. As there, the proper rotations $\widehat R$ and $R^-$ differ by at most $\mathsf t$ on the plane $\mathsf n^\perp$, so $|\widehat R-R^-|\le C\mathsf t$ and $|\mathsf a'|\le C\mathsf t$; and with $\widehat R=R^-\exp W$, $W$ skew, $|W|\le C\mathsf t$, and $\mathsf v=(R^-)^\top\mathsf a'$, the expansion of \eqref{eq:p3-faceid} gives
+\[
+ \widehat S-S^-=\operatorname{sym}(\mathsf v\otimes\mathsf n)+O(\mathsf t^2),\qquad W=\operatorname{skew}(\mathsf v\otimes\mathsf n)+O(\mathsf t^2),\qquad P(\widehat R)-P(R^-)=L_{R^-}(W)+O(\mathsf t^2),
+\]
+with absolute constants in the remainders, if $\mathsf t$ is below an absolute threshold; this is the last condition on $\eps_{\rm g}$.
+
+We compare with the fields. By \cref{lem:p3-gauge}(b), \eqref{eq:p3-Omegaball} and Step~1,
+\[
+ |Q-I|\le\big(\omega+\mathsf c_J(\eta_n+C_{\rm p}\alpha_i)\big)\,|p^+-p^-|,\qquad|E^+-E^-|+\big|(E^+)^{-\top}-(E^-)^{-\top}\big|\le C_J|p^+-p^-| .
+\]
+On the minus side $\sum_b\xi_bV^-_{ab}=L_{R^-}\big((S^-E^-e_a)\wedge\mathsf n\big)$. On the plus side $\sum_b\xi_bV^+_{ab}=L_{R^+}\big((S^+E^+e_a)\wedge(E^+)^{-\top}\xi\big)$. Here we replace $R^+$ by $R^-$, $S^+$ by $\widehat S$, $E^+$ by $E^-$ and $(E^+)^{-\top}\xi$ by $\mathsf n$. Since $|R^+-R^-|\le|Q-I|+C\mathsf t$, $|S^+-\widehat S|\le2|Q-I|\,\mathsf t$ and the expression contains the factor $S^+$, the error is at most $C_J(\mathsf t^2+\mathsf t\,|p^+-p^-|)$. Hence
+\begin{align*}
+ \sum_b\xi_b\big[V_{ab}\big]&=L_{R^-}\Big(\big((\widehat S-S^-)E^-e_a\big)\wedge\mathsf n\Big)+O_J\big(\mathsf t^2+\mathsf t\,|p^+-p^-|\big)\\
+ &=L_{R^-}\big(\tfrac12(\mathsf n\cdot E^-e_a)\,\mathsf v\wedge\mathsf n\big)+O_J\big(\mathsf t^2+\mathsf t\,|p^+-p^-|\big)\\
+ &=\xi_a\,L_{R^-}\big(\operatorname{skew}(\mathsf v\otimes\mathsf n)\big)+O_J\big(\mathsf t^2+\mathsf t\,|p^+-p^-|\big),
+\end{align*}
+because $(\operatorname{sym}(\mathsf v\otimes\mathsf n)x)\wedge\mathsf n=\frac12(\mathsf n\cdot x)\,\mathsf v\wedge\mathsf n$, $\mathsf n\cdot E^-e_a=\xi_a$ and $\mathsf v\wedge\mathsf n=2\operatorname{skew}(\mathsf v\otimes\mathsf n)$; the symbol $O_J$ stands for a quantity bounded by $C_J$ times its argument. On the other hand
+\[
+ [T]=P(R^+)-P(R^-)=\big(P(\widehat R)-P(R^-)\big)+\big(P(R^+)-P(R^+Q)\big)=L_{R^-}\big(\operatorname{skew}(\mathsf v\otimes\mathsf n)\big)+O(\mathsf t^2)+\mathsf e_Q ,
+\]
+with $|\mathsf e_Q|\le C_P|Q-I|$, where $C_P$ is the Lipschitz constant of $P$, an absolute constant. Together, with $\mathsf t\le C(e_i+\alpha_i)$ and $|p^+-p^-|\le2C_{\rm p}\alpha_i$,
+\begin{equation}\label{eq:p3-facedensity}
+ \Big|\xi_a[T]-\sum_b\xi_b\big[V_{ab}\big]\Big|\le C_J(e_i+\alpha_i)^2+C_P\big(\omega+\mathsf c_J\eta_n\big)\,|p^+-p^-| .
+\end{equation}
+
+\emph{Step 5: summation.} Let $\varphi\ge0$ be continuous with compact support in $\mathcal W$, and $\bar\varphi_h(y)=\sup_{|z-y|\le2h}\varphi(z)$. A face has area at most $2h^2$ and diameter less than $2h$, and a site is a vertex of at most $224$ faces. By Step~3, \eqref{eq:p3-facedensity} and \cref{lem:p3-shellmesh}(f),
+\[
+ \int\varphi\,\dd|\mu_n|\le C_J\|\varphi\|_\infty\,h^2\!\!\sum_{y_i\in\mathsf P'}\!(e_i+\alpha_i)^2+C\big(\omega+\mathsf c_J\eta_n\big)\,h^2\sum_i\alpha_i\,\bar\varphi_h(y_i)+C\|\varphi\|_\infty\,h^2\,\mathsf b_n .
+\]
+The first and the last term tend to zero by \textup{(S3)} and \eqref{eq:p3-shellbad}. The functions $\bar\varphi_h$ are continuous, their supports lie in one compact subset of $\mathsf B$, and they converge to $\varphi$ uniformly. By \eqref{eq:p3-first-moment} for $\mathsf L_0$ and the function $\bar\varphi_h$, and by the weak convergence of $\lambda_n$,
+\[
+ \limsup_{n\to\infty}h^2\sum_i\alpha_i\,\bar\varphi_h(y_i)\le C_{\mathsf L_0}\limsup_{n\to\infty}\int\sup_{|z-y|\le(5\mathsf L_0+2)h}\varphi(z)\,\dd\lambda_n(y)=C_{\mathsf L_0}\int\varphi\,\dd\lambda .
+\]
+As $\eta_n\to0$, this proves \eqref{eq:p3-geoflux}.
+\end{proof}
+\paragraph{The site tensor} Let $\cV_{12}$ be the set of the twelve vectors $(\pm e_j\pm e_k)/\sqrt2$, $j<k$, in $\R^3$. For $z\in\R^3$,
+\begin{equation}\label{eq:p3-V-identities}
+ \sum_{v\in\cV_{12}}(v\cdot z)^2=4|z|^2,\qquad\sum_{v\in\cV_{12}}(v\cdot z)^4=3|z|^4-\sum_{j=1}^3z_j^4 ,
+\end{equation}
+because the four vectors with the indices $j<k$ contribute $2(z_j^2+z_k^2)$ to the first sum and $z_j^4+6z_j^2z_k^2+z_k^4$ to the second. For a site $i$ let $\mathsf w_{ik}=(x_k-x_i)/(b_3h)\in\R^4$ for the sites $k$ in contact with $i$, and let $\mathcal P_i$ be the quartic form on $\R^4$
+\[
+ \mathcal P_i(z)=\frac3{16}\Big(\sum_k(\mathsf w_{ik}\cdot z)^2\Big)^2-\sum_k(\mathsf w_{ik}\cdot z)^4 .
+\]
+For a point $y\in\mathsf B$ let $\mathcal P_n(y)=\mathcal P_i$ for a site $i$ nearest to $\Phi_n(y)$, the first such site in a fixed enumeration. This is the \emph{site tensor}. No basis of the lattice, no chart and no gauge enters its definition: under a rotation $\rho$ of $\R^4$ it is transformed into $\mathcal P_i\circ\rho^{-1}$. By \eqref{eq:p3-V-identities}, if the vectors $\mathsf w_{ik}$ are the twelve vectors $\mathsf Wv$, $v\in\cV_{12}$, for a frame $\mathsf W$ of a hyperplane, then $\mathcal P_i(z)=\mathsf Q_0(\mathsf W^\top z)$ is the quartic of this frame. The norm of a quartic form on $\R^4$ is the largest of its values on the unit sphere. By \textup{(S1)} the number of the sites in contact with a site is bounded, so $|\mathcal P_i|\le C$ for all sites.
+\begin{lemma}[The site tensor on the mesh \stR]\label{lem:p3-sitetensor}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a good site $i$ with $y_i\in\mathsf P'$, $|\mathcal P_i-\mathsf Q_0((\mathsf W^0_i)^\top\,\cdot\,)|\le C(e_i+\alpha_i)$.
+\item If $i,j$ are good sites with projections in $\mathsf P'$ and $|y_i-y_j|\le(2\Lambda_M+4)h$, then $|\mathcal P_i-\mathcal P_j|\le C(e_i+e_j+\alpha_i+\alpha_j)$.
+\item If $\mathcal W\subset\mathsf P$ is open and $\widehat{\mathcal P}_n$ denotes the field which equals $\widehat{\mathcal P}_{\mathsf C}$ on the simplices $\mathsf C\in\mathfrak M$ and zero outside $\mathsf G_{\mathfrak M}$, then $\int_{\mathcal W}|\mathcal P_n-\widehat{\mathcal P}_n|^2\,\dd y=o(h)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A site $k$ in contact with $i$ has $|y_k-y_i|<1.4\,h$, so it belongs to $\mathcal S_i$ with a label of norm at most $1.4\Lambda_M+1$, and by \cref{lem:p3-shellmesh}(a) the sites in contact with $i$ are the twelve sites with the labels $b_3v$, $v\in\cV_{12}$. For such a site, $y_k-y_i=hL_i^{-1}(b_3v+\mathsf r)$ with $|\mathsf r|\le e_i$, and $|f_n(y_k)-f_n(y_i)-p_i\cdot(y_k-y_i)|\le1.4\,\alpha_ih$ as in the proof of \cref{lem:p3-shellmesh}(a). Hence $x_k-x_i=X(p_i)(y_k-y_i)+O(\alpha_ih)$ and $\mathsf w_{ik}=\mathsf W^0_iv+O(e_i+\alpha_i)$, because $|\mathsf W^0_i\mathsf r|=|\mathsf r|$. The claim follows from \eqref{eq:p3-V-identities}.
+
+(b) By \cref{lem:p3-shellmesh}(a), $j\in\mathcal S_i$ and $|\phi_i(j)|\le\Lambda_M(2\Lambda_M+4)+1\le\varrho_{\rm d}$. Let $A\in G_3$ be as in \cref{lem:p3-shellmesh}(d). Then $|L_i^{-1}-(AL_j)^{-1}|\le C(e_i+e_j)$ and $|p_i-p_j|\le\alpha_i$, so $|\mathsf W^0_i-\mathsf W^0_jA^\top|\le C(e_i+e_j+\alpha_i)$. The frames $\mathsf W^0_jA^\top$ and $\mathsf W^0_j$ have the same quartic, and the claim follows from (a).
+
+(c) Let $y\in\mathcal W\cap\mathsf C$, $\mathsf C\in\mathfrak M$, let $i$ be a site whose projection is a vertex of $\mathsf C$, and $j$ the site with $\mathcal P_n(y)=\mathcal P_j$. Then $|x_j-\Phi_n(y)|\le|x_i-\Phi_n(y)|\le2\Lambda_Mh$, so $|y_j-y_i|\le(2\Lambda_M+2)h$. If $j$ is good, $|\mathcal P_j-\widehat{\mathcal P}_{\mathsf C}|\le C(e_i+e_j+\alpha_i+\alpha_j)$ by (a), (b) and \cref{lem:p3-shellframe}(c). The points $y\in\mathcal W\cap\mathsf G_{\mathfrak M}$ for which $j$ is bad lie within $2\Lambda_Mh$ of the projection of a bad site; together with $\mathcal W\setminus\mathsf G_{\mathfrak M}$ they form a set of volume at most $Ch^3\mathsf b_n$ (\cref{lem:p3-shellmesh}(f)), on which the integrand is bounded. As every site occurs for a bounded number of simplices and of pairs,
+\[
+ \int_{\mathcal W}|\mathcal P_n-\widehat{\mathcal P}_n|^2\le Ch^3\!\!\sum_{y_i\in\mathsf P'}\!(e_i+\alpha_i)^2+Ch^3\,\mathsf b_n=o(h).\qedhere
+\]
+\end{proof}
+\begin{proposition}[The limit tensor of a fitted chart sequence \stR]\label{prop:p3-shelltensor}
+For every fitted chart sequence on $\mathsf B$, with the constants $M$, $c_{\mathsf X}$, $C_{\mathsf X}$, there are a subsequence and a cubic tensor field $\mathcal P$ on the graph of $f$ over $\mathsf B$ such that, along the subsequence,
+\[
+ \mathcal P_n\longrightarrow\mathcal P\qquad\text{in }L^1_{\rm loc}(\mathsf B),
+\]
+and $\mathcal P$ is parallel in the sense of \cref{def:p3-parallel}, with the constants $\delta_0=\frac14$ and $C_{\mathsf H}$ depending only on $M$ and $c_{\mathsf X}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the slopes converge.} Let $\mathcal W$ be an open set with compact closure in $\mathsf B$; we use the mesh for $\mathsf P=\overline{\mathcal W}$. Let $\hat p_n=p_{\mathsf C}$ on the simplices $\mathsf C\in\mathfrak M$ and $\hat p_n=0$ elsewhere. By \cref{lem:p3-shellframe}(a), $|\hat p_n-\nabla f_n|\le(C_{\rm p}+1)\alpha_i$ almost everywhere on a simplex with the site $i$, so
+\[
+ \int_{\mathcal W\cap\mathsf G_{\mathfrak M}}|\hat p_n-\nabla f_n|^2\le Ch^3\!\!\sum_{y_i\in\mathsf P'}\!\alpha_i^2\longrightarrow0 ,
+\]
+and $|\mathcal W\setminus\mathsf G_{\mathfrak M}|\to0$. As $\nabla f_n\to\nabla f=p$ almost everywhere and boundedly (\cref{lem:p3-convexbv}(b)), $\hat p_n\to p$ in $L^1(\mathcal W)$.
+
+\emph{Step 2: compactness in one gauge.} Let $J_\circ$ be the gauge of \cref{lem:p3-gauge}(e); it is defined on $\R^3$. Let $T^\circ_n$, $V^\circ_n$ be the fields of \cref{lem:p3-shellflux} for $\mathcal W$ and this gauge, and $\omega_\circ=\max_{|q|\le M}|\Omega_\circ(q)|$. Let $Q_{2\mathsf s}(x)$ be a cube whose closure lies in $\mathcal W$. By \cref{lem:p3-splitting}(b), applied to the components of $T^\circ_n$ with \eqref{eq:p3-geoflux},
+\begin{gather*}
+ T^\circ_n=\bar T_n+\mathsf q_n+\mathsf e_n\quad\text{on }Q_{\mathsf s}(x),\\
+ |D\mathsf q_n|(Q_{\mathsf s}(x))\le C\,|\mu_n|(Q_{2\mathsf s}(x)),\qquad\|\mathsf e_n\|_{L^2(Q_{\mathsf s}(x))}^2\le C\!\int_{\mathcal W}\!|V^\circ_n|^2\longrightarrow0 ,
+\end{gather*}
+where $\bar T_n$ is a mean of $T^\circ_n$. Testing \eqref{eq:p3-geoflux} with functions $\varphi\ge\ind_{\overline{Q_{2\mathsf s}(x)}}$ shows that
+\begin{equation}\label{eq:p3-cubebound}
+ \limsup_{n\to\infty}|\mu_n|(Q_{2\mathsf s}(x))\le C_{\mathsf F}\,\omega\,\lambda\big(\overline{Q_{2\mathsf s}(x)}\big),
+\end{equation}
+here with $\omega=\omega_\circ$. The functions $\mathsf q_n$ are bounded in $BV(Q_{\mathsf s}(x))$, the means $\bar T_n$ are bounded and $\mathsf e_n\to0$; by \ref{bv:compact}, the cube being an extension domain, a subsequence of $T^\circ_n$ converges in $L^1(Q_{\mathsf s}(x))$. Countably many such cubes $Q_{\mathsf s}(x)$, for the sets $\mathcal W$ of an exhaustion of $\mathsf B$, cover $\mathsf B$. Passing to a diagonal subsequence, we may assume that for each of these cubes the fields $T^\circ_n$, defined with the mesh of the corresponding set $\mathcal W$, converge in $L^1(Q_{\mathsf s}(x))$ to a limit $T^\circ$. The values of $T^\circ_n$ lie in the compact set $\cO_3$, except on $\mathcal W\setminus\mathsf G_{\mathfrak M}$, whose volume tends to zero; so $T^\circ$ has values in $\cO_3$ almost everywhere.
+
+\emph{Step 3: the ambient limit.} By the definition of the frame of a simplex, $\widehat{\mathcal P}_n(y)(z)=T^\circ_n(y)\big(J_\circ(\hat p_n(y))^\top z\big)$ on $\mathsf G_{\mathfrak M}\cap\mathcal W$. By Steps~1 and~2, on each of the cubes $\widehat{\mathcal P}_n$ converges in $L^1$ to the field $y\mapsto T^\circ(y)\big(J_\circ(p(y))^\top\,\cdot\,\big)$, whose value is the quartic of the frame $J_\circ(p)R^\top$ of $\nu(p)^\perp$ if $T^\circ=P(R)$. By \cref{lem:p3-sitetensor}(c) the site tensors $\mathcal P_n$ converge in $L^1$ on each cube to the same limit. The site tensors do not depend on the sets $\mathcal W$ and on the cubes; so the limits agree on the overlaps of the cubes, and they define a cubic tensor field $\mathcal P$ on the graph of $f$ over $\mathsf B$ with $\mathcal P_n\to\mathcal P$ in $L^1_{\rm loc}(\mathsf B)$. By \cref{lem:p3-sitetensor}(c) again, $\widehat{\mathcal P}_n\to\mathcal P$ in $L^1(\mathcal W)$ for every open set $\mathcal W$ with compact closure in $\mathsf B$ and its mesh, along the same subsequence.
+
+\emph{Step 4: the field is parallel.} Let $l$ be an affine line, $0<\delta\le\frac14$, and $\mathcal W_0\subset\mathsf B$ an open set with $\partial f(\mathcal W_0)\subset\{\dist(\cdot,l)<\delta\}$. Let $Q_{2\mathsf s}(x)$ be a cube whose closure lies in $\mathcal W_0$, and apply the above to an open set $\mathcal W\supset\overline{Q_{2\mathsf s}(x)}$ with compact closure in $\mathcal W_0$. Then $\mathcal N=\partial f(\overline{\mathcal W})$ is a compact subset of $\{\dist(\cdot,l)<\delta\}$, its closed $\frac12$-neighbourhood lies in the domain $\{\dist(\cdot,l)<1\}$ of the line gauge $J_l$, and $\omega=\max_{\mathcal N}|\Omega_l|\le C_0\delta$ by \cref{lem:p3-gauge}(d). Let $T_n$, $V_n$ be the fields of \cref{lem:p3-shellflux} for $\mathcal W$ and $J_l$. By \eqref{eq:p3-shellT}, $T_n=J_l(\hat p_n)^*\widehat{\mathcal P}_n$ on $\mathsf G_{\mathfrak M}\cap\mathcal W$. The slopes $\hat p_n$ lie in $\mathcal N_{1/2}$ there, the gauge is smooth on a neighbourhood of this compact set, and $\hat p_n\to p$, $\widehat{\mathcal P}_n\to\mathcal P$ in $L^1(\mathcal W)$ by Steps~1 and~3; hence
+\[
+ T_n\longrightarrow J_l(p)^*\mathcal P=T_{J_l}\qquad\text{in }L^1(\mathcal W).
+\]
+As in Step~2, $T_n=\bar T_n+\mathsf q_n+\mathsf e_n$ on $Q_{\mathsf s}(x)$ with $\mathsf e_n\to0$ in $L^2$ and $|D\mathsf q_n|(Q_{\mathsf s}(x))\le C|\mu_n|(Q_{2\mathsf s}(x))$. Along a subsequence $\bar T_n$ converges and $\mathsf q_n$ converges in $L^1(Q_{\mathsf s}(x))$ to a function $\mathsf q$, so $T_{J_l}=\lim\bar T_n+\mathsf q$ on $Q_{\mathsf s}(x)$, and by the lower semicontinuity of the variation and \eqref{eq:p3-cubebound}
+\[
+ |DT_{J_l}|(Q_{\mathsf s}(x))\le\liminf_{n\to\infty}|D\mathsf q_n|(Q_{\mathsf s}(x))\le C\,C_{\mathsf F}C_0\,\delta\,\lambda\big(\overline{Q_{2\mathsf s}(x)}\big).
+\]
+This holds for every cube $Q_{2\mathsf s}(x)$ with closure in $\mathcal W_0$. Let $\mathcal V\subset\mathcal W_0$ be open, $\mathsf s>0$, and consider the cubes $Q_{\mathsf s}(x)$, $x\in\mathsf s\Z^3$, with $\overline{Q_{2\mathsf s}(x)}\subset\mathcal V$. Every point lies in at most $125$ of the cubes $\overline{Q_{2\mathsf s}(x)}$, $x\in\mathsf s\Z^3$, and the union $\mathcal V_{\mathsf s}$ of the cubes $Q_{\mathsf s}(x)$ considered increases to $\mathcal V$ as $\mathsf s\downarrow0$ through the numbers $2^{-m}$. Hence $T_{J_l}\in BV_{\rm loc}(\mathcal W_0)$ and
+\[
+ |DT_{J_l}|(\mathcal V)=\lim_{\mathsf s\downarrow0}|DT_{J_l}|(\mathcal V_{\mathsf s})\le125\,C\,C_{\mathsf F}C_0\,\delta\,\lambda(\mathcal V).
+\]
+Both sides are Radon measures on $\mathcal W_0$, so the inequality holds for all Borel sets. This is \eqref{eq:p3-gaugebv} with $C_{\mathsf H}=125\,C\,C_{\mathsf F}C_0$.
+\end{proof}
+
+\subsection{The atlas of the limit body and the conclusion}
+The tangent cones of the limit body are reached by dilation of the configurations.
+\begin{lemma}[Dilation of a fitted chart sequence \stR]\label{lem:p3-dilation}
+Let a fitted chart sequence on $\mathsf B$ be given, with the constants $M$, $c_{\mathsf X}$, $C_{\mathsf X}$, in the notation of \cref{def:p3-fitted}, and let $y_*\in\mathsf B$. Let $f_0$ be the limit of the functions $v\mapsto(f(y_*+rv)-f(y_*))/r$ as $r\downarrow0$, a convex and positively homogeneous function on $\R^3$ with Lipschitz constant at most $M$ (\cref{lem:p3-tangent}). There are numbers $r_j\downarrow0$ and indices $n(j)\uparrow\infty$ such that for every $R>0$ the following data, for $j\ge j_R$, form a fitted chart sequence on $B(0,R)$ with the same constants: the functions
+\[
+ f^j(v)=\frac{f_{n(j)}(y_*+r_jv)-f(y_*)}{r_j}
+\]
+with the limit $f_0$, the numbers $h^j=h_{n(j)}/r_j$, and the points $v_i=(y_i-y_*)/r_j$ in $B(0,R)$, where $y_i$ are the projections of the sites for the index $n(j)$.
+\end{lemma}
+\noindent The sites of the new sequence are the points $(x_i-x_*)/r_j$, where $x_*=(y_*,f(y_*))$: the configuration is dilated about the point $x_*$ of the limit graph.
+\begin{proof}
+Let $\varrho_*>0$ be such that $\overline B(y_*,2\varrho_*)\subset\mathsf B$, and $\mathsf P_*=\overline B(y_*,\varrho_*)$. Let $r_j=\varrho_*/j$, and choose $n(j)>n(j-1)$ so large that for $n=n(j)$: \textup{(S2)} holds for $\mathsf P_*$;
+\[
+ \sup_{\mathsf P_*}|f_n-f|\le\frac{r_j}j,\qquad h_n\le\frac{r_j}j,\qquad h_n^2\sum_{y_i\in\mathsf P_*}\big(e_i(j)^2+\alpha_i(j)^2\big)\le\frac{r_j^2}j .
+\]
+This is possible by the definition of a fitted chart sequence. Let $R>0$, and let $j\ge R+1$; then $y_*+r_jv\in\mathsf P_*$ for $|v|\le R+1$. The functions $f^j$ are convex with Lipschitz constants at most $M$ on $B(0,R+1)$, and
+\[
+ \Big|f^j(v)-\frac{f(y_*+r_jv)-f(y_*)}{r_j}\Big|\le\frac1j ,
+\]
+so $f^j\to f_0$ uniformly on $B(0,R+1)$, by \cref{lem:p3-tangent}; and $h^j\le1/j$. The distances of the sites are divided by $r_j$, which gives \textup{(S1)}. Let $\mathsf P\subset B(0,R)$ be compact and $v\in\mathsf P$. The point $\Phi_{n(j)}(y_*+r_jv)$ has a site $x_k$ at distance at most $C_{\mathsf X}h_{n(j)}$; then $|v_k-v|\le C_{\mathsf X}h^j\le C_{\mathsf X}/j$, so $v_k\in B(0,R)$ for large $j$. This is \textup{(S2)}.
+
+For \textup{(S3)} let $\mathsf L\ge1$, and let $i$ be a site with $v_i\in\mathsf P$. The subdifferential of $f^j$ at $v$ is that of $f_{n(j)}$ at $y_*+r_jv$, so the slope oscillation $\alpha_i(\mathsf L)$ is the same for the two sequences. Let $(p_i,L_i,\mathcal S_i,\phi)$ be a fit at $i$ with the padding $\mathsf L$ and an error at most one for the given sequence, and let $\mathcal S'$ be the set of the $k\in\mathcal S_i$ with $|\phi(k)|\le\mathsf L+1$. For $k\in\mathcal S'$, $|y_k-y_i|\le(\mathsf L+2)h_{n(j)}$, so $|v_k-v_i|\le(\mathsf L+2)/j$ and $v_k\in B(0,R)$ for large $j$. A site $k$ with $|L_i(v_k-v_i)|\le\mathsf Lh^j$ belongs to $\mathcal S_i$, and its label has norm at most $\mathsf L+1$; and every point of $L_3$ of norm at most $\mathsf L$ is the label of a site of $\mathcal S'$. Since $L_i(v_k-v_i)/h^j=L_i(y_k-y_i)/h_{n(j)}$, the restriction of $\phi$ to $\mathcal S'$ is a fit for the new sequence, with the same padding and at most the same error. So $e_i(\mathsf L)$ for the new sequence is at most $e_i(\mathsf L)$ for the given one. As $e_i$ and $\alpha_i$ are nondecreasing in the padding, for $j\ge\mathsf L$ large
+\[
+ (h^j)^2\sum_{v_i\in\mathsf P}\big(e_i(\mathsf L)^2+\alpha_i(\mathsf L)^2\big)\le\frac{h_{n(j)}^2}{r_j^2}\sum_{y_i\in\mathsf P_*}\big(e_i(j)^2+\alpha_i(j)^2\big)\le\frac1j ,
+\]
+with the quantities of the new sequence on the left and those of the given sequence in the middle.
+\end{proof}
+\begin{proposition}[Atlases on the limit and on its tangent cones \stR]\label{prop:p3-atlas}
+Under the hypotheses of \cref{thm:p3-closure} the body $K$ has the atlas property, and so have the tangent cones $\mathsf T_xK$, $x\in\partial K$, and the second tangent cones $\mathsf T_v(\mathsf T_xK)$, $x\in\partial K$, $v\in\partial\mathsf T_xK$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the body.} The domains of the graph charts of the covering family are relatively open and cover the compact set $\partial K$; so finitely many of these charts suffice. We consider these charts $\mathfrak c=(\rho_{\mathfrak c},\mathsf B_{\mathfrak c},f_{\mathfrak c})$ only, with the functions $f_{\mathfrak c,n}$ of the bodies $K_n$, and let $M$ be the largest of their constants. Fix an enumeration of each set $X_n$; the sites of a chart are enumerated in the induced order. Each of the charts, with its sites, is a fitted chart sequence (\cref{sec:p3-shellmesh}). By \cref{prop:p3-shelltensor}, applied to the charts in turn, there are a subsequence of the bodies and parallel cubic tensor fields $\mathcal P^{\mathfrak c}$ on the graphs of the functions $f_{\mathfrak c}$ such that the site tensors $\mathcal P^{\mathfrak c}_n$ of the charts converge to $\mathcal P^{\mathfrak c}$ in $L^1_{\rm loc}(\mathsf B_{\mathfrak c})$.
+
+The site tensors of the charts are the expressions of one field. For $x\in\partial K_n$ let $\mathcal P_n(x)$ be the site tensor of the configuration $X_n$ in $\R^4$: the quartic form $\mathcal P_i$ of \cref{sec:p3-shelltensor}, formed with the sites of $X_n$ at distance less than $\vartheta_{\rm c}h$ from $x_i$, for the first site $x_i$ of $X_n$ nearest to $x$. Let $\mathsf P\subset\mathsf B_{\mathfrak c}$ be compact. As remarked after \cref{def:p3-fitted}, for large $n$ and $y\in\mathsf P$ the sites of $X_n$ that enter $\mathcal P_n$ at the point $x=\rho_{\mathfrak c}^{-1}\Phi_{\mathfrak c,n}(y)$ are sites of the chart $\mathfrak c$. The site tensor is transformed by a rotation as stated in \cref{sec:p3-shelltensor}; hence $\mathcal P^{\mathfrak c}_n(y)=\mathcal P_n(x)\circ\rho_{\mathfrak c}^{-1}$, which is \eqref{eq:onefield}. The site tensors are bounded. By \cref{lem:overlap} the limits satisfy \eqref{eq:p3-compat}, and \cref{lem:p3-tensoratlas} shows that $K$ has the atlas property.
+
+\emph{Step 2: tangent cones.} Let $x\in\partial K$, let $\mathfrak c=(\rho,\mathsf B,f)$ be one of the charts with $x\in\mathsf G_{\mathfrak c}$, and $\rho x=x_*=(y_*,f(y_*))$. By \cref{lem:p3-tangent}, applied in the coordinates $\rho(\,\cdot\,)-x_*$, the cone $\mathsf T=\rho(\mathsf T_xK)$ is the set above the graph of the function $f_0$ of \cref{lem:p3-dilation}. Let $r_j$ and $n(j)$ be as in that lemma, for the fitted chart sequence of the chart $\mathfrak c$ and the point $y_*$. For every $R\in\N$ the dilated configurations form a fitted chart sequence on $B(0,R)$ with the limit function $f_0$. By \cref{prop:p3-shelltensor}, applied for $R=1,2,\dots$ in turn, and a diagonal sequence, there are a subsequence of the indices $j$ and parallel cubic tensor fields $\mathcal P^{(R)}$ on the graph of $f_0$ over $B(0,R)$, with constants independent of $R$, such that the site tensors $\mathcal P^{(R)}_j$ of these sequences converge to $\mathcal P^{(R)}$ in $L^1_{\rm loc}(B(0,R))$. Let $R<R'$ and let $\mathsf P\subset B(0,R)$ be compact. For large $j$ the sites of the sequence on $B(0,R')$ which are nearest to a point of the graph over $\mathsf P$, and the sites in contact with them, have their projections in $B(0,R)$, by \textup{(S2)}; so $\mathcal P^{(R)}_j=\mathcal P^{(R')}_j$ on $\mathsf P$, the sites being enumerated in the same order. Hence $\mathcal P^{(R)}=\mathcal P^{(R')}$ almost everywhere on $B(0,R)$. The triples $(\mathrm{id},B(0,R),f_0)$, $R\in\N$, are graph charts of $\mathsf T$ whose domains cover $\partial\mathsf T$, and \eqref{eq:p3-compat} holds for them with $y'=y$. By \cref{lem:p3-tensoratlas}, $\mathsf T$ has the atlas property, and so has $\mathsf T_xK$, the property being invariant under rotations.
+
+\emph{Step 3: second tangent cones.} Let $v\in\partial\mathsf T_xK$, $\rho v=(v_*,f_0(v_*))$, and $R>|v_*|$. Along the subsequence of Step~2 the dilated configurations form a fitted chart sequence on $B(0,R)$ with the limit function $f_0$. By \cref{lem:p3-tangent} the cone $\rho(\mathsf T_v(\mathsf T_xK))$ is the set above the graph of the function $f_{00}=\lim_{r\downarrow0}(f_0(v_*+r\,\cdot\,)-f_0(v_*))/r$. Now Step~2 applies word for word, with this fitted chart sequence, the point $v_*$ and the function $f_{00}$ in place of the sequence of the chart $\mathfrak c$, the point $y_*$ and the function $f_0$.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:p3-closure}]
+By \cref{prop:p3-atlas} the limit body $K$, its tangent cones and its second tangent cones have the atlas property. By \cref{thm:p3-polytope}, $K$ is a compatible polytope.
+\end{proof}
+\checked{Relation to the source. The argument of \cite[Sect.~6]{OKU} for the first part has the same plan: one mesh in a chart, the tensor of the lattice orientations with a signed identity at the faces, compactness, a lift to rotations, exact transport, a closed coframe and a local isometry. From it this section, \cref{sec:p3-gauges} and \cref{sec:p3-flatchart} keep the gauge calculus (\cref{lem:p3-gauge}), the identity at the faces (\eqref{eq:p3-faceid}, with the unfolding), the first moment \eqref{eq:p3-first-moment}, the identities \eqref{eq:p3-V-identities} for the site tensor, and the cancellation which makes the coframe $R\,E(p)$ closed. Four steps are carried out differently, because the corresponding steps of the source could not be verified as they stand. The common mesh is defined through contacts and cells, as in \cref{lem:p3-mesh}, and not through cores of the fits (\cref{lem:p3-shellmesh}). The compactness uses the splitting lemma (\cref{lem:p3-splitting}) in place of a Bessel potential, which gives the bound \eqref{eq:p3-gaugebv} as an inequality of measures. The exact transport \eqref{eq:p3-transport} is obtained by differentiation of measures, the comparison of two gauges being made rigorous by the uniqueness of lifts with small jumps (\cref{lem:p3-lift,lem:p3-transport}). The lower Lipschitz bound for the developing map is proved by comparison with the development of a cylinder (\cref{lem:p3-lowerlip}) in place of the straightening map. In the second part the source quotes a statement of Lebedeva and Petrunin \cite[Claim~4.9]{LP} on limits of nonnegatively curved manifolds; it is replaced by \cref{prop:flatsigma}. The only input from outside is \cref{thm:p3-W}, through \cref{prop:p3-fit-from-energy}; \cref{thm:p3-closure} itself, which starts from the fits, uses no quoted hypothesis.}

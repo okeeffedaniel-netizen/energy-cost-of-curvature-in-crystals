@@ -1,0 +1,327 @@
+% ---------------------------------------------------------------------
+\section{Moving shells II: recovery on rounded polytopes}\label{sec:p3-recovery}
+The converse of \cref{thm:p3-closure} is a construction \cite[Prop.~6.2]{OKU}: on suitably rounded copies of a compatible polytope there are configurations with exactly $N$ sites whose scaled excess tends to zero. It needs only $s>4$, and it uses neither the comparison theorem nor the plate problem. In the proof of Theorem~B the same conclusion was reached through \textup{(P3)} and \cref{thm:facet3}; the present construction is independent of both. The source rounds the polytope by the parallel bodies $P+\rho B^4$. We use the mollified polytopes $P_\rho$ of \cref{sec:smoothing} instead: their properties are available from Part~III, and their boundaries are smooth. The construction of the sites and the estimates follow the source.
+
+\subsection{The rounded polytope away from its edges}
+Throughout this section $P\in\cK_{A,v_0}$ is a compatible polytope in $\R^4$, and we use the notation and the results of \cref{sec:smoothing} with $n=4$ and $d=3$: the facets $F_k$, $1\le k\le m$, with their outer unit normals $n_k$; the functions $\ell_k$, $f=\max_k\ell_k$ and $f_\rho=f*\chi_\rho$; the body $P_\rho$ with its smooth boundary $M_\rho=\{f_\rho=0\}$; the point $x_{\rm in}$ and the numbers $r_{\rm in}$, $D_P$; the unions $\Sigma_1$ and $\Sigma_2$ of the faces of dimension at most one and at most two; the function $\Psi$; and the constants $C_0$, $\rho_0$ of \cref{lem:locality}. For $r>0$ let $I_r(x)$ be the set of the indices $k$ such that $\ell_k(y)=f(y)$ for some $y\in\overline B_r(x)$; for $r=\rho$ this is the set $I_\rho(x)$ of \cref{sec:smoothing}. Let $H_k=\{\ell_k=0\}$ be the hyperplane of $F_k$ and $V_k=n_k^\perp$. A \emph{ridge pair} is a pair $(i,j)$, $i<j$, such that $F_i\cap F_j$ is a ridge, that is, a face of dimension two. Constants $C$ and $c$ depend only on $P$, on $v_0$ and on the mollifier $\chi$ unless indicated otherwise, and $S_r$ denotes the set of the points at distance less than $r$ from a set $S$.
+
+\paragraph{The cylinders} Let $(i,j)$ be a ridge pair, $\vartheta\in(0,\pi)$ the angle between $n_i$ and $n_j$,
+\[
+ e=\frac{n_i-n_j}{|n_i-n_j|},\qquad e'=\frac{n_i+n_j}{|n_i+n_j|},\qquad L_{ij}=\{n_i,n_j\}^\perp ,
+\]
+and $\mathsf o$ a point with $\ell_i(\mathsf o)=\ell_j(\mathsf o)=0$. Write $x=\mathsf o+\xi e+\eta e'+l$ with $l\in L_{ij}$. As $n_i=e\sin\frac\vartheta2+e'\cos\frac\vartheta2$ and $n_j=-e\sin\frac\vartheta2+e'\cos\frac\vartheta2$, we have $\ell_i=\xi\sin\frac\vartheta2+\eta\cos\frac\vartheta2$ and $\ell_j=-\xi\sin\frac\vartheta2+\eta\cos\frac\vartheta2$, and the function \eqref{eq:twoplanes} is
+\begin{equation}\label{eq:p3-gij}
+ g_{ij}:=\max(\ell_i,\ell_j)*\chi_\rho=\eta\cos\tfrac\vartheta2+\rho\,\Psi(\xi/\rho)\,\sin\tfrac\vartheta2 .
+\end{equation}
+The \emph{cylinder} $\mathcal C_{ij}=\{g_{ij}=0\}$ is the product of $L_{ij}$ with the curve $\Gamma_{ij}=\{\eta=-\rho\,\Psi(\xi/\rho)\tan\frac\vartheta2\}$ in the plane of $e$ and $e'$. Recall that $\Psi(t)=|t|$ for $|t|\ge1$ and $|\Psi'|<1$ on $(-1,1)$, so that $\Psi(t)>|t|$ for $|t|<1$. Hence
+\[
+ \mathcal C_{ij}\cap\{\xi\ge\rho\}=H_i\cap\{\xi\ge\rho\},\qquad\mathcal C_{ij}\cap\{\xi\le-\rho\}=H_j\cap\{\xi\le-\rho\} ;
+\]
+these are the two \emph{flat sides}. On the \emph{curved part} $\mathcal C^\circ_{ij}=\mathcal C_{ij}\cap\{|\xi|<\rho\}$ we have $\max(\ell_i,\ell_j)<g_{ij}=0$. The number $|\xi(x)|$ is the distance of $x$ from the hyperplane $\{\ell_i=\ell_j\}$.
+
+Let $\sigma$ be the arclength on $\Gamma_{ij}$, increasing with $\xi$, with $\sigma=0$ at $\xi=-\rho$. Then $\sigma=\mathsf w_{ij}$ at $\xi=\rho$, where
+\[
+ \mathsf w_{ij}=\rho\int_{-1}^1\sqrt{1+\Psi'(t)^2\tan^2\tfrac\vartheta2}\;\dd t,\qquad2\rho\le\mathsf w_{ij}\le\frac{2\rho}{\cos(\vartheta/2)} .
+\]
+The \emph{development} $\zeta_{ij}\colon\mathcal C_{ij}\to\R\times L_{ij}$, $x\mapsto(\sigma,l)$, is a bijection, and an isometry of the Riemannian metric of the cylinder onto the Euclidean metric of the three-dimensional space $\R\times L_{ij}$; it maps the curved part onto $\{0<\sigma<\mathsf w_{ij}\}$. On the flat side in $H_j$ it is the restriction of an affine isometry $\zeta_{ij}^{(j)}$ of $H_j$ onto $\R\times L_{ij}$, and on the flat side in $H_i$ of an affine isometry $\zeta_{ij}^{(i)}$ of $H_i$. Let $\mathsf D_j\colon V_j\to\R\times L_{ij}$ and $\mathsf D_i\colon V_i\to\R\times L_{ij}$ be their linear parts. Both are the identity on $L_{ij}$, and they map the unit tangent vectors $t_j=e\cos\frac\vartheta2+e'\sin\frac\vartheta2$ and $t_i=e\cos\frac\vartheta2-e'\sin\frac\vartheta2$ of $\Gamma_{ij}$ on the two sides to the unit vector $e_\sigma$ of the first factor. The rotation $u_{F_iF_j}=R(n_j\to n_i)$ of \cref{sec:poly} is the identity on $L_{ij}$ and turns the plane of $e$, $e'$ by the angle that takes $n_j$ to $n_i$; this takes $t_j$ to $t_i$. Therefore
+\begin{equation}\label{eq:p3-devunfold}
+ \mathsf D_i\circ u_{F_iF_j}=\mathsf D_j\qquad\text{on }V_j .
+\end{equation}
+\begin{lemma}[The rounded polytope away from its edges \stR]\label{lem:p3-rcharts}
+There are constants $C_{\rm t}\ge1$, $C_\Gamma\ge1$, $\kappa_0$, $C_{\rm f}\ge2$, $C$, $c>0$ and $\rho_3\in(0,\rho_0]$ such that the following holds for $0<\rho\le\rho_3$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Charts.} Let $x_0\in M_\rho$ with $\dist(x_0,\Sigma_1)>C_{\rm t}\rho$, and $I=I_{2\rho}(x_0)$. Then $f=\max_{k\in I}\ell_k$ on $\overline B(x_0,2\rho)$, and one of two cases occurs: either $I=\{i\}$ and $M_\rho\cap B(x_0,\rho)=H_i\cap B(x_0,\rho)$; or $I=\{i,j\}$ for a ridge pair $(i,j)$ and $M_\rho\cap B(x_0,\rho)=\mathcal C_{ij}\cap B(x_0,\rho)$. In the second case every point $x$ of $M_\rho\cap B(x_0,\rho)$ in the curved part of $\mathcal C_{ij}$ satisfies $\dist(x,\Sigma_2)\le C_0\rho$; and if $x_0$ lies on the flat side in $H_i$, then $f=\ell_i$ on $\overline B(x_0,\rho)$, and likewise for $j$.
+\item \emph{Chords.} Let $(i,j)$ be a ridge pair, $x,x'\in\mathcal C_{ij}$, $z=\zeta_{ij}(x)$ and $z'=\zeta_{ij}(x')$. Then
+\[
+ |x-x'|\le|z-z'|\le C_\Gamma|x-x'|,\qquad|z-z'|-|x-x'|\le\frac{\kappa_0^2\,|z-z'|^3}{6\rho^2},
+\]
+and $|x-x'|=|z-z'|$ if $x$ and $x'$ lie on the same flat side.
+\item \emph{Areas and counting.} $\HH^3(M_\rho\cap B(y,r))\le Cr^3$ for all $y\in\R^4$ and $r>0$, and $\HH^3(M_\rho\cap B(x,r))\ge cr^3$ for $x\in M_\rho$ and $0<r\le r_{\rm in}$. If $S\subset B(x_{\rm in},2D_P)$ is contained in the union of $\mathsf n$ lines, then $\HH^3(M_\rho\cap S_r)\le C\mathsf nr^2$ for all $r>0$; if it is contained in the union of $\mathsf n$ two-dimensional planes, then $\HH^3(M_\rho\cap S_r)\le C\mathsf nr$ for all $r>0$. If the points of a set $X\subset M_\rho$ have mutual distances at least $t\in(0,r_{\rm in}]$, then $\#(X\cap S)\le Ct^{-3}\HH^3(M_\rho\cap S_t)$ for every set $S$.
+\item \emph{Flats.} Every point $y\in F_k$ with $\dist(y,\Sigma_2)>C_0\rho$ belongs to $M_\rho$. Let $x\in H_k\cap M_\rho$ and $0<r\le r_{\rm in}/8$. If $H_k\cap\overline B(x,C_{\rm f}r)\subset P_\rho$, then $M_\rho\cap B(x,2r)=H_k\cap B(x,2r)$. If $H_k\cap\overline B(x,C_{\rm f}r)\not\subset P_\rho$, then $\dist(x,\Sigma_2)\le C_{\rm f}r+C_0\rho$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\rho_3\in(0,\rho_0]$ be so small that $\rho_3\le\min\{\rho_1,\rho_2,\frac12r_{\rm in}\}$, with the numbers $\rho_1$ of \cref{lem:areavol} and $\rho_2$ of \cref{prop:recovery}, and that $5m\rho_3<\min_{I'}m_{I'}$, with the numbers $m_{I'}$ of the proof of \cref{lem:locality}.
+
+(a) Let $k\in I$. There is $y\in\overline B_{2\rho}(x_0)$ with $\ell_k(y)=f(y)\ge f(x_0)-2\rho\ge f_\rho(x_0)-3\rho=-3\rho$, by \cref{lem:mollify}(a); hence $\ell_k(x_0)\ge-5\rho$. With the affine functions $s_I=-\sum_{k\in I}\ell_k$ and the numbers $m_I$ of the proof of \cref{lem:locality} we get $s_I(x_0)\le5m\rho$, and, as shown there for points of $P$, since $5m\rho<\min_{I'}m_{I'}$: the face $F_I=\bigcap_{k\in I}F_k$ is not empty and $\dist(x_0,F_I)\le C_{\rm t}\rho$ with $C_{\rm t}=\max\{1,5mD_P/\min_{I'}m_{I'}\}$. Three distinct facets meet in a face of dimension at most one, and so do two distinct facets which do not share a ridge. So if $\dist(x_0,\Sigma_1)>C_{\rm t}\rho$, the set $I$, which is not empty, is $\{i\}$ or consists of the two indices of a ridge pair. For $y\in\overline B(x_0,2\rho)$ we have $f(y)=\ell_k(y)$ for some $k$, and $k\in I$ by definition; so $f=\max_{k\in I}\ell_k$ on $\overline B(x_0,2\rho)$. For $x\in B(x_0,\rho)$ the ball $\overline B_\rho(x)$ lies in $\overline B(x_0,2\rho)$; so $f_\rho(x)=((\max_I\ell_k)*\chi_\rho)(x)$, which is $\ell_i(x)$ if $I=\{i\}$, because $\chi_\rho$ is even with unit mass, and $g_{ij}(x)$ if $I=\{i,j\}$. This gives the description of $M_\rho\cap B(x_0,\rho)$.
+
+Let $I=\{i,j\}$ and let $x\in M_\rho\cap B(x_0,\rho)$ lie in the curved part. Then $f(x)=\max(\ell_i,\ell_j)(x)<g_{ij}(x)=0=f_\rho(x)$. If $I_\rho(x)$ consisted of one index $k$, then $f=\ell_k$ on $\overline B_\rho(x)$ and $f_\rho(x)=\ell_k(x)=f(x)$. So $I_\rho(x)$ has at least two elements, and $\dist(x,\Sigma_2)\le C_0\rho$ by \cref{lem:locality}(a). If $x_0$ lies on the flat side in $H_i$, then $\xi(x_0)\ge\rho$, the ball $\overline B(x_0,\rho)$ lies in $\{\xi\ge0\}=\{\ell_i\ge\ell_j\}$, and $f=\max(\ell_i,\ell_j)=\ell_i$ there.
+
+(b) In the coordinates $(\xi,\eta)$ the curve $\Gamma_{ij}$ is the graph of a function of $\xi$ whose derivative is at most $\tan\frac\vartheta2$ in absolute value and whose second derivative is at most $\rho^{-1}\|\Psi''\|_\infty\tan\frac\vartheta2$. Let $C_\Gamma$ and $\kappa_0$ be the largest values of $1/\cos\frac\vartheta2$ and of $\|\Psi''\|_\infty\tan\frac\vartheta2$ over the ridge pairs. The parametrisation $\gamma$ of $\Gamma_{ij}$ by arclength then satisfies $|\gamma''|\le\kappa_0/\rho$ and $|\sigma-\sigma'|\le C_\Gamma|\xi-\xi'|\le C_\Gamma|\gamma(\sigma)-\gamma(\sigma')|$. Since $x-x'$ is the sum of $\gamma(\sigma)-\gamma(\sigma')$ and of the orthogonal vector $l-l'$, while $|z-z'|^2=(\sigma-\sigma')^2+|l-l'|^2$, the first two inequalities follow; so does the equality on a flat side, where $\gamma$ is affine. For the third inequality, $\langle\gamma'(t),\gamma'(\sigma)\rangle=1-\frac12|\gamma'(t)-\gamma'(\sigma)|^2\ge1-\kappa_0^2(t-\sigma)^2/(2\rho^2)$, and integration over $t$ between $\sigma$ and $\sigma'$ gives
+\[
+ |\gamma(\sigma')-\gamma(\sigma)|\ \ge\ |\sigma'-\sigma|\Big(1-\frac{\kappa_0^2(\sigma'-\sigma)^2}{6\rho^2}\Big).
+\]
+Let $\mathsf q=\kappa_0^2|z-z'|^2/(6\rho^2)$. If $\mathsf q\ge1$ there is nothing to prove. Otherwise $|\gamma(\sigma')-\gamma(\sigma)|\ge(1-\mathsf q)|\sigma'-\sigma|$, hence $|x-x'|^2\ge(1-\mathsf q)^2\big((\sigma-\sigma')^2+|l-l'|^2\big)$, which is the claim.
+
+(c) By \cref{prop:recovery}(b) the body $K_\rho=x_{\rm in}+\lambda_\rho(P_\rho-x_{\rm in})$ belongs to $\cK_{A,v_0}$, and $1\le\lambda_\rho\le2$ by \cref{lem:areavol}, because $\rho\le\frac12r_{\rm in}$. \Cref{lem:p3-geometry}(b) applies to $K_\rho$. The similarity $x\mapsto x_{\rm in}+\lambda_\rho(x-x_{\rm in})$ maps $M_\rho\cap B(x,r)$ onto the part of $\partial K_\rho$ in a ball of radius $\lambda_\rho r$ with centre on $\partial K_\rho$ and multiplies areas by $\lambda_\rho^3$. So the two bounds of that lemma hold, with other constants, for the balls with centres on $M_\rho$ and radii $r$ such that $\lambda_\rho r$ is at most its diameter bound $D_0$. A ball $B(y,r)$ that meets $M_\rho$ lies in a ball of radius $2r$ with centre on $M_\rho$, and for the larger radii the upper bound is trivial, the area of $M_\rho$ being at most $A$. The lower bound is used with radii $r\le r_{\rm in}$ only; for these $\lambda_\rho r\le\lambda_\rho\diam P_\rho=\diam K_\rho\le D_0$, because $P_\rho$ contains a ball of radius $\frac12r_{\rm in}$. For $r\ge D_P$ the bounds for the sets $S_r$ are trivial, the area of $M_\rho$ being at most $A$. Let $r<D_P$. The part of a line in $B(x_{\rm in},2D_P)$ is covered by at most $4D_P/r+1$ balls of radius $r$, and the part of a plane by at most $C(D_P/r)^2$ such balls; the concentric balls of radius $2r$ cover $S_r$, and each meets $M_\rho$ in a set of area at most $C(2r)^3$. Finally the balls $B(x,t/2)$, $x\in X\cap S$, are disjoint, lie in $S_t$, and each meets $M_\rho$ in a set of area at least $c(t/2)^3$.
+
+(d) Let $y\in F_k$ with $\dist(y,\Sigma_2)>C_0\rho$. Then $f(y)=0\le f_\rho(y)$. If $I_\rho(y)$ had at least two elements, then $\dist(y,\Sigma_2)\le C_0\rho$ by \cref{lem:locality}(a). So $I_\rho(y)$ consists of one index $k'$, and $f_\rho(y)=\ell_{k'}(y)=f(y)=0$. Thus $y\in M_\rho$.
+
+Let $C_{\rm f}=2+8D_P/r_{\rm in}$, and recall that $P_\rho\subset P\subset\{\ell_k\le0\}$ and that $P_\rho$ contains the ball $B(x_{\rm in},r_{\rm in}/2)$, by \cref{lem:mollify}(b). Let $H_k\cap\overline B(x,C_{\rm f}r)\subset P_\rho$, and let $y\in P_\rho\cap B(x,2r)$ with $\mathsf t:=-\ell_k(y)>0$. Then $\mathsf t<2r\le r_{\rm in}/4$, while $\mathsf t_o:=-\ell_k(x_{\rm in})\ge r_{\rm in}$. The point $y^*=y+\frac{\mathsf t}{\mathsf t_o-\mathsf t}(y-x_{\rm in})$ lies in $H_k$, and $|y^*-x|<2r+2r\,D_P/(\frac34r_{\rm in})\le C_{\rm f}r$; so $y^*\in P_\rho$. As $y=(1-\mathsf q)y^*+\mathsf q\,x_{\rm in}$ with $\mathsf q=\mathsf t/\mathsf t_o\in(0,1)$, the ball $B(y,\mathsf q\,r_{\rm in}/2)$ lies in $P_\rho$, and $y\notin M_\rho$. Hence $M_\rho\cap B(x,2r)\subset H_k$. Conversely $H_k\cap B(x,2r)\subset P_\rho\cap\{\ell_k=0\}\subset M_\rho$.
+
+Finally let $y\in H_k\cap\overline B(x,C_{\rm f}r)$ with $y\notin P_\rho$. Note that $x\in P\cap H_k=F_k$. If $y\notin P$, the segment from $x$ to $y$ in $H_k$ meets the relative boundary of $F_k$, which lies in $\Sigma_2$; so $\dist(x,\Sigma_2)\le C_{\rm f}r$. If $y\in P$, then $f_\rho(y)>0\ge f(y)$, so $I_\rho(y)$ has at least two elements as in (a), and $\dist(y,\Sigma_2)\le C_0\rho$ by \cref{lem:locality}(a). In both cases $\dist(x,\Sigma_2)\le C_{\rm f}r+C_0\rho$.
+\end{proof}
+
+\subsection{The sites}
+Let $0<\rho\le\rho_3$ and $0<h\le c_*\rho$, where $c_*\in(0,1]$ is a small constant, depending only on $P$ and $\chi$, which is fixed in the course of this subsection; let $\eps=h/\rho$. Let $O'_\rho=\{x\in M_\rho:\dist(x,\Sigma_1)>C_{\rm t}\rho\}$; its complement in $M_\rho$ is the \emph{trim}.
+
+\paragraph{Lattices} By \cref{lem:facetclasses} there are classes $c_k$ of oriented isometries $\R^3\to V_k$ modulo $G_3$, one for each facet, with $u_{F_iF_j}c_j=c_i$ for every ridge pair. Fix $Q_k\in c_k$ and points $a_k\in H_k$, and let $\Lambda_k=Q_kL_3\subset V_k$. As $u_{F_iF_j}Q_j\in Q_iG_3$ and $G_3$ preserves $L_3$, we have $u_{F_iF_j}\Lambda_j=\Lambda_i$, and by \eqref{eq:p3-devunfold}
+\[
+ \Lambda_{ij}:=\mathsf D_j\Lambda_j=\mathsf D_i\Lambda_i\subset\R\times L_{ij}
+\]
+for every ridge pair. This is the only place where the compatibility of $P$ enters. Recall that $L_3$ has the least distance $b_3=2^{1/6}$ (\cref{lem:lattices}), and let $\varrho_{\rm c}$ be its covering radius.
+
+\paragraph{Label maps} For a ridge pair $(i,j)$ let $\mathsf a_-=\zeta^{(j)}_{ij}(a_j)$ and $\mathsf a_+=\zeta^{(i)}_{ij}(a_i)$, choose $\delta=\delta_{ij}\in\mathsf a_+-\mathsf a_-+h\Lambda_{ij}$ with $|\delta|\le\varrho_{\rm c}h$, and put, for $z=(\sigma,l)\in\R\times L_{ij}$,
+\[
+ \mathsf F_{ij}(z)=z-\mathsf a_--\theta(\sigma/\mathsf w_{ij})\,\delta,\qquad\theta(t)=\min\{1,\max\{0,t\}\}.
+\]
+As $\mathsf w_{ij}\ge2\rho$, the map $z\mapsto\theta(\sigma/\mathsf w_{ij})\delta$ has the Lipschitz constant $|\delta|/\mathsf w_{ij}\le\eps_0:=\frac12\varrho_{\rm c}\eps$, and we require $\eps_0\le\frac18$. So $\mathsf F_{ij}$ is a homeomorphism of $\R\times L_{ij}$ with
+\begin{equation}\label{eq:p3-Flip}
+ (1-\eps_0)|z-z'|\le|\mathsf F_{ij}(z)-\mathsf F_{ij}(z')|\le(1+\eps_0)|z-z'| .
+\end{equation}
+On $\{\sigma\le0\}$ it is the translation by $-\mathsf a_-$, and on $\{\sigma\ge\mathsf w_{ij}\}$ the translation by $-\mathsf a_--\delta$, which differs from $-\mathsf a_+$ by an element of $h\Lambda_{ij}$. On $\{0<\sigma<\mathsf w_{ij}\}$ it is affine with the linear part $B_{ij}=I-\mathsf w_{ij}^{-1}\,\delta\otimes e_\sigma$, for which
+\begin{equation}\label{eq:p3-Bij}
+ \det B_{ij}=1-\frac{\delta\cdot e_\sigma}{\mathsf w_{ij}},\qquad B_{ij}^{-1}=I+E_{ij},\qquad E_{ij}=\frac{\delta\otimes e_\sigma}{\mathsf w_{ij}\det B_{ij}},\qquad\tr E_{ij}=\frac1{\det B_{ij}}-1 ,
+\end{equation}
+and $|E_{ij}|\le2\eps_0$, $|\tr E_{ij}|\le2\eps_0$.
+
+\paragraph{Charts and sites} Let $x_0\in O'_\rho$. By \cref{lem:p3-rcharts}(a) the set $I_{2\rho}(x_0)$ is $\{i\}$ or consists of the indices of a ridge pair $(i,j)$. The \emph{chart at $x_0$} consists, in the first case, of the surface $\mathcal C=H_i$, the map $\varphi(x)=x-a_i$ of $H_i$ onto $V_i$ and the lattice $\Lambda=\Lambda_i$; in the second case of $\mathcal C=\mathcal C_{ij}$, the map $\varphi=\mathsf F_{ij}\circ\zeta_{ij}$ of $\mathcal C_{ij}$ onto $\R\times L_{ij}$ and $\Lambda=\Lambda_{ij}$. In both cases $\varphi$ is a bijection of $\mathcal C$ onto a Euclidean three-space, $\Lambda$ is the image of $L_3$ under a linear isometry onto that space, and $M_\rho\cap B(x_0,\rho)=\mathcal C\cap B(x_0,\rho)$. The set of the \emph{sites} is
+\[
+ X^0=\big\{x\in O'_\rho:\ \varphi_x(x)\in h\Lambda_x\big\},
+\]
+where $\varphi_x$ and $\Lambda_x$ belong to the chart at $x$. A site is \emph{curved} if its chart surface is a cylinder and the site lies in the curved part. For a curved site with the ridge pair $(i,j)$ let $B(x)=B_{ij}$ and $E(x)=E_{ij}$; for all other sites $B(x)=I$ and $E(x)=0$. Let $\mathsf v(x)=1/\det B(x)$, so that $\tr E(x)=\mathsf v(x)-1$.
+\begin{lemma}[The sites \stR]\label{lem:p3-rsites}
+Let $0<\rho\le\rho_3$ and $0<h\le c_*\rho$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $x_0,x_1\in O'_\rho$, with the charts $(\mathcal C_0,\varphi_0,\Lambda_0)$ and $(\mathcal C_1,\varphi_1,\Lambda_1)$, and suppose that $W=M_\rho\cap B(x_0,\rho)\cap B(x_1,\rho)$ is not empty. There is an isometry $\mathcal U$ of the Euclidean space of the first chart onto that of the second with $\mathcal U(h\Lambda_0)=h\Lambda_1$ and $\varphi_1=\mathcal U\circ\varphi_0$ on $W$. Consequently
+\[
+ X^0\cap B(x_0,\rho)=\big\{x\in O'_\rho\cap B(x_0,\rho):\ \varphi_0(x)\in h\Lambda_0\big\}.
+\]
+Moreover, a point $x\in O'_\rho\cap H_k$ is not in the curved part of its chart surface, and it is a site if and only if $x-a_k\in h\Lambda_k$.
+\item Two distinct sites are at distance at least $h$.
+\item $|\mathsf v(x)-1|\le C\eps$ for every site, at most $C\rho h^{-3}$ sites are curved, and
+\begin{equation}\label{eq:p3-rec-vol0}
+ \Big|h^3\sum_{x\in X^0}\mathsf v(x)-\HH^3(M_\rho)\Big|\le C\big(\rho^2+\eps h\big).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We first record the form of the chart maps on the flat parts. Let $(\mathcal C,\varphi,\Lambda)$ be a chart and $k$ an index such that either $\mathcal C=H_k$, or $\mathcal C$ is a cylinder one of whose flat sides lies in $H_k$. On $H_k$, respectively on that flat side,
+\begin{equation}\label{eq:p3-flatform}
+ \varphi(x)=\mathsf D(x-a_k)+h\mu,
+\end{equation}
+where $\mathsf D$ is a linear isometry of $V_k$ onto the space of the chart with $\mathsf D\Lambda_k=\Lambda$, and $\mu\in\Lambda$. Indeed, for $\mathcal C=H_k$ this holds with $\mathsf D=\mathrm{id}$ and $\mu=0$. For a cylinder $\mathcal C_{ij}$ and $k=j$ we have $\varphi(x)=\zeta^{(j)}_{ij}(x)-\mathsf a_-=\mathsf D_j(x-a_j)$ on the flat side in $H_j$; and for $k=i$, $\varphi(x)=\zeta^{(i)}_{ij}(x)-\mathsf a_--\delta=\mathsf D_i(x-a_i)+(\mathsf a_+-\mathsf a_--\delta)$ on the flat side in $H_i$, where $\mathsf a_+-\mathsf a_--\delta\in h\Lambda_{ij}$.
+
+Let $I_0=I_{2\rho}(x_0)$ and $I_1=I_{2\rho}(x_1)$. If $I_0=I_1$, the two charts coincide and $\mathcal U$ is the identity. Let $I_0\ne I_1$, and let $x\in W$. The ball $\overline B(x,\rho)$ lies in $\overline B(x_0,2\rho)\cap\overline B(x_1,2\rho)$, so $f=\max_{I_0}\ell_k=\max_{I_1}\ell_k$ on it, by \cref{lem:p3-rcharts}(a). The ball is the union of the finitely many closed sets $\{f=\ell_k\}$, $k\in I_0$, hence of those among them which have interior points. If $f=\ell_k$ on an open subset of the ball, then $\max_{I_1}\ell_{k'}=\ell_k$ there, so $\ell_{k'}=\ell_k$ on a smaller open set for some $k'\in I_1$, and $k=k'\in I_1$ because different facets have different hyperplanes. Thus $f=\max_{I_0\cap I_1}\ell_k$ on $\overline B(x,\rho)$. As $I_0$ and $I_1$ are different and have at most two elements, $I_0\cap I_1$ consists of one index $k$, the same for all $x\in W$, and $f=\ell_k$ on $\overline B(x,\rho)$. Consequently $f_\rho(x)=\ell_k(x)$, so $x\in H_k$; and if $\mathcal C_0$ is a cylinder, with $I_0=\{k,k'\}$, then $\ell_k\ge\ell_{k'}$ on $\overline B(x,\rho)$, so that $x$ has at least the distance $\rho$ from the hyperplane $\{\ell_k=\ell_{k'}\}$ and lies on the flat side of $\mathcal C_0$ in $H_k$. The same holds for $\mathcal C_1$. By \eqref{eq:p3-flatform}, $\varphi_0=\mathsf D^0(\cdot-a_k)+h\mu^0$ and $\varphi_1=\mathsf D^1(\cdot-a_k)+h\mu^1$ on $W$, and the assertion holds with $\mathcal U(v)=\mathsf D^1(\mathsf D^0)^{-1}(v-h\mu^0)+h\mu^1$.
+
+For the consequence let $x\in O'_\rho\cap B(x_0,\rho)$ and apply the first part with $x_1=x$; as $x\in W$, we have $\varphi_x(x)\in h\Lambda_x$ if and only if $\varphi_0(x)\in h\Lambda_0$.
+
+Finally let $x\in O'_\rho\cap H_k$. Then $\ell_k(x)=0$ and $f(x)\le f_\rho(x)=0$, so $f(x)=\ell_k(x)=0$. On the curved part of a cylinder chart $f=\max(\ell_i,\ell_j)<0$; so $x$ is not in the curved part. Hence the chart surface at $x$ is a hyperplane $H_i$, with $f=\ell_i$ on $\overline B(x,2\rho)$, or a cylinder with $x$ on its flat side in some $H_i$, with $f=\ell_i$ on $\overline B(x,\rho)$ (\cref{lem:p3-rcharts}(a)). In both cases the affine function $\ell_k-\ell_i$ is nonpositive on a ball about $x$ and vanishes at $x$; so it vanishes identically, and $i=k$. By \eqref{eq:p3-flatform}, $\varphi_x(x)\in h\Lambda_x$ if and only if $x-a_k\in h\Lambda_k$.
+
+(b) Let $x\ne x'$ be sites with $|x-x'|<h$, and $(\mathcal C,\varphi,\Lambda)$ the chart at $x$. By (a), $\varphi(x')\in h\Lambda$, and $\varphi(x')\ne\varphi(x)$; so $|\varphi(x)-\varphi(x')|\ge b_3h$. If $\mathcal C$ is a hyperplane, $|x-x'|=|\varphi(x)-\varphi(x')|$, a contradiction. If $\mathcal C=\mathcal C_{ij}$, let $z,z'$ be the developments; by \cref{lem:p3-rcharts}(b), $|z-z'|\le C_\Gamma h$ and $|x-x'|\ge(1-\kappa_0^2C_\Gamma^2\eps^2/6)|z-z'|$, while $|z-z'|\ge(1+\eps_0)^{-1}b_3h$ by \eqref{eq:p3-Flip}. As $b_3>1$, this contradicts $|x-x'|<h$ if $c_*$ is small.
+
+(c) The first assertion follows from \eqref{eq:p3-Bij}. A curved site lies within $C_0\rho$ of $\Sigma_2$ by \cref{lem:p3-rcharts}(a), and $\Sigma_2$ lies in $B(x_{\rm in},2D_P)$ and in the union of the planes of the ridges. By (b) and \cref{lem:p3-rcharts}(c) the number of the curved sites is at most $Ch^{-3}\HH^3(M_\rho\cap(\Sigma_2)_{C_0\rho+h})\le C\rho h^{-3}$.
+
+For \eqref{eq:p3-rec-vol0} we use tiles. For a lattice $\Lambda$ which is the image of $L_3$ under a linear isometry let $\mathcal V_\Lambda$ be the closed Voronoi cell of the origin with respect to $h\Lambda$. It lies in the ball of radius $\varrho_{\rm c}h$ and has the volume $h^3$; its translates by the elements of $h\Lambda$ cover the space, two different translates meet in a null set, and an isometry $\mathcal U$ with $\mathcal U(h\Lambda)=h\Lambda'$ maps the translates of $\mathcal V_\Lambda$ onto those of $\mathcal V_{\Lambda'}$. For a site $x$ with the chart $(\mathcal C,\varphi,\Lambda)$ the \emph{tile} is
+\[
+ \mathsf V(x)=\big\{y\in\mathcal C:\ \varphi(y)-\varphi(x)\in\mathcal V_\Lambda\big\}.
+\]
+By \eqref{eq:p3-Flip} and \cref{lem:p3-rcharts}(b), $|y-x|\le(1-\eps_0)^{-1}|\varphi(y)-\varphi(x)|<2\varrho_{\rm c}h$ for $y\in\mathsf V(x)$. We require $8\varrho_{\rm c}c_*\le1$; then $\mathsf V(x)\subset B(x,\rho/4)$, and in particular $\mathsf V(x)\subset M_\rho$.
+
+\emph{Volume of a tile.} If $\mathcal C$ is a hyperplane, $\HH^3(\mathsf V(x))=h^3=h^3\mathsf v(x)$. Let $\mathcal C=\mathcal C_{ij}$ and $z=\zeta_{ij}(x)$. The development preserves the measure, so $\HH^3(\mathsf V(x))$ is the Lebesgue measure of $\mathsf F_{ij}^{-1}(\varphi(x)+\mathcal V_\Lambda)$, a subset of $B(z,2\varrho_{\rm c}h)$. The map $\mathsf F_{ij}^{-1}$ is piecewise affine, with the Jacobian determinant $1$ on the images of $\{\sigma<0\}$ and $\{\sigma>\mathsf w_{ij}\}$ and $1/\det B_{ij}$ on the image of $\{0<\sigma<\mathsf w_{ij}\}$. Hence $|\HH^3(\mathsf V(x))-h^3\mathsf v(x)|\le2\eps_0h^3$ in all cases, and $\HH^3(\mathsf V(x))=h^3\mathsf v(x)$ unless $z$ is within $2\varrho_{\rm c}h$ of one of the planes $\{\sigma=0\}$ and $\{\sigma=\mathsf w_{ij}\}$. In the exceptional case let $x''\in\mathcal C_{ij}$ be the point whose development is the point of that plane nearest to $z$; then $|x''-x|<2\varrho_{\rm c}h$ and $|\xi(x'')|=\rho$. So $x$ lies within $2\varrho_{\rm c}h$ of the set $\Pi$ of the points of $B(x_{\rm in},2D_P)$ which lie in one of the two-dimensional planes $\mathcal C_{ij}\cap\{\xi=\pm\rho\}$ of the ridge pairs. By (b) and \cref{lem:p3-rcharts}(c) the number of the exceptional sites is at most $Ch^{-3}\HH^3(M_\rho\cap\Pi_{(2\varrho_{\rm c}+1)h})\le Ch^{-2}$. Therefore
+\begin{equation}\label{eq:p3-tilevol}
+ \sum_{x\in X^0}\big|\HH^3(\mathsf V(x))-h^3\mathsf v(x)\big|\le C\eps h .
+\end{equation}
+\emph{Two tiles meet in a null set.} Let $x\ne x'$ be sites whose tiles meet. Then $|x-x'|<4\varrho_{\rm c}h\le\rho/2$, and both tiles lie in $W=M_\rho\cap B(x,\rho)\cap B(x',\rho)$. By (a), $\varphi_{x'}=\mathcal U\circ\varphi_x$ on $W$ with $\mathcal U(h\Lambda_x)=h\Lambda_{x'}$. So $\mathsf V(x')$ is the set of the points $y\in W$ with $\varphi_x(y)-\varphi_x(x')\in\mathcal V_{\Lambda_x}$, where $\varphi_x(x')$ is a point of $h\Lambda_x$ different from $\varphi_x(x)$. The map $\varphi_x$ takes $\mathsf V(x)\cap\mathsf V(x')$ into the intersection of two different translates of $\mathcal V_{\Lambda_x}$, a null set, and its inverse is Lipschitz for the metric of $\mathcal C$; so $\HH^3(\mathsf V(x)\cap\mathsf V(x'))=0$.
+
+\emph{The tiles cover.} Let $y\in M_\rho$ with $\dist(y,\Sigma_1)>C_{\rm t}\rho+2\varrho_{\rm c}h$, and $(\mathcal C,\varphi,\Lambda)$ the chart at $y$. Choose $\lambda\in h\Lambda$ with $\varphi(y)\in\lambda+\mathcal V_\Lambda$ and let $x=\varphi^{-1}(\lambda)$. As above $|x-y|<2\varrho_{\rm c}h<\rho$, so $x\in\mathcal C\cap B(y,\rho)\subset M_\rho$; moreover $x\in O'_\rho$, and $x$ is a site by (a). By (a) for the charts at $y$ and at $x$, $\varphi_x(y)-\varphi_x(x)$ is the image of $\varphi(y)-\lambda$ under the linear part of the corresponding isometry, a point of $\mathcal V_{\Lambda_x}$. So $y\in\mathsf V(x)$.
+
+The tiles lie in $M_\rho$, meet in null sets and cover the complement of $(\Sigma_1)_{C_{\rm t}\rho+3\varrho_{\rm c}h}$ in $M_\rho$. As $\Sigma_1$ lies in the union of the lines of the edges, $|\sum_x\HH^3(\mathsf V(x))-\HH^3(M_\rho)|\le C\rho^2$ by \cref{lem:p3-rcharts}(c). With \eqref{eq:p3-tilevol} this proves \eqref{eq:p3-rec-vol0}.
+\end{proof}
+
+\subsection{The recovery}
+\begin{proposition}[Recovery at every count \stR]\label{prop:p3-recovery}
+Let $P\in\cK_{A,v_0}$ be a compatible polytope in $\R^4$ and $s>4$. There are convex bodies $K_N\in\cK^\infty_{A,v_0}$ with $K_N\to P$ and sets $X_N\subset\partial K_N$ of exactly $N$ points such that, with chords and $h=(A/N)^{1/3}$,
+\[
+ h^2\,\big|h^sE_s(X_N)-NZ_{3,s}\big|\longrightarrow0 .
+\]
+In particular $\limsup_ND_N(K_N)\le0$.
+\end{proposition}
+\begin{proof}
+\emph{Step 0: reduction and parameters.} It suffices to construct $K_N$ and $X_N$ for large $N$; for the other $N$ take any body of $\cK^\infty_{A,v_0}$ and any $N$ points of its boundary. In this proof the spacing $(A/N)^{1/3}$ of the statement is called $h_0$, and $h$ is the spacing on the rounded polytope defined below. For large $N$ let $h_0=(A/N)^{1/3}$ and $\rho=h_0^{2/3}$. By \cref{prop:recovery}(b) the body
+\[
+ K_N=x_{\rm in}+\lambda_\rho(P_\rho-x_{\rm in}),\qquad\lambda_\rho=\big(A/\HH^3(M_\rho)\big)^{1/3},
+\]
+belongs to $\cK^\infty_{A,v_0}$, and $K_N\to P$; moreover $\lambda_\rho\to1$ by \cref{lem:areavol}. Let $h=h_0/\lambda_\rho$, so that $Nh^3=\HH^3(M_\rho)$. For a set $X\subset M_\rho$ of $N$ points the set $X_N=x_{\rm in}+\lambda_\rho(X-x_{\rm in})\subset\partial K_N$ satisfies $h_0^sE_s(X_N)=h^sE_s(X)$. So it suffices to find, for all large $N$, sets $X\subset M_\rho$ of $N$ points with
+\begin{equation}\label{eq:p3-rec-goal}
+ h^2\,\big|h^sE_s(X)-NZ\big|\longrightarrow0,\qquad Z=Z_{3,s} .
+\end{equation}
+Let $p=p_{3,s}$, $\eps=h/\rho$ and $\mathsf L=h^{1/6}$. As $N\to\infty$ we have $\rho h^{-2/3}\to1$, hence
+\[
+ \eps\to0,\qquad\frac{\rho^2}h\to0,\qquad\mathsf L\to0,\qquad\frac h{\mathsf L^3}=h^{1/2}\to0 .
+\]
+All statements are for large $N$; in particular $\rho\le\rho_3$ and $h\le c_*\rho$, and we use the sites $X^0\subset M_\rho$ of the preceding subsection with their charts, the matrices $E(x)$ and the numbers $\mathsf v(x)$. Constants may now depend on $s$ as well.
+
+\emph{Step 1: the cube and the count.} Fix a point $q_1$ in the relative interior of $F_1$ and a number $r_1\in(0,r_{\rm in}/8]$ such that $\overline B(q_1,3r_1)$ does not meet $\Sigma_2$ and $H_1\cap\overline B(q_1,3r_1)\subset F_1$. Let $\Delta_1=H_1\cap\overline B(q_1,2r_1)$. For large $N$ we have $\Delta_1\subset M_\rho\cap O'_\rho$ by \cref{lem:p3-rcharts}(d), hence $X^0\cap\Delta_1=(a_1+h\Lambda_1)\cap\Delta_1$ by \cref{lem:p3-rsites}(a), and
+\begin{equation}\label{eq:p3-rec-flat1}
+ M_\rho\cap B(x,2r)=H_1\cap B(x,2r)\qquad\text{for }x\in H_1\cap\overline B(q_1,r_1),\ 0<r\le r_1/C_{\rm f} ,
+\end{equation}
+again by \cref{lem:p3-rcharts}(d), because $H_1\cap\overline B(x,C_{\rm f}r)\subset\Delta_1\subset P_\rho$.
+
+Let $\mathsf Q\subset H_1$ be the closed cube with centre $q_1$ and side $\mathsf L$, with edges in fixed directions, and $\mathsf Q^-$ the concentric cube of side $\mathsf L-4h$; for large $N$, $\mathsf Q\subset B(q_1,r_1)$. Let $\mathsf M=\#X^0$ and $n_0=\#(X^0\cap\mathsf Q)$. The Voronoi cells of the points of $(a_1+h\Lambda_1)\cap\mathsf Q$ in $H_1$ cover the points of $\mathsf Q$ at distance more than $\varrho_{\rm c}h$ from its boundary and lie in the $\varrho_{\rm c}h$-neighbourhood of $\mathsf Q$; so $|h^3n_0-\mathsf L^3|\le C\mathsf L^2h$. By \cref{lem:p3-rsites}(c), $|\sum_{x\in X^0}(\mathsf v(x)-1)|\le C\eps\cdot\rho h^{-3}=Ch^{-2}$, and with \eqref{eq:p3-rec-vol0} and $Nh^3=\HH^3(M_\rho)$,
+\[
+ |\mathsf M-N|\le h^{-3}\Big|h^3\sum_{x\in X^0}\mathsf v(x)-\HH^3(M_\rho)\Big|+Ch^{-2}\le Ch^{-2} .
+\]
+Let $n_*=n_0+N-\mathsf M$. Then $n_*=\mathsf L^3h^{-3}(1+\mathsf e_*)$ with $|\mathsf e_*|\le C(h/\mathsf L+h/\mathsf L^3)\le Ch^{1/2}$; in particular $n_*>0$. Let
+\[
+ \mathsf b=\Big(\frac{\mathsf L^3}{h^3n_*}\Big)^{1/3},\qquad X^{\mathsf Q}=(q_1+\mathsf bh\Lambda_1)\cap\mathsf Q^-,\qquad X^1=(X^0\setminus\mathsf Q)\cup X^{\mathsf Q},
+\]
+$n'=\#X^{\mathsf Q}$ and $\mathsf M'=\#X^1=\mathsf M-n_0+n'$. Then $|\mathsf b-1|\le Ch^{1/2}$, and as before $|(\mathsf bh)^3n'-(\mathsf L-4h)^3|\le C\mathsf L^2h$; so $|n'-n_*|\le C\mathsf L^2h^{-2}$. For $x\in X^{\mathsf Q}$ let the chart be that of the hyperplane $H_1$, with the lattice $\Lambda_1$, and
+\[
+ E(x)=(\mathsf b-1)I,\qquad\mathsf v(x)=\mathsf b^3 .
+\]
+Then $h^3\sum_{X^{\mathsf Q}}\mathsf v=(\mathsf bh)^3n'$ and $h^3\sum_{X^0\cap\mathsf Q}\mathsf v=h^3n_0$ both differ from $\mathsf L^3$ by at most $C\mathsf L^2h$, and we obtain from \eqref{eq:p3-rec-vol0}
+\begin{equation}\label{eq:p3-rec-count}
+ |\mathsf M'-N|\le C\,\mathsf L^2h^{-2},\qquad\Big|h^3\sum_{x\in X^1}\mathsf v(x)-\HH^3(M_\rho)\Big|\le C\big(\rho^2+\eps h+\mathsf L^2h\big).
+\end{equation}
+The points of $X^1$ have mutual distances at least $h$. For $X^0$ this is \cref{lem:p3-rsites}(b), and the points of $X^{\mathsf Q}$ have mutual distances at least $\mathsf bb_3h\ge h$, as $b_3>1$ and $\mathsf b\to1$. A point of $X^0\setminus\mathsf Q$ within $2h$ of a point of $\mathsf Q^-$ would lie in $H_1$ by \eqref{eq:p3-rec-flat1}, hence in $H_1\setminus\mathsf Q$, whose distance from $\mathsf Q^-$ is $2h$; so there is none. In particular $\mathsf M'\le Ch^{-3}$, by \cref{lem:p3-rcharts}(c).
+
+\emph{Step 2: rows and bands.} For $x\in X^1$ let
+\[
+ R(x)=\sum_{x'\in X^1\setminus\{x\}}\Big(\frac{|x-x'|}h\Big)^{-s},\qquad\mathsf A(x)=\sum_{\mu\in\Lambda_x\setminus\{0\}}\big|(I+E(x))\mu\big|^{-s},
+\]
+the \emph{row} and the \emph{affine row} of $x$; here $\Lambda_x$ is the lattice of the chart at $x$. Thus $h^sE_s(X^1)=\sum_{x\in X^1}R(x)$. Fix $\psi\in C_c^\infty((\frac12,2))$ with $\psi\ge0$ and $\sum_{k\in\Z}\psi(2^{-k}t)=1$ for $t>0$. For a power $D$ of two let $W_D(t)=t^{-s}\psi(t/D)$; then $\sum_DW_D(t)=t^{-s}$, $W_D$ vanishes outside $(\frac12D,2D)$, and $|W_D|\le CD^{-s}$, $|W_D'|\le CD^{-s-1}$. Let $R^D(x)$ and $\mathsf A^D(x)$ be defined like $R(x)$ and $\mathsf A(x)$ with $W_D$ in place of $t\mapsto t^{-s}$. The distances of the points of $X^1$ are at least $h$, and the numbers $|(I+E(x))\mu|$ are at least $1$ for large $N$, because $b_3>1$ and $E(x)\to0$ uniformly; so only $D\ge1$ occurs, $R=\sum_{D\ge1}R^D$ and $\mathsf A=\sum_{D\ge1}\mathsf A^D$. Write $\mathsf d=Dh$. A ball of radius $r\ge h$ contains at most $C(r/h)^3$ points of $X^1$ (\cref{lem:p3-rcharts}(c)), and at most $CD^3$ points $\mu$ have $|(I+E(x))\mu|<2D$; hence
+\begin{equation}\label{eq:p3-rec-band}
+ 0\le R^D(x)\le CD^{3-s},\qquad0\le\mathsf A^D(x)\le CD^{3-s} .
+\end{equation}
+Let $c_0=1/(4C_\Gamma)$. We shall prove that for every $D\ge1$
+\begin{equation}\label{eq:p3-rec-bands}
+ \sum_{x\in X^1}\big|R^D(x)-\mathsf A^D(x)\big|\le\frac C{h^2}\,\beta_D,\qquad
+ \beta_D=\begin{cases}\eps D^{5-s}+(\eps+\mathsf L^2+\rho^2)D^{4-s}+\dfrac{\rho^2}h\,D^{3-s}&\text{if }\mathsf d\le c_0\rho,\\[6pt] D^{4-s}&\text{if }\mathsf d>c_0\rho .\end{cases}
+\end{equation}
+\emph{Step 3: the near bands, $\mathsf d\le c_0\rho$.} Let $\mathsf K_D$ be the set of the points $x\in X^1$ of one of the following three kinds: $x$ is at distance less than $3\mathsf d$ from the trim; $x\notin\mathsf Q$ and $x$ is at distance less than $3\mathsf d$ from $\mathsf Q$; $x\in X^{\mathsf Q}$ and $x$ is at distance less than $3\mathsf d$ from $H_1\setminus\mathsf Q^-$. The points of the first kind lie within $(C_{\rm t}+1)\rho$ of $\Sigma_1$, so their number is at most $Ch^{-3}\rho^2$ by \cref{lem:p3-rcharts}(c). Those of the other two kinds lie in $H_1$, by \eqref{eq:p3-rec-flat1}; in this step \eqref{eq:p3-rec-flat1} is used with radii at most $2\mathsf d$, which is admissible for large $N$, uniformly in $D$, because $\mathsf d\le c_0\rho\to0$. These points are at distance less than $3\mathsf d+2h$ from the boundary of $\mathsf Q$ in $H_1$, and their mutual distances are at least $h$. So the balls of radius $h/2$ about them in $H_1$ are disjoint and lie in the set of the points of $H_1$ at distance less than $\mathsf r=3\mathsf d+3h$ from the boundary of the cube $\mathsf Q$, whose side is $\mathsf L$; the three-dimensional volume of this set is at most $(\mathsf L+2\mathsf r)^3-\max\{\mathsf L-2\mathsf r,0\}^3\le C(\mathsf L^2\mathsf r+\mathsf r^3)$. Hence their number is at most $Ch^{-3}(\mathsf L^2\mathsf d+\mathsf d^3)$, as $\mathsf d\ge h$. By \eqref{eq:p3-rec-band},
+\[
+ \sum_{x\in\mathsf K_D}\big|R^D(x)-\mathsf A^D(x)\big|\le\frac C{h^3}\big(\rho^2+\mathsf L^2\mathsf d+\mathsf d^3\big)D^{3-s}\le\frac C{h^2}\Big(\frac{\rho^2}h\,D^{3-s}+(\mathsf L^2+\rho^2)D^{4-s}\Big).
+\]
+Let $x\in X^1\setminus\mathsf K_D$. If $x\in X^{\mathsf Q}$, then $M_\rho\cap B(x,3\mathsf d)=H_1\cap B(x,3\mathsf d)\subset\mathsf Q^-$ by \eqref{eq:p3-rec-flat1}, so the points of $X^1$ in $B(x,2\mathsf d)$ are those of the lattice $q_1+\mathsf bh\Lambda_1$, and $R^D(x)=\sum_{\mu\in\Lambda_1\setminus\{0\}}W_D(\mathsf b|\mu|)=\mathsf A^D(x)$. Let $x\in X^0\setminus\mathsf Q$, with the chart $(\mathcal C,\varphi,\Lambda)$. The ball $B(x,3\mathsf d)$ meets neither the trim nor $\mathsf Q$, and $3\mathsf d<\rho$; so by \cref{lem:p3-rsites}(a)
+\begin{equation}\label{eq:p3-rec-local}
+ X^1\cap B(x,3\mathsf d)=\big\{x'\in\mathcal C\cap B(x,3\mathsf d):\ \varphi(x')\in h\Lambda\big\}.
+\end{equation}
+If $\mathcal C$ is a hyperplane, this is a piece of a lattice isometric to $hL_3$ at its Euclidean distances, and $R^D(x)=\mathsf A^D(x)$. Let $\mathcal C=\mathcal C_{ij}$, $\zeta=\zeta_{ij}$, $\mathsf w=\mathsf w_{ij}$, $z=\zeta(x)=(\sigma,l)$, and $E=E(x)$. For $x'\in\mathcal C$ with $z'=\zeta(x')=(\sigma',l')$ let $\mu=(\varphi(x')-\varphi(x))/h$. From the definition of $\mathsf F_{ij}$,
+\begin{equation}\label{eq:p3-rec-kappa}
+ z'-z=h(I+E)\mu+\varkappa\,(I+E)\delta,\qquad|\varkappa|\le\frac{|\sigma'-\sigma|}{\mathsf w},
+\end{equation}
+and $\varkappa=0$ if $\sigma$ and $\sigma'$ lie in the same of the three sets $(-\infty,0]$, $(0,\mathsf w)$, $[\mathsf w,\infty)$, which form a partition of the line. Indeed, $h\mu=z'-z-(\theta(\sigma'/\mathsf w)-\theta(\sigma/\mathsf w))\delta$ and $(I+E)^{-1}(z'-z)=z'-z-\theta'\,\mathsf w^{-1}(\sigma'-\sigma)\delta$, where $\theta'=1$ if $0<\sigma<\mathsf w$ and $\theta'=0$ otherwise; so \eqref{eq:p3-rec-kappa} holds with $\varkappa=\theta(\sigma'/\mathsf w)-\theta(\sigma/\mathsf w)-\theta'(\sigma'-\sigma)/\mathsf w$, and the two properties of $\varkappa$ are checked case by case: if $\sigma$ and $\sigma'$ are both at most $0$, or both at least $\mathsf w$, then $\theta$ has the same value at $\sigma/\mathsf w$ and at $\sigma'/\mathsf w$, and $\theta'=0$; if both lie in $(0,\mathsf w)$, then $\theta(\sigma'/\mathsf w)-\theta(\sigma/\mathsf w)=(\sigma'-\sigma)/\mathsf w$ and $\theta'=1$. In general, if $\theta'=0$, then $|\varkappa|\le|\sigma'-\sigma|/\mathsf w$ because $\theta$ has the Lipschitz constant one; and if $\theta'=1$, then $\varkappa=\theta(\sigma'/\mathsf w)-\sigma'/\mathsf w$, whose modulus is the distance of $\sigma'/\mathsf w$ from the interval $[0,1]$, which contains $\sigma/\mathsf w$. A site with $\sigma\in\{0,\mathsf w\}$ is not curved, and for it $\varkappa$ need not vanish when $\sigma'$ lies in the open interval; this is why the middle set is open. As $|(I+E)\delta|\le(1+2\eps_0)\eps_0\mathsf w\le\frac5{32}\mathsf w$,
+\begin{equation}\label{eq:p3-rec-reach}
+ |z'-z|\le\tfrac{32}{27}\,h\,|(I+E)\mu| .
+\end{equation}
+The map $x'\mapsto\mu$ is a bijection of the set $\mathcal P$ of the points $x'\ne x$ of \eqref{eq:p3-rec-local} onto a subset of $\Lambda\setminus\{0\}$. This subset contains every $\mu$ with $|(I+E)\mu|<2D$: for such $\mu$ the point $x'=\varphi^{-1}(\varphi(x)+h\mu)$ of $\mathcal C$ has $|x'-x|\le|z'-z|<3\mathsf d$ by \eqref{eq:p3-rec-reach}, so it belongs to $\mathcal P$. And $\mathcal P$ contains all points $x'\in X^1$ with $|x'-x|<2\mathsf d$. Hence
+\[
+ R^D(x)-\mathsf A^D(x)=\sum_{x'\in\mathcal P}\Big(W_D\Big(\frac{|x'-x|}h\Big)-W_D\big(|(I+E)\mu|\big)\Big).
+\]
+For $x'\in\mathcal P$ we have $|z'-z|\le3C_\Gamma\mathsf d<\rho$ by \cref{lem:p3-rcharts}(b), and by that lemma and \eqref{eq:p3-rec-kappa}
+\[
+ \Big|\frac{|x'-x|}h-|(I+E)\mu|\Big|\le\frac{|z'-z|-|x'-x|}h+\frac{|\varkappa|\,|(I+E)\delta|}h\le C\Big(\frac{\mathsf d}\rho\Big)^2D\,\mathsf 1_1+C\eps D\,\mathsf 1_2 ,
+\]
+where $\mathsf 1_1=0$ if $x$ and $x'$ lie on the same flat side and $\mathsf 1_1=1$ otherwise, and $\mathsf 1_2=0$ if $\sigma$ and $\sigma'$ lie in the same of the three sets of the partition above and $\mathsf 1_2=1$ otherwise. The set $\mathcal P$ has at most $CD^3$ elements. With the bound for $W_D'$ we get
+\begin{equation}\label{eq:p3-rec-near}
+ \big|R^D(x)-\mathsf A^D(x)\big|\le CD^{3-s}\Big(\Big(\frac{\mathsf d}\rho\Big)^2\mathsf 1_{\rm cv}(x)+\eps\,\mathsf 1_{\rm se}(x)\Big),
+\end{equation}
+where $\mathsf 1_{\rm cv}(x)=1$ if $\mathsf 1_1=1$ for some $x'\in\mathcal P$, and $\mathsf 1_{\rm se}(x)=1$ if $\mathsf 1_2=1$ for some $x'\in\mathcal P$; both are zero otherwise.
+
+Let $\mathsf 1_{\rm cv}(x)=1$, with the point $x'$. Either $x$ lies in the curved part, or the segment from $z$ to $z'$ contains points of $\{0<\sigma<\mathsf w\}$; these are developments of points of the curved part within $3C_\Gamma\mathsf d<\rho$ of $x$, which belong to $M_\rho\cap B(x,\rho)$. By \cref{lem:p3-rcharts}(a), $\dist(x,\Sigma_2)\le(C_0+1)\rho$, and by \cref{lem:p3-rcharts}(c) the number of these $x$ is at most $Ch^{-3}\rho$. Let $\mathsf 1_{\rm se}(x)=1$. Then the closed segment from $z$ to $z'$ meets one of the planes $\{\sigma=0\}$, $\{\sigma=\mathsf w\}$ in a point, possibly an end point, which is the development of a point of the set $\Pi$ of the proof of \cref{lem:p3-rsites}(c) within $3C_\Gamma\mathsf d$ of $x$. By \cref{lem:p3-rcharts}(c) the number of these $x$ is at most $Ch^{-3}\mathsf d$, as $\mathsf d\ge h$. Summing \eqref{eq:p3-rec-near},
+\[
+ \sum_{x\in X^1\setminus\mathsf K_D}\big|R^D(x)-\mathsf A^D(x)\big|\le CD^{3-s}\Big(\frac\rho{h^3}\,\frac{\mathsf d^2}{\rho^2}+\frac{\mathsf d}{h^3}\,\eps\Big)=\frac C{h^2}\big(\eps D^{5-s}+\eps D^{4-s}\big).
+\]
+This proves \eqref{eq:p3-rec-bands} for the near bands.
+
+\emph{Step 4: the far bands, $\mathsf d>c_0\rho$.} Let $\mathsf d_1=r_1/C_{\rm f}$. If $\mathsf d>\mathsf d_1$, then by \eqref{eq:p3-rec-band} and $\mathsf M'\le Ch^{-3}$ the sum in \eqref{eq:p3-rec-bands} is at most $Ch^{-3}D^{3-s}\le Ch^{-2}D^{4-s}/\mathsf d_1$. Let $c_0\rho<\mathsf d\le\mathsf d_1$; note $\mathsf d_1\le r_{\rm in}/8$. Call $x\in X^1$ \emph{deep} if there is an index $k$ with $x\in H_k$ such that the disc $\Delta=H_k\cap\overline B(x,C_{\rm f}\mathsf d)$ lies in $P_\rho$, does not meet the trim, and either does not meet $\mathsf Q$, or $x\in X^{\mathsf Q}$ and $H_1\cap B(x,2\mathsf d)\subset\mathsf Q^-$.
+
+Let $x$ be deep. By \cref{lem:p3-rcharts}(d), $M_\rho\cap B(x,2\mathsf d)=H_k\cap B(x,2\mathsf d)$, a subset of $O'_\rho$; by \cref{lem:p3-rsites}(a) the sites in it are the points of $a_k+h\Lambda_k$, and $x$ is not curved. If $\Delta$ does not meet $\mathsf Q$, then $x\in X^0\setminus\mathsf Q$, the sets $X^1$ and $X^0$ have the same points in $B(x,2\mathsf d)$, and $R^D(x)=\sum_{\mu\in\Lambda_k\setminus\{0\}}W_D(|\mu|)=\mathsf A^D(x)$. In the other case $k=1$, the points of $X^1$ in $B(x,2\mathsf d)$ are those of $q_1+\mathsf bh\Lambda_1$, and again $R^D(x)=\mathsf A^D(x)$.
+
+Let $x\in X^1$ be not deep. If $x\in X^{\mathsf Q}$, then $H_1\cap\overline B(x,C_{\rm f}\mathsf d)\subset\Delta_1$ lies in $P_\rho$ and does not meet the trim; so $H_1\cap B(x,2\mathsf d)\not\subset\mathsf Q^-$. Let $x\in X^0\setminus\mathsf Q$. If $x$ lies in no hyperplane $H_k$, it is curved, and $\dist(x,\Sigma_2)\le C_0\rho$. Otherwise let $x\in H_k$ and $\Delta=H_k\cap\overline B(x,C_{\rm f}\mathsf d)$. One of three things happens: $\Delta\not\subset P_\rho$, and then $\dist(x,\Sigma_2)\le C_{\rm f}\mathsf d+C_0\rho$ by \cref{lem:p3-rcharts}(d); or $\Delta$ meets the trim, and then $\dist(x,\Sigma_1)\le C_{\rm f}\mathsf d+C_{\rm t}\rho$; or $\Delta$ meets $\mathsf Q$, and then $k=1$, because $\ell_k<0$ on the relative interior of $F_1$ for $k\ne1$, and $x$ is a point of $H_1\setminus\mathsf Q$ within $C_{\rm f}\mathsf d$ of $\mathsf Q$. As $\rho<\mathsf d/c_0$, the points which are not deep lie within $C\mathsf d$ of $\Sigma_2$, or in $H_1$ within $C_{\rm f}\mathsf d+2h$ of the boundary of $\mathsf Q$. By \cref{lem:p3-rcharts}(c), for the planes of $\Sigma_2$, and by the count in $H_1$ of Step~3, for the cube, their number is at most $Ch^{-3}(\mathsf d+\mathsf L^2\mathsf d+\mathsf d^3)\le Ch^{-3}\mathsf d$, and \eqref{eq:p3-rec-band} gives \eqref{eq:p3-rec-bands}:
+\[
+ \sum_{x\in X^1}\big|R^D(x)-\mathsf A^D(x)\big|\le\frac{C\mathsf d}{h^3}\,D^{3-s}=\frac C{h^2}\,D^{4-s} .
+\]
+\emph{Step 5: summation.} The near bands are those with $D\le c_0/\eps$. As $s>4$,
+\[
+ \sum_{1\le D\le c_0/\eps}\eps D^{5-s}\le C\max\{\eps,\ \eps\log(2/\eps),\ \eps^{s-4}\},\qquad\sum_{D>c_0/\eps}D^{4-s}\le C\eps^{s-4},
+\]
+and $\sum_{D\ge1}D^{4-s}$ and $\sum_{D\ge1}D^{3-s}$ are finite. By \eqref{eq:p3-rec-bands} and Step~0,
+\begin{equation}\label{eq:p3-rec-rows}
+ h^2\sum_{x\in X^1}\big|R(x)-\mathsf A(x)\big|\le C\Big(\max\{\eps,\eps\log(2/\eps),\eps^{s-4}\}+\eps+\mathsf L^2+\rho^2+\frac{\rho^2}h\Big)\longrightarrow0 .
+\end{equation}
+\emph{Step 6: the affine rows.} Let $\Lambda=QL_3$ with a linear isometry $Q$ of $\R^3$ onto a Euclidean space, and $\Phi_\Lambda(E)=\sum_{\mu\in\Lambda\setminus\{0\}}|(I+E)\mu|^{-s}$ for endomorphisms $E$ of that space with $|E|\le\frac12$. This is $Z_{3,s}(I+Q^{-1}EQ)$ in the notation of \cref{lem:pressure}. The series may be differentiated twice term by term, the second derivatives of the term of $\mu$ being at most $C|\mu|^{-s}$; so $\Phi_\Lambda$ has bounded second derivatives, $\Phi_\Lambda(0)=Z$, and its derivative at $0$ is $E\mapsto-p\tr E$ by \cref{lem:pressure}. Hence $|\mathsf A(x)-Z+p\tr E(x)|\le C|E(x)|^2$ for $x\in X^1$. For $x\in X^0\setminus\mathsf Q$ we have $\tr E(x)=\mathsf v(x)-1$, and $E(x)\ne0$ only for the at most $C\rho h^{-3}$ curved sites, where $|E(x)|\le C\eps$. For $x\in X^{\mathsf Q}$, $\tr E(x)=3(\mathsf b-1)$ differs from $\mathsf v(x)-1=\mathsf b^3-1$ by at most $4(\mathsf b-1)^2$, and $(\mathsf b-1)^2n'\le C(h/\mathsf L^3)^2\,\mathsf L^3h^{-3}$. Therefore
+\[
+ \sum_{x\in X^1}\big|\mathsf A(x)-Z-p\,(1-\mathsf v(x))\big|\le C\Big(\eps^2\,\frac\rho{h^3}+\frac1{h\,\mathsf L^3}\Big)=\frac C{h^2}\Big(\eps+\frac h{\mathsf L^3}\Big).
+\]
+Moreover $\sum_{x\in X^1}(1-\mathsf v(x))=(\mathsf M'-N)+h^{-3}\big(\HH^3(M_\rho)-h^3\sum_{x\in X^1}\mathsf v(x)\big)$, because $Nh^3=\HH^3(M_\rho)$; by \eqref{eq:p3-rec-count} its absolute value is at most $Ch^{-2}(\mathsf L^2+\rho^2/h+\eps)$. With \eqref{eq:p3-rec-rows} and \eqref{eq:p3-rec-count},
+\[
+ h^sE_s(X^1)=\sum_{x\in X^1}R(x)=\mathsf M'Z+p\sum_{x\in X^1}(1-\mathsf v(x))+o(h^{-2})=NZ+o(h^{-2}) .
+\]
+The linear terms $p\,(1-\mathsf v(x))$ are not estimated in absolute value: their sum over the curved sites alone can be of the order $h^{-2}$. The sum over all sites is small because the count and the volume are matched, up to $o(h^{-2})$ and $o(h)$ respectively.
+
+\emph{Step 7: the exact count.} If $\mathsf M'>N$, remove $\mathsf M'-N$ points of $X^{\mathsf Q}$. If $\mathsf M'<N$, let $w_1=Q_1(2^{-1/3}e_1)$, a vector of $V_1$ whose distance from $\Lambda_1$ is $2^{-1/3}$, and add the points $y+\mathsf bhw_1$ for $N-\mathsf M'$ different points $y\in X^{\mathsf Q}$ whose distance from $H_1\setminus\mathsf Q^-$ is at least $2h$. This is possible for large $N$, because $n'\ge\frac12\mathsf L^3h^{-3}$ exceeds $C\mathsf L^2h^{-2}$ by a large factor. The added points lie in $\mathsf Q^-$; their mutual distances are at least $\mathsf bb_3h$, their distances from $X^{\mathsf Q}$ are at least $2^{-1/3}\mathsf bh\ge\frac34h$, and their distances from $X^0\setminus\mathsf Q$ are at least $2h$, as in Step~1. The resulting set $X$ has $N$ points, with mutual distances at least $\frac34h$. In a subset of $M_\rho$ with mutual distances at least $\frac12h$ the row of every point is at most a constant $C$, by \cref{lem:p3-rcharts}(c) and $s>3$; and removing or adding a point changes $h^sE_s$ by twice its row in the larger set. Hence
+\[
+ \big|h^sE_s(X)-h^sE_s(X^1)\big|\le C\,|\mathsf M'-N|\le C\,\mathsf L^2h^{-2}=o(h^{-2}),
+\]
+and \eqref{eq:p3-rec-goal} follows. Finally $D_N(K_N)\le h_0^2(h_0^sE_s(X_N)-NZ)\to0$.
+\end{proof}
+\checked{The construction is that of \cite[Prop.~6.2]{OKU}: lattices of the facet classes on the flat parts, a linear interpolation of the two translations across each rounded ridge, no sites near the edges, a cube with a dilated lattice which corrects the count, and the comparison of the rows with the rows of the affinely deformed lattices in dyadic bands, the far bands being controlled by the fact that a flat piece of a convex surface sees no other part of the surface at short distances. Three things differ from the source. The polytope is rounded by mollification, so that the facts of \cref{sec:smoothing} apply and the shells are smooth; the chords are then compared with the developed distances through the bound $\kappa_0/\rho$ for the curvature of the profile. The count identity \eqref{eq:p3-rec-vol0} is proved with the tiles of \cref{lem:p3-rsites}, whose consistency on the overlaps of the charts is part (a) of that lemma. And the geometric assertions which the source states without proof are proved in \cref{lem:p3-rcharts}. The configurations have no sites in the trim, a neighbourhood of the edges of width of the order $h^{2/3}$; they are separated but not covering in spacing units.}
+\begin{corollary}[Zero excess on compatible polytopes \stR]\label{cor:p3-recovery}
+If $P\in\cK_{A,v_0}$ is a compatible polytope and $s>4$, then $\cR_s(P)\le0$ and $\cR^{\infty,+}_s(P)\le0$. If moreover \textup{(P3$'$)(i)} holds for $s$, then $\cR_s(P)=\cR_s^{\infty,+}(P)=0$, and $D_N(K_N)\to0$ for the shells of \cref{prop:p3-recovery}.
+\end{corollary}
+\begin{proof}
+The shells $K_N\in\cK^\infty_{A,v_0}$ of \cref{prop:p3-recovery} converge to $P$ and satisfy $\limsup_ND_N(K_N)\le0$; by the definitions \eqref{eq:relax} this gives $\cR_s(P)\le\cR^{\infty,+}_s(P)\le0$. If \textup{(P3$'$)(i)} holds for $s$, then $\liminf_ND_N(K'_N)\ge0$ for every sequence $K'_N\to P$ in $\cK_{A,v_0}$; so $\cR_s(P)\ge0$, and for the shells $K_N$ the lower limit is nonnegative and the upper limit nonpositive.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{Assembly: the inputs \textup{(P3)} and \textup{(P3$'$)}}\label{sec:p3-assembly}
+This section corresponds to \cite[Sect.~7]{OKU}. It records how the two inputs of Theorem~B for $d=3$ follow from the statements of the preceding sections, and three corollaries of the source.
+\subsection{Fixed geometry}
+\begin{proposition}[The input \textup{(P3)} \stR, given \cref{thm:p3-W}]\label{prop:p3-P3}
+Let $s_0$ be the threshold of \cref{thm:p3-W}. For every $s\ge s_0$ the assertion of the input \textup{(P3)} holds, with the tension $\tau_{3,s}$ of \eqref{eq:p3-plate-inf}: it satisfies \eqref{eq:RS} for $d=3$, and \eqref{eq:Pd} holds with $d=3$ for every smooth compact connected oriented Riemannian three-manifold $M$ without boundary, with the geodesic distance and with the chords of every smooth isometric embedding into a Euclidean space. The limit and the tension are the same for all these distances.
+\end{proposition}
+\begin{proof}
+This is \cref{thm:p3-plate}. Its threshold is that of \cref{thm:p3-W}, which is an absolute constant: it depends neither on the manifold nor on the distance, because the hypotheses of the weighted comparison on the space involve constants only through the conditions \textup{(G1)} and \textup{(G2)}, and these hold on every manifold with the constants \eqref{eq:p3-UK} once the spacing is small (\cref{lem:p3-counting}(c)). The tension is defined by the cell problem \eqref{eq:p3-plate-inf} in $\R^3$, without reference to $M$ or to the distance, and the bounds \eqref{eq:RS} are \cref{prop:p3-tension}(b),(c). The existence of the limit, its value and the attainment of the minimum are the assertions of \cref{thm:p3-plate}, whose proof in \cref{sec:p3-plateproof} applies to both kinds of distance.
+\end{proof}
+The source obtains \textup{(P3)} from three properties \textup{(I1)--(I3)} of configurations with fixed net bounds. In this manuscript they are \cref{prop:p3-positive}, \cref{prop:p3-recognition} and \cref{cor:p3-I3}, and they enter the proof of \cref{thm:p3-plate} as described in \cref{sec:p3-plate}.
+
+\checked{Every statement on which the proposition rests carries the mark \stR. All of them depend on \cref{thm:p3-W}, and through it on the six statements \textup{(K1)--(K6)} quoted from \cite{Hal}; no other statement is taken from the source without proof. The independence of the threshold of the manifold is part of \cref{thm:p3-W}: the theorem is stated for all spaces that satisfy \textup{(G1)} and \textup{(G2)} with fixed constants, and \cref{lem:p3-counting} verifies these conditions.}
+
+\subsection{Moving geometry}
+\begin{proposition}[The input \textup{(P3$'$)} \stR, given \cref{thm:p3-W}]\label{prop:p3-P3prime}
+Let $s\ge s_0$. Then \textup{(P3$'$)(i)} follows from \cref{cor:p3-null}, and \textup{(P3$'$)(ii)} from \cref{cor:p3-null,prop:p3-fit-from-energy,thm:p3-closure}.
+\end{proposition}
+\begin{proof}
+Let $K_m\in\cK_{A,v_0}$ converge to $K$ and $N_m\to\infty$. Minimisers $X_m\subset\partial K_m$ of the chord energy with $N_m$ sites are separated and covering in spacing units, with constants depending only on $A$, $v_0$ and $s$ (\cref{lem:p3-net}); the threshold $s_0$ is an absolute constant, so it is the same for all classes $\cK_{A,v_0}$ and it is the threshold of \textup{(P3)}. By \eqref{eq:p3-null}, $D_{N_m}(K_m)\ge-o(1)$, which is (i). If $D_{N_m}(K_m)\to0$, the same corollary gives \eqref{eq:p3-zero}. Then \eqref{eq:p3-geofit} holds by \cref{prop:p3-fit-from-energy}; for the increasing integer paddings one passes to a diagonal subsequence on a finite cover by inner patches. \Cref{thm:p3-closure} shows that $K$ is a compatible polytope, which is (ii).
+\end{proof}
+\checked{The deduction is complete, and its premises are proved: \cref{cor:p3-null} and \cref{prop:p3-fit-from-energy} given \cref{thm:p3-W}, hence given the statements \textup{(K1)--(K6)} quoted from \cite{Hal}; and \cref{thm:p3-closure} without a hypothesis. Beyond this quotation and textbook results nothing is taken from the literature, and nothing from the source without proof.}
+
+\subsection{Three corollaries}
+\begin{corollary}[Joint minimisers without \textup{(P3)} \stR, given \textup{(P3$'$)}]\label{cor:p3-box}
+Assume \textup{(P3$'$)} for an exponent $s>4$, and let $0<v_0\le A^{4/3}/16$. Then the assertions of \textup{Theorem~B(B4)} hold for $s$: joint minimisers exist, their scaled excess tends to zero, every Hausdorff limit of translates of the minimising shells is a compatible polytope, and for $v_0=A^{4/3}/16$ the shells converge modulo rigid motions to the regular four-cube. At every edge of a limit the angle $\beta$ of the normal region belongs to the set \eqref{eq:p3-angles}.
+\end{corollary}
+\begin{proof}
+In the proof of (B4) in \cref{sec:thmB} the input \textup{(P3)} was used only to obtain shells $K_N\to Q$ with $\limsup_ND_N(K_N)\le0$ for the regular four-cube $Q$, which is compatible because the unfoldings of its facets identify the coordinate axes. \Cref{prop:p3-recovery} gives such shells, also if $|Q|=v_0$. The rest of that proof uses \textup{(P3$'$)}, \cref{lem:joint,lem:diameter,prop:ratios} only. For the last assertion, the rotation of the unfolding around an edge of a compatible polytope preserves a cubic class, and its angle is $2\pi-\beta$.
+\end{proof}
+\begin{corollary}[Uniform penalty away from compatible shapes \stR, given \textup{(P3$'$)}]\label{cor:p3-gap}
+Assume \textup{(P3$'$)} for $s$. Let $\mathcal C$ be the set of compatible polytopes in $\cK_{A,v_0}$, and for a convex body $K$ let $\dist(K,\mathcal C)$ be the infimum of the Hausdorff distances of the translates of $K$ to the members of $\mathcal C$, with $\inf\emptyset=\infty$. For every $\delta>0$ there are $\eta>0$ and $N_0$ such that for all $K\in\cK_{A,v_0}$ and $N\ge N_0$
+\[
+ \dist(K,\mathcal C)\ge\delta\quad\Longrightarrow\quad h^s\cM_{3,s}(\partial K,N)\ \ge\ NZ_{3,s}+\eta\,h^{-2}.
+\]
+\end{corollary}
+\begin{proof}
+Otherwise there are $\delta>0$, bodies $K_j\in\cK_{A,v_0}$ with $\dist(K_j,\mathcal C)\ge\delta$ and counts $N_j\to\infty$ with $D_{N_j}(K_j)<1/j$. By \cref{lem:diameter} and the Blaschke selection theorem, translates of a subsequence converge to some $K\in\cK_{A,v_0}$. By \textup{(P3$'$)(i)} the excess tends to zero along it, and by \textup{(P3$'$)(ii)} $K\in\mathcal C$, although the $K_j$ keep the distance $\delta$ from $\mathcal C$. The argument gives no value of $\eta$ or $N_0$.
+\end{proof}
+\begin{corollary}[Sites without separation \stR, given \cref{thm:p3-W}]\label{cor:p3-unconstrained}
+Let $s\ge s_0$, let $K_N\in\cK_{A,v_0}$ converge to $K$ and let $X_N\subset\partial K_N$ be arbitrary sets of $N$ points with $h^2(h^sE^{\rm ch}_s(X_N)-NZ_{3,s})\to0$. Then there are sets $Y_N\subset\partial K_N$, separated and covering in spacing units, which differ from $X_N$ by $o(h^{-2})$ additions and deletions and whose scaled excess at their own counts tends to zero. In particular $K$ is a compatible polytope.
+\end{corollary}
+\begin{proof}
+We repeat Steps 2 and 3 of the proof of \cref{cor:p3-allarrays} with chord distances throughout; write $Z=Z_{3,s}$, $p=p_{3,s}$, and $E_h$ for the chord energy in units of $h$. Choose $q_{\mathsf c}$ with $q_{\mathsf c}^{-s}>Z+p+1$, let $X_0\subset X_N$ be a maximal subset that is $q_{\mathsf c}h$-separated for the chord distance, and let $Y_N\supset X_0$ be obtained by adding a maximal set of points of $\partial K_N$ at chord distance at least $Q_{\mathsf c}h$ from each other and from $X_0$. By \cref{lem:p3-geometry}(b), with constants that are uniform in $N$, a $q_{\mathsf c}h$-separated set has at most $C(t/q_{\mathsf c})^3$ points in a ball of radius $th$, $t\ge q_{\mathsf c}$; so the interactions of an added point amount to at most $C_s(q_{\mathsf c})Q_{\mathsf c}^{3-s}$, and we fix $Q_{\mathsf c}\ge q_{\mathsf c}$ so large that this is less than $\frac12(Z+p)$. The sets $Y_N$ are $q_{\mathsf c}h$-separated, because $Q_{\mathsf c}\ge q_{\mathsf c}$, and $Q_{\mathsf c}h$-covering for the chord distance. With $\mathsf J$ the number of the deleted and added points, $N'=\#Y_N$, $u=N'/N$ and $h'=hu^{-1/3}$, the computations leading to \eqref{eq:p3-edit}, \eqref{eq:p3-rescale} and \eqref{eq:p3-editexcess} use no property of the distance, and they give
+\[
+ h^2\big(h^sE^{\rm ch}_s(X_N)-NZ\big)\ \ge\ u^{(s+2)/3}\,h'^2\big(h'^sE^{\rm ch}_s(Y_N)-N'Z\big)+c_{\mathsf e}\,h^2\mathsf J ,\qquad c_{\mathsf e}=\min\{1,\tfrac12(Z+p)\},
+\]
+and $c_{\mathsf u}\le u\le C_{\mathsf u}$ by packing and covering, the area of $\partial K_N$ being $A=Nh^3=N'h'^3$. In units of $h'$ the sets $Y_N$ are uniformly separated and covering, also for the intrinsic distance, and $h'\to0$. Every subsequence has a subsequence along which the counts $N'$ are strictly increasing; along it the pairs $(K_N,Y_N)$ form a sequence indexed by the counts $N'$, as in \cref{cor:p3-null}, and the bodies still converge to $K$. So \cref{cor:p3-null} applies along it, and it follows for the whole sequence that the scaled excess of $Y_N$ at its own count is at least $-o(1)$. As the left-hand side tends to zero, $h^2\mathsf J\to0$; hence $|u-1|\le\mathsf J/N\to0$, and the scaled excess of $Y_N$ tends to zero. By \cref{cor:p3-null}, applied in the same way, the two quantities in \eqref{eq:p3-zero} tend to zero for the sets $Y_N$; by \cref{prop:p3-fit-from-energy} these sets satisfy \eqref{eq:p3-geofit} for every graph chart, and \cref{thm:p3-closure} shows that $K$ is a compatible polytope.
+\end{proof}
+The last corollary is consistent with \cref{ex:p3-pair}: a vanishing scaled excess does not force the original configuration to be separated, but the pairs that violate the separation are too few to be seen at the scale $h^{-2}$.

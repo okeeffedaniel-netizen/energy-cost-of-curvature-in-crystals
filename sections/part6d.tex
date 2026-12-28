@@ -1,0 +1,326 @@
+% ---------------------------------------------------------------------
+\section{The weighted comparison III: expansion at well-ordered sites}\label{sec:p3-W3}
+The weight $f$ was split in \eqref{eq:p3-lambda} as $f=f\lambda+g$. The part $f\lambda$ lives near the bad set and was treated in \cref{prop:p3-P}. This section treats $g=f(1-\lambda)$, which vanishes at the sites with $\varrho_i\le r_0$, and completes the proof of \cref{thm:p3-W}. The plan is that of \cite[Sect.~3.5]{OKU}: the interaction is divided into the two shortest shells, the pairs characteristic of hexagonal stars, and dyadic bands for all longer pairs. The proofs are written out in full. The sites are those of $Y$; the notation and the constants \textup{(C1)--(C7)} are those of \cref{sec:p3-marks}. In this section $C$ denotes absolute constants; where they come from a count of sites, they are obtained from \eqref{eq:p3-G2D}. They do not depend on $s$, $\tau$, $J$, $L_0$, $\zeta$, on the space or on the configuration. Any further dependence is indicated by subscripts.
+
+\subsection{The decomposition of the interaction}\label{sec:p3-split}
+Fix the numbers
+\[
+ T'=\tfrac53,\qquad\rho=\tfrac{17}{10},\qquad\rho'=\tfrac{19}{11};\qquad\sqrt{8/3}<T'<\rho<\rho'<\sqrt3 ,
+\]
+where $\sqrt{8/3}=1.6329\ldots$, $\rho'=1.7272\ldots$ and $\sqrt3=1.7320\ldots$
+Let $p(t)=10t^3-15t^4+6t^5$ on $[0,1]$, extended by $0$ to the left and by $1$ to the right. It is of class $C^2$ and nondecreasing, with $0\le p'\le2$ and $|p''|\le60$, because $p'=30t^2(1-t)^2$ and $p''=60t(1-t)(1-2t)$ on $[0,1]$. Let
+\[
+ \chi(r)=p\Big(\frac{r-\rho}{\rho'-\rho}\Big),\qquad B_0(r)=1-p(r-1),
+\]
+a switch from $0$ on $[0,\rho]$ to $1$ on $[\rho',\infty)$, where $\rho'-\rho=\frac3{110}$, and a cut-off equal to $1$ on $[0,1]$ and to $0$ on $[2,\infty)$. The \emph{bands} are
+\[
+ W_1(r)=\chi(r)W(r)B_0(r),\qquad W_D(r)=\chi(r)W(r)\big(B_0(r/D)-B_0(2r/D)\big)\quad(D=2,4,8,\dots).
+\]
+They are nonnegative functions of class $C^2$ on $(0,\infty)$; $W_D$ vanishes outside the interval $[\max(\rho,D/2),2D]$; and $\sum_DW_D=\chi W$, the sum being finite at every point. On the support of $W_D$ we have $r\ge r_D:=\max(\rho,D/2)$, hence $W\le r_D^{-s}$, $|W'|\le s\,r_D^{-s}$ and $|W''|\le s(s+1)\,r_D^{-s}$. Moreover $|\chi'|\le74$ and $|\chi''|\le81000$, and the third factor has values in $[0,1]$ and first and second derivatives bounded by $6$ and $300$. By the product rule
+\begin{equation}\label{eq:p3-AD}
+ |W_D|+|W_D'|+|W_D''|\le A_D:=10^6(1+s)^2\max(\rho,D/2)^{-s}.
+\end{equation}
+For a site $i$ put
+\begin{equation}\label{eq:p3-band-row}
+\begin{gathered}
+ r^{\rm sh}_i=\frac12\sum_{j\ne i}\big(1-\chi(\ell_{ij})\big)W(\ell_{ij})-6-3\cdot2^{-s/2}+P_s(u_i-v),\\
+ r_{iD}=\frac12\sum_{j\ne i}W_D(\ell_{ij})-\frac12\sum_{y\in L\setminus\{0\}}W_D(|y|),\qquad6\bar\alpha_D=\frac12\sum_{y\in L\setminus\{0\}}|y|\,W_D'(|y|).
+\end{gathered}
+\end{equation}
+Thus $\bar\alpha_D=\frac12\alpha_D$ in the notation of \cref{lem:p3-pressure-edge}; the bar records the factor $\frac12$ of the half row. (The source writes $h_{iD}$ and $\alpha_D$.) The lattice $L$ has twelve vectors of length $1$ and six of length $\sqrt2$, on which $\chi$ vanishes, and all its other nonzero vectors have length at least $\sqrt3$, where $\chi=1$. Hence $e_s=6+3\cdot2^{-s/2}+\frac12\sum_D\sum_{y\ne0}W_D(|y|)$, and
+\begin{equation}\label{eq:p3-split}
+ r_i=r^{\rm sh}_i+\sum_Dr_{iD}.
+\end{equation}
+All series converge absolutely. Indeed, for every dyadic $D$ a ball of radius $2D$ contains at most $CD^{7/2}$ sites, by \eqref{eq:p3-G2D}, and at most $CD^3$ points of $L$; in particular
+\begin{equation}\label{eq:p3-rowbound}
+ |r_{iD}|\le CA_DD^{7/2},\qquad|\bar\alpha_D|\le CA_DD^4 .
+\end{equation}
+
+\subsection{The local lattice structure}\label{sec:p3-local}
+The developments of \cref{sec:p3-marks} are used for windows at all scales. Throughout this section $\omega$ denotes a window at a dyadic scale $D$, defined on a ball $B(i_0,\varkappa D)$, with error $\eta\le\eta_*$; $\Psi$ is its dilated development \eqref{eq:p3-dev}, $\mathcal Y=\mathcal Y_\Psi$ the set of the developed sites, and
+\begin{equation}\label{eq:p3-dev0}
+ \Psi^0=\frac{\Psi}{1+\zeta}=\frac{\omega}{1-\eta},\qquad\ell(x,y)\le|\Psi^0(x)-\Psi^0(y)|\le(1+\eta')\,\ell(x,y),
+\end{equation}
+the \emph{undilated development}. Recall that $\eta'\le\delta/12$ by \textup{(C4)}, and that $\zeta\le\delta/4$. The contact parameter is now subjected to the last of its conditions: with the constant $C_{\mathsf c}$ of \textup{(C1)} and the absolute constants $\delta_\natural$, $\delta_0$ of \cref{lem:p3-model} and \eqref{eq:p3-delta0} below,
+\begin{equation}\label{eq:p3-deltasharp}
+ \delta\le\delta_\sharp:=\min\Big\{\frac{\delta_\natural}2,\ \delta_0,\ \frac1{1000\,C_{\mathsf c}},\ \frac1{40}\Big\}.
+\end{equation}
+This is the decrease of $\delta$ announced in \textup{(C3)}. The numbers $\delta_\natural$, $\delta_0$ and $C_{\mathsf c}$ do not depend on $\delta$, so the condition is consistent with the order of the constants.
+\begin{lemma}[Local fit \stR]\label{lem:p3-local}
+Let $j$ be a site such that $B(j,R_*+4)\subset B(i_0,\varkappa D)$ and every site in $B(j,R_*)$ is regular. Let $\mathsf N_j$ be the set of the sites $k$ with $|\Psi(k)-\Psi(j)|\le14$. There are a Barlow packing $\Pi$ and an injective map $\iota\colon\mathsf N_j\to\Pi$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|\Psi(k)-\iota(k)|\le\eps_{\rm fit}$ for all $k\in\mathsf N_j$, and $\iota(\mathsf N_j)\supset\Pi\cap B(\iota(j),13.9)$.
+\item Let $k,k'\in\mathsf N_j$ with $|\iota(k)-\iota(j)|\le12$. Then $\{k,k'\}$ is a contact if and only if $|\iota(k)-\iota(k')|=1$, and $\hat\ell_{kk'}\in(1.3,1.5)$ if and only if $|\iota(k)-\iota(k')|=\sqrt2$. The site $k$ is of hexagonal type if and only if the star of $\iota(k)$ in $\Pi$ is.
+\item There is a proper rigid motion $\mathsf g$ such that $|\Psi(k)-\mathsf g\iota(k)|\le2C_{\mathsf c}\delta$ for all $k\in\mathsf N_j$ with $|\iota(k)-\iota(j)|<9.5$. If $k,k'$ are two such sites and $|\iota(k)-\iota(k')|\ge\sqrt3$, then $\ell_{kk'}\ge\rho'$.
+\item Suppose in addition that all sites in $B(j,R_*)$ are of cubic type. Then there is $Q\in\mathrm O(3)$ with $\Pi\cap B(\iota(j),11)=(\iota(j)+QL)\cap B(\iota(j),11)$. The \emph{labels} $\lambda_j(k)=Q^{-1}(\iota(k)-\iota(j))$ define a bijection from the set of the sites $k\in\mathsf N_j$ with $|\iota(k)-\iota(j)|<9.5$ onto the set of the $z\in L$ with $|z|<9.5$, and there is $U_j\in\mathrm O(3)$ such that for these sites
+\begin{equation}\label{eq:p3-loc}
+ \big|\Psi^0(k)-\Psi^0(j)-U_j\lambda_j(k)\big|\le2C_{\mathsf c}E_j,\qquad E_j:=\max\{|d_e|:\ e\subset B(j,11)\}+2\eta',
+\end{equation}
+the maximum being over the contacts with both endpoints in $B(j,11)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The fit.} Let $y=\Psi(j)$. A point of $\mathcal Y$ within $R_*$ of $y$ is $\Psi(k)$ for a site $k$ with $d(j,k)\le\hat\ell_{jk}\le R_*$. This site is regular and $B(k,4)$ lies in the domain of $\omega$, so by \cref{lem:p3-regdev}(i) its star in $\mathcal Y$ is $2C_{\mathsf T}\delta$-ideal, hence $\delta_*$-ideal by \textup{(C3)} and \cref{lem:p3-stars}(e). By \cref{lem:p3-inference}, applied to the $1$-separated set $\mathcal Y-y$ with the radius $14$ and the tolerance $\eps_{\rm fit}$ of \textup{(C2)}, there are a Barlow packing $\Pi$ and an injective map from $\mathcal Y\cap B(y,14)$ into $\Pi$ which moves points by at most $\eps_{\rm fit}$ and whose image contains $\Pi\cap B(y,14-\eps_{\rm fit})$. We write $\iota(k)$ for the image of $\Psi(k)$. This gives (a), because $|\iota(j)-y|\le\eps_{\rm fit}\le\frac1{100}$.
+
+(b) Let $k,k'$ be as stated. Then $d(j,k)\le|\Psi(k)-\Psi(j)|\le12.02\le R_*$, so $k$ is regular, and by \cref{lem:p3-regdev}(i) and \cref{lem:p3-stars}(e) the points of $\mathcal Y\setminus\{\Psi(k)\}$ within $1.255$ of $\Psi(k)$ are exactly the images of the twelve sites in contact with $k$. If $\{k,k'\}$ is a contact, then $|\Psi(k)-\Psi(k')|\le(1+\eta')(1+\delta)\le1.03$ by \eqref{eq:p3-dev}, so $|\iota(k)-\iota(k')|\le1.05<\sqrt2$; as the distances between the points of $\Pi$ are $1$, $\sqrt2$ or larger (\cref{lem:p3-barlow-cells}), this distance is $1$. If $|\iota(k)-\iota(k')|=1$, then $|\Psi(k)-\Psi(k')|\le1.02<1.255$, so $k'$ is in contact with $k$. If $|\iota(k)-\iota(k')|=\sqrt2$, then $|\Psi(k)-\Psi(k')|\in[1.39,1.44]$ and $\hat\ell_{kk'}\in(1.3,1.5)$ by \eqref{eq:p3-dev}. If $\hat\ell_{kk'}\in(1.3,1.5)$, then $|\iota(k)-\iota(k')|\in(1.28,1.53)$, and the only distance of $\Pi$ in this interval is $\sqrt2$ by \cref{lem:p3-barlow-cells}, since $\sqrt{8/3}>1.63$.
+
+\emph{Types.} By what was shown, the star of $\iota(k)$ in $\Pi$ consists of the images of the twelve sites $k_1,\dots,k_{12}$ in contact with $k$; these lie in $\mathsf N_j$, because $|\Psi(k_a)-\Psi(j)|\le13.1$. If the star is of hexagonal type, two of its points are at distance $\sqrt{8/3}$ (\cref{lem:p3-stars}(a)), so $\hat\ell_{k_ak_b}\in(1.6,1.66)$ for some $a,b$, by (a) and \eqref{eq:p3-dev}. If $k$ were of cubic type, this number would be within $\delta\le\frac1{40}$ of one of $1,\sqrt2,\sqrt3,2$ by \eqref{eq:p3-regular}; so $k$ is of hexagonal type. If the star of $\iota(k)$ is of cubic type, the mutual distances of its points are $1,\sqrt2,\sqrt3$ and $2$, so every $\hat\ell_{k_ak_b}$ is within $0.03$ of one of these numbers and none is within $\delta$ of $\sqrt{8/3}$; then $k$ is not of hexagonal type.
+
+(c) Let $\mathcal K$ be the core of the cells of $\Pi$ that meet the open ball $B(\iota(j),9.5)$, and $\Pi'$ the set of the points of $\Pi$ within $2$ of $|\mathcal K|$. The vertices of $\mathcal K$ lie within $9.5+\sqrt2<11$ of $\iota(j)$ and include all points of $\Pi$ in the open ball; the points of $\Pi'$ lie within $13$ of $\iota(j)$, so each $x\in\Pi'$ is $\iota(k_x)$ for a unique $k_x\in\mathsf N_j$. Put $p_x=\Psi(k_x)$; then $|p_x-x|\le\eps_{\rm fit}\le\eps_{\mathsf c}$. By \cref{lem:p3-distorted}(a) there is a proper motion $\mathsf g$ with $|p_x-\mathsf gx|\le C_{\mathsf c}\mathsf E$ at the vertices of $\mathcal K$, where $\mathsf E$ is the largest of the numbers $\big||p_x-p_{x'}|-1\big|$ over the edges $\{x,x'\}$ of the cells of $\mathcal K$. For such an edge, $e=\{k_x,k_{x'}\}$ is a contact by (b), and $1+t_e\le|p_x-p_{x'}|\le(1+\eta')(1+t_e)\le1+t_e+2\eta'$ by \eqref{eq:p3-dev}. Hence $\mathsf E\le\delta+2\eta'\le\frac76\delta$, which gives the first assertion. For the second, $|\Psi(k)-\Psi(k')|\ge\sqrt3-\frac73C_{\mathsf c}\delta$, and by \eqref{eq:p3-dev}
+\[
+ \ell_{kk'}=\frac{\hat\ell_{kk'}}{1+\zeta}\ \ge\ \frac{\sqrt3-\frac73C_{\mathsf c}\delta}{(1+\eta')(1+\zeta)}\ \ge\ \sqrt3-\tfrac73C_{\mathsf c}\delta-2(\eta'+\zeta)\ \ge\ \sqrt3-3C_{\mathsf c}\delta\ \ge\ \sqrt3-\tfrac3{1000}>\rho'
+\]
+by \eqref{eq:p3-deltasharp}, because $\sqrt3-\rho'>0.0047$.
+
+(d) By (b) the star of every point of $\Pi\cap B(\iota(j),12)$ is of cubic type. Let $Q\mathsf S_{\rm c}$ be the star of $\iota(j)$. We claim that for every $z\in L$ with $|z|\le12$ the point $\iota(j)+Qz$ belongs to $\Pi$ and has the star $Q\mathsf S_{\rm c}$. By the supporting inequality (\cref{lem:p3-stars}(e)), every $z\in L\setminus\{0\}$ has a spoke $w\in\mathsf S_{\rm c}$ with $|z-w|^2\le|z|^2-\sqrt2|z|+1<|z|^2$; so $z$ is joined to $0$ by a chain of points of $L$ with decreasing norms in which consecutive points differ by spokes, and it suffices to pass from a point $z'$ with the stated property to $z'+w$, where $w\in\mathsf S_{\rm c}$ and $|z'+w|\le12$. The point $x=\iota(j)+Q(z'+w)$ belongs to the star of $\iota(j)+Qz'$, hence to $\Pi$. Its star is of cubic type and contains the points $\iota(j)+Qz'$ and $\iota(j)+Q(z'+w')$ for the four spokes $w'$ adjacent to $w$; that is, it contains $-Qw$ and the four vectors $Q(w'-w)$, which are a spoke of $Q\mathsf S_{\rm c}$ and the four spokes of $Q\mathsf S_{\rm c}$ adjacent to it, as in Step~3 of the proof of \cref{prop:p3-layers}. By \cref{lem:p3-stars}(d) the star of $x$ is $Q\mathsf S_{\rm c}$. This proves the claim. Conversely, let $x\in\Pi\cap B(\iota(j),11)$. The lattice $\iota(j)+QL$ has covering radius $1/\sqrt2$, so one of its points lies within $1/\sqrt2$ of $x$ and within $12$ of $\iota(j)$; it belongs to $\Pi$ by the claim, and equals $x$, because $\Pi$ is $1$-separated. This proves the first assertion of (d), and the assertion on the labels follows from it and from (a).
+
+For the alignment, let $\mathcal K$, $\Pi'$ and $k_x$ be as in (c), and put $p_x=\iota(j)+\Psi^0(k_x)-\Psi^0(j)$ for $x\in\Pi'$. Since $\Psi^0=\Psi/(1+\zeta)$,
+\[
+ |p_x-x|\le\big|\Psi(k_x)-\Psi(j)-(x-\iota(j))\big|+\zeta\,|\Psi(k_x)-\Psi(j)|\le2\eps_{\rm fit}+14\zeta\le\eps_{\mathsf c}
+\]
+by \textup{(C2)} and \textup{(C5)}. By \cref{lem:p3-distorted}(a) there is a proper motion $x\mapsto\mathsf b+\mathsf Rx$ with $|p_x-\mathsf b-\mathsf Rx|\le C_{\mathsf c}\mathsf E^0$ at the vertices of $\mathcal K$, where now, by \eqref{eq:p3-dev0}, the edge $\{x,x'\}$ contributes $\big||p_x-p_{x'}|-1\big|\le|d_e|+2\eta'$ for the contact $e=\{k_x,k_{x'}\}$, whose endpoints lie in $B(j,11)$. So $\mathsf E^0\le E_j$. The point $\iota(j)$ is a vertex of $\mathcal K$ and $p_{\iota(j)}=\iota(j)$. Subtracting the two estimates, $\big|\Psi^0(k_x)-\Psi^0(j)-\mathsf R(x-\iota(j))\big|\le2C_{\mathsf c}E_j$ for all vertices $x$ of $\mathcal K$, which is \eqref{eq:p3-loc} with $U_j=\mathsf RQ$.
+\end{proof}
+In the situation of (d), let $k$ be a site with $|\lambda_j(k)|\le8$. By (b), a site $k'$ is in contact with $k$ if and only if it has a label and $|\lambda_j(k')-\lambda_j(k)|=1$. In particular
+\begin{equation}\label{eq:p3-starlabels}
+ \lambda_j\ \text{maps the twelve sites in contact with $k$ bijectively onto }\lambda_j(k)+\mathsf S_{\rm c}\qquad(|\lambda_j(k)|\le8).
+\end{equation}
+
+\subsection{Model cells}\label{sec:p3-model}
+The regular tetrahedron $\mathsf T$ and the regular octahedron $\mathsf O$ with edges of length one and centre at the origin are the \emph{model cells}. For $\mathsf t\in\{\mathsf T,\mathsf O\}$ let $\mathsf A_{\mathsf t}$ be the set of the vertices, $n_{\mathsf t}\in\{4,6\}$ their number, $x^{\mathsf t}=(x_a)_{a\in\mathsf A_{\mathsf t}}$ the tuple of their positions, $\mathsf I_{\mathsf t}$ the set of the edges, the six or twelve pairs of vertices at distance one, and $V^0_{\mathsf t}$ the volume, $\frac1{6\sqrt2}$ or $\frac{\sqrt2}3$. The octahedron has three \emph{diagonals}, the pairs of opposite vertices, at distance $\sqrt2$. For a tuple $q\in(\R^3)^{\mathsf A_{\mathsf t}}$ let $\mathsf F(q)\in\R^{\mathsf I_{\mathsf t}}$ be the family of the numbers $|q_a-q_b|-1$ over the edges $\{a,b\}$, and let $\mathsf K(q)$ be the \emph{reconstructed cell}: the simplex spanned by $q$ for $\mathsf t=\mathsf T$, and for $\mathsf t=\mathsf O$ the union of the eight simplices spanned by the mean $\bar q$ of the six points and by the triples $q_a,q_b,q_c$ that correspond to the faces. In the notation of \cref{sec:p3-distorted}, $\mathsf K(q)$ is the image of the model cell under the piecewise affine map $\Phi_q$. A \emph{symmetry} of the model is a permutation $\sigma$ of $\mathsf A_{\mathsf t}$ induced by an orthogonal map $S_\sigma$, $S_\sigma x_a=x_{\sigma(a)}$; it acts on $\R^{\mathsf I_{\mathsf t}}$ by $(\sigma d)_{\sigma(e)}=d_e$. The symmetries are transitive on the vertices, on the edges and on the diagonals. A permutation of $\mathsf A_{\mathsf t}$ that maps edges to edges preserves all mutual distances of the vertices, hence is a symmetry.
+\begin{lemma}[Model cells \stR]\label{lem:p3-model}
+There are absolute constants $\eps_\natural,\delta_\natural\in(0,\frac1{100}]$ and $C_\natural<\infty$, and for each of the two models a map $\mathsf q$ of class $C^\infty$ from a neighbourhood of the box $\mathsf B_{\mathsf t}=[-\delta_\natural,\delta_\natural]^{\mathsf I_{\mathsf t}}$ into $(\R^3)^{\mathsf A_{\mathsf t}}$, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathsf q(0)=x^{\mathsf t}$, $\mathsf F(\mathsf q(d))=d$ and $|\mathsf q(d)_a-x_a|\le\frac12\eps_\natural$ for $d\in\mathsf B_{\mathsf t}$. Every tuple $p$ with $|p_a-x_a|\le\eps_\natural$ for all $a$ and $\mathsf F(p)\in\mathsf B_{\mathsf t}$ is the image of $\mathsf q(\mathsf F(p))$ under a proper rigid motion.
+\item For $d\in\mathsf B_{\mathsf t}$ put $q=\mathsf q(d)$ and
+\begin{gather*}
+ \mathsf{Vol}(d)=\LL^3\big(\mathsf K(q)\big),\qquad\mathsf L_o(d)=|q_a-q_{a'}|,\\
+ \mathsf{sh}_a(d)=\LL^3\big\{x\in\mathsf K(q):\ |x-q_a|\le|x-q_b|\text{ for all }b\big\},
+\end{gather*}
+the last for $\mathsf t=\mathsf O$ and a diagonal $o=\{a,a'\}$. Then $\sum_a\mathsf{sh}_a=\mathsf{Vol}$, and for every symmetry $\sigma$
+\[
+ \mathsf{Vol}(\sigma d)=\mathsf{Vol}(d),\qquad\mathsf{sh}_{\sigma(a)}(\sigma d)=\mathsf{sh}_a(d),\qquad\mathsf L_{\sigma(o)}(\sigma d)=\mathsf L_o(d).
+\]
+If $p$ is a tuple as in \textup{(a)}, or the image of such a tuple under an isometry of $\R^3$, then $\LL^3(\mathsf K(p))=\mathsf{Vol}(\mathsf F(p))$, the set of the points of $\mathsf K(p)$ for which $p_a$ is nearest among the points of $p$ has the volume $\mathsf{sh}_a(\mathsf F(p))$, and $|p_a-p_{a'}|=\mathsf L_o(\mathsf F(p))$.
+\item \textup{(Homogeneity.)} If $d\in\mathsf B_{\mathsf t}$, $0\le\vartheta\le\frac14\eps_\natural$ and $d'=(1+\vartheta)(1+d)-1$, taken componentwise, belongs to $\mathsf B_{\mathsf t}$, then $\mathsf{Vol}(d')=(1+\vartheta)^3\mathsf{Vol}(d)$, $\mathsf{sh}_a(d')=(1+\vartheta)^3\mathsf{sh}_a(d)$ and $\mathsf L_o(d')=(1+\vartheta)\mathsf L_o(d)$.
+\item $\mathsf{Vol}$ and $\mathsf L_o$ are of class $C^\infty$ on $\mathsf B_{\mathsf t}$ with derivatives through order two bounded by $C_\natural$; $\mathsf L_o\ge1.3$; and $|\mathsf{sh}_a(d)-\mathsf{sh}_a(d')|\le C_\natural\max_e|d_e-d'_e|$. At $d=0$,
+\[
+ \mathsf{sh}_a(0)=\frac{V^0_{\mathsf t}}{n_{\mathsf t}},\qquad\partial_e\mathsf{Vol}(0)=\frac{3V^0_{\mathsf t}}{\#\mathsf I_{\mathsf t}},\qquad\partial_e\Big(\sum_o\mathsf L_o\Big)(0)=\frac{3\sqrt2}{12}\qquad\text{for every edge }e .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $x=x^{\mathsf t}$ and $n=n_{\mathsf t}$. Let $\mathsf T_x$ be the six-dimensional space of the infinitesimal rigid motions at $x$ and $\mathsf N$ its orthogonal complement in $(\R^3)^{\mathsf A_{\mathsf t}}$; its dimension is $3n-6=\#\mathsf I_{\mathsf t}$. By \cref{lem:p3-isostatic} the differential of $\mathsf F$ at $x$ has the kernel $\mathsf T_x$, so its restriction to $\mathsf N$ is an isomorphism onto $\R^{\mathsf I_{\mathsf t}}$. The map $(\mathsf g,q)\mapsto\mathsf gq$ from the product of the group of the proper motions and $x+\mathsf N$ into $(\R^3)^{\mathsf A_{\mathsf t}}$ has at $(\mathrm{id},x)$ the differential $\mathsf T_x\oplus\mathsf N\to(\R^3)^{\mathsf A_{\mathsf t}}$, which is an isomorphism. By the inverse function theorem there are a neighbourhood $\mathsf V$ of $x$ in $x+\mathsf N$ which $\mathsf F$ maps diffeomorphically onto a neighbourhood $\mathsf W$ of $0$, and a number $\eps_\natural\in(0,\frac1{100}]$ such that every tuple $p$ with $|p_a-x_a|\le\eps_\natural$ for all $a$ is $\mathsf gq$ with a proper motion $\mathsf g$ and $q\in\mathsf V$. The number $\eps_\natural$ may be decreased; one further condition of this kind is imposed in the proof of (d). Let $\mathsf q$ be the inverse of $\mathsf F|_{\mathsf V}$, and then choose $\delta_\natural\in(0,\frac1{100}]$ so small that the box with the sides $[-2\delta_\natural,2\delta_\natural]$ lies in $\mathsf W$ and $|\mathsf q(d)_a-x_a|\le\frac12\eps_\natural$ on $\mathsf B_{\mathsf t}$. If $p=\mathsf gq$ as above, then $\mathsf F(q)=\mathsf F(p)$, so $q=\mathsf q(\mathsf F(p))$.
+
+(b) Every point of $\mathsf K(q)$ has a nearest point among the $q_a$, and the points with two nearest ones lie in finitely many planes; so $\sum_a\mathsf{sh}_a=\mathsf{Vol}$. The construction of $\mathsf K$, the regions of the nearest points and the distances commute with isometries of $\R^3$; with (a) this gives the last assertion. For the symmetries, let $d\in\mathsf B_{\mathsf t}$, $q=\mathsf q(d)$, and let $p$ be the tuple with $p_{\sigma(a)}=S_\sigma q_a$. Then $|p_{\sigma(a)}-x_{\sigma(a)}|=|S_\sigma(q_a-x_a)|\le\frac12\eps_\natural$ and $\mathsf F(p)=\sigma d\in\mathsf B_{\mathsf t}$, so $p=\mathsf g\,\mathsf q(\sigma d)$ by (a). Hence the isometry $\mathsf g^{-1}S_\sigma$ maps $q_a$ to $\mathsf q(\sigma d)_{\sigma(a)}$ for every $a$. As $\sigma$ maps faces to faces and diagonals to diagonals, this isometry maps $\mathsf K(q)$ onto $\mathsf K(\mathsf q(\sigma d))$, and the three identities follow.
+
+(c) Let $q=\mathsf q(d)$ and $p=(1+\vartheta)q$. Then $|p_a-x_a|\le\vartheta|q_a|+\frac12\eps_\natural\le\eps_\natural$, because $|q_a|\le2$, and $\mathsf F(p)=d'$. By (b) the quantities formed with $p$, which are those of $q$ multiplied by $(1+\vartheta)^3$, $(1+\vartheta)^3$ and $1+\vartheta$, are the values of the three functions at $d'$.
+
+(d) On each of the one or eight simplices of the model cell the map $\Phi_q$ is affine, it is the identity for $q=x$, and its gradient is a linear function of $q$; so $|\nabla\Phi_q-I|\le C\max_a|q_a-x_a|\le C\eps_\natural$ for the tuples within $\eps_\natural$ of $x$, and we choose $\eps_\natural$ so small that this is at most $\frac12$. Then $\Phi_q$ is injective on the convex model cell, each simplex is mapped to a simplex of the same orientation, and $\LL^3(\mathsf K(q))$ is the sum of the volumes of the image simplices, a polynomial in $q$. So $\mathsf{Vol}$ is of class $C^\infty$, and so is $\mathsf L_o$, which is at least $\sqrt2-\eps_\natural\ge1.3$. The bounds for the derivatives hold by compactness.
+
+\emph{The shares are Lipschitz.} Let $q=\mathsf q(d)$, $q'=\mathsf q(d')$ and $t=\max_a|q_a-q'_a|\le C\max_e|d_e-d'_e|$. The map $T=\Phi_{q'}\circ\Phi_q^{-1}$ is a piecewise affine bijection from $\mathsf K(q)$ onto $\mathsf K(q')$ with $|Tx-x|\le t$ and $|\det\nabla T-1|\le Ct$. Let $\mathsf N_a(q)$ be the set of the points for which $q_a$ is nearest among the points of $q$. By the change of variables $x'=Tx$,
+\[
+ \big|\mathsf{sh}_a(d')-\mathsf{sh}_a(d)\big|\le Ct+\LL^3\big\{x\in\mathsf K(q):\ \text{exactly one of }x\in\mathsf N_a(q),\ Tx\in\mathsf N_a(q')\text{ holds}\big\}.
+\]
+For a point $x$ of the last set there is $b$ such that the numbers $F_b(x,q)=|x-q_a|^2-|x-q_b|^2$ and $F_b(Tx,q')$ are not both positive and not both nonpositive. All points in question lie in $B(0,2)$, so $|F_b(Tx,q')-F_b(x,q)|\le Ct$, and therefore $|F_b(x,q)|\le Ct$. As $F_b(\cdot,q)$ is an affine function with gradient $2(q_b-q_a)$ of norm at least $1.8$, the set of such $x$ in $B(0,2)$ is a slab of width at most $Ct$ and has volume at most $Ct$.
+
+\emph{The values at $0$.} $\mathsf K(x)$ is the model cell, whose symmetries permute the vertices transitively; so the shares at $d=0$ are equal. By (b), $\partial_{\sigma(e)}\mathsf{Vol}(0)=\partial_e\mathsf{Vol}(0)$ for every symmetry, so all partial derivatives at $0$ are equal, the symmetries being transitive on the edges; and by (c) with $d=0$, $\mathsf{Vol}(\vartheta,\dots,\vartheta)=(1+\vartheta)^3V^0_{\mathsf t}$, so their sum is $3V^0_{\mathsf t}$. In the same way the function $\sum_o\mathsf L_o$ is invariant under the symmetries and equals $3\sqrt2(1+\vartheta)$ at $(\vartheta,\dots,\vartheta)$, and there are twelve edges.
+\end{proof}
+The constant $\eps_\natural$ enters the tolerance $\eps_{\rm fit}$ in \textup{(C2)} and the bound for $\zeta$ in \textup{(C5)}. By \eqref{eq:p3-deltasharp}, all numbers $d_e\in[-\zeta,\delta]$, $t_e\in[0,\delta]$, and all numbers between $t_e$ and $t_e+2\eta'$, lie in $[-\delta_\natural,\delta_\natural]$.
+
+\subsection{Cells at a site}\label{sec:p3-cells}
+Let $i$ be a site with $\varrho_i>R_*$. Then $i\notin Z$, so $\eta_i(1)\le\eta_*$, and all sites in $B(i,R_*)$ are regular. Let $\omega_i$ be a window at scale one on $B(i,\varkappa)$ with the error $\eta_i(1)$; the infimum in the definition of $\eta_i(1)$ is attained, as in Step~1 of the proof of \cref{lem:p3-chart}. \Cref{lem:p3-local} applies to $\omega_i$ and $j=i$; let $\Pi_i$, $\iota_i$ be a packing and a map as provided by it. A \emph{cell at $i$} is a set $\mathsf C$ of sites which contains $i$ and whose image under $\iota_i$ is the set of the vertices of a cell of $\Pi_i$, in the tiling of \cref{lem:p3-barlow-cells}; it is \emph{tetrahedral} or \emph{octahedral} accordingly. An \emph{edge} of $\mathsf C$ is a pair of its sites that is a contact, and a \emph{diagonal} of an octahedral cell is a pair of its sites that is not an edge.
+\begin{lemma}[Cells are intrinsic \stR]\label{lem:p3-cells}
+Let $i$ be a site with $\varrho_i>R_*$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A set of four sites containing $i$ is a tetrahedral cell at $i$ if and only if its six pairs are contacts. A set $\mathsf C$ of six sites containing $i$ is an octahedral cell at $i$ if and only if there is $k\in\mathsf C$ with $\hat\ell_{ik}\in(1.3,1.5)$ such that $\mathsf C\setminus\{i,k\}$ is the set of the sites that are in contact with both $i$ and $k$. In particular the cells at $i$ do not depend on the choice of $\omega_i$, $\Pi_i$ and $\iota_i$.
+\item There are eight tetrahedral and six octahedral cells at $i$. Every contact $\{i,j\}$ is an edge of exactly two tetrahedral and two octahedral cells at $i$. An octahedral cell has twelve edges and three disjoint diagonals, and $\hat\ell_o\in(1.3,1.5)$ for each diagonal $o$. The sites $k$ with $\hat\ell_{ik}\in(1.3,1.5)$ are six in number, and each of them forms with $i$ a diagonal of exactly one octahedral cell at $i$. For every cell $\mathsf C$ at $i$ of the kind $\mathsf t$ there is a bijection $\mathsf a\colon\mathsf C\to\mathsf A_{\mathsf t}$ which maps the edges of $\mathsf C$ onto $\mathsf I_{\mathsf t}$, and it is unique up to the symmetries of the model.
+\item If $\mathsf C$ is a cell at $i$ and $k\in\mathsf C$ is a site with $\varrho_k>R_*$, then $\mathsf C$ is a cell at $k$.
+\item Let $j\ne i$ be a site with $\ell_{ij}<\rho'$. Then either $\{i,j\}$ is a contact; or $\hat\ell_{ij}\in(1.3,1.5)$, and then $\ell_{ij}\le\frac32$; or $\ell_{ij}\in(\frac32,\frac53)$ and $i$ is in contact with a site of hexagonal type. There are at most two sites $j$ of the third kind.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $\iota=\iota_i$ and $\Pi=\Pi_i$. All sites that occur below lie within $4$ of $i$, so \cref{lem:p3-local}(b) applies to all pairs of them.
+
+(a) If $\iota(\mathsf C)$ is a tetrahedron of the tiling, its points are at mutual distance one and the six pairs of $\mathsf C$ are contacts. Conversely, four sites in mutual contact have images at mutual distance one, which are the vertices of a tetrahedron of the tiling by \cref{lem:p3-barlow-cells}. Let $\iota(\mathsf C)$ be an octahedron of the tiling and $k\in\mathsf C$ the site whose image is opposite to $\iota(i)$. Then $|\iota(i)-\iota(k)|=\sqrt2$, so $\hat\ell_{ik}\in(1.3,1.5)$; the four other sites of $\mathsf C$ are in contact with $i$ and with $k$; and a site in contact with both has its image at distance one from $\iota(i)$ and $\iota(k)$, so it is one of the four, by the last assertion of \cref{lem:p3-barlow-cells}. Conversely, let $\hat\ell_{ik}\in(1.3,1.5)$. Then $|\iota(i)-\iota(k)|=\sqrt2$, and by \cref{lem:p3-barlow-cells} the point $\iota(k)$ is the vertex opposite to $\iota(i)$ in an octahedron of the tiling, whose four other vertices are the points of $\Pi$ at distance one from both. By \cref{lem:p3-local}(a),(b) these are the images of the sites in contact with $i$ and $k$. So the set $\mathsf C$ described in (a) is the preimage of the vertices of this octahedron.
+
+(b) The counts are those of \cref{lem:p3-barlow-cells} for the point $\iota(i)$, transported by $\iota$: a site of the packing lies in eight tetrahedra and six octahedra, a contact in two and two, and the six points at distance $\sqrt2$ are the opposite vertices of the six octahedra. Two vertices of an octahedron of the tiling are at distance $1$ or $\sqrt2$, which gives the edges and the diagonals. The composition of $\iota$ with an isometry of the cell $\iota(\mathsf C)$ onto the model is a bijection $\mathsf a$ as stated, and two such bijections differ by a permutation of $\mathsf A_{\mathsf t}$ that maps edges to edges, which is a symmetry.
+
+(c) For a tetrahedral cell this is clear from (a). Let $\mathsf C$ be octahedral, and let $k'\in\mathsf C$ be the site for which $\iota(k')$ is opposite to $\iota(k)$. As in the proof of (a), $\hat\ell_{kk'}\in(1.3,1.5)$, and the sites in contact with $k$ and $k'$ are the four other sites of $\mathsf C$. By (a), applied at the site $k$, $\mathsf C$ is a cell at $k$.
+
+(d) By \eqref{eq:p3-dev}, $|\Psi(j)-\Psi(i)|\le(1+\eta')(1+\zeta)\rho'\le1.75$, so $j\in\mathsf N_i$ and $|\iota(j)-\iota(i)|\le1.77$. In a Barlow packing the squared distance of two points is $1,3,4,\dots$ if they lie in one layer, an integer if they lie in adjacent layers, $\frac83+h^2$ with $h^2\in\{0,\frac13,1,\frac43,\dots\}$ if they are two layers apart, where $h$ is the horizontal distance, and at least $6$ otherwise (proof of \cref{lem:p3-barlow-cells}). So the distances below $\sqrt{11/3}=1.91\ldots$ are $1$, $\sqrt2$, $\sqrt{8/3}$ and $\sqrt3$, and the distance $\sqrt{8/3}$ occurs only between two points two layers apart of which one lies vertically above the other. By \cref{lem:p3-local}(c) the distance $\sqrt3$ is excluded. If the distance is $1$ or $\sqrt2$, we have the first or the second case by \cref{lem:p3-local}(b), and $\ell_{ij}\le\hat\ell_{ij}$. Let it be $\sqrt{8/3}$. Then $\ell_{ij}\in(\frac32,\frac53)$ by \cref{lem:p3-local}(a) and \eqref{eq:p3-dev}. The two layers of $\iota(i)$ and $\iota(j)$ have the same offset, so the points of the layer between them have stars of hexagonal type; three of these points are at distance one from $\iota(i)$, and by \cref{lem:p3-local}(b) they are the images of sites of hexagonal type in contact with $i$. There is at most one such point $\iota(j)$ above and one below $\iota(i)$.
+\end{proof}
+Let $\mathsf C$ be a cell at $i$, of the kind $\mathsf t$, with a bijection $\mathsf a$ as in (b). The families $d_{\mathsf C}=(d_e)$ and $t_{\mathsf C}=(t_e)$ over the edges of $\mathsf C$ are regarded as points of $\mathsf B_{\mathsf t}$ by means of $\mathsf a$. Put
+\begin{equation}\label{eq:p3-cellquant}
+ V_{\mathsf C}=\mathsf{Vol}(d_{\mathsf C}),\qquad v_{k\mathsf C}=\mathsf{sh}_{\mathsf a(k)}(d_{\mathsf C})\quad(k\in\mathsf C),\qquad L_o=\mathsf L_{\mathsf a(o)}(d_{\mathsf C})\quad(o\text{ a diagonal of }\mathsf C).
+\end{equation}
+By \cref{lem:p3-model}(b) these numbers do not depend on the choice of $\mathsf a$. They are the \emph{reconstructed} volume, shares and diagonals; they depend only on the lengths of the edges of $\mathsf C$, and $\sum_{k\in\mathsf C}v_{k\mathsf C}=V_{\mathsf C}$.
+\begin{lemma}[Volumes and diagonals \stR]\label{lem:p3-devcells}
+Let $i$ be a site with $\varrho_i>R_*$. Then
+\begin{equation}\label{eq:p3-shares}
+ \Big|u_i-\sum_{\mathsf C}v_{i\mathsf C}\Big|\le C\,\eta_i(1),
+\end{equation}
+the sum being over the fourteen cells at $i$; and for every diagonal $o=\{i,k\}$ of an octahedral cell at $i$,
+\begin{equation}\label{eq:p3-diag}
+ |\ell_{ik}-L_o|\le C\,\eta_i(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\omega=\omega_i$, $\eta=\eta_i(1)$, and let $\Psi$, $\Pi$, $\iota$ be as above. For $x\in\Pi\cap B(\iota(i),13)$ let $k_x$ be the site with $\iota(k_x)=x$ and $p_x=\Psi(k_x)$, so that $|p_x-x|\le\eps_{\rm fit}$.
+
+\emph{The developed cells.} Let $\mathsf C$ be a cell at $i$ and $p_{\mathsf C}$ the tuple of the points $\Psi(k)$, $k\in\mathsf C$. An isometry of the cell $\iota(\mathsf C)$ onto the model maps $p_{\mathsf C}$ to a tuple within $\eps_{\rm fit}\le\eps_\natural$ of $x^{\mathsf t}$, and for an edge $e=\{k,k'\}$ of $\mathsf C$ the number $t^\Psi_e:=|\Psi(k)-\Psi(k')|-1$ lies in $[t_e,t_e+2\eta']$ by \eqref{eq:p3-dev}. By \cref{lem:p3-model}(b), the reconstructed cell $\mathsf K(p_{\mathsf C})$, the set $\mathsf A_{i\mathsf C}$ of its points for which $\Psi(i)$ is nearest among the points of $p_{\mathsf C}$, and the diagonals satisfy
+\[
+ \LL^3(\mathsf A_{i\mathsf C})=\mathsf{sh}_{\mathsf a(i)}(t^\Psi_{\mathsf C}),\qquad|\Psi(i)-\Psi(k)|=\mathsf L_{\mathsf a(o)}(t^\Psi_{\mathsf C})\quad\text{for a diagonal }o=\{i,k\}.
+\]
+By \cref{lem:p3-model}(c),(d), with $1+\vartheta=1+\zeta$ and $1+t_e=(1+\zeta)(1+d_e)$,
+\begin{equation}\label{eq:p3-devcell}
+ \big|\LL^3(\mathsf A_{i\mathsf C})-(1+\zeta)^3v_{i\mathsf C}\big|\le2C_\natural\eta',\qquad\big||\Psi(i)-\Psi(k)|-(1+\zeta)L_o\big|\le24C_\natural\eta' .
+\end{equation}
+The second estimate, with $\hat\ell_{ik}\le|\Psi(i)-\Psi(k)|\le(1+\eta')\hat\ell_{ik}$ and $\hat\ell_{ik}\le\frac32$, gives \eqref{eq:p3-diag}.
+
+\emph{The Voronoi cell.} We apply Steps~1 and~2 of the proof of \cref{lem:p3-chart} to the window $\omega_i$, with the centre $i$ in place of $i_\alpha$. They provide a $1$-separated set $Y_0\subset\R^3$ which coincides with $\mathcal Y$ in the ball $B(\Psi(i),\varkappa/2-7)$, and they show that the Voronoi cell $A_i$ of $\Psi(i)$ in $Y_0$ satisfies
+\[
+ \big|(1+\zeta)^3u_i-|A_i|\big|\le C\eta' .
+\]
+In view of \eqref{eq:p3-devcell} it remains to show that $A_i$ is the union of the fourteen sets $\mathsf A_{i\mathsf C}$ and that these overlap in null sets. Let $\mathcal K$ be the core of the cells of $\Pi$ that meet the open ball $B(\iota(i),3)$. The points of $\Pi$ within $2$ of $|\mathcal K|$ lie within $7$ of $\iota(i)$ and include all points of $\Pi$ in $B(\iota(i),5)$. By \cref{lem:p3-distorted}(b) the map $\Phi_p$ is injective on $B(\iota(i),3)$, and $\Phi_p(B(\iota(i),3))\supset B(\iota(i),\frac32-\eps_{\mathsf c})\supset B(\Psi(i),1.4)$; moreover $|\Phi_p-\mathrm{id}|\le\eps_{\rm fit}$, the values of $\Phi_p-\mathrm{id}$ being convex combinations of the vectors $p_x-x$. On a cell $\mathsf C'$ of $\mathcal K$ the map $\Phi_p$ depends only on the values of $p$ at the vertices, and $\Phi_p(\mathsf C')$ is the reconstructed cell of this tuple.
+
+Every point $x'$ of $B(\Psi(i),1.4)$ has a point of $Y_0$ within $0.73$: it is $\Phi_p(\tilde x)$ for a point $\tilde x$ of a cell of $\mathcal K$, some vertex $y$ of this cell is within $1/\sqrt2$ of $\tilde x$, by the first inequalities in the proof of \cref{lem:p3-distorted}(c), and $|x'-p_y|\le2\eps_{\rm fit}+1/\sqrt2<0.73$; the point $p_y$ is a developed site within $5$ of $\Psi(i)$ and belongs to $Y_0$. The cell $A_i$ is convex and contains $\Psi(i)$. If it contained a point at distance more than $0.75$ from $\Psi(i)$, it would contain a point $x'$ at distance exactly $0.75$, for which $\Psi(i)$ would be a nearest point of $Y_0$, a contradiction. So $A_i\subset B(\Psi(i),0.75)\subset\Phi_p(B(\iota(i),3))$.
+
+Let $x'\in A_i$, and let $\mathsf C'$ be a cell of $\mathcal K$ with $x'\in\Phi_p(\mathsf C')$. By \cref{lem:p3-distorted}(c) every point $p_{y'}$, $y'\in\Pi\cap B(\iota(i),5)$, for which $y'$ is not a vertex of $\mathsf C'$ is farther from $x'$ than the nearest of the points $p_y$ at the vertices $y$ of $\mathsf C'$. As $\Psi(i)=p_{\iota(i)}$ is a nearest point of $Y_0$ to $x'$, the point $\iota(i)$ is a vertex of $\mathsf C'$, so $\mathsf C'=\iota(\mathsf C)$ for a cell $\mathsf C$ at $i$, and $x'\in\mathsf A_{i\mathsf C}$. Conversely, let $x'\in\mathsf A_{i\mathsf C}$ for a cell $\mathsf C$ at $i$. Then $|x'-\Psi(i)|\le0.73$ by the argument above. By \cref{lem:p3-distorted}(c) the points $p_{y'}$ with $y'\in\Pi\cap B(\iota(i),5)$ are not nearer to $x'$ than $\Psi(i)$; and a point of $Y_0$ which is not of this form is at distance more than $4.9$ from $\Psi(i)$, because the points of $Y_0$ within $4.9$ of $\Psi(i)$ are developed sites whose images under $\iota$ lie in $B(\iota(i),5)$. So $x'\in A_i$. Finally, for two different cells at $i$ the sets $\Phi_p(\iota(\mathsf C))$ meet in the image of a common face, edge or vertex, by the injectivity of $\Phi_p$ on $B(\iota(i),3)$. Therefore $|A_i|=\sum_{\mathsf C}\LL^3(\mathsf A_{i\mathsf C})$, and \eqref{eq:p3-shares} follows from \eqref{eq:p3-devcell}.
+\end{proof}
+
+\subsection{The short shells}\label{sec:p3-short}
+\paragraph{The remainder of a contact}
+\begin{lemma}[Contact remainder \stR]\label{lem:p3-contact-remainder}
+For $s>0$, $\delta_0>0$ and $-1<d\le\delta_0$,
+\[
+ W(1+d)-1+sd\ \ge\ \frac{s^2d^2}{2(1+s\delta_0)} .
+\]
+\end{lemma}
+\begin{proof}
+Since $\log(1+d)\le d$, $W(1+d)\ge e^{-sd}$. Put $z=sd$. For $z\ge0$, $e^{-z}-1+z=\int_0^z(1-e^{-t})\,\dd t\ge\int_0^z\frac t{1+t}\,\dd t\ge\frac{z^2}{2(1+z)}$, because $e^t\ge1+t$. For $z<0$, $e^{-z}-1+z\ge z^2/2$.
+\end{proof}
+\paragraph{The function of a cell and the constants $\delta_0$, $s_\sharp$} For the two models put, on $\mathsf B_{\mathsf t}$,
+\[
+ \Phi_{\mathsf T}(d)=P_s\big(\mathsf{Vol}(d)-V^0_{\mathsf T}\big),\qquad\Phi_{\mathsf O}(d)=P_s\big(\mathsf{Vol}(d)-V^0_{\mathsf O}\big)+\sum_o\big(W(\mathsf L_o(d))-W(\sqrt2)\big).
+\]
+By \cref{lem:p3-model}(d) and the chain rule,
+\begin{equation}\label{eq:p3-dPhi}
+ \partial_e\Phi_{\mathsf T}(0)=\frac{P_s}{12\sqrt2},\qquad\partial_e\Phi_{\mathsf O}(0)=\frac{\sqrt2}{12}\,P_s+\frac{\sqrt2}4\,W'(\sqrt2)\qquad\text{for every edge }e,
+\end{equation}
+since $3V^0_{\mathsf T}/6=\frac1{12\sqrt2}$ and $3V^0_{\mathsf O}/12=\frac{\sqrt2}{12}$. The second derivatives of $W\circ\mathsf L_o$ are bounded by $s(s+1)1.3^{-s-2}C_\natural^2+s\,1.3^{-s-1}C_\natural$, which is bounded independently of $s$, and $P_s\ge2\sqrt2\,s$ because $e_s\ge6$. Hence there is an absolute constant $C_{\rm Tay}$ such that for $s\ge19$ and $d\in\mathsf B_{\mathsf t}$
+\begin{equation}\label{eq:p3-taylor}
+ \Phi_{\mathsf t}(d)=\sum_e\partial_e\Phi_{\mathsf t}(0)\,d_e+\mathrm{Rem}_{\mathsf t}(d),\qquad|\mathrm{Rem}_{\mathsf t}(d)|\le C_{\rm Tay}P_s\sum_ed_e^2 .
+\end{equation}
+With this constant put
+\begin{equation}\label{eq:p3-delta0}
+ \delta_0=\min\Big\{\delta_\natural,\ \frac{3v}{4(4C_{\rm Tay}+1)e_{19}}\Big\},\qquad s_\sharp=\max\{19,\ 1/\delta_0\}.
+\end{equation}
+For $s\ge s_\sharp$ we have $P_s\le s\,e_{19}/(3v)$ and $1+s\delta_0\le2s\delta_0$, hence
+\begin{equation}\label{eq:p3-quadcoef}
+ \frac{s^2}{2(1+s\delta_0)}\ \ge\ \frac s{4\delta_0}\ \ge\ (4C_{\rm Tay}+1)P_s .
+\end{equation}
+Put
+\begin{equation}\label{eq:p3-k}
+ k=W'(1)+\frac{\sqrt2}2\,W'(\sqrt2)+\frac{P_sv}2 .
+\end{equation}
+By \eqref{eq:p3-dPhi}, $k-W'(1)=2\,\partial_e\Phi_{\mathsf T}(0)+2\,\partial_e\Phi_{\mathsf O}(0)$: this is the total coefficient of a contact that is an edge of two tetrahedral and two octahedral cells, and its volume part is $\frac v2$, in agreement with \cref{lem:p3-pressure-edge}.
+
+\paragraph{Cells and weights} From now on the margin in the definition of $Y_*$ is $R_2=2$. Let $\mathcal C$ be the family of the sets $\mathsf C$ of sites which are cells at each of their vertices and all of whose vertices have $\varrho>R_*$. If $\varrho_i>R_*+2$, every cell at $i$ belongs to $\mathcal C$, by \cref{lem:p3-cells}(c), its vertices being within $\frac32$ of $i$; this is the case if $g_i\ne0$, because then $\varrho_i>r_0=R_*+60$. For $\mathsf C\in\mathcal C$ let $\bar g_{\mathsf C}$ be the mean of $g$ over the vertices and $\osc_{\mathsf C}g$ its oscillation over them. For a contact $e$ and for a diagonal $o$, $g_e$ and $g_o$ are the means of $g$ over the two endpoints. Let $\mathsf E_g$ be the set of the contacts $e$ with $g_e\ne0$; their endpoints have $\varrho>r_0-2$.
+\begin{proposition}[The short shells \stR]\label{prop:p3-short}
+Let $s\ge s_\sharp$. There is a constant $C$, independent of $s$, $\tau$, $J$, $L_0$ and $\zeta$, such that
+\begin{align}
+ \sum_ig_ir^{\rm sh}_i&\ \ge\ k\sum_{e\in\mathsf E_g}g_ed_e+\tfrac12P_sQ+\tfrac14(T')^{-s}H-CP_s\,\tau\Big\{M+K^3\big(e^{-\tau J}+\zeta\big)B\Big\}-C_{s,K,L_0}\mathcal R,\label{eq:p3-short-low}\\
+ \sum_ig_ir^{\rm sh}_i&\ \le\ k\sum_{e\in\mathsf E_g}g_ed_e+C_s(Q+H)+C_{s,K}B+C_{s,K,L_0}\mathcal R .\label{eq:p3-short-up}
+\end{align}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the short pairs.} Let $g_i\ne0$. By \cref{lem:p3-cells}(d) the sites $j$ with $\chi(\ell_{ij})<1$, that is $\ell_{ij}<\rho'$, are the twelve sites in contact with $i$, the six sites that form a diagonal with $i$, and the set $\mathsf A_i$ of at most two sites of the third kind; and $\chi(\ell_{ij})=0$ for all of them, because $\ell_{ij}<\frac53<\rho$. The fourteen cells at $i$ have the ideal shares $8\cdot\frac1{24\sqrt2}+6\cdot\frac{\sqrt2}{18}=v$. Therefore
+\begin{equation}\label{eq:p3-rsh}
+\begin{aligned}
+ r^{\rm sh}_i={}&\frac12\sum_{e\ni i}\big(W(1+d_e)-1\big)+\frac12\sum_{o\ni i}\big(W(\ell_o)-W(\sqrt2)\big)+P_s\sum_{\mathsf C\ni i}\Big(v_{i\mathsf C}-\frac{V^0_{\mathsf C}}{n_{\mathsf C}}\Big)\\
+ &+P_s\Big(u_i-\sum_{\mathsf C\ni i}v_{i\mathsf C}\Big)+\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij}),
+\end{aligned}
+\end{equation}
+where $e$, $o$ and $\mathsf C$ run through the contacts at $i$, the diagonals at $i$ and the cells at $i$, and $V^0_{\mathsf C}$, $n_{\mathsf C}$ are the ideal volume and the number of the vertices of $\mathsf C$.
+
+\emph{Step 2: summation by cells.} Multiply \eqref{eq:p3-rsh} by $g_i$ and sum. A contact $e=\{i,j\}$ receives $\frac12g_i$ from $i$ and $\frac12g_j$ from $j$, so the first terms add up to $\sum_{e\in\mathsf E_g}g_e(W(1+d_e)-1)$. By \cref{lem:p3-cells}(b),(c) the diagonals at the sites with $g\ne0$ are the diagonals of the octahedral cells of $\mathcal C$, each counted from both of its endpoints, and the cells at these sites belong to $\mathcal C$. So the second and third terms add up to
+\[
+ \sum_{\mathsf C\in\mathcal C}\bigg[\sum_{o\subset\mathsf C}g_o\big(W(\ell_o)-W(\sqrt2)\big)+P_s\sum_{i\in\mathsf C}g_i\Big(v_{i\mathsf C}-\frac{V^0_{\mathsf C}}{n_{\mathsf C}}\Big)\bigg],
+\]
+the first sum being empty for tetrahedral cells. We replace $\ell_o$ by the reconstructed diagonal $L_o$ of \eqref{eq:p3-cellquant}. Both numbers are at least $1.25$, and $|W'|\le s\,1.25^{-s-1}\le C$ there; by \eqref{eq:p3-diag}, applied at both endpoints, the change is at most $C\sum_ig_i\eta_i(1)\le C\cE$ in total. By \eqref{eq:p3-shares} the fourth terms of \eqref{eq:p3-rsh} contribute at most $CP_s\sum_ig_i\eta_i(1)\le CP_s\cE$ in absolute value. Now split, in each cell,
+\begin{equation}\label{eq:p3-cellsplit}
+ \sum_{i\in\mathsf C}g_i\Big(v_{i\mathsf C}-\frac{V^0_{\mathsf C}}{n_{\mathsf C}}\Big)=\bar g_{\mathsf C}\,(V_{\mathsf C}-V^0_{\mathsf C})+\sum_{i\in\mathsf C}(g_i-\bar g_{\mathsf C})\Big(v_{i\mathsf C}-\frac{V^0_{\mathsf C}}{n_{\mathsf C}}\Big),
+\end{equation}
+and likewise $\sum_og_o(W(L_o)-W(\sqrt2))=\bar g_{\mathsf C}\sum_o(W(L_o)-W(\sqrt2))+\sum_o(g_o-\bar g_{\mathsf C})(W(L_o)-W(\sqrt2))$, where we used that the three diagonals are disjoint, so that the mean of the three numbers $g_o$ is $\bar g_{\mathsf C}$. By \cref{lem:p3-model}(d), $|v_{i\mathsf C}-V^0_{\mathsf C}/n_{\mathsf C}|$ and $|W(L_o)-W(\sqrt2)|$ are at most $C\max_{e\subset\mathsf C}|d_e|$. With the functions $\Phi_{\mathsf t}$ we have obtained
+\begin{equation}\label{eq:p3-main1}
+\begin{gathered}
+ \sum_ig_i\Big(r^{\rm sh}_i-\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij})\Big)=\sum_{e\in\mathsf E_g}g_e\big(W(1+d_e)-1\big)+\sum_{\mathsf C\in\mathcal C}\bar g_{\mathsf C}\,\Phi_{\mathsf C}(d_{\mathsf C})+\mathsf R_1,\\
+ |\mathsf R_1|\le CP_s(\mathcal X+\cE),
+\end{gathered}
+\end{equation}
+where $\Phi_{\mathsf C}$ is $\Phi_{\mathsf T}$ or $\Phi_{\mathsf O}$ according to the kind of $\mathsf C$, and
+\[
+ \mathcal X=\sum_{\mathsf C\in\mathcal C}\osc_{\mathsf C}(g)\sum_{e\subset\mathsf C}|d_e| .
+\]
+
+\emph{Step 3: the expansion.} Insert \eqref{eq:p3-taylor} and replace $\bar g_{\mathsf C}$ by $g_e$ in the linear terms; the error is at most $CP_s\mathcal X$, because $|\bar g_{\mathsf C}-g_e|\le\osc_{\mathsf C}g$ and $|\partial_e\Phi_{\mathsf C}(0)|\le CP_s$. A contact $e\in\mathsf E_g$ has an endpoint $i$ with $g_i\ne0$; the cells of $\mathcal C$ of which it is an edge are cells at $i$, two tetrahedral and two octahedral ones by \cref{lem:p3-cells}(b), and all of these belong to $\mathcal C$. So the linear terms add up to $(k-W'(1))\sum_{e\in\mathsf E_g}g_ed_e$, by the remark after \eqref{eq:p3-k}. In the same way
+\[
+ \sum_{\mathsf C\in\mathcal C}\bar g_{\mathsf C}\sum_{e\subset\mathsf C}d_e^2\le4\sum_{e\in\mathsf E_g}g_ed_e^2+\mathcal X ,
+\]
+since $d_e^2\le|d_e|$. With $W'(1)=-s$, \eqref{eq:p3-main1} becomes
+\begin{equation}\label{eq:p3-main2}
+\begin{gathered}
+ \sum_ig_i\Big(r^{\rm sh}_i-\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij})\Big)=k\sum_{e\in\mathsf E_g}g_ed_e+\sum_{e\in\mathsf E_g}g_e\big(W(1+d_e)-1+sd_e\big)+\mathsf R_2,\\
+ |\mathsf R_2|\le4C_{\rm Tay}P_s\sum_{e\in\mathsf E_g}g_ed_e^2+CP_s(\mathcal X+\cE).
+\end{gathered}
+\end{equation}
+
+\emph{Step 4: the exchange losses.} We claim
+\begin{equation}\label{eq:p3-X}
+ \mathcal X\ \le\ C\tau\Big\{M+K^3\big(e^{-\tau J}+\zeta\big)B\Big\}+C_{K,L_0}\mathcal R .
+\end{equation}
+Only the cells with $\osc_{\mathsf C}g\ne0$ contribute; their vertices have $\varrho>r_0-2$, so they are regular and not marked. For an edge $e$ of such a cell and an endpoint $k_e$ of $e$ we have $\osc_{\mathsf C}g\le\osc_{B(k_e,2)}g$, and $e$ is an edge of at most four cells of $\mathcal C$. Since $g=f(1-\lambda)$ and $0\le f,\lambda\le1$,
+\[
+ \osc_{B(k,2)}g\le\osc_{B(k,2)}f+\sup_{B(k,2)}f\cdot\osc_{B(k,2)}\lambda\le2\osc_{B(k,2)}f+f_k\osc_{B(k,2)}\lambda .
+\]
+So $\mathcal X\le4\sum_e|d_e|\big(2\osc_{B(k_e,2)}f+f_{k_e}\osc_{B(k_e,2)}\lambda\big)$, the sum being over the contacts between sites with $\varrho>r_0-2$. Choose $k_e$ in $Y_*$ if $e$ has an endpoint there. A site is chosen for at most twelve contacts.
+
+\emph{The oscillation of $f$.} If $k_e\in Y_*$, then $|d_e|\le\sqrt{q_{k_e}}$ by \eqref{eq:p3-charges}, and $\sqrt{q_k}\osc_{B(k,2)}f$ is at most the term $D=1$ of $\flux(f)$ at $k$. Otherwise $\varrho_{k_e}\le r_0+J+R_2=K+1$ and $|d_e|\le1$, and \eqref{eq:p3-collar} applies with $K'=K+1$ and $R=2$. Together these terms are at most $C\flux(f)+C_{K,L_0}\mathcal R$.
+
+\emph{The oscillation of $\lambda$.} The cut-off is constant on $\{\varrho\le r_0\}$ and on $\{\varrho\ge r_0+J\}$, so $\osc_{B(k,2)}\lambda=0$ unless $\varrho_k<K+1$; and $\osc_{B(k,2)}\lambda\le C\tau(\lambda_k+e^{-\tau J})$ by Step~2 of the proof of \cref{prop:p3-P}. For a regular site $k$ outside $Z$ we have $\sum_{e\ni k}|d_e|\le\sum_{e\ni k}(t_e+2\zeta)=z_k+24\zeta$ by \eqref{eq:p3-z}. Hence, with $z_k\le1$, $\lambda_k\le1$ and \eqref{eq:p3-collar},
+\begin{align*}
+ \sum_e|d_e|f_{k_e}\osc_{B(k_e,2)}\lambda&\le C\tau\!\!\sum_{k:\,\varrho_k\le K+1}\!\!f_k(\lambda_k+e^{-\tau J})(z_k+24\zeta)\\
+ &\le C\tau\Big\{M+\big(e^{-\tau J}+\zeta\big)\big(K^3B+C_{K,L_0}\mathcal R\big)\Big\}.
+\end{align*}
+This proves \eqref{eq:p3-X}.
+
+\emph{Step 5: the quadratic gain.} By \eqref{eq:p3-deltasharp} and \textup{(C5)}, $-1<-\zeta\le d_e\le\delta\le\delta_0$ for all contacts. By \cref{lem:p3-contact-remainder} and \eqref{eq:p3-quadcoef}, for $s\ge s_\sharp$ the second sum in \eqref{eq:p3-main2} is at least $(4C_{\rm Tay}+1)P_s\sum_{e\in\mathsf E_g}g_ed_e^2$. Moreover
+\begin{equation}\label{eq:p3-gain}
+ \sum_{e\in\mathsf E_g}g_ed_e^2=\frac12\sum_ig_i\sum_{e\ni i}d_e^2\ \ge\ \frac12\sum_{i\in Y_*}f_i\sum_{e\ni i}d_e^2=\frac12\,Q ,
+\end{equation}
+because $g=f$ on $Y_*$. With \eqref{eq:p3-main2} and \eqref{eq:p3-X},
+\[
+ \sum_ig_i\Big(r^{\rm sh}_i-\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij})\Big)\ \ge\ k\sum_{e\in\mathsf E_g}g_ed_e+\tfrac12P_sQ-CP_s\,\tau\Big\{M+K^3\big(e^{-\tau J}+\zeta\big)B\Big\}-C_{s,K,L_0}\mathcal R .
+\]
+
+\emph{Step 6: the pairs that distinguish hexagonal stars.} Let $i\in Y_*$ be of hexagonal type, with the twelve contacts $\{i,j_a\}$ and an ideal star $\{u_a\}$ of hexagonal type as in \eqref{eq:p3-regular}. The star contains exactly three pairs of spokes at distance $\sqrt{8/3}$, the pairs $u_m^+,u_m^-$ (proof of \cref{lem:p3-stars}(a)); the corresponding three pairs $\{j_a,j_b\}$ are \emph{nominated} by $i$. By \eqref{eq:p3-regular},
+\begin{equation}\label{eq:p3-hcp}
+ \tfrac32<\frac{\sqrt{8/3}-\delta}{1+\zeta}\le\ell_{j_aj_b}\le\hat\ell_{j_aj_b}\le\sqrt{8/3}+\delta<T' .
+\end{equation}
+A nominated pair $\{a,b\}$ is therefore neither a contact nor a diagonal at $a$, and $b\in\mathsf A_a$ if $g_a\ne0$. The sites $a,b$ are within $1+\delta$ of $i$, so $\varrho>r_0+J$ at both, by the margin $R_2=2$, and $g=f$ there. A pair is nominated by at most twelve sites, since a nominating site is in contact with $a$. All terms being nonnegative,
+\begin{align*}
+ \sum_ig_i\,\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij})&\ \ge\ \sum_{\{a,b\}\ \mathrm{nominated}}\frac{f_a+f_b}2\,(T')^{-s}\\
+ &\ \ge\ \frac{(T')^{-s}}{12}\sum_{i\in Y_*\ \mathrm{hexagonal}}3\big(f_i-\osc_{B(i,2)}f\big)\ \ge\ \tfrac14(T')^{-s}\big(H-\flux(f)\big),
+\end{align*}
+because $q_i\ge1$ at these sites. Together with Step~5 this proves \eqref{eq:p3-short-low}.
+
+\emph{Step 7: the upper bound.} For $-\frac18\le d\le\delta$, $W(1+d)-1+sd\le C_sd^2$. By \eqref{eq:p3-gain} and \eqref{eq:p3-collar},
+\[
+ \sum_{e\in\mathsf E_g}g_ed_e^2\le\frac12Q+6\delta^2\!\!\sum_{i\notin Y_*,\ g_i\ne0}\!\!f_i\le\frac12Q+CK^3B+C_{K,L_0}\mathcal R ,
+\]
+since the sites of the last sum have $\varrho_i\le K+1$. A site of $\mathsf A_i$ contributes at most $\frac12$ to $r^{\rm sh}_i$, because $\ell_{ij}>1$; there are at most two of them; and $\mathsf A_i$ is empty unless $i$ is in contact with a site $h$ of hexagonal type, for which $\varrho_h>r_0-2$. Hence
+\[
+ \sum_ig_i\,\frac12\sum_{j\in\mathsf A_i}W(\ell_{ij})\le\sum_h12\big(f_h+\osc_{B(h,2)}f\big)\le12\big(H+\flux(f)\big)+CK^3B+C_{K,L_0}\mathcal R ,
+\]
+the sum being over the sites $h$ of hexagonal type with $\varrho_h>r_0-2$: those in $Y_*$ give the first term, and the others have $\varrho_h\le K+1$ and are estimated by \eqref{eq:p3-collar}. The remainder $R_2$ contains the term $CP_s\mathsf X$, and the bound \eqref{eq:p3-X} for $\mathsf X$ contains $M=\sum_if_i\lambda_iz_i$. Since $\lambda_i=0$ for $\varrho_i\ge r_0+J$ and $z_i\le1$, we have $M\le\sum_{i:\,\varrho_i\le K}f_i\le CK^3B+C_{K,L_0}\mathcal R$ by \eqref{eq:p3-collar} with $K'=K$ and $R=0$. With \eqref{eq:p3-main2} and \eqref{eq:p3-X} this gives \eqref{eq:p3-short-up}.
+\end{proof}

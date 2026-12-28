@@ -1,0 +1,248 @@
+% =====================================================================
+\clearpage
+\appendix
+\part*{Appendices}
+
+\section{Computations and reproducibility}\label{app:comp}
+The proofs of Parts~I--III use a computer in three places only: the enumeration in \cref{prop:census}, and the two counts quoted in \cref{prop:valence,prop:five}, which merely confirm arguments given in the text. The proof of \cref{thm:closure} uses no computation. All other computations reported here are checks. They can fail and thereby expose an error; when they pass they prove nothing.
+
+\subsection{Programs of this edition}
+Seven programs accompany the manuscript, in the folder \texttt{verification}. The outputs are in the same folder: \texttt{verification\_log.txt} for the first four, \texttt{verification\_log\_closure.txt}, \texttt{verification\_log\_particle.txt} and \texttt{verification\_log\_planar.txt} for the others. They were written for this edition, independently of the programs of the source.
+\begin{description}[leftmargin=1.5em,font=\normalfont\ttfamily]
+\item[census.py] Exact integer arithmetic, no libraries. It reproduces the enumerations of \cref{sec:classification}:
+\begin{itemize}
+\item the $26$ vectors of $\cV$ give $240$ Gram matrices of linearly independent ordered triples;
+\item there are $55\,341$ symmetric integer matrices with nondecreasing diagonal in $\{1,2,3\}$ and $|M_{ij}|\le\lfloor(d_id_j-1)^{1/2}\rfloor$. The number can be checked by hand: for the fifteen diagonals it is the product over the six pairs of $1,3,3,3,5,5$ for the pairs of types $(1,1),(1,2),(1,3),(2,2),(2,3),(3,3)$, and the sum of these products is $55\,341$;
+\item $105$ of them satisfy (N1) and (N2): by diagonal, $1111{:}\,1$, $1222{:}\,8$, $1233{:}\,4$, $2222{:}\,80$, $2223{:}\,4$, $2233{:}\,4$, $2333{:}\,4$; the log lists these matrices with the total angles at their four rays;
+\item exactly three satisfy (N3) as well: $M_{\mathsf a}$, $M_{\mathsf b}$, $M_{\mathsf c}$, with determinants $1,1,8$ and deficits $(3,3,3,3)$, $(3,6,6,6)$, $(3,6,4,4)$ in units of $\pi/6$. Condition (N3) is tested exactly: the three dihedral angles at a ray of type $d$ are the arguments of numbers $X+\sqrt{-d}\,Y$ with integers $X,Y$, their product is computed in $\Z[\sqrt{-d}]$, and the required total angle is a condition on the signs and the ratio of its two coordinates; floating point is used only to select the branch;
+\item among all lists of five to eight rays of the six possible kinds (type, deficit), the conditions $\deg_v\ge1$ and \emph{fibre sum at most $\deg_v$} over each cone point leave only the list with deficits $(3,3,4,4,4)$, types $(1,1,3,3,3)$ and $\deg_v=6$;
+\item $S_6$ has $15$ fixed-point-free involutions; $120$ ordered pairs of them have a product of cycle type $(3,3)$; these pairs generate transitive groups and form one class under simultaneous conjugation.
+\end{itemize}
+\item[holonomy.py] Floating point, with \textsf{numpy} and \textsf{scipy}. For a convex polytope in $\R^4$ given by its vertices it computes the facets and ridges, unfolds along a spanning tree of the facet adjacency graph, and generates the holonomy group of the regular part of the boundary from the remaining adjacencies. The polytope is declared compatible if the group is finite with all element orders in $\{1,2,3,4\}$; a finite subgroup of $\SO(3)$ with this property is cyclic of order at most four, dihedral of order $4$, $6$ or $8$, tetrahedral or octahedral, hence conjugate into $G_3$. It also computes all edge deficits. Results:
+\begin{itemize}
+\item \emph{Models.} The four-cube, the box $1\times2\times3\times5$, the right simplex and the prisms $T\times[0,L]$ for $L=0.37$ and $L=1/(2\sqrt2)$: the holonomy group has order $24$ with $9$, $8$ and $6$ elements of orders $2$, $3$ and $4$, that is, the full group $G_3$; the face numbers and deficits are those of \cref{prop:models}.
+\item \emph{Controls}, none compatible (in each case the generated group has more than $200$ elements): the products of an equilateral triangle with an equilateral triangle, where every deficit is $2\pi/3$, and with a square; the product of a right isosceles triangle with a square; the regular simplex, the $16$-cell and the $24$-cell; the orthoscheme $\conv\{0,e_1,e_1+e_2,\dots\}$; the fundamental simplices of the affine Weyl groups of types $B_4$ and $A_4$, the latter with all deficits in $\{2\pi/3,\pi\}$; a sheared cube; $\conv\{\pm e_1,e_2,e_3,e_4\}$; the cube cut by $\sum x_i\le2$; prisms over a regular, a trirectangular and an orthoscheme tetrahedron, and over a stretched copy of $T$; a pyramid over a three-cube. The fundamental simplex of type $D_4$ is compatible; it is a right simplex.
+\item \emph{All subpolytopes of the cube.} Under the $384$ symmetries of the four-cube its vertex set has $371$ orbits of subsets with at least five elements, of which $347$ span $\R^4$. Exactly two of the corresponding polytopes are compatible: a simplex with five vertices, which is the right simplex, and the cube.
+\end{itemize}
+\item[constants.py] Floating point. It checks: $\gamma=\pi-2\alpha$; the lengths, dihedral angles, volume $1/12$ and area $\sqrt2$ of $T$; the three volume ratios of \cref{prop:ratios}, with the maximum of the prism ratio at $L=0.353553$, value $0.0505897$; the constants $2.955987$ and $24.3242$ of \cref{ex:sphere}; the identity $\sum_k2^k\omega(q4^{-k})=q(2\log(e\pi/q)+2\log4)$; the first six shells $12,6,24,12,24,8$ of the face-centred cubic lattice; the pressure identity of \cref{lem:pressure} by finite differences; positivity of the second variation of the lattice energy under trace-free strains for $s=12,19,30,60$; the excess of the hexagonal close-packed row over the cubic one at equal density, $4.1\cdot10^{-4}$, $2.9\cdot10^{-5}$ and $4.3\cdot10^{-7}$ contact units for $s=12,20,30$; the equality of the numerical minimum of the six-point energy in the unit ball with $6t(4+t)$ for $s=1,4,12$ (\cref{thm:octa}); the coefficient $6\alpha_s$ on the unit three-sphere for $s=4,12$ (\cref{thm:probe}); the value $0.021523$ of the divergence in \cref{prop:shear}(c) for the lapse $1+0.05\,B'$ of the source; and, for the body $\conv\{(\cos t,\sin t,\lambda\cos2t,\lambda\sin2t)\}$ discussed in the source, the spherical area of the normal cone at a point of the curve: it tends to $2\pi$ as $\lambda\to0$ and to $\pi$ as $\lambda\to\infty$, it equals $3\pi/2$ at $\lambda=0.1385$ and $\pi$ at $\lambda=0.477$, and it is not monotone, with the minimum $2.761$ near $\lambda=1.38$.
+\item[transport.py] Floating point, with \textsf{numpy}. It tests the statements of \cref{sec:closure}.
+\begin{itemize}
+\item \emph{\Cref{lem:spherical}(b).} For $395$ random pairs of closed curves on $\Sph^3$, with distances between $10^{-4}$ and $\frac14$ and perturbations oscillating up to forty times, the largest observed value of $|R_{n_1}(T)-R_{n_2}(T)|/(\eps(L_1+L_2))$ is $0.34$; the lemma asserts the bound $32$.
+\item \emph{\Cref{lem:spherical}(a).} On the ellipsoid with semi-axes $1$, $1.3$, $1.7$, $0.8$ the holonomy angle of coordinate circles of radius $u$ was computed twice, from the Gauss image by \eqref{eq:spherical} and from the Christoffel symbols of the induced metric. The two values agree to eight digits, and their ratio to $\pi u^2k_1k_2$ is $1.0193$, $1.0047$, $1.0012$, $1.0003$ for $u=0.2$, $0.1$, $0.05$, $0.025$.
+\item \emph{\Cref{cor:smoothpositive}(c).} For $\lambda=0.138$, $0.5$ and $2$ and a grid of chords: the vector $v(s,t)$ supports $K_\lambda$ exactly along the chord and is orthogonal to the chord and to both tangents; the Gram determinant of $X'(s)$, $X'(t)$, $X(t)-X(s)$ equals $16\lambda^2\sin^6\delta\,(4\sin^2\delta+16\lambda^2\sin^22\delta)$; the differential of the Gauss map has two nonzero singular values; and the shape operator of the ruled hypersurface, computed by finite differences, has one eigenvalue of size at most $10^{-6}$ and two positive ones.
+\item \emph{\Cref{cor:smoothpositive}(d).} For $u=0.1$, $0.3$, $0.5$ the crossing values are $b_u=0.099937$, $0.298268$, $0.491587$, and the transport around the three great arcs is the rotation by $2\arcsin b_u=0.200209$, $0.605756$, $1.027822$. For $u=0.3$ the loops were also followed on smooth convex approximants of the product, the bodies $\{\eps\log\sum_i\exp(g_i/\eps)\le0\}$ with $g_0=\frac12(x_1^2+x_2^2-1)$ and the four linear functions of the square: for $\eps=0.02$, $0.01$, $0.005$, $0.0025$ the holonomy angle is $0.61343$, $0.60993$, $0.60792$, $0.60686$, approaching $0.605756$.
+\end{itemize}
+\item[closure.py] Floating point, with \textsf{numpy}. It tests the ingredients of the proof of \cref{thm:closure}, in twenty tests.
+\begin{itemize}
+\item \emph{\Cref{lem:p3-gauge}.} For $400$ random lines of slopes and random slopes at distance less than $0.95$ from them: the identities for the coframe, \eqref{eq:p3-gaugeid} with derivatives by finite differences, and \eqref{eq:p3-unfold}, all to rounding or to the accuracy of the differences; the connection of a line gauge vanishes on the line, and $|\Omega_l(q)|/\dist(q,l)$ is at most $1.408$ on the sample.
+\item \emph{\Cref{thm:p3-flatchart}, Step~2, and \eqref{eq:weingarten}.} The function $f(y)=\max_t(q(t)\cdot y-3t^2)$, with a curve $q(t)$ of slopes that is not a line, has a Hessian of rank one. The frame transported along the slopes, $R'=R\,\Omega(q)[q']$, gives a coframe $R\,E(p)$ whose curl is at most $3.3\cdot10^{-9}$, and the second derivatives of the development are $c\,D^2f$ with $|c|^2=|p|^2/(1+|p|^2)$. At $2000$ random ridges the jump of the coframe is $c'\otimes\xi$, the quotient $|c'|/|\mathsf j|$ agrees with the formula in the proof of \cref{prop:flatsigma}, and it does not exceed the largest value of $|q|(1+|q|^2)^{-1/2}$ on the ridge; with the wrong side of the ridge it would be unbounded.
+\item \emph{\Cref{prop:flatsigma}, Step~1.} On a cone over a circle and on a flat disc with a conical wall the function \eqref{eq:semiconcave} is convex; in the second example it is not convex without the term $D_1f$.
+\item \emph{A line of rank three.} For the product of a line and a smoothed cone of slope $a=1.3$ the integral of $\sigma_2(D^2f)$ over a cross-section is $5.3092916=\pi a^2$, and that of $\sigma_2$ of the graph is $2.4522596$, the area $2\pi(1-(1+a^2)^{-1/2})$ of the normal region. Here the hypothesis of \cref{prop:flatsigma} fails, and so does its conclusion.
+\end{itemize}
+\item[particle.py] Floating point with \textsf{numpy}, and exact rational arithmetic for the lattice sum. It tests statements of Part~VI.
+\begin{itemize}
+\item \emph{\Cref{lem:p3-credit}.} The constants $\delta_{\rm oct}=0.7209029495$ and $\mathrm{pt}=0.0553736457$ and the three identities \eqref{eq:p3-ids}, to rounding. For the regular tetrahedron of edge $2$: volume, solid angle and $\frac14\mathsf G=\mathrm{pt}$. For the ideal quarter: $\mathsf G=0$, and at each vertex the solid angle divided by $3\delta_{\rm oct}$ equals the volume of the points nearest to that vertex, the latter also by sampling. The derivative of the compression in an edge length at the regular tetrahedron is $-0.33983691=-\frac{\sqrt2}3\delta_{\rm oct}$; on the box $1\le x_e\le1.05$ the largest derivative found is $-0.2949$, at a corner of the box (the largest value on $4000$ sampled points is $-0.3026$); it is below $-\frac{\sqrt2}6\delta_{\rm oct}=-0.1699$, and the bound of Step~4 of the proof holds with the factor $1.93$ to spare. For the two ideal stars: on $400\,000$ sampled directions the largest scalar product with a spoke is at least $0.7079$ and $0.7072$, the bound being $1/\sqrt2=0.7071$; the squared distances of the spokes are $1,2,3,4$ and $1,2,\frac83,3,\frac{11}3,4$; there are $24$ pairs at distance one and eight triangles, two at each spoke; the graph of these $24$ pairs stays connected when any two of its twelve vertices are removed, so it is $3$-connected, and no spoke lies in the closed cone over a triangle formed by three others. For a Barlow packing with a random stacking of nine layers: the squared distances below $3$ are $1,2,\frac83,3$; each inner site has twelve contacts and lies in eight unit tetrahedra; a pair at distance $\sqrt2$ has four common neighbours, which lie with the pair on a sphere of radius $1/\sqrt2$ containing no further site.
+\item \emph{The weighted comparison} (\cref{sec:p3-W,sec:p3-W2,sec:p3-W3}). \Cref{lem:p3-stars}: two adjacent spokes of the cubic star have one common adjacent spoke; in the hexagonal star the three pairs $e_{2m},e_{2m+1}$ have two, namely $u_m^\pm$, the three pairs $e_{2m+1},e_{2m+2}$ none, and all others one; the cubic star has four hexagonal planes, which contain every adjacent pair, and the hexagonal star one; $\sum u\otimes u=4I$ for both; the four spokes adjacent to a spoke form a rectangle with the sides $1$ and $\sqrt2$, and the $48$ orthogonal maps that carry a spoke with its four neighbours onto such a set are signed permutations. \Cref{lem:p3-stargraph}: an exhaustive search finds exactly $48$ automorphisms of the graph of the cubic star, all induced by signed permutations. \Cref{lem:p3-model}: the rigidity matrices of the two model cells have the ranks $6$ and $12$; for $400$ random displacements of size $10^{-5}$ the volume differs from $V^0+\frac{3V^0}{\#\mathsf I}\sum_ed_e$ by at most $3.6\,\eps^2$ (tetrahedron) and $9.7\,\eps^2$ (octahedron, with the eight simplices through the mean), and the sum of the three diagonals from $3\sqrt2+\frac{\sqrt2}4\sum_ed_e$ by at most $18.3\,\eps^2$; the ideal shares add up to $v$ and the coefficient of a contact is $\frac v2$. \Cref{sec:p3-split}: $0\le p'\le1.875$ and $|p''|\le5.78$; for $s=19,30,60$ and $D\le64$ the bands are nonnegative up to rounding, have the stated supports, add up to $\chi W$, and $|W_D|+|W_D'|+|W_D''|\le1.5\cdot10^{-5}A_D$; \eqref{eq:p3-bandsum} holds for six exponents from $19$ to $160$. \Cref{lem:p3-cancel}: with the band functions and the lattice sum through radius $13$, $6k+6\sum_D\bar\alpha_D=2.2\cdot10^{-13}$ at $s=19$ and $3.7\cdot10^{-13}$ at $s=24$, against $s\,e_s=114.09$ and $144.02$. \Cref{lem:p3-patch}: the inequality of the greedy step for $\rho\ge2$; the basis of three spokes has the determinant $\frac1{\sqrt2}$, its inverse has the norm $\sqrt2$, and the coefficients of a unit vector have absolute sum at most $2.3453\le\sqrt6$; every nonzero $z\in L$ with $|z|\le13$ has a spoke $w$ with $|z-w|^2\le|z|^2-\sqrt2|z|+1$; the squared distances in $L$ are integers. \Cref{lem:p3-cells}: in a Barlow packing with random stacking the squared distances below $\frac{11}3$ are $1,2,\frac83,3$, the value $\frac83$ occurring only between aligned points two layers apart. \Cref{lem:p3-contact-remainder} on a grid of $s$, $\delta_0$ and $d$, with the smallest ratio $1.0557$.
+\item \emph{\Cref{prop:p3-affine}.} The numerical constants of the proof: $e_{12}-6=0.065940$, $(100/99)^{14}(e_{12}-6)=0.075903<\frac7{36}$, and the sum $2.145379$ of the adverse coefficients. On $3276$ affine deformations with $\mathsf H\in\{10^{-2},5\cdot10^{-3},10^{-3}\}$ and seven exponents from $12$ to $30$: the pressure-corrected excess divided by $\frac s5\sum_ud_u^2$ is at least $15.56$, the upper bound holds, the excess divided by $s\mathsf H^2$ is at least $1.5468$ (the proposition asserts $\frac{17}{42}$), and $\sum_ud_u^2/\mathsf H^2$ ranges over $[0.4969,2]$, the proposition asserting $[\frac{12}{25},2]$.
+\item \emph{Lattice sums} (\cref{sec:p3-finite}). The shells $12,6,24$ of $D_3$; the enclosure
+\[
+ 1.19117384798913958797\le Z_{3,20}\le1.19117384798914114175
+\]
+by exact rational summation over $\|k\|_\infty\le10$ with the tail bound, the factor $2^{20/3}$ being evaluated to sixty digits; the hexagonal close packing has twelve contacts at unit density and its row exceeds the cubic one by $2.8888\cdot10^{-6}$ at $s=20$ and radius six.
+\item \emph{The flux relation} in the proof of \cref{prop:p3-measured}. The largest coefficient of the residual quartic form divided by $\mathsf h^2$ is $0.5244$, $0.5122$, $0.5061$, $0.5031$ for $\mathsf h=0.1$, $0.05$, $0.025$, $0.0125$; the four values reported in the source are these multiplied by $0.8664$, $0.8662$, $0.8660$, $0.8661$, that is, by $\frac{\sqrt3}2$ to the digits given.
+\item \emph{\Cref{cor:p3-vertex}.} At a vertex of the four-cube both sides equal $\frac\pi2(1,1,1,1)$; at the vertex $e_1$ of the right simplex the edge angles are $\frac\pi2,\pi,\pi,\pi$ and the two sides agree to $1.4\cdot10^{-11}$; for the product of two equilateral triangles, which is not compatible, they agree to $8.3\cdot10^{-14}$. The right-hand side is computed by quadrature over the spherical region of normals.
+\item \emph{\Cref{lem:p3-link}(c).} At a vertex of the cube, $\sum\beta=2\pi$, $d=12$ and the link has area $2\pi$; at the vertex $e_1$ of the right simplex, $\sum\beta=\frac{7\pi}2$, $d=3$ and the link has area $1.570796326795$.
+\item \emph{\Cref{ex:p3-torus-cancel}}, with $s=6$, $\gamma=\frac34$ and the displacement multiplied by $\eta=\frac1{10}$. The scaled excess of the undisplaced array is $-2.495$, $-1.341$, $-0.5750$, $-0.3192$ for $n=3,4,6,8$, of order $a^{s-4}$; the increase caused by the displacement, divided by $\eta^2a^{2\gamma-1}$, is $106.8$, $103.9$, $102.8$, $102.5$. The gradient of the interpolated displacement on the eight pieces of an octahedron is the matrix stated in the example.
+\item \emph{\Cref{lem:p3-explicit}.} On $4000$ random directions the absolute sums of the coefficients that express $n^\top(\operatorname{sym}\nabla u)n$ through the edge variations are at most $2.9995$ on a tetrahedron and $3.0568$ on a piece of an octahedron, the lemma asserting $3$ and $\frac{31}3$; the formulas for the gradient on a piece of an octahedron hold on random displacements to rounding; and the arithmetic of the lemma, of the threshold \eqref{eq:p3-explicit-exponent} and of \cref{rem:p3-effective} was recomputed.
+\item \emph{Constants.} $2\pi-5\arccos\frac13=7.35610^\circ$; $(4\pi^2/\sqrt{15})\log(4e)=24.32418$; the length $\pi\sqrt{15}/4$ and the holonomy angle $\frac\pi4$ of the circle of \cref{prop:p3-sphere}, and the normalisation of the Poincar\'e formula; the exponents of \cref{prop:p3-recovery} and of \cref{rem:p3-powers}; the coefficients $8$, $12\pi$, $16\pi$, $2\pi^2$ of \cref{lem:p3-steiner} for the unit four-cube.
+\end{itemize}
+\item[planar.py] Floating point with \textsf{numpy} and \textsf{scipy}. It tests statements of Part~VII. Periodic sums are computed by Ewald summation.
+\begin{itemize}
+\item \emph{Constants.} $Z^\triangle_s=6\,\zeta(\frac s2)L_{-3}(\frac s2)$ against direct and periodic summation; the first variation of the lattice sum (\cref{lem:p2-firstvar}); the Poisson formula for $\Theta(v)$; and $B_v=6ve^{-v}+O(ve^{-3v})$.
+\item \emph{\Cref{prop:p2-L14}.} The two identities for the area $\mathsf h(t)$ of the lens, and the inequality \eqref{eq:p2-L14b} on $0.3\le t\le3$: it holds for $v=5,6,10,20$, and it fails for $v=4$, so the condition that $v$ be large is needed.
+\item \emph{Strain coercivity} (\cref{prop:p2-periodicstrain}, \cref{prop:p2-L14}). On $44$ periodic arrangements of $60$ to $68$ sites, with thermal noise, vacancies, interstitials and quenched polycrystals, the sum of the local energies divided by the strain is at least $3.06$, $3.79$, $6.47$ and $13.55$ for $s=3$, $3.5$, $5$ and $8$; the strict estimate for steep Gaussians holds with the constants $3.95$, $4.71$ and $6.30$ at $v=6,8,12$.
+\item \emph{\Cref{prop:p2-unscreened}.} For $s=3$ and bands of $9$, $17$, $33$ and $65$ rows the interactions of the window with the missing points, divided by the width $\mathsf W$ of the band, increase by $2.19$, $2.14$ and $2.08$ per unit of $\log\mathsf W$; the continuum value of this coefficient is $3/(2b_\triangle^2)=2$.
+\item \emph{The sphere.} The finite-part potential $V_s[1]=-2\pi2^{2-s}/(s-2)$ and the reference correction $R_{\mathsf H}=-4\pi^2\mathsf H/b_\triangle^2$ at $s=3$ (\cref{lem:p2-finitepart}, \eqref{eq:p2-L2}), which is $-\frac14N^2$ in the unscaled energy. Energies found by numerical minimisation from five starting points for $N=32,72,132,212$ exceed the bulk terms of \cref{thm:p2-chord}: at $s=3$ the coefficient of $N^2$ beyond the lattice term is $-0.2388$, $-0.2379$, $-0.2366$, $-0.2334$, larger than $-\frac14$ as \cref{cor:p2-bulk} requires; and the excess divided by $\mathsf H^{s+1}$ is positive for $s=2.5$, $3$ and $5$. The minimisation is local, so these values are upper bounds for the minimal energies.
+\end{itemize}
+\end{description}
+All checks pass. The programs ran under Python 3.13 with \textsf{numpy} 2.5 and \textsf{scipy} 1.18. The last test of \texttt{transport.py} illustrates \cref{thm:limitloop}: the surfaces have no uniform curvature bound, yet the holonomy of the loops converges to the angle of the completed Gauss image of the limit.
+
+\subsection{Programs of the source}
+The programs shipped with the source were run unchanged: \texttt{proofchecks.py}, \texttt{cells.py}, \texttt{independent.py}, \texttt{grams.py}, \texttt{printed\_grams.py} and \texttt{bridges.py} for the Unified edition, and \texttt{change.py}, \texttt{vi.py}, \texttt{vii.py} for the gravitational notes. All terminated without error and reproduced the outputs recorded with them; in particular two of them repeat the census above by different methods, with the same counts $240$, $55\,341$, $105$ and $3$.
+
+\subsection{What was read}
+\emph{The Unified edition} was read in full in its machine-readable form, the complete \TeX\ source of its front matter and technical chapters, together with the first thirteen pages of its typeset version. Its Sections~1--7 and 10--15 were worked through line by line for Part~VI. \emph{The planar paper} \cite{OKP}, its bundled supplement, was read in full, 151 pages: 86 pages in images of the typeset text, and pages 21--27, 44--51, 100--123 and 126--151 in the extracted text only, in which formulas are less reliable. Part~VII does not depend on the reading of a particular formula of these pages, because its proofs are written out independently. \emph{The three gravitational notes} were read in full. \emph{The external statements} \textup{(K1)--(K6)} and \textup{(GM)} were read at the places described in \cref{sec:p3-hales} and in \cref{sec:p2-GM}; their proofs were not examined. The statement \cite[Claim~4.9]{LP}, which the source uses, was read as well; it is not used here. Of the preprint \cite{Goel} a summary was read, made by machine from its first version, which gives its theorems, its Lemmas~2.1--2.4 and the construction of its Section~5; the other works named in \cref{sec:credits} are cited after the source documents.
+
+The earlier editions and drafts contained in the source archive are superseded by the Unified edition. Their lists of numbered statements were compared with those of the Unified edition: the Integrated edition has the same statements, and one working draft is organised differently, with fifty-three numbered statements against thirty-four; the additional ones belong to the particle argument and to an earlier form of the closure argument. Of that draft the first part of the closure argument was read (\cref{rem:closure}(d)); otherwise these documents were not read. The archive refers to further documents of the programme (a synthesis edition, a physics edition, the notes \emph{Relativity I--V}, the manuscript \emph{From particles to convex polytopes}, and a research archive) which were not among the files supplied for this edition.
+
+% ---------------------------------------------------------------------
+\section{Concordance with the Unified edition}\label{app:concordance}
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.58\linewidth}@{}}
+\toprule
+\textbf{Unified edition \cite{OKU}}&\textbf{This edition}\\
+\midrule
+(A.1) common frame property & \eqref{eq:PG}\\
+(A.2) scaled excess $D_{d,s,N}$ & \eqref{eq:D}\\
+(A.3) $\omega$, $J_\omega$, $\mathfrak F_d$ & \eqref{eq:omega}, \eqref{eq:F}, \cref{def:admissible}\\
+(A.4) limit and comparison & Theorem B (B1); inputs \textup{(P$d$)}\\
+(A.5) zeros on a fixed space & Theorem A(i) $=$ \cref{thm:criterion}; Theorem B (B1)\\
+(A.6) local scale & Theorem A(iii) $=$ \cref{thm:local}; Theorem B (B2)\\
+(A.7) four relaxed costs & \eqref{eq:Fbar}, \eqref{eq:relax}\\
+(A.8) chain and comparison & Theorem B (B3)\\
+(A.9) common zero set & Theorem A(iv),(v): polytopes, and necessary conditions for general bodies; Theorem B (B3) in general\\
+(A.10) loop law & \eqref{eq:looplaw}, \cref{thm:loop}\\
+(A.11) volume floor under smoothing & \cref{lem:areavol}, \cref{prop:recovery}\\
+Theorem 1.1 & inputs \textup{(P3)}, \textup{(P3$'$)}; Theorem B; \cref{prop:p3-P3,prop:p3-P3prime}\\
+Proposition 2.1; Theorem 3.1, Lemma 3.2, Proposition 3.3 & \cref{prop:p3-leading}; \cref{thm:p3-W,lem:p3-credit,prop:p3-window}\\
+Theorems 4.1, 5.1; Proposition 5.2, Corollaries 5.3, 5.4 & \cref{thm:p3-coframe,thm:p3-plate}; \cref{prop:p3-gamma,cor:p3-lsc,cor:p3-allarrays}\\
+Theorem 6.1, Proposition 6.2; Corollaries 7.1--7.3 & \cref{thm:p3-closure,thm:p3-polytope,prop:p3-recovery}; \cref{cor:p3-box,cor:p3-gap,cor:p3-unconstrained}\\
+Theorem 8.1, Corollary 8.2 & \cref{thm:families}, \cref{prop:ratios}, \cref{cor:zeroset}\\
+Lemma 9.1; Propositions 9.2, 9.5 & \cref{thm:loop}; \cref{prop:concave}; \cref{thm:criterion,thm:facet3}\\
+Proposition 10.1, Corollary 10.2, Theorem 10.3, Corollary 10.4 & \cref{prop:p3-chord,cor:p3-c1,thm:p3-finite,cor:p3-round}\\
+Theorem 11.1, Corollary 11.2, Proposition 11.3 & \cref{thm:p3-effective,cor:p3-periodic,prop:p3-affine}\\
+Theorem 12.1, Lemma 12.2 & \cref{prop:p2-P2} (input \textup{(P2)}), \cref{lem:p2-GM}; Part~VII\\
+Theorem 12.3 & \cref{thm:facet2}, \cref{cor:planar}, \cref{thm:p3-exactvol}\\
+the planar paper (supplement) & Part~VII; concordance in \cref{sec:p2-table}\\
+Theorem 13.1; Proposition 14.1 & Theorems A and B; \cref{prop:p3-twin}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Notation}
+The spacing is $h$ here and $a$ in the technical chapters of \cite{OKU}; the minimal energy is $\cM_{d,s}(M,N)$ here and $m_N$ there, in spacing units. The tension $\tau_{3,s}$ is the plate tension $\sigma_s$ there, and $\tau_{2,s}=b_\triangle^{(s+1)/2}G_s$ for the line tension $G_s$ of \cite{OKP}. The relaxed cost of Proposition~9.5 there is defined without a bound on the volume; $\Fbar_d$ here includes the floor $v_0$, as in (A.7). The planar gauge $t\log(e/t)$ of \cite{OKP} and $\omega$ are comparable on $(0,\pi/6]$, the range of misorientations for $d=2$.
+\paragraph{Differences in content}
+Theorem~A of \cite{OKU} is the conjunction of Theorem~A(i), (iii) and Theorem~B here, together with the classification. Theorem~A here is unconditional and contains, in addition, the loop law and the faceting theorems, for all convex bodies in $\R^3$ and in $\R^4$, as statements about the geometric cost alone; in \cite{OKU} the zero set on arbitrary convex bodies in $\R^4$ is part of the conditional statement (A.9). The loop law in the limit (\cref{sec:closure}) has no counterpart there. Parts~I--V do not use the following items of \cite{OKU}, which are treated in Part~VI: the variant of Theorem~12.3 with prescribed exact volume (\cref{thm:p3-exactvol}), the recovery by parallel bodies (Proposition~6.2 there, \cref{prop:p3-recovery}), the comparison of chord budgets (Proposition~10.1, \cref{prop:p3-chord}), the closure theorem for general finite groups (Theorem~10.3, \cref{thm:p3-finite}) and the sections on tests and experiments (\cref{sec:p3-tests,sec:p3-finite}). Concordances of the particle chapters with Part~VI and of the planar paper with Part~VII are contained in \cref{sec:p3-register,sec:p2-table}.
+
+% ---------------------------------------------------------------------
+\section{Index of notation}\label{app:notation}
+The first list contains the notation that is used throughout. The other two concern Parts~VI and~VII, which use their own units; a letter may have a different meaning in the two lists, and it keeps its meaning within a part unless the text says otherwise. Symbols that occur in one proof only are not listed.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}@{}}
+\toprule
+\textbf{Symbol}&\textbf{Meaning}&\textbf{Defined in}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Throughout}}\\[2pt]
+$L_2$, $L_3$; $D_3$; $b_\triangle=\frac{\sqrt3}2$ & reference lattices of covolume one; integer triples with even sum; cell area of the triangular lattice with unit spacing & \cref{sec:intro-def}\\
+$G_2$, $G_3$; $\dG$ & proper point groups, of orders $6$ and $24$; distance of two orientation classes & \cref{sec:intro-def,sec:classes}\\
+$T_d(Q)$, $\cO_d$ & tensor of a class; orbit of the tensors & \cref{sec:classes}\\
+$\cA_d(O)$; $J_U$, $U^\pm$, $\theta_U$ & admissible fields; jump set, traces, misorientation & \cref{def:admissible}\\
+$\omega(t)=t\log(e\pi/t)$; $J_\omega(U;O)$, $\FF_d(O)$ & gauge; geometric cost of a field and of a region & \eqref{eq:omega}, \eqref{eq:F}\\
+$\PG_G(M)$ & common frame property & \eqref{eq:PG}\\
+$\cK_{A,v_0}$, $\cK^\infty_{A,v_0}$; $\Fbar_d(K)$ & convex bodies of area $A$ and volume at least $v_0$, those with smooth boundary; relaxed geometric cost & \cref{sec:intro-def}, \eqref{eq:Fbar}\\
+$h=(A/N)^{1/d}$; $\cM_{d,s}$, $D_{d,s,N}$, $D_N(K)$; $Z_{d,s}$ & spacing; minimal energy, scaled excess; lattice sum & \eqref{eq:D}\\
+$\cI_{d,s}$; $\cR_s$, $\cR^{\infty,+}_s$, $\overline\cI_s$ & limit of the scaled excess; relaxed quantities & \eqref{eq:relax}\\
+$p_{d,s}=sZ_{d,s}/d$ & pressure & \cref{lem:pressure}\\
+$\tau_{d,s}$; \textup{(P2)}, \textup{(P3)}, \textup{(P3$'$)} & tensions; particle inputs & \cref{sec:particles}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~III from \cref{sec:zeroset} on, and \cref{sec:p3-moving}}}\\[2pt]
+$f$, $p=\nabla f$, $\lambda=\Delta f$; $\Phi$, $X(q)$, $\nu(q)$; $\Lambda_M$ & convex graph function, its slope and its Laplacian; graph map, its differential and the unit normal for the slope $q$; $\sqrt{1+M^2}$ & \cref{sec:p3-gauges}\\
+$J$, $E$, $\Omega$; $Q(q^-,q^+)$; $J_l$ & gauge, its coframe and connection; unfolding; line gauge & \cref{sec:p3-gauges}, \cref{lem:p3-gauge}\\
+$\mathsf Q_0$, $\mathcal P$, $P(R)$ & cubic quartic form; cubic tensor field on a graph; tensor of the class of a rotation & \cref{sec:p3-gauges}, \cref{def:p3-parallel}\\
+$d_C$, $\mathsf T_xC$; $\partial_{\le2}C$, $S_3(C)$, $S_4(C)$; $\ell_x$, $\beta(x)$ & intrinsic distance and tangent cone of a convex set; boundary points of rank at most two, three, four; axis and area of the normal region at a point of rank three & \cref{sec:atlas}\\
+$\sigma_C$; $\Gamma_K$, $\vec\Gamma_K$ & second curvature measure; Gauss measure and its vector-valued companion & \cref{sec:p3-singular,sec:p3-straight}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~VI}}\\[2pt]
+$v=\frac1{\sqrt2}$, $b=hv^{-1/3}$, $L=2^{-1/2}D_3$ & cell volume and contact length; reference lattice with unit contacts & \cref{sec:p3-units}\\
+$W(t)=t^{-s}$, $e_s$, $P_s$ & interaction, half of the lattice row, pressure in contact units & \eqref{eq:p3-halfrow}\\
+$\ell_{ij}$, $u_i$; $r_i$, $w_i$ & distances and cell volumes in contact units; excess row in contact and in spacing units & \eqref{eq:p3-row}\\
+$\mathsf U_\circ$, $\mathsf K_\circ$, $\mathsf R_\circ$; \textup{(G1)}, \textup{(G2)} & constants of the volume and counting conditions; comparison spaces & \cref{sec:p3-counting}, \cref{sec:p3-W}\\
+$\eta_i(D)$; $\flux(f)$, $\cE$; $q_i$ & window error; flux of a weight, total window error; charges & \cref{sec:p3-W}, \eqref{eq:p3-W}, \eqref{eq:p3-charges}\\
+\textup{(K1)--(K6)} & statements quoted from \cite{Hal} & \cref{sec:p3-hales}\\
+$\mathsf S_{\rm c}$, $\mathsf S_{\rm h}$ & ideal stars of cubic and of hexagonal type & \cref{sec:p3-stars}\\
+$\delta$, $\zeta$, $R_*$, $L_0$; \textup{(C1)--(C7)} & contact and pruning parameters, inference radius, scale of the partition; order of the constants & \cref{sec:p3-marks}\\
+$\varrho_i$, $z_i$, $\lambda_i$, $g_i$; $K$, $M$; $B$, $H$, $Q$, $\mathcal R$ & distance to the bad set, deficiency, cut-off and remaining weight; the sums that are balanced in the comparison & \eqref{eq:p3-z}, \eqref{eq:p3-lambda}, \eqref{eq:p3-charges}\\
+$W_D$, $A_D$, $\bar\alpha_D$ & dyadic bands of the interaction, their size, their linear coefficient & \cref{sec:p3-split}\\
+$P(R)$; $\lambda_\delta$; $\Phi(D)=D/\log(e/D)$ & tensor of the class of $R$; measure of a pair of fields; gain in the coframe theorem & \cref{sec:p3-coframe}\\
+$S^k_{q,Q}$, $\tau_{3,s}$ & cell problem and plate tension & \eqref{eq:p3-plate-inf}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~VII}}\\[2pt]
+$\mathsf a$, $\mathsf H=1/\mathsf a$; $\Lambda$; $M_{\mathsf H}$, $\dd A_{\mathsf H}$ & contact length and its inverse; triangular lattice with unit spacing; the surface with the metric $\mathsf H^2g$ and its area & \cref{sec:p2-units,sec:p2-rigidity}\\
+$\Phi$, $\mu_\Phi$, $p$ & profile, its Gaussian measure, its decay & \eqref{eq:p2-profile}, \eqref{eq:p2-p}\\
+$E_N$, $E_{\min}(N)$; $Z^\triangle_\Phi$, $P^\triangle_\Phi$ & energy and minimal energy in contact units; lattice sum and pressure & \eqref{eq:p2-energy}\\
+$w_i$; $S$ & local energy; strain of a triangulation & \eqref{eq:p2-w}, \eqref{eq:p2-S}\\
+$\omega_2(t)=t\log(e/t)$; $\mathcal U$ & gauge; admissible fields of finite cost & \eqref{eq:p2-omega2}, \eqref{eq:p2-U}\\
+$G_{q,Q}$, $G_\Phi$, $G_s$; $\mathfrak c_M(\Phi)$ & strip problem and interface energy; coefficient of the excess & \cref{def:p2-G}, \eqref{eq:p2-main}\\
+\textup{(GM)}; $f_v$, $\Theta(v)$ & Gaussian minorants; lattice theta function & \cref{sec:p2-GM}\\
+$\mathsf G_v$, $\mathsf D_v$, $\mathsf B_v$, $R_{\mathsf H}$ & Gaussian energy, its excess, reference corrections & \eqref{eq:p2-L2}\\
+$\Phi_\eps$, $\Psi_\eps$; $K^{\rm lo}_v$, $K^{\rm hi}_v$, $\varkappa$ & cut-off profile and tail; low and high parts of a Gaussian, filter & \eqref{eq:p2-split}, \cref{sec:p2-filter}\\
+$\mathfrak R$; $\nu$ & reference densities; difference of the particles and the density & \cref{sec:p2-kernels}, \eqref{eq:p2-nu}\\
+$V_s[\varrho]$; $\mathcal B_{\mathsf H}[\varrho]$, $\lambda_{\mathsf H}[\varrho]$; $\varrho_{\mathsf H}$, $\vartheta$, $\mathsf c_s$ & finite-part potential; bulk energy and its first variation; adjusted density, its parameter, stiffness & \cref{lem:p2-finitepart}, \eqref{eq:p2-bulk}, \cref{lem:p2-refdensity}\\
+$G_{\rm scr}$, $G_{{\rm scr},s}$ & screened interface energies & \eqref{eq:p2-Gscr}, \cref{thm:p2-below}\\
+\end{longtable}}
+
+% ---------------------------------------------------------------------
+\begin{thebibliography}{CKMRV}\small
+\setlength{\itemsep}{3.5pt plus 1pt minus 1pt}\setlength{\parskip}{0pt}
+\bibitem[Ale]{Ale} A. D. Alexandrov, \emph{Convex Polyhedra}, Springer, 2005. \doi{10.1007/b137434}
+\bibitem[AFP]{AFP} L. Ambrosio, N. Fusco and D. Pallara, \emph{Functions of Bounded Variation and Free Discontinuity Problems}, Oxford University Press, 2000. \doi{10.1093/oso/9780198502456.001.0001}
+\bibitem[AzG]{AzG} A. Azadi and G. M. Grason, Emergent structure of multidislocation ground states in curved crystals, \emph{Phys. Rev. Lett.} 112 (2014), 225502. \doi{10.1103/PhysRevLett.112.225502}
+\bibitem[BaC]{BaC} R. Badal and M. Cicalese, Renormalized energy between fractional vortices with topologically induced free discontinuities on 2-dimensional Riemannian manifolds, \emph{Calc. Var. Partial Differential Equations} 64 (2025), 83. \doi{10.1007/s00526-024-02886-3}
+\bibitem[Bau]{Bau} A. R. Bausch, M. J. Bowick, A. Cacciuto, A. D. Dinsmore, M. F. Hsu, D. R. Nelson, M. G. Nikolaides, A. Travesset and D. A. Weitz, Grain boundary scars and spherical crystallography, \emph{Science} 299 (2003), 1716--1718. \doi{10.1126/science.1081160}
+\bibitem[BGHM]{BGHM} C. Beltr\'an, C. Giannitsi, D. P. Hardin and R. W. Matzke, Asymptotics for Riesz and logarithmic energy on compact submanifolds, \href{https://arxiv.org/abs/2612.00172}{arXiv:2612.00172}, 2026.
+\bibitem[BeS]{BeS} L. B\'etermin and E. Sandier, Renormalized energy and asymptotic expansion of optimal logarithmic energy on the sphere, \emph{Constr. Approx.} 47 (2018), 39--74. \doi{10.1007/s00365-016-9357-z}
+\bibitem[BlL]{BlL} X. Blanc and M. Lewin, The crystallization conjecture: a review, \emph{EMS Surv. Math. Sci.} 2 (2015), 255--306. \doi{10.4171/emss/13}
+\bibitem[BCR]{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 36, Springer, 1998. \doi{10.1007/978-3-662-03718-8}
+\bibitem[BCNT]{BCNT} M. Bowick, A. Cacciuto, D. R. Nelson and A. Travesset, Crystalline order on a sphere and the generalized Thomson problem, \emph{Phys. Rev. Lett.} 89 (2002), 185502. \doi{10.1103/PhysRevLett.89.185502}
+\bibitem[BNT]{BNT} M. J. Bowick, D. R. Nelson and A. Travesset, Interacting topological defects on frozen topographies, \emph{Phys. Rev. B} 62 (2000), 8738--8751. \doi{10.1103/PhysRevB.62.8738}
+\bibitem[BrHS]{BrHS} J. S. Brauchart, D. P. Hardin and E. B. Saff, The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere, \emph{Contemp. Math.} 578 (2012), 31--61. \doi{10.1090/conm/578/11483}
+\bibitem[BBI]{BBI} D. Burago, Yu. Burago and S. Ivanov, \emph{A Course in Metric Geometry}, Graduate Studies in Mathematics 33, American Mathematical Society, 2001. \doi{10.1090/gsm/033}
+\bibitem[Cal]{Cal} M. Calef, W. Griffiths, A. Schulz, C. Fichtl and D. Hardin, Observed asymptotic differences in energies of stable and minimal point configurations on $\mathbb S^2$ and the role of defects, \emph{J. Math. Phys.} 54 (2013), 101901. \doi{10.1063/1.4826345}
+\bibitem[CK]{CK} H. Cohn and A. Kumar, Universally optimal distribution of points on spheres, \emph{J. Amer. Math. Soc.} 20 (2007), 99--148. \doi{10.1090/S0894-0347-06-00546-7}
+\bibitem[CKMRV]{CKMRV} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska, Universal optimality of the $E_8$ and Leech lattices and interpolation formulas, \emph{Ann. of Math.} 196 (2022), 983--1082. \doi{10.4007/annals.2022.196.3.3}
+\bibitem[CoS]{CoS} V. Corica and E. Spadaro, On the energy of semi-coherent intercrystalline interfaces, \href{https://arxiv.org/abs/2611.35951}{arXiv:2611.35951}, 2026.
+\bibitem[dLF]{dLF} L. De Luca and G. Friesecke, Crystallization in two dimensions and a discrete Gauss--Bonnet theorem, \emph{J. Nonlinear Sci.} 28 (2018), 69--90. \doi{10.1007/s00332-017-9401-6}
+\bibitem[Die]{Die} R. Diestel, \emph{Graph Theory}, fifth edition, Graduate Texts in Mathematics 173, Springer, 2017. \doi{10.1007/978-3-662-53622-3}
+\bibitem[dC]{dC} M. P. do Carmo, \emph{Riemannian Geometry}, Birkh\"auser, 1992. \doi{10.1007/978-1-4757-2201-7}
+\bibitem[EG]{EG} L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, 1992.
+\bibitem[Fed]{Fed} H. Federer, \emph{Geometric Measure Theory}, Springer, 1969. \doi{10.1007/978-3-642-62010-2}
+\bibitem[FlT]{FlT} L. Flatley and F. Theil, Face-centered cubic crystallization of atomistic configurations, \emph{Arch. Ration. Mech. Anal.} 218 (2015), 363--416. \doi{10.1007/s00205-015-0862-1}
+\bibitem[For]{For} O. Forster, \emph{Lectures on Riemann Surfaces}, Graduate Texts in Mathematics 81, Springer, 1981. \doi{10.1007/978-1-4612-5961-9}
+\bibitem[FGS]{FGS} M. Fortuna, A. Garroni and E. Spadaro, On the Read--Shockley energy for grain boundaries in 2D polycrystals, \emph{Comm. Pure Appl. Math.} 78 (2025), 1411--1459. \doi{10.1002/cpa.22245}
+\bibitem[FKS]{FKS} M. Friedrich, L. Kreutz and B. Schmidt, Emergence of rigid polycrystals from atomistic systems with Heitmann--Radin sticky disk energy, \emph{Arch. Ration. Mech. Anal.} 240 (2021), 627--698. \doi{10.1007/s00205-021-01615-w}
+\bibitem[FJM]{FJM} G. Friesecke, R. D. James and S. M\"uller, A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity, \emph{Comm. Pure Appl. Math.} 55 (2002), 1461--1506. \doi{10.1002/cpa.10048}
+\bibitem[Gal]{Gal} G. P. Galdi, \emph{An Introduction to the Mathematical Theory of the Navier--Stokes Equations}, second edition, Springer, 2011. \doi{10.1007/978-0-387-09620-9}
+\bibitem[GiT]{GiT} A. Giuliani and F. Theil, Long range order in atomistic models for solids, \emph{J. Eur. Math. Soc.} 24 (2022), 3505--3555. \doi{10.4171/JEMS/1169}
+\bibitem[Goe1]{Goel} D. Goel, 3D crystallization proved for steep Lennard-Jones potentials; pressure flips hexagonal crystals to cubic, preprint, first posted on 20 December 2026. Not peer reviewed. \doi{10.5281/zenodo.25432981}
+\bibitem[Goe2]{Goe2} D. Goel, Gruber's hexagonal conjecture holds on spheres and fails on disks, preprint, 16 December 2026. Not peer reviewed. \doi{10.5281/zenodo.25290764}
+\bibitem[Goe3]{Goe3} D. Goel, Repelling points' energy correction solved beyond spheres in dimensions 2, 8 and 24, preprint, 16 December 2026. Not peer reviewed. \href{https://hexagonmath.org/pdf/2612.02884v1}{hexagon:2612.02884v1}
+\bibitem[Gou]{Gou} \'E. Gourgoulhon, \emph{3+1 Formalism in General Relativity}, Lecture Notes in Physics 846, Springer, 2012. \doi{10.1007/978-3-642-24525-1}
+\bibitem[GrT]{GrT} P. J. Grabner and F. Theil, Leading order asymptotics for non-local energies and the Read--Shockley law, \href{https://arxiv.org/abs/2509.12041}{arXiv:2509.12041}, 2025.
+\bibitem[Gru]{Gru} P. M. Gruber, Optimal configurations of finite sets in Riemannian 2-manifolds, \emph{Geom. Dedicata} 84 (2001), 271--320. \doi{10.1023/A:1010358407868}
+\bibitem[Hal]{Hal} T. C. Hales, A proof of the Kepler conjecture, \emph{Ann. of Math.} 162 (2005), 1065--1185. \doi{10.4007/annals.2005.162.1065}
+\bibitem[HHM]{HalRev} T. C. Hales, J. Harrison, S. McLaughlin, T. Nipkow, S. Obua and R. Zumkeller, A revision of the proof of the Kepler conjecture, \emph{Discrete Comput. Geom.} 44 (2010), 1--34. \doi{10.1007/s00454-009-9148-4}
+\bibitem[HAB]{HalF} T. Hales, M. Adams, G. Bauer, T. D. Dang, J. Harrison, L. T. Hoang, C. Kaliszyk, V. Magron, S. McLaughlin, T. T. Nguyen, Q. T. Nguyen, T. Nipkow, S. Obua, J. Pleso, J. Rute, A. Solovyev, T. H. A. Ta, N. T. Tran, T. D. Trieu, J. Urban, K. Vu and R. Zumkeller, A formal proof of the Kepler conjecture, \emph{Forum Math. Pi} 5 (2017), e2. \doi{10.1017/fmp.2017.1}
+\bibitem[HFT]{HalFT} T. C. Hales, A proof of Fejes T\'oth's conjecture on sphere packings with kissing number twelve, \href{https://arxiv.org/abs/1209.6043}{arXiv:1209.6043}, 2012.
+\bibitem[HS]{HS} D. P. Hardin and E. B. Saff, Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds, \emph{Adv. Math.} 193 (2005), 174--204. \doi{10.1016/j.aim.2004.05.006}
+\bibitem[HaT]{HaT} D. P. Hardin and N. J. Tenpas, Universally optimal periodic configurations in the plane, \emph{Discrete Anal.} 2025:26. \doi{10.19086/da.44978}
+\bibitem[HeR]{HeR} R. C. Heitmann and C. Radin, The ground state for sticky disks, \emph{J. Stat. Phys.} 22 (1980), 281--287. \doi{10.1007/BF01014644}
+\bibitem[IVC]{IVC} W. T. M. Irvine, V. Vitelli and P. M. Chaikin, Pleats in crystals on curved surfaces, \emph{Nature} 468 (2010), 947--951. \doi{10.1038/nature09620}
+\bibitem[Jer]{Jer} R. L. Jerrard, Lower bounds for generalized Ginzburg--Landau functionals, \emph{SIAM J. Math. Anal.} 30 (1999), 721--746. \doi{10.1137/S0036141097300581}
+\bibitem[KrZ]{KrZ} L. Kreutz and T. Ziereis, Emergence of rigid polycrystals from atomistic systems with general interactions, \href{https://arxiv.org/abs/2604.19239}{arXiv:2604.19239}, 2026.
+\bibitem[Kri]{Kri} A. Kriebel, Hypersingular Riesz-energy constants on surfaces from triangular-lattice universal optimality, preprint, 6 October 2026. Not peer reviewed. \doi{10.5281/zenodo.23202994}
+\bibitem[KuS]{KuS} A. B. J. Kuijlaars and E. B. Saff, Asymptotics for minimal discrete energy on the sphere, \emph{Trans. Amer. Math. Soc.} 350 (1998), 523--538. \doi{10.1090/S0002-9947-98-02119-9}
+\bibitem[LaL]{LaL} G. Lauteri and S. Luckhaus, An energy estimate for dislocation configurations and the emergence of Cosserat-type structures in metal plasticity, \href{https://arxiv.org/abs/1608.06155}{arXiv:1608.06155}, 2016.
+\bibitem[LP]{LP} N. Lebedeva and A. Petrunin, Curvature tensor of smoothable Alexandrov spaces, \emph{Geom. Topol.} 28 (2024), 3869--3907. \doi{10.2140/gt.2024.28.3869}
+\bibitem[Leb]{Leb} T. Lebl\'e, The hexagonal lattice is universally locally optimal, \href{https://arxiv.org/abs/2511.03353}{arXiv:2511.03353}, 2025.
+\bibitem[Mon]{Mon} H. L. Montgomery, Minimal theta functions, \emph{Glasgow Math. J.} 30 (1988), 75--85. \doi{10.1017/S0017089500007047}
+\bibitem[OAI]{OAI} OpenAI, An atomic certificate for triangular-lattice universal optimality, preprint with a formalisation in Lean, 26 September 2026. Not peer reviewed. \href{https://github.com/openai/math}{github.com/openai/math}
+\bibitem[OKG]{OKG} D. O'Keeffe, \emph{The Full 3D Theory}: Compatibility of Change; Relativity VI; Relativity VII, research notes, December 2026.
+\bibitem[OKP]{OKP} D. O'Keeffe, The energetic cost of curvature in crystals, manuscript, 2026; reproduced as the supplement of \cite{OKU}.
+\bibitem[OKU]{OKU} D. O'Keeffe, \emph{The Full 3D Theory: the common frame principle}, Unified edition, 26 December 2026.
+\bibitem[PeS]{PeS} M. Petrache and S. Serfaty, Next order asymptotics and renormalized energy for Riesz interactions, \emph{J. Inst. Math. Jussieu} 16 (2017), 501--569. \doi{10.1017/S1474748015000201}
+\bibitem[RS]{RS} W. T. Read and W. Shockley, Dislocation models of crystal grain boundaries, \emph{Phys. Rev.} 78 (1950), 275--289. \doi{10.1103/PhysRev.78.275}
+\bibitem[San]{San} E. Sandier, Lower bounds for the energy of unit vector fields and applications, \emph{J. Funct. Anal.} 152 (1998), 379--403. \doi{10.1006/jfan.1997.3170}
+\bibitem[SaS]{SaS} E. Sandier and S. Serfaty, 2D Coulomb gases and the renormalized energy, \emph{Ann. Probab.} 43 (2015), 2026--2083. \doi{10.1214/14-AOP927}
+\bibitem[Sch]{Sch} R. Schneider, \emph{Convex Bodies: the Brunn--Minkowski Theory}, second edition, Cambridge University Press, 2014. \doi{10.1017/CBO9781139003858}
+\bibitem[SvW]{SvW} K. Sch\"utte and B. L. van der Waerden, Das Problem der dreizehn Kugeln, \emph{Math. Ann.} 125 (1953), 325--334. \doi{10.1007/BF01343127}
+\bibitem[Sha]{Sha} T. Sharpe, Singular vertices of nonnegatively curved integral polyhedral 3-manifolds, \href{https://arxiv.org/abs/2111.02301}{arXiv:2111.02301}, 2021.
+\bibitem[Str]{Str} J. P. Straley, Crystallization in curved three-dimensional space, \emph{Phys. Rev. B} 30 (1984), 6592--6595. \doi{10.1103/PhysRevB.30.6592}
+\bibitem[Tar]{Tar} A. Tarski, \emph{A Decision Method for Elementary Algebra and Geometry}, second edition, University of California Press, 1951. \doi{10.1525/9780520348097}
+\bibitem[The]{The} F. Theil, A proof of crystallization in two dimensions, \emph{Comm. Math. Phys.} 262 (2006), 209--236. \doi{10.1007/s00220-005-1458-7}
+\bibitem[Tra1]{Tra1} A. Travesset, Ground state of a large number of particles on a frozen topography, \emph{Phys. Rev. E} 72 (2005), 036110. \doi{10.1103/PhysRevE.72.036110}
+\bibitem[Tra2]{Tra2} A. Travesset, Structure of curved crystals in the thermodynamic limit and the perfect screening condition, \emph{Phys. Rev. E} 94 (2016), 063001. \doi{10.1103/PhysRevE.94.063001}
+\bibitem[Wal]{Wald} R. M. Wald, \emph{General Relativity}, University of Chicago Press, 1984. \doi{10.7208/chicago/9780226870373.001.0001}
+\end{thebibliography}

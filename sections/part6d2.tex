@@ -1,0 +1,251 @@
+% ---------------------------------------------------------------------
+% Section 28 continued: lattice patches, bands, conclusion of the comparison theorem
+\subsection{Large lattice patches}\label{sec:p3-patch}
+The bands of scale $D$ require a correspondence between the sites and the points of $L$ over distances of order $D$, with errors that are controlled by powers of $D$. A compactness argument cannot give this; the labels of \cref{lem:p3-local} are transported along chains of contacts instead.
+
+Let $\mathsf G$ be the group of the $48$ signed permutation matrices. It preserves $L$ and $\mathsf S_{\rm c}$. Two spokes are \emph{adjacent} if their distance is one.
+\begin{lemma}[The graph of a cubic star \stR]\label{lem:p3-stargraph}
+Every bijection of $\mathsf S_{\rm c}$ onto itself that maps adjacent spokes to adjacent spokes is the restriction of a unique element of $\mathsf G$. An orthogonal map that preserves $L$ belongs to $\mathsf G$.
+\end{lemma}
+\begin{proof}
+For $\epsilon\in\{\pm1\}^3$ let $\mathsf T_\epsilon$ be the set of the three spokes $(\epsilon_1,\epsilon_2,0)/\sqrt2$, $(\epsilon_1,0,\epsilon_3)/\sqrt2$, $(0,\epsilon_2,\epsilon_3)/\sqrt2$. Each spoke lies in exactly two of these sets, those for the two $\epsilon$ that agree with it in its two nonzero coordinates. Two spokes with the same vanishing coordinate have the scalar product $0$ or $\pm1$, and two spokes with different vanishing coordinates have the scalar product $\frac12$ if their common nonzero coordinate has the same sign, and $-\frac12$ otherwise. So two spokes are adjacent if and only if they lie in a common set $\mathsf T_\epsilon$. In other words: the spokes are the edges of the cube with the vertices $\epsilon$, in which two vertices are joined if they differ in one coordinate; $\mathsf T_\epsilon$ is the set of the three edges at the vertex $\epsilon$; and two spokes are adjacent if and only if the two edges have a common vertex. Three mutually adjacent spokes are three edges of which any two have a common vertex; as the graph of the cube contains no triangle, they are the three edges at one vertex.
+
+Let $\pi$ be a bijection as in the statement. It permutes the eight sets $\mathsf T_\epsilon$ and so induces a permutation $\pi_{\mathsf V}$ of the vertices. Two vertices are joined if and only if their sets have a common spoke, so $\pi_{\mathsf V}$ is an automorphism of the graph of the cube; and $\pi$ is determined by $\pi_{\mathsf V}$, a spoke being the common element of two sets. An automorphism of the graph of the cube is determined by the images of a vertex and of its three neighbours: a vertex at distance two is the second common neighbour of two of these, and the antipode is the common neighbour of the three vertices at distance two. So there are at most $8\cdot6=48$ automorphisms. The elements of $\mathsf G$ act on the vertices $\epsilon$ as automorphisms, different elements act differently, and $A\in\mathsf G$ maps $\mathsf T_\epsilon$ onto $\mathsf T_{A\epsilon}$. Hence $\pi_{\mathsf V}$ is induced by a unique $A\in\mathsf G$, and $\pi(u)=Au$ for all spokes. Finally, an orthogonal map that preserves $L$ preserves $\mathsf S_{\rm c}$, the set of the vectors of $L$ of length one, and the scalar products; so it coincides on $\mathsf S_{\rm c}$ with an element of $\mathsf G$, and is equal to it.
+\end{proof}
+\begin{lemma}[Lattice patches \stR]\label{lem:p3-patch}
+Let $\omega$ be a window at a dyadic scale $D$ on $B(i_0,\varkappa D)$ with error $\eta\le\eta_*$, and $n\ge9$ an integer with $2n+R_*+4\le\varkappa D$. Suppose that every site in $B(i_0,2n+R_*)$ is regular and of cubic type, and that
+\begin{equation}\label{eq:p3-patchsmall}
+ 10\,C_{\mathsf c}\,n^2E\le\tfrac1{100},\qquad E:=\max\{|d_e|:\ e\subset B(i_0,2n+11)\}+2\eta' .
+\end{equation}
+For $0\le r\le n$ let $\mathcal S_r$ be the set of the sites that are joined to $i_0$ by a chain of at most $r$ contacts, and $\mathcal S=\mathcal S_n$. There are $U\in\mathrm O(3)$ and an injective map $\mathsf z\colon\mathcal S\to L$ with $\mathsf z(i_0)=0$ and the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\big|\Psi^0(k)-\Psi^0(i_0)-U\mathsf z(k)\big|\le10\,C_{\mathsf c}\,n^2E$ for all $k\in\mathcal S$.
+\item Let $k\in\mathcal S_{n-1}$. A site $k'$ is in contact with $k$ if and only if $k'\in\mathcal S$ and $|\mathsf z(k')-\mathsf z(k)|=1$; and $\mathsf z$ maps the twelve sites in contact with $k$ onto $\mathsf z(k)+\mathsf S_{\rm c}$.
+\item $\mathsf z(\mathcal S_r)\supset L\cap B(0,r/3)$ for $0\le r\le n$, and $\mathcal S$ contains every site $k$ with $d(i_0,k)\le\frac{n-6}3-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: local data.} A chain of $r$ contacts has length at most $(1+\delta)r$, so $\mathcal S\subset B(i_0,2n)$. Every site $j\in B(i_0,2n)$ satisfies the hypotheses of \cref{lem:p3-local}(d), and $E_j\le E$. We fix for each such $j$ labels $\lambda_j$ and a frame $U_j$ as provided there; \eqref{eq:p3-loc} holds with the error $2C_{\mathsf c}E=:\eps_1$, and $\eps_1\le10^{-4}$ by \eqref{eq:p3-patchsmall}.
+
+\emph{Step 2: two sites in contact.} Let $j,j'\in B(i_0,2n)$ be in contact, and $w=\lambda_j(j')$, a spoke by \eqref{eq:p3-starlabels}. We claim that there is $A\in\mathsf G$ with
+\begin{equation}\label{eq:p3-transition}
+ \lambda_{j'}(k)=A\big(\lambda_j(k)-w\big)\quad\text{for all sites $k$ with }|\lambda_j(k)|\le7,\qquad\|U_j-U_{j'}A\|\le9\eps_1 .
+\end{equation}
+Let $k$ be such a site. Then $|\Psi(k)-\Psi(j')|\le8.1$, so $k$ has a label at $j'$. By \eqref{eq:p3-loc} at $j$, for $k$ and for $j'$, and at $j'$ for $k$,
+\[
+ \big|U_j(\lambda_j(k)-w)-U_{j'}\lambda_{j'}(k)\big|\le3\eps_1 .
+\]
+So the map $\varphi=\lambda_{j'}\circ\lambda_j^{-1}$, defined on $L\cap B(0,7)$ with values in $L\cap B(0,9.5)$, changes the distance of two points by at most $6\eps_1$. The squared distances of the points of $L=2^{-1/2}D_3$ are integers, and the sum of the two distances in question is at most $33$; as $6\cdot33\,\eps_1<1$, the map $\varphi$ preserves distances. Its domain contains four affinely independent points, so it is the restriction of a unique isometry of $\R^3$, and $\varphi(w)=\lambda_{j'}(j')=0$; that is, $\varphi(z)=A(z-w)$ with $A\in\mathrm O(3)$. For every spoke $u$ the point $u+w$ lies in the domain, so $Au\in L$; hence $A\mathsf S_{\rm c}=\mathsf S_{\rm c}$, $AL=L$, and $A\in\mathsf G$ by \cref{lem:p3-stargraph}. The displayed estimate now reads $|(U_j-U_{j'}A)u|\le3\eps_1$ for all spokes $u$. Every unit vector is a combination of the spokes $(1,1,0)/\sqrt2$, $(1,0,1)/\sqrt2$, $(0,1,1)/\sqrt2$ with coefficients of absolute sum at most $\sqrt6$, because the inverse of the matrix with these columns has the norm $\sqrt2$. This gives \eqref{eq:p3-transition}.
+
+\emph{Step 3: transport along a chain.} Let $j_0=i_0,j_1,\dots,j_r$ be sites with $r\le n$ in which consecutive ones are in contact, and let $A_m$, $w_m$ be the data of Step~2 for the pair $j_{m-1},j_m$. Put $P_0=I$, $P_m=A_mP_{m-1}\in\mathsf G$, $z_0=0$ and $z_m=z_{m-1}+P_{m-1}^{-1}w_m\in L$. Then
+\begin{equation}\label{eq:p3-drift}
+ \|U_{j_m}P_m-U_{i_0}\|\le9m\,\eps_1,\qquad\big|\Psi^0(j_m)-\Psi^0(i_0)-U_{i_0}z_m\big|\le5m^2\eps_1 .
+\end{equation}
+The first bound follows by induction from $\|U_{j_m}A_mP_{m-1}-U_{j_{m-1}}P_{m-1}\|=\|U_{j_m}A_m-U_{j_{m-1}}\|\le9\eps_1$. For the second, \eqref{eq:p3-loc} at $j_{m-1}$ gives $\Psi^0(j_m)-\Psi^0(j_{m-1})=U_{j_{m-1}}w_m+\epsilon_m$ with $|\epsilon_m|\le\eps_1$, and $U_{j_{m-1}}w_m=U_{j_{m-1}}P_{m-1}(z_m-z_{m-1})$ differs from $U_{i_0}(z_m-z_{m-1})$ by at most $9(m-1)\eps_1$; the sum of these errors over the steps is at most $(r+\frac92r(r-1))\eps_1\le5r^2\eps_1$.
+
+\emph{Step 4: the labelling.} If two chains of at most $n$ contacts lead from $i_0$ to the same site, their end labels $z_r$, $z'_{r'}$ satisfy $|z_r-z'_{r'}|\le10n^2\eps_1\le\frac1{50}$ by \eqref{eq:p3-drift} and \eqref{eq:p3-patchsmall}, so they are equal, the points of $L$ being $1$-separated. Let $\mathsf z(k)$ be the common end label of the chains from $i_0$ to $k\in\mathcal S$, and $U=U_{i_0}$. Then (a) is \eqref{eq:p3-drift}. If $\mathsf z(k)=\mathsf z(k')$, then $|\Psi^0(k)-\Psi^0(k')|\le\frac1{50}$ by (a), so $k=k'$, the developed sites being $(1+\zeta)^{-1}$-separated.
+
+(b) Let a chain of $r\le n-1$ contacts lead from $i_0$ to $k$, with the matrix $P_r$. If $k'$ is in contact with $k$, the chain extended by $k'$ shows that $k'\in\mathcal S$ and $\mathsf z(k')=\mathsf z(k)+P_r^{-1}\lambda_k(k')$. By \eqref{eq:p3-starlabels}, $\lambda_k$ maps the twelve sites in contact with $k$ onto $\mathsf S_{\rm c}$, and $P_r^{-1}\mathsf S_{\rm c}=\mathsf S_{\rm c}$. So $\mathsf z$ maps these twelve sites onto $\mathsf z(k)+\mathsf S_{\rm c}$. If $k'\in\mathcal S$ and $|\mathsf z(k')-\mathsf z(k)|=1$, then $\mathsf z(k')=\mathsf z(k'')$ for one of the twelve, and $k'=k''$ by injectivity.
+
+(c) Let $z\in L$ with $|z|\le r/3$. The three spokes named in Step~2 form a basis of $L$, and $z$ is a combination of them with integers of absolute sum at most $\sqrt6|z|\le r$. So there is a chain $0=z_0,z_1,\dots,z_{r'}=z$ in $L$ with $r'\le r$ in which consecutive points differ by spokes. By (b) and induction there are sites $k_0=i_0,k_1,\dots,k_{r'}$, consecutive ones in contact, with $\mathsf z(k_m)=z_m$. So $z\in\mathsf z(\mathcal S_r)$.
+
+Let $k$ be a site with $d(i_0,k)\le\frac{n-6}3-1$. By \eqref{eq:p3-patchsmall}, $\eta'n^2\le1$, so $\mathsf d_0:=|\Psi^0(k)-\Psi^0(i_0)|\le\frac{n-6}3$ by \eqref{eq:p3-dev0}. We construct sites $k_0=k,k_1,\dots$, consecutive ones in contact, whose distances $\mathsf d_m=|\Psi^0(k_m)-\Psi^0(i_0)|$ decrease; they lie in $B(i_0,2n)$. Let $\mathsf d_m\ge2$ and let $\nu$ be the unit vector from $\Psi^0(k_m)$ to $\Psi^0(i_0)$. By the supporting inequality (\cref{lem:p3-stars}(e)) there is a spoke $u$ with $U_{k_m}u\cdot\nu\ge1/\sqrt2$. Let $k_{m+1}$ be the site in contact with $k_m$ with $\lambda_{k_m}(k_{m+1})=u$. By \eqref{eq:p3-loc}, $\Psi^0(k_{m+1})-\Psi^0(k_m)=U_{k_m}u+\epsilon$ with $|\epsilon|\le\eps_1$, and
+\[
+ \mathsf d_{m+1}^2=|\mathsf d_m\nu-U_{k_m}u-\epsilon|^2\le\mathsf d_m^2-2\mathsf d_m\big(\tfrac1{\sqrt2}-\eps_1\big)+(1+\eps_1)^2\le\big(\mathsf d_m-\tfrac13\big)^2 ,
+\]
+the last inequality because $\mathsf d_m\ge2$. After at most $3\mathsf d_0$ steps we arrive at a site $k_m$ with $\mathsf d_m<2$. Then $i_0$ has a label $z'=\lambda_{k_m}(i_0)$ with $|z'|\le2+\eps_1$, and as in the first part $z'$ is the end of a chain in $L$ of at most six steps from $0$ whose points have norm at most $6$. By \eqref{eq:p3-starlabels} the sites with these labels at $k_m$ form a chain of contacts from $k_m$ to $i_0$. Altogether $k$ is joined to $i_0$ by at most $3\mathsf d_0+6\le n$ contacts.
+\end{proof}
+\begin{lemma}[Uniqueness of the labels \stR]\label{lem:p3-relabel}
+Let $R\ge1$, let $\mathcal T$ be a set of sites, $\mathsf z\colon\mathcal T\to L\cap B(0,R+1)$ a bijection and $\mathsf z'\colon\mathcal T\to L$ an injective map, such that for all $k,k'\in\mathcal T$
+\[
+ |\mathsf z(k)-\mathsf z(k')|=1\iff\{k,k'\}\text{ is a contact}\iff|\mathsf z'(k)-\mathsf z'(k')|=1 .
+\]
+Then there is $A\in\mathsf G$ such that $\mathsf z'(k)=\mathsf z'(k_0)+A\,\mathsf z(k)$ for all $k\in\mathcal T$ with $|\mathsf z(k)|\le R$, where $\mathsf z(k_0)=0$.
+\end{lemma}
+\begin{proof}
+The map $\varphi=\mathsf z'\circ\mathsf z^{-1}$ from $L\cap B(0,R+1)$ into $L$ is injective, and $|\varphi(z)-\varphi(z')|=1$ if and only if $|z-z'|=1$. Let $|z|\le R$. Then $\varphi$ maps the twelve points $z+u$, $u\in\mathsf S_{\rm c}$, to twelve different points of $\varphi(z)+\mathsf S_{\rm c}$, and $u\mapsto\varphi(z+u)-\varphi(z)$ is a bijection of $\mathsf S_{\rm c}$ which maps adjacent spokes to adjacent spokes. By \cref{lem:p3-stargraph} it is $u\mapsto A_zu$ with $A_z\in\mathsf G$.
+
+Let $w$ be a spoke with $|z+w|\le R$. Then $\varphi(z)=\varphi(z+w)+A_{z+w}(-w)$ and $\varphi(z+w)=\varphi(z)+A_zw$, so $A_{z+w}w=A_zw$. If $w'$ is a spoke adjacent to $w$, then $w'-w$ is a spoke, and $\varphi(z+w')$ equals both $\varphi(z)+A_zw'$ and $\varphi(z+w)+A_{z+w}(w'-w)$; so $A_{z+w}(w'-w)=A_z(w'-w)$. For $w=(1,1,0)/\sqrt2$ the vectors $w$, $w'-w$, $w''-w$ with $w'=(1,0,1)/\sqrt2$ and $w''=(0,1,1)/\sqrt2$ are linearly independent, and $\mathsf G$ is transitive on the spokes; hence $A_{z+w}=A_z$. By the supporting inequality, as in the proof of \cref{lem:p3-local}(d), every point of $L\cap B(0,R)$ is joined to $0$ by a chain of points of decreasing norms in which consecutive points differ by spokes. So $A_z=A_0=:A$ for all $|z|\le R$, and, by induction along such a chain, $\varphi(z)=\varphi(0)+Az$.
+\end{proof}
+
+\subsection{The band estimate}\label{sec:p3-bands}
+The following constants are fixed, after $J$ and $L_0$ and before $s$:
+\begin{equation}\label{eq:p3-bandconst}
+ m=60,\qquad a_0=2m+R_*+20,\qquad\varkappa_0=8L_0+2R_*+400+2m,\qquad c=\min\Big\{\eta_*,\ \frac1{7000\,C_{\mathsf c}m^2}\Big\}.
+\end{equation}
+The number $\varkappa_0$ is the padding of the windows in \cref{thm:p3-W}; it satisfies \textup{(C7)}, and $2mD+R_*+4\le\varkappa_0D$ for all $D\ge1$. The infimum in the definition of $\eta_i(D)$ is attained, as for $D=1$.
+
+\paragraph{Marks at the scale $D$} Let $D$ be dyadic. The following sites are \emph{marks}:
+\begin{enumerate}[label=\textup{(m\arabic*)}]
+\item the sites of the collar $Y\setminus Y_*$, that is, the sites with $\varrho_i\le r_0+J+2=K+1$;
+\item the sites of $Y_*$ of hexagonal type;
+\item the sites of $Y_*$ that have a contact $e$ with $|d_e|>cD^{-3}$;
+\item the sites with $\eta_i(D)>cD^{-3}$.
+\end{enumerate}
+A site $i$ is \emph{retained} at the scale $D$ if no mark lies in $B(i,a_0D)$, and \emph{rejected} otherwise. A contact is \emph{far} if at least one of its endpoints has no mark within $2a_0D$, and \emph{near} otherwise. If $B(i,tD)$ contains no mark, then all sites in it belong to $Y_*$, so they are regular with $\varrho>r_0+J$ and $g=f$ there; they are of cubic type; and all contacts with an endpoint in it have $|d_e|\le cD^{-3}$.
+\begin{proposition}[Band estimate \stR]\label{prop:p3-band}
+For every dyadic $D$ and every $s\ge19$,
+\begin{equation}\label{eq:p3-band}
+\begin{aligned}
+ \Big|\sum_ig_ir_{iD}-\bar\alpha_D\sum_{e\in\mathsf E_g}g_ed_e\Big|\ \le\ &C_{\rm band}\,A_D\Big[D^{14}(B+H+Q)+D^{11}\sum_i\eta_i(D)+D^8\,\#Z\Big]\\
+ &+C_{\rm band}\,A_D\,D^{14}\sum_i\sqrt{q_i}\,\osc_{B(i,C_\flux D)}f ,
+\end{aligned}
+\end{equation}
+where
+\begin{equation}\label{eq:p3-Cband}
+ C_{\rm band}=C\,a_0^3\big(K^3+c^{-2}\big)
+\end{equation}
+does not depend on $s$, and $C_\flux\ge3a_0+K+3$. Moreover
+\begin{equation}\label{eq:p3-bandsum}
+ \sum_DD^{14}A_D\le10^6\,2^{30}(1+s)^2\Big(\frac{17}{10}\Big)^{-s},\qquad A_D\le10^6(1+s)^2\,2^s\,D^{-s}.
+\end{equation}
+\end{proposition}
+The proof gives the exponents $\frac{27}2$, $\frac{21}2$ and $\frac{15}2$ in place of $14$, $11$ and $8$; the statement uses those of the source, which are the ones in \cref{thm:p3-W}. The half power is the factor $D^{1/2}$ of the counts \eqref{eq:p3-G2D} at the scale $D$; on a space with $\mathsf R_\circ=\infty$ it is absent. The term with $\#Z$ is kept separate, so that a failure at scale one is not counted again as a failure of every larger window. For a finitely supported weight all sums are finite.
+\begin{proof}
+Fix $D$ and put $n=mD$.
+
+\emph{Step 1: patches.} Let $i$ be a retained site and $\omega$ a window at the scale $D$ about $i$ with the error $\eta=\eta_i(D)\le cD^{-3}$. We verify the hypotheses of \cref{lem:p3-patch} for $i_0=i$. The domain is $B(i,\varkappa_0D)$, and $2n+R_*+4\le\varkappa_0D$. The ball $B(i,2n+R_*)$ lies in $B(i,a_0D)$, so its sites are regular and of cubic type. The contacts in $B(i,2n+11)$ have $|d_e|\le cD^{-3}$, and $\eta'\le3\eta$, so $E\le7cD^{-3}$ and $10C_{\mathsf c}n^2E\le70C_{\mathsf c}m^2c\le\frac1{100}$ by \eqref{eq:p3-bandconst}. Let $\mathcal S^i$, $\mathsf z_i$, $U$ be as provided by the lemma, and
+\begin{equation}\label{eq:p3-epsn}
+ \eps:=10C_{\mathsf c}n^2E\le\tfrac1{100},\qquad\eps\le CD^2(U_i+\eta'),\qquad U_i:=\max\{|d_e|:\ e\subset B(i,a_0D)\}.
+\end{equation}
+We note two consequences of (c), in which $n=60D$. First, every $z\in L$ with $|z|\le\frac{n-1}3$, in particular with $|z|\le2D+5$, is the label of a site $k_z\in\mathcal S^i_{n-1}$. Secondly, every site within $4D+12$ of $i$ belongs to $\mathcal S^i$, because $4D+12\le\frac{n-6}3-1$; by (a) and \eqref{eq:p3-dev0} its label has norm at most $(1+\eta')(4D+12)+\eps\le\frac{n-1}3$, so it belongs to $\mathcal S^i_{n-1}$, the labelling being injective. The same holds for a window at the scale $D$ about an endpoint $k$ of a far contact, with $i_0=k$: then $B(k,2a_0D)$ contains no mark, and $\eta_k(D)\le cD^{-3}$.
+
+\emph{Step 2: the expansion of a retained row.} Let $i$ be retained. For a pair $c=\{z,z'\}$ of points of $L\cap B(0,2D+4)$ at distance one, the sites $k_z,k_{z'}$ are in contact by (b); let $e(c)$ be this contact. We fix equivariant coefficients $\kappa_{xy,c}$ as in \cref{lem:p3-bonds}, and put
+\begin{equation}\label{eq:p3-cie}
+ c_{ie}=\frac12\sum_{y\in L,\ 0<|y|<2D}W_D'(|y|)\,\kappa_{0y,c}\quad\text{if }e=e(c)\text{ with }c\subset B(0,2D+3),
+\end{equation}
+and $c_{ie}=0$ for all other contacts $e$.
+We claim
+\begin{equation}\label{eq:p3-rowexp}
+ r_{iD}=\sum_ec_{ie}d_e+\mathrm{Rem}_{iD},\qquad\sum_e|c_{ie}|\le CA_DD^4,\qquad|\mathrm{Rem}_{iD}|\le CA_D\big(D^8U_i^2+D^5\eta_i(D)\big).
+\end{equation}
+The bound for the coefficients follows from $\sum_c|\kappa_{0y,c}|\le C|y|$. Define a displacement of $L$ by $u(z)=U^{-1}(\Psi^0(k_z)-\Psi^0(i))-z$ for $|z|\le2D+4$ and $u(z)=0$ otherwise; $|u|\le\eps$ by \cref{lem:p3-patch}(a). We use that for vectors $|\mathsf v|\ge1$ and $|\mathsf w|\le\frac12$
+\[
+ \Big||\mathsf v+\mathsf w|-|\mathsf v|-\frac{\mathsf v}{|\mathsf v|}\cdot\mathsf w\Big|=\frac{\big||\mathsf w|^2-\frac{\mathsf v}{|\mathsf v|}\cdot\mathsf w\,(|\mathsf v+\mathsf w|-|\mathsf v|)\big|}{|\mathsf v+\mathsf w|+|\mathsf v|}\le2|\mathsf w|^2 .
+\]
+Let $y\in L$ with $0<|y|\le2D+1$, $j=k_y$ and $\mathsf n=y/|y|$. Then $|\Psi^0(j)-\Psi^0(i)|=|y+u(y)|$, and by \eqref{eq:p3-dev0}
+\[
+ \big|\ell_{ij}-|y|-\mathsf n\cdot u(y)\big|\le2\eps^2+\eta'(2D+2),\qquad\big|\ell_{ij}-|y|\big|\le\eps+\eta'(2D+2).
+\]
+For a pair $c=\{z,z'\}$ as above, with $\hat c=z'-z$ and $e=e(c)$, the developed length is $|\hat c+u(z')-u(z)|\in[1+d_e,(1+\eta')(1+d_e)]$, so the first variation $\delta\ell_c=\hat c\cdot(u(z')-u(z))$ satisfies $|\delta\ell_c-d_e|\le8\eps^2+2\eta'$. By \eqref{eq:p3-line}, $\mathsf n\cdot u(y)=\sum_c\kappa_{0y,c}\,\delta\ell_c$, where the pairs $c$ are edges of cells that meet the segment $[0,y]$ and therefore lie in $B(0,2D+3)$. Hence
+\[
+ \Big|\ell_{ij}-|y|-\sum_c\kappa_{0y,c}\,d_{e(c)}\Big|\le CD(\eps^2+\eta').
+\]
+The sites $j$ with $W_D(\ell_{ij})\ne0$ have $\ell_{ij}<2D$; by Step~1 they belong to $\mathcal S^i$, with labels of norm at most $(1+\eta')2D+\eps\le2D+1$. So $r_{iD}=\frac12\sum_{0<|y|\le2D+1}\big(W_D(\ell_{ik_y})-W_D(|y|)\big)$. By Taylor's formula for the function $W_D$, which is of class $C^2$ on $(0,\infty)$ with $|W_D'|,|W_D''|\le A_D$, and by the two estimates,
+\[
+ |\mathrm{Rem}_{iD}|\le CD^3A_D\Big(D(\eps^2+\eta')+(\eps+D\eta')^2\Big)\le CA_DD^3\big(D^5U_i^2+D^2\eta'\big),
+\]
+where we used \eqref{eq:p3-epsn} and $\eta'\le3cD^{-3}$, so that $D^5\eta'^2\le D^2\eta'$. This is \eqref{eq:p3-rowexp}.
+
+\emph{Step 3: the coefficient of a far contact.} Let $e=\{k,k'\}$ be a far contact. We claim
+\begin{equation}\label{eq:p3-farsum}
+ \sum_{i\ \mathrm{retained}}c_{ie}=\bar\alpha_D,\qquad\sum_{i\ \mathrm{retained}}|c_{ie}|\le CA_DD^4,\qquad c_{ie}=0\ \text{unless }d(i,k)\le2D+6 .
+\end{equation}
+The last assertion holds because the endpoints of a contact $e(c)$ in \eqref{eq:p3-cie} are within $2D+3+\eps$ of $i$. Let $\mathcal S^e$, $\mathsf z_e$ be the patch of Step~1 about $k$, and $e_0=\{0,\mathsf z_e(k')\}$, a pair of points of $L$ at distance one. For $x\in L$ put
+\[
+ c^0(x)=\frac12\sum_{0<|y|<2D}W_D'(|y|)\,\kappa_{x,x+y;e_0} .
+\]
+Let $i$ be a site with $d(i,k)\le2D+6$. It is retained, because a mark in $B(i,a_0D)$ would lie within $2a_0D$ of $k$. Let $x_i=\mathsf z_e(i)$. We show $c_{ie}=c^0(x_i)$. Let $R=2D+3$ and $\mathcal T=\{\kappa\in\mathcal S^i:\ |\mathsf z_i(\kappa)|\le R+1\}$. The sites of $\mathcal T$ are within $2D+5$ of $i$, hence within $4D+11$ of $k$, and by Step~1 they belong to $\mathcal S^i_{n-1}$ and to $\mathcal S^e_{n-1}$. By \cref{lem:p3-patch}(b) for the two patches, the hypotheses of \cref{lem:p3-relabel} hold for $\mathsf z_i$ and $\mathsf z_e$ on $\mathcal T$. So there is $A\in\mathsf G$ with
+\[
+ \mathsf z_e(\kappa)=x_i+A\,\mathsf z_i(\kappa)\qquad\text{for all }\kappa\text{ with }|\mathsf z_i(\kappa)|\le2D+3 .
+\]
+If both endpoints of $e$ have labels $\mathsf z_i$ of norm at most $2D+3$, then $e=e(c)$ with $e_0=x_i+Ac$, and by the equivariance of the coefficients under the symmetry $z\mapsto x_i+Az$ of $L$,
+\[
+ c_{ie}=\frac12\sum_yW_D'(|y|)\,\kappa_{0y,c}=\frac12\sum_yW_D'(|y|)\,\kappa_{x_i,x_i+Ay;e_0}=c^0(x_i).
+\]
+Otherwise $c_{ie}=0$, and also $c^0(x_i)=0$: if $\kappa_{x_i,x_i+y;e_0}\ne0$ for some $|y|<2D$, then $e_0$ is an edge of a cell that meets the segment, so the labels $\mathsf z_e$ of both endpoints of $e$ are within $2D+\sqrt2$ of $x_i$; by \cref{lem:p3-patch}(a) for the patch about $k$, whose labels are $\mathsf z_e$, the endpoints are then within $2D+1.5$ of $i$, and by \cref{lem:p3-patch}(a) for the patch about $i$ they have labels $\mathsf z_i$ of norm at most $2D+2$, contrary to the assumption.
+
+The map $i\mapsto x_i$ is injective on the sites with $d(i,k)\le2D+6$, and its image contains every $x\in L$ with $c^0(x)\ne0$: such an $x$ has norm at most $2D+\sqrt2$, so $x=\mathsf z_e(i)$ for a site $i$ with $d(i,k)\le2D+2$. Therefore, by \cref{lem:p3-pressure-edge},
+\[
+ \sum_{i\ \mathrm{retained}}c_{ie}=\sum_{x\in L}c^0(x)=\frac12\sum_{x\in L}a^D_{x,e_0}=\frac12\alpha_D=\bar\alpha_D,
+\]
+and, using the equivariance under translations, $\sum_x|c^0(x)|\le\frac12A_D\sum_{|y|<2D}\sum_x|\kappa_{0,y;e_0-x}|\le\frac12A_D\sum_{|y|<2D}\sum_c|\kappa_{0y,c}|\le CA_DD^4$.
+
+\emph{Step 4: bookkeeping.} For retained sites $g_i=f_i$. By \eqref{eq:p3-rowexp},
+\begin{equation}\label{eq:p3-bandsplit}
+ \sum_ig_ir_{iD}-\bar\alpha_D\sum_{e\in\mathsf E_g}g_ed_e=\sum_{i\ \mathrm{rejected}}g_ir_{iD}+\sum_{i\ \mathrm{retained}}f_i\,\mathrm{Rem}_{iD}+\sum_ed_e\Big(\sum_{i\ \mathrm{retained}}f_ic_{ie}-\bar\alpha_Dg_e\Big),
+\end{equation}
+the last sum being over the contacts that belong to $\mathsf E_g$ or have $c_{ie}\ne0$ for some retained $i$. We estimate the four kinds of terms.
+
+\emph{Far contacts.} Let $e=\{k,k'\}$ be far. Then $g_e=f_e$, and by \eqref{eq:p3-farsum} the bracket in \eqref{eq:p3-bandsplit} is $\sum_i(f_i-f_e)c_{ie}$, of absolute value at most $CA_DD^4\osc_{B(k,2D+7)}f$. As $k\in Y_*$, $|d_e|\le\sqrt{q_k}$, and a site has twelve contacts. So the far contacts contribute at most $CA_DD^4\sum_k\sqrt{q_k}\osc_{B(k,C_\flux D)}f$.
+
+\emph{Remainders.} If $i$ is retained, the contacts in $B(i,a_0D)$ have their endpoints in $Y_*$, and $U_i^2\le\sum_{e\subset B(i,a_0D)}d_e^2$. A ball of radius $a_0D$ contains at most $Ca_0^3D^{7/2}$ sites, by \eqref{eq:p3-G2D}. Exchanging the order of summation and using $\sum_{e\ni k}d_e^2\le q_k\le\sqrt3\sqrt{q_k}$ for $k\in Y_*$,
+\begin{align*}
+ \sum_{i\ \mathrm{retained}}f_iU_i^2&\le Ca_0^3D^{7/2}\sum_{k\in Y_*}\Big(\sum_{e\ni k}d_e^2\Big)\big(f_k+\osc_{B(k,a_0D)}f\big)\\
+ &\le Ca_0^3D^{7/2}\Big(Q+\sum_k\sqrt{q_k}\osc_{B(k,C_\flux D)}f\Big).
+\end{align*}
+With \eqref{eq:p3-rowexp} the remainders contribute at most $Ca_0^3A_DD^{23/2}\big(Q+\sum_k\sqrt{q_k}\osc_{B(k,C_\flux D)}f\big)+CA_DD^5\sum_i\eta_i(D)$.
+
+\emph{Rejected sites and near contacts.} Assign every rejected site to a mark within $a_0D$ of it, and every near contact to a mark $\mu(e)$ within $2a_0D$ of one of its endpoints. By \eqref{eq:p3-G2D} a ball of radius $3a_0D$ contains at most $Ca_0^3D^{7/2}$ sites, and a site belongs to at most $C$ contacts; so a mark $\mu$ receives at most $Ca_0^3D^{7/2}$ sites and contacts. By \eqref{eq:p3-rowbound} the rejected sites assigned to $\mu$ contribute at most $Ca_0^3A_DD^7\sup_{B(\mu,a_0D)}f$. For a near contact we use $|d_e|\le1$. The terms $|\bar\alpha_D|g_e$ of the contacts assigned to $\mu$ add up to at most $Ca_0^3A_DD^{15/2}\sup_{B(\mu,3a_0D)}f$ by \eqref{eq:p3-rowbound}. If $c_{ie}\ne0$, then $i$ is within $2D+4$ of the endpoints of $e$, hence within $3a_0D$ of $\mu(e)$; so, summing the whole coefficient mass of every retained site once,
+\[
+ \sum_{e\ \mathrm{near}}\ \sum_{i\ \mathrm{retained}}f_i|c_{ie}|\le\sum_\mu\ \sum_{i\in B(\mu,3a_0D)}f_i\sum_e|c_{ie}|\le Ca_0^3A_DD^{15/2}\sum_\mu\sup_{B(\mu,3a_0D)}f
+\]
+by \eqref{eq:p3-rowexp}. Altogether these terms are at most $Ca_0^3A_DD^{15/2}\sum_\mu\sup_{B(\mu,3a_0D)}f$, the sum being over the marks.
+
+\emph{The marks.} Each mark is counted in the first of the classes \textup{(m1)--(m4)} to which it belongs. A mark $\mu$ of the collar has a nearest point $\mathsf b$ of $\mathfrak D\cup Z$ within $K+1$, and a point receives at most $CK^3$ marks, by \eqref{eq:p3-G2D} with $D=1$; $\sup_{B(\mu,3a_0D)}f$ is at most $f_{\mathsf b}+\osc_{B(\mathsf b,C_\flux D)}f$ if $\mathsf b\in\mathfrak D$, where $q_{\mathsf b}\ge1$, and at most $1$ if $\mathsf b\in Z$. For a mark of the class \textup{(m2)}, $\sup f\le f_\mu+\osc_{B(\mu,C_\flux D)}f$ and $q_\mu\ge1$. For a mark of the class \textup{(m3)}, with a contact $e\ni\mu$ such that $1<c^{-2}D^6d_e^2$,
+\[
+ \sup_{B(\mu,3a_0D)}f\le c^{-2}D^6\Big(\sum_{e\ni\mu}d_e^2\Big)\big(f_\mu+\osc_{B(\mu,C_\flux D)}f\big)\le c^{-2}D^6\Big(f_\mu\sum_{e\ni\mu}d_e^2+\sqrt3\sqrt{q_\mu}\osc_{B(\mu,C_\flux D)}f\Big).
+\]
+For a mark of the class \textup{(m4)}, $\sup f\le1<c^{-1}D^3\eta_\mu(D)$. Hence
+\begin{align*}
+ \sum_\mu\sup_{B(\mu,3a_0D)}f\le{}&CK^3(B+\#Z)+H+c^{-2}D^6Q+c^{-1}D^3\sum_i\eta_i(D)\\
+ &+C\big(K^3+c^{-2}D^6\big)\sum_i\sqrt{q_i}\osc_{B(i,C_\flux D)}f .
+\end{align*}
+Collecting the four contributions gives \eqref{eq:p3-band}, with the exponents $\frac{27}2$, $\frac{21}2$, $\frac{15}2$ and the constant \eqref{eq:p3-Cband}: the products of $D^{15/2}$ with $D^6$, $D^3$ and $1$ give these exponents, and the remainders and the far contacts carry the smaller powers $D^{23/2}$, $D^5$ and $D^4$.
+
+\emph{Step 5: the sums \eqref{eq:p3-bandsum}.} After the factor $10^6(1+s)^2\rho^{-s}$ is taken out, the bands $D=1,2$ contribute $1+2^{14}$, and the bands $D=2^j$, $j\ge2$, contribute $2^{14j}(2^{j-1}/\rho)^{-s}\le2^{14j}2^{-(j-2)s}$, since $\rho<2$; for $s\ge19$ this is at most $2^{28}2^{-5(j-2)}$. The sum is less than $2^{30}$. The second bound holds because $\max(\rho,D/2)\ge D/2$.
+\end{proof}
+
+\subsection{Conclusion of the comparison}\label{sec:p3-conclusion}
+\begin{lemma}[Exact cancellation \stR]\label{lem:p3-cancel}
+With $k$ from \eqref{eq:p3-k} and $\bar\alpha_D$ from \eqref{eq:p3-band-row}, $k+\sum_D\bar\alpha_D=0$.
+\end{lemma}
+\begin{proof}
+The switch $\chi$ vanishes on the two shortest shells of $L$, of lengths $1$ and $\sqrt2$ with $12$ and $6$ vectors, and equals one on all others, since $\sqrt2<\rho<\rho'<\sqrt3$. Hence $6\sum_D\bar\alpha_D=\frac12\sum_{|y|>\sqrt2}|y|W'(|y|)$ and $6k=\frac12\big(12\,W'(1)+6\sqrt2\,W'(\sqrt2)\big)+3P_sv$. The sum is $\frac12\sum_{y\ne0}|y|W'(|y|)+3P_sv=-s\,e_s+3P_sv=0$ by \eqref{eq:p3-halfrow}. The series converges absolutely by \eqref{eq:p3-rowbound}.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:p3-W}]
+\emph{The order of the constants.} All constants are fixed before $s$, in the following order.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The absolute constants of \textup{(C1)--(C4)}, with $\delta$ subject to \eqref{eq:p3-deltasharp}; then $\beta$ of \cref{lem:p3-chart}, the constant $C_{\mathsf P}$ of \eqref{eq:p3-P} and the constant $C_{\mathsf X}$ in front of the braces in \eqref{eq:p3-short-low}. These do not depend on $\tau$, $J$, $L_0$, $\zeta$ and $s$.
+\item $\tau\in(0,1/(2R_0'+40)]$ with $(C_{\mathsf P}+C_{\mathsf X})\tau\le\beta/8$, and $L_0\ge100$ with $C_{\mathsf P}/L_0\le\beta/8$.
+\item $J$ with $\tau J\ge2$ and $(C_{\mathsf P}+C_{\mathsf X})K^3e^{-\tau J}\le\beta/8$, where $K=1+r_0+J$; this is possible because $K^3e^{-\tau J}\to0$ as $J\to\infty$.
+\item $\zeta$ as in \textup{(C5)} with $(C_{\mathsf P}+C_{\mathsf X})K^3\zeta\le\beta/8$. This fixes the set $Y$ of \cref{lem:p3-reduction}.
+\item The constants \eqref{eq:p3-bandconst}, the constant $C_{\rm band}$ of \eqref{eq:p3-Cband}, and $C_\flux=\max\{K+2R_0'+40,\ 3a_0+K+3,\ R_0+2\}$.
+\item The radius of the counting condition,
+\begin{equation}\label{eq:p3-rho0}
+ \rho_0=\varkappa_0+3a_0+3K .
+\end{equation}
+\end{enumerate}
+The radius $\rho_0$ is at least $2L_0$, $3K$ and $3a_0$. Sites of the space were counted in balls of radius at most $\max\{2L_0,3K\}$ in \cref{sec:p3-W2} and at the collar in the proof of \cref{prop:p3-band}, and in balls of the radii $2D$, $a_0D$ and $3a_0D$ at the scale $D$, the radius $2D$ also for the bound $|r_i|\le C_s$ in the proof of \cref{prop:p3-P}; so all these counts were instances of \eqref{eq:p3-G2D}. The counts in developments and in the lattice are counts in $\R^3$ and do not involve the space. None of the choices \textup{(1)--(6)} involves the space, the numbers $c_0$, $R_0$ or the configuration, with the one exception of the term $R_0+2$ in $C_\flux$, which enters only the radius of the oscillations in $\flux(f)$. Hence $\varkappa_0$, $\rho_0$ and the thresholds below are absolute constants. The padding of the windows is $\varkappa_0$. The marks $Z$, the deficiencies, the cut-off $\lambda$ and the charges \eqref{eq:p3-charges} are then determined by the configuration; they do not depend on $f$ or on $s$.
+
+\emph{The lower bound on $Y$.} Let $s\ge s_\sharp$. By \eqref{eq:p3-split}, $\sum_if_ir_i=\sum_if_i\lambda_ir_i+\sum_ig_ir^{\rm sh}_i+\sum_D\sum_ig_ir_{iD}$; the weight is finitely supported or the set of the sites is finite, and the series over $D$ converges absolutely. By \eqref{eq:p3-lambda-part} and \eqref{eq:p3-P},
+\[
+ \sum_if_i\lambda_ir_i\ \ge\ P_s\Big(\beta M-C_{\mathsf P}\big\{(\tau+L_0^{-1})M+K^3(e^{-\tau J}+\zeta)B\big\}\Big)-CK^3B-C_{s,K,L_0}\mathcal R .
+\]
+Add \eqref{eq:p3-short-low} and the lower bounds of \eqref{eq:p3-band} for all $D$. The linear terms are $\big(k+\sum_D\bar\alpha_D\big)\sum_{e\in\mathsf E_g}g_ed_e=0$ by \cref{lem:p3-cancel}. By the choices (2)--(4) and $B\le M$ (\cref{prop:p3-P}), the losses proportional to $P_s$ are at most $P_s(\frac\beta4M+\frac\beta4B)\le\frac\beta2P_sM$. By \eqref{eq:p3-bandsum}, the terms of \eqref{eq:p3-band} with $\eta_i(D)$, with $\#Z$ and with the oscillations add up to at most $C_s\big(\cE+\#Z+\flux(f)\big)\le C_{s,L_0}\mathcal R$, where \eqref{eq:p3-marks} was used. With $M\ge B$ we obtain
+\begin{gather*}
+ \sum_if_ir_i\ \ge\ \Big(\frac\beta2P_s-CK^3\Big)B+\frac12P_sQ+\frac14(T')^{-s}H-\gamma_s\,(B+H+Q)-C_s\mathcal R,\\
+ \gamma_s:=C_{\rm band}\,10^6\,2^{30}(1+s)^2\Big(\frac{17}{10}\Big)^{-s}.
+\end{gather*}
+Since $P_s\ge2\sqrt2\,s$ and $T'<\frac{17}{10}$, there is $s_0'$ such that for $s\ge s_0'$
+\[
+ CK^3\le\frac\beta4P_s,\qquad\gamma_s\le\min\Big\{\frac\beta8P_s,\ \frac14P_s,\ \frac18(T')^{-s}\Big\}.
+\]
+For these $s$,
+\begin{equation}\label{eq:p3-W-Y}
+\begin{aligned}
+ \sum_{i\in Y}f_ir_i&\ \ge\ \frac\beta8P_sB+\frac14P_sQ+\frac18(T')^{-s}H-C_s\mathcal R\\
+ &\ \ge\ c_s\sum_{i\in Y}f_i\Big(\ind_{\mathfrak D}(i)+\ind_{Y_*}(i)\Big(\ind_{\rm HCP}(i)+\sum_{e\ni i}d_e^2\Big)\Big)-C_s\big(\flux(f)+\cE\big),
+\end{aligned}
+\end{equation}
+with $c_s=\frac18(T')^{-s}\min\{1,\beta\}$.
+
+\emph{The upper bound on $Y$.} By \eqref{eq:p3-lambda-part}, \eqref{eq:p3-short-up}, \eqref{eq:p3-band}, \eqref{eq:p3-bandsum} and \cref{lem:p3-cancel}, $\sum_{i\in Y}f_ir_i\le C_s(B+H+Q)+C_s\mathcal R$.
+
+\emph{Transfer to $X$.} Let $s_0=\max\{s_\sharp,s_0',s_1\}$, where $s_1=s_1(\zeta)$ is the threshold of \cref{lem:p3-reduction}; the lemma applies because $\mathsf R_\circ\ge\rho_0\ge2$. The three numbers are absolute constants. The sites of $X\triangle Y$ are the edits and carry the charge $\ind_{X\triangle Y}$, so $\flux_0(f)\le\flux(f)$, the radius $C_\flux$ being at least $R_0+2$. By \eqref{eq:p3-red-low}, whose two brackets are positive constants $c'_s$, and \eqref{eq:p3-W-Y},
+\[
+ \sum_{i\in X}f_ir^X_i\ \ge\ \sum_{i\in Y}f_ir^Y_i+c'_s\sum_{i\in X\triangle Y}f_i-C_s\flux_0(f)\ \ge\ \min\{c_s,c'_s\}\sum_{i\in X\cup Y}f_iq_i-C_s\big(\flux(f)+\cE\big),
+\]
+and \eqref{eq:p3-red-up} with the upper bound on $Y$ gives the upper bound in \eqref{eq:p3-W}. The numbers $q_i$ are bounded by $3$.
+\end{proof}
+\checked{The proof of \cref{thm:p3-W} given in \cref{sec:p3-W,sec:p3-W2,sec:p3-W3} is complete. Its only inputs from outside this manuscript are the six published statements \textup{(K1)--(K6)} of \cite{Hal}, which enter through \cref{lem:p3-credit}, and standard analysis. It differs from the argument of the source in the following points, none of which changes the statement: the deficiency of a site is tested on its table of distances (\cref{rem:p3-variant}); the cells and their shares are defined intrinsically (\cref{lem:p3-cells,lem:p3-devcells}); the labels of large patches are constructed and compared by \cref{lem:p3-patch,lem:p3-relabel}; and the constants of the band estimate are not made explicit. The value of $s_0$ is not computed: it depends on the constants of \cref{lem:p3-inference}, which come from a compactness argument, and on the constants of \cite{Hal}.}

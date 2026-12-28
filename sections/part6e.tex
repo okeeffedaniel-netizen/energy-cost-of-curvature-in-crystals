@@ -1,0 +1,204 @@
+% ---------------------------------------------------------------------
+\section{The weighted comparison IV: positive rows, recognition and windows}\label{sec:p3-W4}
+This section draws the consequences of \cref{thm:p3-W} that the later sections use: a nonnegative representative of the rows, the recognition of lattice patches, and the smallness of the window error on a fixed manifold and on converging convex shells. It follows \cite[Sect.~3.6, 3.7]{OKU}. The last statement, \cref{prop:p3-window}, is proved here in full by a self-contained argument.
+
+\subsection{Positive rows}
+Rows are again taken in spacing units, $w_i=2v^{s/3}r_i$ as in \eqref{eq:p3-row}, with $w_i=0$ for $i\in Y\setminus X$.
+\begin{proposition}[Positive representative \stR, given \cref{thm:p3-W}]\label{prop:p3-positive}
+In the situation of \cref{thm:p3-W}, with finitely many sites, there are numbers $\widetilde w_i$, $i\in X\cup Y$, with
+\[
+ c_sq_i\le\widetilde w_i\le C_sq_i\qquad\text{and}\qquad\Big|\sum_if_i(w_i-\widetilde w_i)\Big|\le C_s\big(\flux(f)+\cE\,\|f\|_\infty\big)
+\]
+for every real function $f$ on $X\cup Y$. If the charges satisfy $h^2\sum_iq_i\le C$ on a space of the admissible kind and $s>15$, then $h^2\flux(f)\le C_s\sqrt h\,\Lip(f)$ for every Lipschitz function $f$.
+\end{proposition}
+\begin{proof}
+Let $f$ be real and $\|f\|_\infty=1$. Apply \eqref{eq:p3-W} to $f^+$ and to $f^-$, which take values in $[0,1]$ and have oscillations not larger than those of $f$:
+\[
+ \sum_if_iw_i\le C_s\sum_if_i^+q_i-c_s\sum_if_i^-q_i+2C_s\big(\flux(f)+\cE\big).
+\]
+By homogeneity $\sum_if_iw_i\le\sigma_{\mathsf B}(f)+\sigma_{\mathsf S}(f)$ for all real $f$, where $\sigma_{\mathsf B}(f)=C_s\sum f_i^+q_i-c_s\sum f_i^-q_i$ is the support function of the box $\mathsf B=\prod_i[c_sq_i,C_sq_i]$ and $\sigma_{\mathsf S}(f)=2C_s(\flux(f)+\cE\|f\|_\infty)$. The latter is the support function of a compact convex symmetric set $\mathsf S$: the oscillation over a ball is the support function of the convex hull of the differences $e_j-e_k$ of coordinate vectors of sites of the ball, the supremum norm is the support function of the unit ball of $\ell^1$, and positive combinations of support functions are support functions of Minkowski combinations. Thus the linear form $w$ is dominated by the support function of the compact convex set $\mathsf B+\mathsf S$, and by the separation theorem $w\in\mathsf B+\mathsf S$. Write $w=\widetilde w+\sigma$ with $\widetilde w\in\mathsf B$, $\sigma\in\mathsf S$; then $|\sum_if_i(w_i-\widetilde w_i)|\le\sigma_{\mathsf S}(f)$ by the symmetry of $\mathsf S$.
+
+For the second assertion, a ball of radius $CD$ in contact units has diameter at most $2CDb$, so $\flux(f)\le C\,b\Lip(f)\sum_DD^{15-s}\sum_i\sqrt{q_i}$, and by the Cauchy--Schwarz inequality $\sum_i\sqrt{q_i}\le(N\sum_iq_i)^{1/2}\le C(h^{-3}h^{-2})^{1/2}$.
+\end{proof}
+For infinitely many sites the source applies the proposition to every finite set of sites supporting the tests and uses the finite intersection property of the compact sets of admissible $\widetilde w$.
+
+\subsection{Recognition}\label{sec:p3-recognition}
+The charges control how well the configuration is matched by the lattice. The notation and the constants are those of the proof of \cref{thm:p3-W}; in particular $Y$ is the modified set, $Z$ the set of the marked sites, $K=1+r_0+J$, and $\varkappa_0$ is the padding of the windows. Let $\mathsf r\ge2$ be a radius in contact units, the \emph{matching radius}, and put
+\[
+ n_{\mathsf r}=\lceil3\mathsf r\rceil+9,\qquad\rho_{\mathsf r}=2n_{\mathsf r}+R_*+11,\qquad\eps_{\mathsf r}=\min\Big\{\eta_*,\ \frac1{6000\,C_{\mathsf c}\,n_{\mathsf r}^2}\Big\},
+\]
+and let $D_{\mathsf r}$ be the least dyadic number with $\varkappa_0D_{\mathsf r}\ge\rho_{\mathsf r}$. The \emph{padded neighbourhood} of an original site $i\in X$ is the ball $B(i,\rho_{\mathsf r}+K+1)$: the matching radius is enlarged by the range of \cref{lem:p3-patch}, by the collar of \cref{sec:p3-marks} and by the margin $R_2$. The \emph{site error} $t_i\in[0,1]$ is defined as follows. If the padded neighbourhood contains a site $k\in X\cup Y$ with $q_k\ge1$, that is, an edit, a deficient site outside $Z$ or a site of $Y_*$ of hexagonal type, or if it contains a marked site, then $t_i=1$. Otherwise let $\mathsf U_i$ be the largest strain $|d_e|$ of a contact $e\subset B(i,\rho_{\mathsf r})$, and put $t_i=\mathsf U_i$ if $\mathsf U_i\le\eps_{\mathsf r}$, and $t_i=1$ if $\mathsf U_i>\eps_{\mathsf r}$.
+
+The \emph{observed orientation} at a point of the space is the class in $\mathrm O(3)/\mathsf G\cong\SO(3)/G_3$ of the frame $U$ of part (b) below at the nearest original site, nearest for the distance of the space in question, and a fixed class where (b) does not apply; here $\mathsf G$ is the group of the signed permutations (\cref{lem:p3-stargraph}). The frame $U$ refers to the window used at that site. On a Riemannian manifold the definition is made precise in \cref{sec:p3-measured}: the window is that of the normal coordinates at the site, the frame is transported to the tangent space by its differential, and to the neighbouring points by parallel transport. The frame provided by \cref{lem:p3-patch} is determined up to an error of the order of $t_i+h^2$ and up to $\mathsf G$; all statements about the observed orientation below are insensitive to such changes.
+\begin{proposition}[Recognition from the charges \stR, given \cref{thm:p3-W}]\label{prop:p3-recognition}
+Let $\mathsf r\ge2$. There is a constant $C_{\mathsf r}$, which depends on $\mathsf r$, on $c_0$ and on the constants fixed in the proof of \cref{thm:p3-W}, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every set $U$ of original sites, with $U^+$ the set of the sites of $X\cup Y$ within $\rho_{\mathsf r}+K+1$ of $U$,
+\[
+ \sum_{i\in U}t_i^2\le C_{\mathsf r}\Big(\sum_{k\in U^+}q_k+\#(Z\cap U^+)\Big).
+\]
+\item \textup{(Two-way recognition.)} Let $i\in X$ with $t_i+\eta_i(D_{\mathsf r})\le\eps_{\mathsf r}$. Then $i\in Y$, the sets $X$ and $Y$ have the same sites in $B(i,\rho_{\mathsf r})$, and for a window $\omega$ at the scale $D_{\mathsf r}$ about $i$ with the error $\eta=\eta_i(D_{\mathsf r})$ and its development $\Psi^0=\omega/(1-\eta)$ there are $U\in\mathrm O(3)$ and an injective map $\mathsf z$ from a set $\mathcal S$ of sites into $L$ such that: $\mathcal S$ contains all sites in $B(i,\mathsf r)$; $\mathsf z(i)=0$ and $\mathsf z(\mathcal S)\supset L\cap B(0,\mathsf r+1)$; two sites $k,k'\in B(i,\mathsf r)$ are in contact if and only if $|\mathsf z(k)-\mathsf z(k')|=1$; and
+\[
+ \big|\Psi^0(k)-\Psi^0(i)-U\mathsf z(k)\big|\le C_{\mathsf r}\big(t_i+\eta_i(D_{\mathsf r})\big)\qquad\text{for all }k\in\mathcal S .
+\]
+Thus the sites in $B(i,\mathsf r)$ and the points of the lattice $\Psi^0(i)+UL$ correspond in both directions, with a developed positional error of at most $C_{\mathsf r}(t_i+\eta_i(D_{\mathsf r}))$.
+\item In Euclidean space $\cE=0$ and $Z=\emptyset$. On a compact Riemannian three-manifold with the geodesic distance, or on its image under a smooth isometric embedding with the chord distance, $\eta_i(D)\le C\min\{1,(hD)^2\}$ for all sites and scales, with $C$ depending on the manifold, the embedding and $\varkappa_0$; hence $Z=\emptyset$ for small $h$, the error in \textup{(b)} is at most $C_{\mathsf r}(t_i+Ch^2)$, and
+\begin{equation}\label{eq:p3-E-smooth}
+ \cE\le C_s\,h^{-1}\qquad(s>13).
+\end{equation}
+\item For the lattice $X=L$ in $\R^3$ we have $Y=X$, and all charges and all site errors vanish.
+\end{enumerate}
+\end{proposition}
+\begin{lemma}[Windows on a smooth manifold \stR]\label{lem:p3-normal}
+Let $M$ be a compact Riemannian three-manifold and $\Phi\colon M\to\R^m$ a smooth isometric embedding. There are $r_M>0$ and $C_M$ such that for every $x\in M$ and every $0<r\le r_M$ there is a map $\omega$ from the geodesic ball $B(x,2r)$ into $\R^3$ with $\omega(B(x,r))=B(\omega(x),r)$ and, for all $p,p'\in B(x,2r)$,
+\begin{gather*}
+ (1-C_Mr^2)\,d(p,p')\le|\omega(p)-\omega(p')|\le(1+C_Mr^2)\,d(p,p'),\\
+ \big(1-C_Mr^2\big)\,d(p,p')\le|\Phi(p)-\Phi(p')|\le d(p,p').
+\end{gather*}
+Consequently, for the geodesic distance and for the chord distance, every ball of radius $r\le r_M$ about $x$ carries a window with error at most $3C_Mr^2$ whose image contains the ball of radius $\frac r2$ about the image of $x$.
+\end{lemma}
+\begin{proof}
+Let $\iota_M>0$ be the injectivity radius and $6r_M<\iota_M$. Fix $x$ and an orthonormal frame at $x$, and let $u=(u^1,u^2,u^3)$ be the normal coordinates on $B(x,6r_M)$, that is, $u=\exp_x^{-1}$ in this frame, and $\omega=u$. The geodesics through $x$ are the lines $t\mapsto t\mathsf v$, and $d(x,p)=|u(p)|$; so $\omega(B(x,r))=B(0,r)$. The metric coefficients satisfy $g_{ij}(0)=\delta_{ij}$. The geodesic equation for the lines $t\mathsf v$ reads $\Gamma^k_{ij}(t\mathsf v)\mathsf v^i\mathsf v^j=0$; at $t=0$ this gives $\Gamma^k_{ij}(0)=0$, by the symmetry in $i,j$, and therefore $\partial_kg_{ij}(0)=0$. By Taylor's formula $|g_{ij}(u)-\delta_{ij}|\le C|u|^2$ for $|u|\le6r_M$, where $C$ bounds the second derivatives of the coefficients; these depend smoothly on $x$, on the frame and on $u$, and the set of these data is compact, so $C$ can be chosen independent of $x$. Hence, for a curve $\gamma$ in $B(x,6r)$, $r\le r_M$, the length in $M$ and the Euclidean length of $u\circ\gamma$ differ by a factor in $[1-C'r^2,1+C'r^2]$. Let $p,p'\in B(x,2r)$. The preimage of the segment from $u(p)$ to $u(p')$ is a curve in $B(x,2r)$, so $d(p,p')\le(1+C'r^2)|u(p)-u(p')|$. A shortest geodesic from $p$ to $p'$ has length at most $4r$; each of its points is within $2r$ of $p$ or of $p'$, hence within $4r$ of $x$; so its image has Euclidean length at least $|u(p)-u(p')|$, and $d(p,p')\ge(1-C'r^2)|u(p)-u(p')|$. This gives the first pair of inequalities after a change of the constant, $r_M$ being decreased so that $C'r_M^2\le\frac12$.
+
+Let $\mathsf c\colon[0,\ell]\to\R^m$ be the image under $\Phi$ of a shortest geodesic from $p$ to $p'$, parametrised by arc length, $\ell=d(p,p')\le4r$. Its acceleration is the second fundamental form of the embedding, applied to the velocity, and is bounded by a constant $C_{\rm II}$. So $|\mathsf c'(t)-\mathsf c'(0)|\le C_{\rm II}t$, $\mathsf c'(t)\cdot\mathsf c'(0)=1-\frac12|\mathsf c'(t)-\mathsf c'(0)|^2\ge1-\frac12C_{\rm II}^2t^2$, and
+\[
+ |\Phi(p')-\Phi(p)|\ge\big(\mathsf c(\ell)-\mathsf c(0)\big)\cdot\mathsf c'(0)\ge\ell\big(1-\tfrac16C_{\rm II}^2\ell^2\big).
+\]
+The upper bound holds because $\Phi$ preserves the length of curves.
+
+For the geodesic distance the restriction of $\omega$ to $B(x,r)$ is the window. For the chord distance, the chord ball of radius $r$ about $x$ contains the geodesic ball $B(x,r)$ and, by the second pair of inequalities and \cref{lem:p3-geometry}(a), is contained in $B(x,2r)$ if $r_M$ is small; on it $\omega$ distorts the chord distances by factors in $[1-C_Mr^2,(1+C_Mr^2)(1-C_Mr^2)^{-1}]\subset[1-3C_Mr^2,1+3C_Mr^2]$, where $C_Mr_M^2\le\frac13$ may be assumed, and its image contains $B(\omega(x),r)$.
+\end{proof}
+\begin{proof}[Proof of \cref{prop:p3-recognition}]
+(a) Let $i\in U$. If the padded neighbourhood of $i$ contains a site $k$ with $q_k\ge1$ or $k\in Z$, then $t_i^2\le1\le q_k+\ind_Z(k)$. Otherwise no point of $\mathfrak D\cup Z$ lies within $\rho_{\mathsf r}+K+1$ of $i$, so every site $k\in Y\cap B(i,\rho_{\mathsf r})$ has $\varrho_k>K+1=r_0+J+R_2$ and belongs to $Y_*$. If $\mathsf U_i=0$, then $t_i=0$. Otherwise let $e\subset B(i,\rho_{\mathsf r})$ be a contact with $|d_e|=\mathsf U_i$ and $k$ one of its endpoints; then $d_e^2\le q_k$ by \eqref{eq:p3-charges}, and $t_i^2\le\max\{1,\eps_{\mathsf r}^{-2}\}\,d_e^2\le\eps_{\mathsf r}^{-2}q_k$. In both cases $k\in U^+$, and a site $k$ is used for at most $C(1+(\rho_{\mathsf r}+K+1)/c_0)^3$ sites $i$, the original sites being $c_0$-separated.
+
+(b) As $t_i<1$, the padded neighbourhood contains no edit and no marked site. Hence $i\in Y$, and $X$ and $Y$ have the same sites in $B(i,\rho_{\mathsf r})$. As in (a), these sites belong to $Y_*$; they are regular, and of cubic type because $q_k<1$. The window error $\eta=\eta_i(D_{\mathsf r})$ is at most $\eps_{\mathsf r}\le\eta_*$, and it is attained. We apply \cref{lem:p3-patch} with $i_0=i$, $D=D_{\mathsf r}$ and $n=n_{\mathsf r}$: the domain of the window is $B(i,\varkappa_0D_{\mathsf r})\supset B(i,\rho_{\mathsf r})$; $2n+R_*+4\le\rho_{\mathsf r}$; the contacts in $B(i,2n+11)$ have strain at most $t_i$; and $\eta'\le3\eta$, so that $E\le t_i+6\eta$ and $10C_{\mathsf c}n^2E\le60C_{\mathsf c}n^2\eps_{\mathsf r}\le\frac1{100}$. Let $\mathcal S$, $\mathsf z$, $U$ be as provided by the lemma. By its part (c), $\mathcal S$ contains the sites within $\frac{n-6}3-1\ge\mathsf r$ of $i$, and $\mathsf z(\mathcal S_{n-1})\supset L\cap B(0,\frac{n-1}3)\supset L\cap B(0,\mathsf r+2)$. By (a) of the lemma the sites in $B(i,\mathsf r)$ have labels of norm at most $\mathsf r+1$, so they belong to $\mathcal S_{n-1}$, and the assertion on the contacts is part (b) of the lemma. The estimate is its part (a), with $C_{\mathsf r}\ge60C_{\mathsf c}n_{\mathsf r}^2$.
+
+(c) In Euclidean space the identity is a window with error $0$ at every site and every scale, so $\cE=0$, all charts are accurate and $Z=\emptyset$. On a manifold, the ball of radius $\varkappa_0D$ in contact units about a site is the ball of radius $r=\varkappa_0Db$ of the distance in question, and $b=hv^{-1/3}$. If $r\le r_M$, \cref{lem:p3-normal} gives $\eta_i(D)\le3C_Mr^2\le C(hD)^2$; and $\eta_i(D)\le1$ always. For small $h$ we have $\eta_i(1)\le Ch^2\le\eta_*$ at all sites, so no site is marked. The set $Y$ is $\frac12$-separated in contact units, so it has at most $CN$ sites by \eqref{eq:p3-ahlfors}, and
+\[
+ \cE\le\sum_DD^{11-s}\,CN\min\{1,h^2D^2\}\le CNh^2\sum_DD^{13-s}=C_s\,\frac Ah\qquad(s>13).
+\]
+
+(d) The lattice $L$ is $1$-separated and its covering radius is $1/\sqrt2<2$, so no site is deleted and none is added: $Y=X$. The dilated distances are $1+\zeta$ for the pairs at distance one and at least $\sqrt2$ for all others, so the contacts are the pairs at distance one, with $d_e=0$ and $t_e=\zeta$. Every site has twelve contacts, and the table of the dilated distances of its star differs from that of $\mathsf S_{\rm c}$ by at most $2\zeta\le\delta$; so all sites are regular and of cubic type. By (c) no site is marked. Hence $\mathfrak D=\emptyset$, $Y_*=Y$, and all terms of \eqref{eq:p3-charges} vanish. Then $t_i=\mathsf U_i=0$ for all $i$.
+\end{proof}
+The statement (b) with $Z=\emptyset$, together with (a), is what the source calls hypothesis~R in its treatment of a fixed manifold.
+
+\subsection{Window errors on converging shells}
+On converging convex shells the windows are not uniformly accurate, and one needs $h^2\cE\to0$. Let $K_n\to K$ be convex bodies in $\R^4$, $K$ with nonempty interior, $b_n\downarrow0$, and let $Y_n\subset\partial K_n$ be sets of sites whose mutual intrinsic distances are at least $c\,b_n$, $c>0$. Fix a padding factor $\varkappa\ge1$. A \emph{window} at $x\in Y_n$ and scale $D$ with error $\eta\in[0,1)$ is a map $\omega$ from the intrinsic ball of radius $\varkappa Db_n$ about $x$ in $\partial K_n$ into $\R^3$ with
+\[
+ (1-\eta)\,d_{\partial K_n}(p,p')\le|\omega(p)-\omega(p')|\le(1+\eta)\,d_{\partial K_n}(p,p')
+\]
+whose image contains the ball of radius $\frac12\varkappa Db_n$ about $\omega(x)$; $\eta_x(D)$ denotes the infimum of such $\eta$, and $\eta_x(D)=1$ if there is none.
+\begin{proposition}[Window errors \stR]\label{prop:p3-window}
+There is a constant $C$, depending on $K$, $c$ and $\varkappa$, such that for all large $n$ and all dyadic $D$
+\begin{equation}\label{eq:p3-window}
+ b_n^2\sum_{x\in Y_n}\eta_x(D)\le C\,D,\qquad\text{and}\qquad\lim_{n\to\infty}b_n^2\sum_{x\in Y_n}\eta_x(D)=0\quad\text{for every fixed }D.
+\end{equation}
+\end{proposition}
+The proof uses two lemmas on concave functions of three variables.
+\begin{lemma}[Tilt \stR]\label{lem:p3-tilt}
+Let $u\ge0$ be a convex function on a neighbourhood of the closed ball $\overline B_R\subset\R^3$ with $u(0)=0$, and $\Delta u$ its Laplacian, a nonnegative Radon measure. Every subgradient $p$ of $u$ at a point of $B_{R/4}$ satisfies $|p|\le C_0\,\Delta u(\overline B_R)/R^2$ with $C_0=1536/\pi$.
+\end{lemma}
+\begin{proof}
+Let $u$ be smooth first. By convexity $0=u(0)\ge u(y)-y\cdot\nabla u(y)$, hence
+\[
+ \int_{B_R}u\,\dd y\le\int_{B_R}y\cdot\nabla u\,\dd y=\int_0^Rt\int_{\partial B_t}\partial_ru\,\dd\HH^2\,\dd t=\int_0^Rt\,\Delta u(B_t)\,\dd t\le\frac{R^2}2\,\Delta u(B_R).
+\]
+For general $u$ apply this to mollifications, which are convex, nonnegative, and tend to $u$ uniformly on $\overline B_R$, with $\limsup\Delta u_\eps(\overline B_R)\le\Delta u(\overline B_R)$ and $u_\eps(0)\to0$; the inequality $\int_{B_R}u\le\frac{R^2}2\Delta u(\overline B_R)$ follows. Now let $p\ne0$ be a subgradient at $y_0\in B_{R/4}$. On the ball of radius $R/8$ about $y_0+\frac R4\frac p{|p|}$, which lies in $B_R$, $u(y)\ge u(y_0)+p\cdot(y-y_0)\ge|p|R/8$. Hence $\int_{B_R}u\ge\frac{4\pi}3(\frac R8)^3\,\frac{|p|R}8$, and the claim follows.
+\end{proof}
+\begin{lemma}[Straightening \stR]\label{lem:p3-straight}
+Let $I\subset\R_t$ be a compact interval with $0\in I$ and $B\subset\R^2_z$ a compact convex set. Let $g$ be a concave function on a convex neighbourhood of the box $I\times B$ all of whose supergradients $(q_t,q_z)$, at all points of that neighbourhood, satisfy $|q_t|\le\Lambda$ and $|q_z|\le\delta\le1$, and let $e$ be the unit vector orthogonal to $\R_t\times\R^2_z$ in $\R^4$. Let
+\[
+ s(t,z)=\int_0^t\big(1+\partial_tg(\tau,z)^2\big)^{1/2}\,\dd\tau,\qquad S(t,z)=(s(t,z),z).
+\]
+Then $|s(t,z)-s(t,z')|\le4\delta|z-z'|$, and for every Lipschitz curve $\gamma$ in the box the curve $\tau\mapsto\gamma(\tau)+g(\gamma(\tau))e$ on the graph of $g$ and the curve $S\circ\gamma$ have speeds that differ by at most $5\delta|z'(\tau)|$ for almost every $\tau$. Consequently their lengths $\ell_{\rm gr}$, $\ell_S$ satisfy $\ell_S\le(1+5\delta)\ell_{\rm gr}$ and $\ell_{\rm gr}\le(1+5\delta)\ell_S$.
+\end{lemma}
+\begin{proof}
+\emph{The bound for $s$.} Let $g$ be smooth. With $\vartheta=\partial_tg/(1+\partial_tg^2)^{1/2}$,
+\[
+ \partial_zs(t,z)=\int_0^t\vartheta\,\partial_\tau(\partial_zg)\,\dd\tau=\big[\vartheta\,\partial_zg\big]_0^t-\int_0^t\partial_zg\,\dd\vartheta(\tau).
+\]
+Here $|\vartheta|\le1$, and $\vartheta$ is monotone in $\tau$ because $\partial_tg$ is nonincreasing in $t$ by concavity. So $|\partial_zs|\le2\delta+\delta\,|\vartheta(t)-\vartheta(0)|\le4\delta$. For general $g$ let $g_\eps$ be mollifications; they are concave with $|\partial_zg_\eps|\le\delta$ on the box. For fixed $z$ the concave functions $g_\eps(\cdot,z)$ converge uniformly to $g(\cdot,z)$, so their derivatives converge at every point where $g(\cdot,z)$ is differentiable, that is, for almost every $\tau$. By dominated convergence $s_\eps\to s$ pointwise, and the bound passes to the limit.
+
+\emph{Speeds.} Let $\gamma(\tau)=(t(\tau),z(\tau))$ and let $\tau$ be a point where $\gamma$, $g\circ\gamma$ and $s\circ\gamma$ are differentiable. Write the increment of $g\circ\gamma$ from $\tau$ to $\tau+\eps$ as the increment in $z$ at the new value of $t$, which is at most $\delta|z(\tau+\eps)-z(\tau)|$, plus the increment in $t$ at the fixed value $z(\tau)$, which is $\int_{t(\tau)}^{t(\tau+\eps)}\partial_tg(\sigma,z(\tau))\,\dd\sigma$. Do the same for $s\circ\gamma$, with the bound $4\delta|z(\tau+\eps)-z(\tau)|$ and the integral of $(1+\partial_tg^2)^{1/2}$. Let $a$ be the right derivative of the concave function $g(\cdot,z(\tau))$ at $t(\tau)$ if $t'(\tau)>0$, the left derivative if $t'(\tau)<0$. Dividing by $\eps$ and letting $\eps\downarrow0$, the one-sided continuity of one-sided derivatives of concave functions gives
+\[
+ (g\circ\gamma)'=t'a+\eps_1,\qquad(s\circ\gamma)'=t'(1+a^2)^{1/2}+\eps_2,\qquad|\eps_1|\le\delta|z'|,\quad|\eps_2|\le4\delta|z'| ,
+\]
+also when $t'(\tau)=0$. The speed on the graph is $|(t',z',t'a+\eps_1)|$ and the speed of $S\circ\gamma$ is $|(t'(1+a^2)^{1/2}+\eps_2,z')|$. Since $|(t',z',t'a)|=|(t'(1+a^2)^{1/2},z')|$, the two differ by at most $|\eps_1|+|\eps_2|\le5\delta|z'|$. Both speeds are at least $|z'|$, which gives the statement on lengths.
+\end{proof}
+\begin{proof}[Proof of \cref{prop:p3-window}]
+\emph{Step 0: charts.} As in \cref{lem:p3-geometry}(b), for large $n$ the bodies $K_n$ contain a fixed ball and lie in a fixed ball, so that their boundaries are uniformly bi-Lipschitz to a sphere, chords and intrinsic distances are uniformly comparable, and a set of sites as in the statement has at most $Ct^3$ points in an intrinsic ball of radius $tb_n$, $t\ge1$. There are finitely many graph charts $(e_k,\overline D_{1,k},D_k)$, $k\le k_0$, in the sense of \cref{sec:closure}, whose sets $\psi_K(D_k)$ cover $\partial K$; for large $n$ the sets $\psi_n(D_k)$ cover $\partial K_n$, where $\psi_n(z)=z+g_{k,n}(z)e_k$, the functions $g_{k,n}$ are concave on $\overline D_{1,k}$ with supergradients bounded by a constant $\Lambda_0$, and $g_{k,n}\to g_k=g_K$ uniformly (the proof of \cref{lem:charts}(a) applies to arbitrary convex bodies converging to $K$, with supergradients in place of gradients). The measures $\mu_{k,n}=-\Delta g_{k,n}$ converge weakly to $\mu_k=-\Delta g_k$ on the interior of $\overline D_{1,k}$, and by the divergence theorem
+\begin{equation}\label{eq:p3-mu-ball}
+ \mu_{k,n}(B)\le4\pi\Lambda_0\,t^2\quad\text{for balls $B$ of radius $t$ in the interior of $\overline D_{1,k}$,}\qquad\mu_{k,n}(\overline D_k)\le C .
+\end{equation}
+Let $r_*>0$ be so small that for every $x\in\partial K_n$, $n$ large, there is $k=k(x)$ with $x\in\psi_n(D_k)$ and such that the ball of radius $r_*$ about $\pi_k(x)$ in $e_k^\perp$ lies in $D_k$.
+
+\emph{Step 1: a window from the tilt.} Let $x\in Y_n$, $r=\varkappa Db_n\le r_*/8$, $k=k(x)$, $z_0=\pi_k(x)$, and let $q_0$ be a supergradient of $g=g_{k,n}$ at $z_0$. The function $u(z)=g(z_0)+q_0\cdot(z-z_0)-g(z)$ is convex and nonnegative with $u(z_0)=0$ and $\Delta u=\mu_{k,n}$. Put
+\[
+ m_x=\frac{\mu_{k,n}(\overline B(z_0,8r))}{(8r)^2}\le4\pi\Lambda_0 .
+\]
+By \cref{lem:p3-tilt}, $u$ is Lipschitz with constant $C_0m_x$ on $B(z_0,2r)$. Let $T$ be the hyperplane through $x$ which is the graph of $z\mapsto g(z_0)+q_0\cdot(z-z_0)$, $A(z)$ the point of $T$ over $z$, and $P_T$ the orthogonal projection onto $T$. Then $\psi_n(z)=A(z)-u(z)e_k$ and $|A(z)-A(z')|\ge|z-z'|$. Suppose $C_0m_x\le\frac14$. For $z,z'\in B(z_0,2r)$ the vector $\psi_n(z)-\psi_n(z')$ has tangential part $\tau=A(z)-A(z')-(u(z)-u(z'))P_Te_k$ and normal part of length at most $|u(z)-u(z')|\le C_0m_x|z-z'|$, so that
+\[
+ |\tau|\ge(1-C_0m_x)|A(z)-A(z')|,\qquad|\tau|\le|\psi_n(z)-\psi_n(z')|\le\big(1+4C_0^2m_x^2\big)^{1/2}|\tau| .
+\]
+In particular $P_T\circ\psi_n$ is a bi-Lipschitz perturbation of the affine map $A$ on $B(z_0,2r)$, its image contains the ball of radius $\frac32r$ about $x$ in $T$ by the contraction principle, and over this ball $\partial K_n$ is the graph of a function on $T$ with Lipschitz constant at most $2C_0m_x$. Let $\omega$ be the restriction of $P_T$ to the intrinsic ball of radius $r$ about $x$. It does not increase distances. If $p,p'$ are in this ball, the segment $[\omega(p),\omega(p')]$ lies in the ball of radius $r$ about $x$ in $T$, and its lift to the graph is a curve in $\partial K_n$ of length at most $(1+4C_0^2m_x^2)^{1/2}|\omega(p)-\omega(p')|$. Hence
+\[
+ |\omega(p)-\omega(p')|\le d_{\partial K_n}(p,p')\le\big(1+2C_0^2m_x^2\big)|\omega(p)-\omega(p')| ,
+\]
+and the image of $\omega$ contains the ball of radius $r/(1+2C_0^2m_x^2)\ge\frac r2$ about $x$. Therefore
+\begin{equation}\label{eq:p3-eta-m}
+ \eta_x(D)\le2C_0^2m_x^2\quad\text{if }C_0m_x\le\tfrac14,\qquad\text{and always}\qquad\eta_x(D)\le\min\{1,4C_0m_x\}.
+\end{equation}
+
+\emph{Step 2: the uniform bound.} If $\varkappa Db_n\le r_*/8$, then by \eqref{eq:p3-eta-m}
+\[
+ \sum_{x\in Y_n}\eta_x(D)\le\frac{4C_0}{(8r)^2}\sum_k\sum_{x:\,k(x)=k}\mu_{k,n}\big(\overline B(\pi_kx,8r)\big)\le\frac{4C_0}{(8r)^2}\,C(\varkappa D)^3\sum_k\mu_{k,n}(\overline D_k),
+\]
+because a point of $D_k$ lies in the balls $\overline B(\pi_kx,8r)$ of at most $C(\varkappa D)^3$ sites: the projections $\pi_kx$ of the sites are $c'b_n$-separated, the graphs having bounded slope. With \eqref{eq:p3-mu-ball} this is at most $C\varkappa D\,b_n^{-2}$. If $\varkappa Db_n>r_*/8$, use $\eta_x\le1$ and $\#Y_n\le Cb_n^{-3}\le C(8\varkappa D/r_*)\,b_n^{-2}$. This is the first assertion of \eqref{eq:p3-window}.
+
+\emph{Step 3: points with a normal cone of dimension at most two.} Let $\mathcal S\subset\partial K$ be the set of points whose normal cone has dimension at least three. It has $\sigma$-finite one-dimensional Hausdorff measure \cite[Sect.~2.2]{Sch}, and so have its projections; by \eqref{eq:p3-mu-ball} for $K$, a set of finite $\HH^1$-measure, covered by balls of radii $t_j\le t$ with $\sum_jt_j$ bounded, has $\mu_k$-measure at most $4\pi\Lambda_0t\sum_jt_j\to0$. So $\mu_k(\pi_k(\mathcal S))=0$ for all $k$.
+
+Let $x\in\partial K\setminus\mathcal S$ and $\delta\in(0,\frac1{25}]$. The unit normals of $K$ at $x$ form a point or an arc of a great circle; let $\Pi$ be a two-plane containing them, $e_k$ the axis of a chart at $x$, and $e'$ the normalised orthogonal projection of $e_k$ to $\Pi$. Every unit normal $n$ at $x$ satisfies $n\cdot e'\ge n\cdot e_k\ge\kappa_0$. Over $e'^\perp=\R t\oplus\Pi^\perp$, with $t$ the coordinate along $\Pi\cap e'^\perp$, the supergradients of the graph function of $K$ at the point under $x$ are multiples of the unit vector along $t$. By \cref{lem:normals} there are a neighbourhood $\mathcal U_x$ of $x$ in $\R^4$ and $n_x$ such that for $n\ge n_x$ the part of $\partial K_n$ in $\mathcal U_x$ is the graph over a box in $e'^\perp$ of a concave function whose supergradients satisfy $|q_t|\le2/\kappa_0$ and $|q_z|\le\delta$. By \cref{lem:p3-straight} the map $S\circ\pi_{e'}$ changes the lengths of curves in $\partial K_n\cap\mathcal U_x$ by factors in $[(1+5\delta)^{-1},1+5\delta]$; $S$ is a homeomorphism of the box onto its image, increasing in $t$ for fixed $z$. Let $x'\in Y_n$, $r=\varkappa Db_n$, and suppose that the intrinsic ball of radius $4r$ about $x'$ lies in $\mathcal U_x$. A shortest curve in $\partial K_n$ between two points $p,p'$ of the ball of radius $r$ stays within $3r$ of $x'$, so $|S\pi_{e'}p-S\pi_{e'}p'|\le(1+5\delta)\,d_{\partial K_n}(p,p')$. Conversely the segment from $S\pi_{e'}p$ to $S\pi_{e'}p'$ has a preimage curve starting at $p$: it exists by continuation, because its length is at most $(1+5\delta)^2\,2r\le3r$, so that it cannot leave $\mathcal U_x$; hence $d_{\partial K_n}(p,p')\le(1+5\delta)|S\pi_{e'}p-S\pi_{e'}p'|$. The same continuation shows that the image of the ball of radius $r$ contains the Euclidean ball of radius $r/(1+5\delta)\ge r/2$. Hence $S\circ\pi_{e'}$ is a window at $x'$, and
+\begin{equation}\label{eq:p3-eta-delta}
+ \eta_{x'}(D)\le5\delta .
+\end{equation}
+
+\emph{Step 4: the limit.} Fix $D$, $\eps>0$ and $\delta\in(0,\frac1{25}]$. By Step~3 and the inner regularity of $\mu_k$ there are compact sets $C_k\subset\overline D_k\setminus\pi_k(\mathcal S)$ with $\mu_k(\overline D_k\setminus C_k)\le\eps/k_0$; let $\mathcal C=\bigcup_k\psi_K(C_k)$, a compact subset of $\partial K\setminus\mathcal S$. Cover $\mathcal C$ by finitely many of the neighbourhoods $\mathcal U_x$ of Step~3 and let $\mathcal U''\Subset\mathcal U'$ be open neighbourhoods of $\mathcal C$ whose closures lie in the union. For large $n$, every site $x'\in\mathcal U'$ has its intrinsic ball of radius $4\varkappa Db_n$ inside one $\mathcal U_x$, so that by \eqref{eq:p3-eta-delta} and \eqref{eq:p3-eta-m}
+\[
+ \eta_{x'}(D)\le20\,C_0\sqrt\delta\;m_{x'} :
+\]
+if $C_0m_{x'}\le\frac14$, then $\eta_{x'}(D)\le\min\{5\delta,2C_0^2m_{x'}^2\}\le(10\,C_0^2\delta\,m_{x'}^2)^{1/2}$, and otherwise $\eta_{x'}(D)\le5\delta\le20\,C_0\delta\,m_{x'}$. The sum over these sites is at most $C\sqrt\delta\,\varkappa D\,b_n^{-2}$ by Step~2. For a site $x'\notin\mathcal U'$ and large $n$ the ball $\overline B(\pi_kx',8r)$ lies in the compact set $F_k=\{z\in\overline D_k:\ \psi_K(z)\notin\mathcal U''\}$, and as in Step~2
+\[
+ b_n^2\sum_{x'\notin\mathcal U'}\eta_{x'}(D)\le C\varkappa D\sum_k\mu_{k,n}(F_k),\qquad\limsup_{n\to\infty}\mu_{k,n}(F_k)\le\mu_k(F_k)\le\mu_k\big(\overline D_k\setminus C_k\big).
+\]
+Hence $\limsup_nb_n^2\sum_x\eta_x(D)\le C\varkappa D(\sqrt\delta+\eps)$, and $\delta,\eps$ are arbitrary.
+\end{proof}
+
+\subsection{The comparison on minimisers of converging shells}
+\begin{corollary}[Null sequences \stR, given \cref{thm:p3-W}]\label{cor:p3-null}
+Let $s\ge s_0$, let $K_N\in\cK_{A,v_0}$ converge to $K$, and let $X_N\subset\partial K_N$ be sets of $N$ sites which are uniformly separated and covering in spacing units, for instance minimisers of the chord energy (\cref{lem:p3-net}). With the charges $q_i$ of \cref{thm:p3-W} for the intrinsic distance,
+\begin{equation}\label{eq:p3-null}
+ h^2\big(h^sE^{\rm ch}_s(X_N)-NZ_{3,s}\big)\ \ge\ c_s\,h^2\sum_iq_i+h^{2+s}\big(E^{\rm ch}_s(X_N)-E^{\rm int}_s(X_N)\big)-o(1),
+\end{equation}
+and both terms on the right are nonnegative up to the error. If the left-hand side tends to zero, then $h^2\sum_iq_i\to0$ and $h^{2+s}(E^{\rm ch}_s-E^{\rm int}_s)(X_N)\to0$.
+\end{corollary}
+\begin{proof}
+By \cref{lem:p3-geometry}(b) the sites are separated and covering for the intrinsic distance as well, uniformly, so \cref{thm:p3-W} applies to the intrinsic rows. Take $f\equiv1$: the flux vanishes, and $\sum_iw_i=h^sE^{\rm int}_s(X_N)-NZ_{3,s}$ by \eqref{eq:p3-sumrows}, since the cells of all sites exhaust $\partial K_N$. Hence $h^sE^{\rm int}_s(X_N)-NZ_{3,s}\ge c_s\sum_iq_i-C_s\cE$. By \cref{prop:p3-window}, applied to the modified sites with $b_n=b$, and dominated convergence in $D$, $h^2\cE\le C\sum_DD^{11-s}\,b^2\sum_i\eta_i(D)\to0$, because $\sum_DD^{12-s}<\infty$. Adding $h^{2+s}(E^{\rm ch}_s-E^{\rm int}_s)$, which is nonnegative because chords are not longer than intrinsic distances, gives \eqref{eq:p3-null}.
+\end{proof}
+The corollary rests on \cref{thm:p3-W} and \cref{prop:p3-window} alone. The constants of the theorem are the same along the sequence: the boundaries of convex bodies are comparison spaces (\cref{lem:p3-counting}(b)), the constants of the theorem do not depend on the space, and the sets are uniformly separated and covering.
+
+\subsection{Two tests of the hypotheses}
+The source records two examples which show that two natural strengthenings are false even in a flat crystal. Neither contradicts \cref{thm:p3-W}.
+\begin{example}[Truncation with the full pressure \stR]\label{ex:p3-truncation}
+Dilate the lattice $L$ by $1+t$ and keep only the two shortest shells in the half row, with half row $e_2=6+3\cdot2^{-s/2}$, but the full pressure. The increment is
+\[
+ H_2(t)=e_2\big((1+t)^{-s}-1\big)+P_sv\big((1+t)^3-1\big),\qquad H_2'(0)=-se_2+3P_sv=s(e_s-e_2)>0 .
+\]
+So $H_2(t)<0$ for small compressions, for every $s>3$; as $H_2$ is strictly convex on $(-1,\infty)$ and tends to infinity at $-1$, this holds exactly for $-t_*<t<0$ with a small $t_*>0$; to leading order, $t_*\approx2(e_s-e_2)/((s+1)e_2+2e_s)$. Thus the truncated expression has no nonnegative lower bound near the lattice. For the complete row, $H(t)=e_s((1+t)^{-s}-1)+P_sv((1+t)^3-1)$ has $H'(0)=0$ and $H''(0)=s(s+1)e_s+6P_sv=s(s+3)e_s>0$. The missing derivative $-s(e_s-e_2)$ is exactly what the bands of \cref{sec:p3-W3} supply.
+\end{example}
+\begin{example}[Vanishing excess does not imply separation \stR]\label{ex:p3-pair}
+On the flat torus $\R^3/L_3$ take the $N=n^3$ sites $\frac1nL_3/L_3$, so $h=\frac1n$. In spacing units a site sees one representative of every class of $L_3/nL_3$ at its shortest distance; all vectors of length below $cn$ occur with their length, and the others, at most $n^3$ in number, have length at least $cn$. So each row differs from $Z_{3,s}$ by $O_s(n^{3-s})$ and $h^sE_s-NZ_{3,s}=O_s(n^{6-s})$. Now move one site to distance $h^{1+1/s}$ from another one. The new pair contributes $2h^{-1}$, and all other changes are $O_s(1)$ in total. Hence
+\[
+ h^2\,\big|h^sE_s-NZ_{3,s}\big|\le C_s\big(h^{s-4}+h\big)\to0\quad(s>4),\qquad\text{while}\quad\min_{i\ne j}\frac{\dist(x_i,x_j)}h\le h^{1/s}\to0 .
+\]
+A vanishing scaled excess alone does not give separation. For minimisers the relocation argument of \cref{lem:p3-net} does.
+\end{example}

@@ -1,0 +1,165 @@
+% ---------------------------------------------------------------------
+\section{The strip problem}\label{sec:p2-strip}
+This section proves the properties of the interface energy of \cref{def:p2-G}: it is attained by one pair of spacing bounds, it is nonnegative, it lies between two multiples of $\omega_2(\dG)$, and it is continuous. It corresponds to \cite[Sect.~6.4, 8.1, F.6, R.1--R.5, App.~B.6]{OKP}. The lower bound holds for every exponent $p>3$; the proofs of the upper bound and of the continuity given here need $p>4$, and \cref{sec:p2-long} extends them.
+
+Lengths are in contact units and arrangements lie in the plane, unless the surface $M_{\mathsf H}$ is mentioned. For a set $X$ and a Borel set $\mathsf P$ let $w(X;\mathsf P)=\sum_{x_i\in X\cap\mathsf P}w_i(X)$. A \emph{competitor} for $(A_-,A_+;L,W)$ with the spacing bounds $(q,Q)$ is a set as in the definition of the strip problem: it has separation at least $q$ and covering radius at most $Q$, and it coincides with $A_\pm\Lambda+\tau_\pm$ on $\{\pm y\ge W/2\}$, with free translations $\tau_\pm$; its \emph{cost} is $C(X;L,W)=L^{-1}w(X;[0,L)\times[-W,W))$. For $k\ge1$ let
+\[
+ G^k_{q,Q}(A_-,A_+)=\inf\big\{C(X;L,W):\ L,W\ge k,\ W/L\le1/k\big\},
+\]
+so that $G_{q,Q}=\lim_kG^k_{q,Q}$, an increasing limit. Constants $C$ depend on $\Phi$ and on the spacing bounds that occur.
+
+\subsection{Patching}
+\begin{lemma}[Patching \stR]\label{lem:p2-patch}
+Let $\mathcal W$ be a locally finite union of segments of lengths $\mathsf l_1,\mathsf l_2,\dots\ge0$ in the plane, or of arcs of curves of class $C^2$ with curvature at most one on $M_{\mathsf H}$; points are admitted. Let $0<q\le1\le Q_1<Q$, and let $X''$ be a set of points such that for every point $u$ with $\dist(u,\mathcal W)\ge Q$ the closed disc $\overline B(u,Q_1)$ contains a point of $X''$ and the points of $X''$ in it have mutual distances at least $q$. Let $X'$ be the set of the points of $X''$ at distance at least $Q$ from $\mathcal W$, $\mathsf F$ a maximal set of points at distance at least $2Q$ from one another and from $X'$, and $X^\sharp=X'\cup\mathsf F$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X^\sharp$ has separation at least $q$ and covering radius at most $2Q$, and it coincides with $X''$ at the points whose distance from $\mathcal W$ is at least $2Q$.
+\item Let $x\in X^\sharp$ and $0\le\rho\le\dist(x,\mathcal W)-2Q$, and suppose that $X''$ coincides on the open disc $B(x,\rho)$ with a set $\mathsf M$ with separation at least $q$ and covering radius at most $2Q$ that contains $x$. Then $|w_x(X^\sharp)-w_x(\mathsf M)|\le C(1+\rho)^{2-p}$.
+\item If $p>4$, the number of the sites $x\in X^\sharp$ within $2Q$ of $\mathcal W$ and the sum of $(1+\dist(x,\mathcal W))^{2-p}$ over all sites are at most $C\sum_k(1+\mathsf l_k)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If two points of $X'$ had a distance less than $q\le Q_1$, the closed disc of radius $Q_1$ about one of them would contain both, against the hypothesis. The points of $\mathsf F$ keep the distance $2Q$ from all others, and by the maximality every point of the space is within $2Q$ of $X^\sharp$. Let $\dist(u,\mathcal W)\ge2Q$. There is a point $u'\in X''$ within $Q_1$ of $u$, and $\dist(u',\mathcal W)\ge2Q-Q_1\ge Q$; so $u'\in X'$ and $u\notin\mathsf F$. (b) is \cref{lem:p2-cut}(b), whose proof holds on $M_{\mathsf H}$ as well. (c) There are at most $C(\mathsf l_kR+R^2)$ sites within $R\ge1$ of the $k$-th arc, and $\sum_R(\mathsf l_kR+R^2)R^{2-p}\le C(1+\mathsf l_k)$ over the dyadic $R$, if $p>4$.
+\end{proof}
+A set given by a \emph{label map} is a set $\{x\in B:\mathsf G(x)\in\Lambda\}$, where $\mathsf G$ is a map of class $C^2$ of a disc $B$, in the plane or in normal coordinates of $M_{\mathsf H}$ at its centre, into the plane with $|D\mathsf G-O|\le\frac1{16}$ for some $O\in\SO(2)$. Then $\mathsf G$ changes distances by factors in $[\frac{15}{16},\frac{17}{16}]$; so the set has separation at least $\frac9{10}$, and every disc of radius $\frac7{10}$ in $B$ contains one of its points, because the covering radius of $\Lambda$ is $1/\sqrt3$ and $\frac{16}{15}\cdot\frac1{\sqrt3}<\frac7{10}$. If a set $X$ with fixed spacing bounds coincides on $B(x,D)$ with such a set, $x\in X$ and $D\ge1$, then by \cref{lem:p2-novariation}, applied to the local inverse of $\mathsf G$,
+\begin{equation}\label{eq:p2-labelrow}
+ |w_x(X)|\le C\Big(\dist(D\mathsf G(x),\SO(2))^2+\sup_{B(x,D)}|D^2\mathsf G|+D^{2-p}\Big),
+\end{equation}
+with the additional term $C\mathsf H^{-2}$ on $M_{\mathsf H}$. Throughout let $\chi$ be a smooth function on $\R$ with $\chi=0$ on $(-\infty,\frac14]$ and $\chi=1$ on $[\frac34,\infty)$.
+
+\subsection{One class of spacing bounds}
+\begin{lemma}[Spacing bounds \stR]\label{lem:p2-spacingclass}
+Let $p>3$. There are $0<q_*\le\frac12$ and $Q_*\ge4$, depending only on $\Phi$, such that $G_{q,Q}=G_{q_*,Q_*}$ for all $q\le q_*$ and $Q\ge Q_*$. So $G_\Phi=G_{q_*,Q_*}$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf z=Z^\triangle_\Phi+b_\triangle P^\triangle_\Phi$, and choose $q_*\le\frac12$ with $\Phi(q_*)\ge\mathsf z+1$, which is possible as $\Phi(0)=\infty$; then $Q_*\ge4$ so large that $2\sum_{x\in Y}\Phi(|x|)\le\frac12\mathsf z$ for every set $Y$ with separation at least $q_*$ that has no point within $Q_*$ of the origin, which is possible because $p>2$. The class of the competitors grows if $q$ decreases and $Q$ increases; so it suffices to show $G_{q_*,Q_*}\le G_{q,Q}$ for $q\le q_*$ and $Q\ge Q_*$.
+
+Let $X$ be a competitor for $(A_-,A_+;L,W)$ with the bounds $(q,Q)$, $L,W\ge k$, $W/L\le1/k$. The points of $X$ with $|y|\ge\frac W2+1$ have distance at least one from all other points of $X$, because the open unit disc about such a point lies in a half-plane where $X$ is a lattice. Let $X'\subset X$ be a maximal subset with mutual distances at least $q_*$ that contains these points, $\mathsf F$ a maximal set of points at distance at least $Q_*$ from one another and from $X'$, and $Y=X'\cup\mathsf F$. The points of $\mathsf D=X\setminus X'$ and of $\mathsf F$ satisfy $|y|<\frac W2+2$; so $Y$ is a competitor for $(A_-,A_+;L,W')$, $W'=W+4$, with the bounds $(q_*,Q_*)$. Let $\mathsf P=[0,L)\times[-W',W')$, let $\rho_X(x)$ be the sum of $\Phi(|x-x'|)$ over the points $x'\ne x$ of $X$, and similarly for other sets. Splitting off the pairs with a point of $\mathsf D$,
+\[
+ \sum_{x\in X\cap\mathsf P}\rho_X(x)\ \ge\ \sum_{x\in X'\cap\mathsf P}\rho_{X'}(x)+\sum_{z\in\mathsf D\cap\mathsf P}\Big(\rho_X(z)+\sum_{x\in X'}\Phi(|x-z|)\Big)-\mathsf r_1 ,
+\]
+where $\mathsf r_1$ is the sum of $\Phi(|x-z|)$ over the pairs $z\in\mathsf D$, $x\in X'$ of which exactly one belongs to $\mathsf P$. Every $z\in\mathsf D$ has a point of $X'$ within $q_*$, so the bracket is at least $2\Phi(q_*)$. Similarly
+\[
+ \sum_{x\in Y\cap\mathsf P}\rho_Y(x)\ \le\ \sum_{x\in X'\cap\mathsf P}\rho_{X'}(x)+\tfrac12\mathsf z\,\#(\mathsf F\cap\mathsf P)+\mathsf r_2 ,
+\]
+with the corresponding sum $\mathsf r_2$ for $\mathsf F$ and $X'$, because the interactions of a point of $\mathsf F$ with $X'$, counted twice, and with $\mathsf F$ are at most $\frac12\mathsf z$. The sums $\mathsf r_1,\mathsf r_2$: the sites being $q$-separated, a point at the distance $t$ from the complement, respectively from $\mathsf P$, contributes at most $C(1+t)^{2-p}$; the points of $\mathsf D\cup\mathsf F$ lie in a band of height at most $CW$, at most $CWR$ of them within the distance $R$ of the vertical sides of $\mathsf P$, and their distance from the horizontal sides is at least $\frac W2$. So $\mathsf r_1+\mathsf r_2\le CW\sum_RR^{3-p}+CLW\cdot W^{2-p}\le C(W+LW^{3-p})$. The cells of the points of $X$, respectively of $Y$, in $\mathsf P$ have the same total area up to $CW$, since the two sets coincide near the horizontal sides. Hence
+\[
+ w(Y;\mathsf P)-w(X;\mathsf P)\le-\big(2\Phi(q_*)-\mathsf z\big)\#(\mathsf D\cap\mathsf P)-\tfrac12\mathsf z\,\#(\mathsf F\cap\mathsf P)+C(W+LW^{3-p}),
+\]
+and the first two terms are not positive. The rows of $X$ in $\mathsf P\setminus([0,L)\times[-W,W))$ are at most $CW^{2-p}$ (\cref{lem:p2-cut}(b)). Dividing by $L$, $C(Y;L,W')\le C(X;L,W)+C(\frac1k+k^{3-p})$ with $C=C(q,Q)$, and $W'/L\le2/k$ for large $k$. This proves $G^{\lfloor k/2\rfloor}_{q_*,Q_*}\le G^k_{q,Q}+C(\frac1k+k^{3-p})$.
+\end{proof}
+
+\subsection{Strain in periodic arrangements and the lower bound}
+\begin{proposition}[Strain of periodic arrangements \stR, given \textup{(GM)}]\label{prop:p2-periodicstrain}
+Let $p>3$, and let $X$ be a periodic set in the plane with separation at least $q$ and covering radius at most $Q$. For the sites of one period and the edges in one period of a Delaunay triangulation that has the same periods
+\[
+ \sum_iw_i\ \ge\ c\,S,\qquad S=\sum_e(\ell_e-1)^2,
+\]
+with a constant $c>0$ that depends only on $\Phi$, $q$ and $Q$, and not on the periods.
+\end{proposition}
+\begin{proof}
+Let $m$ be the number of the sites in a period cell of area $A_0$, and let $N=A_0/b_\triangle$, which need not be an integer. For $v>0$ let
+\[
+ \mathsf d_v=\sum_{i=1}^m\sum_{j\ne i}e^{-v|x_i-x_j|^2}-m(\Theta(v)-1)-B_v(m-N),
+\]
+the outer sum over the sites of one period. Integrating against $\mu_\Phi$ as in the proof of \cref{lem:p2-periodic}, $\int\mathsf d_v\,\dd\mu_\Phi=\sum_{i=1}^mw_i$, because the cells of one period have the total area $b_\triangle N$. By \eqref{eq:p2-gauss-periodic} with $x=m/N$, $\mathsf d_v\ge B_v(m-N)^2/N\ge0$. We claim that $\mathsf d_v\ge c\,ve^{-v}S$ for $v\ge v_0(q,Q)$. This proves the proposition, as $\mu_\Phi$ has unbounded support.
+
+The claim is proved like \cref{prop:p2-L14}, in the plane and with all sums taken over one period; the terms $O(1)$ and $O(\mathsf H^{-2})$ do not occur. In Step~2 there are $3m$ edges in a period by the formula of Euler for the torus, the discs have area $\pi/3$ and intersect in the area $\mathsf h(\ell_{ij})$, and \eqref{eq:p2-L14c} holds without the term $-Cv$. In Step~3 the $2m$ faces of a period have total area $b_\triangle N$; so $\sum_{\mathsf T}\tr C_{\mathsf T}=4(N-m)+O(S)$. In Step~4 every radius $\mathsf R$ is allowed, because in the plane developments exist on all discs (\cref{rem:p2-planar}); and since an irregular face meets the discs of radius $8\mathsf R$ about at most $C\mathsf R^2$ sites, at most $C\mathsf R^2S$ sites of a period are not good roots. In the same way \eqref{eq:p2-L14f} holds with $S$ in place of $1+S$. In Step~6 all shells are summed, and
+\[
+ \sum_{i=1}^m\sum_{j\ne i}W_v(|x_i-x_j|)\ge\sum_{w\ne0}e^{v(1-|w|^2)}\big(m+v|w|^2(m-N)\big)+\big(4c_0v-Cve^{-2v}\big)S .
+\]
+Multiplying by $e^{-v}$ we obtain the claim.
+\end{proof}
+\begin{lemma}[Doubling \stR]\label{lem:p2-doubling}
+Let $p>3$, and let $X$ be a competitor for $(A_-,A_+;L,W)$ with the bounds $(q,Q)$ and the cost $u$, $\mathsf W_0\le W\le L$ with a constant $\mathsf W_0(q,Q)$. There is a set $Y$ with the periods $(L,0)$ and $(0,6W)$, which is constructed from $X$, $L$ and $W$ without reference to the profile, with spacing bounds that depend only on $q$ and $Q$, which coincides with $X$ on $\{\mathsf r_0<x<L-\mathsf r_0,\ |y|\le W\}$, $\mathsf r_0=\mathsf r_0(Q)$, such that for the sites of one period
+\begin{equation}\label{eq:p2-doubling}
+ \Big|\sum_iw_i(Y)-2uL\Big|\le C\big(W+LW^{-1}+LW^{3-p}\big).
+\end{equation}
+The same holds for the local energies and the cost that are formed with a function $F$ in the place of $\Phi$, with $C$ depending on $F$ only through a number $C_F$ such that for all $t\ge\min\{q,\frac9{10}\}$
+\begin{equation}\label{eq:p2-Fdecay}
+ |F(t)|+t|F'(t)|+t^2|F''(t)|\le C_F(1+t)^{-p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\varrho(x,y)=(L-x,3W-y)$, a half turn. A lattice is invariant under $-I$; so $\varrho(X)$ coincides with a translate of $A_+\Lambda$ on $\{y\le\frac52W\}$ and with a translate of $A_-\Lambda$ on $\{y\ge\frac72W\}$. Define a set $\mathsf M$ with the vertical period $6W$: it is $X$ on $\{|y|\le W\}$, $\varrho(X)$ on $\{|y-3W|\le W\}$, and on $\{W\le y\le2W\}$ it is the set $\{\mathsf G\in\Lambda\}$ for
+\[
+ \mathsf G(x,y)=A_+^{-1}\big((x,y)-\tau_+\big)+\chi\Big(\frac{y-W}W\Big)\mathsf k ,
+\]
+where $\tau_+$ belongs to the upper lattice of $X$ and $|\mathsf k|\le1$ is chosen so that $\{\mathsf G\in\Lambda\}$ is the lattice of $\varrho(X)$ for $y\ge\frac74W$; on $\{4W\le y\le5W\}$ it is defined in the same way with $A_-$. Then $\mathsf M$ is described by such a label map on $\{\frac W2\le y\le\frac52W\}$, with $|D\mathsf G-A_+^{-1}|\le C/W$ and $|D^2\mathsf G|\le C/W^2$, and it coincides with $X$ on $\{|y|\le\frac54W\}$. If $\mathsf W_0$ is large, it has separation at least $\min\{q,\frac9{10}\}$ and covering radius at most $Q+1$. Let $X''$ be the set that coincides with $\mathsf M+(jL,0)$ on $\{jL\le x<(j+1)L\}$, $j\in\Z$, and $Y=X^\sharp$ the result of \cref{lem:p2-patch} for the vertical lines $\{x=jL\}$, with $Q+1$ and $Q+2$ in the place of $Q_1$ and $Q$, the maximal set $\mathsf F$ being chosen periodic, that is, maximal among the periodic sets with the property required.
+
+The rows of the sites of $Y$ near the lines and the changes of the other rows add up to at most $CW\big(1+\sum_RR\cdot R^{2-p}\big)\le CW$ for one period, because there are at most $CWR$ sites of a period within $R$ of the lines, and $p>3$. The rows of $\mathsf M$ at the sites with $|y|\le W$ differ from those of $X$ by at most $C(1+\frac54W-|y|)^{2-p}$, which add up to at most $CLW^{3-p}$, and the same holds for $\varrho(X)$, whose rows are those of $X$. By \eqref{eq:p2-labelrow} with $D=W/2$ the rows in the layers are at most $C(W^{-2}+W^{2-p})$, and there are at most $CLW$ of them. All these estimates are estimates of absolute values, and they use the profile only through the bounds \eqref{eq:p2-Fdecay} and through \cref{lem:p2-novariation}, whose proof uses the same bounds and an identity that is linear in the profile, whatever its sign.
+\end{proof}
+\begin{proposition}[Nonnegativity and the lower angle law \stR, given \textup{(GM)}]\label{prop:p2-lowerlaw}
+Let $p>3$. Then $G_\Phi(A,A,\nu)=0$, and for all orientations and normals
+\[
+ G_\Phi(A,B,\nu)\ \ge\ c\,\omega_2\big(\dG(A,B)\big),
+\]
+with $c>0$ depending only on $\Phi$. Moreover $G_\Phi(A,B,\nu)=G_\Phi(B,A,\nu)$.
+\end{proposition}
+\begin{proof}
+By the definition we may assume that $\nu$ is the direction of increasing $y$. The half turn about the origin maps competitors for $(A,B;L,W)$ to competitors for $(B,A;L,W)$ with the same cost, up to a shift of the window by $L$ and the rows on its sides, which add up to $O(W+LW^{2-p})$; this gives the last assertion.
+
+Let $X$ be a competitor with the bounds $(q_*,Q_*)$ and the cost $u$, $L,W\ge k$, $W/L\le1/k$. By \cref{lem:p2-doubling,prop:p2-periodicstrain} the strain $S(Y)$ of one period of $Y$ satisfies
+\begin{equation}\label{eq:p2-stripstrain}
+ 0\le c\,S(Y)\le2uL+CL\,\mathsf e_k,\qquad\mathsf e_k=k^{-1}+k^{3-p}.
+\end{equation}
+So $u\ge-C\mathsf e_k$, and $G_\Phi=G_{q_*,Q_*}\ge0$. The lattice $A\Lambda$ is a competitor of cost zero for $A=B$.
+
+Let $\theta=\dG(A,B)>0$. In \cref{prop:p2-rigidity} for the plane take the centre $(L/2,0)$, the radius $r=L/26$ and the arrangement $X$; so $\eps=26/L$, and the square $\mathsf q_{12}$ is the set of the points with $|x-\frac L2|,|y|<\frac{12}{26}L$. Outside $\{|y|\le W/2+C\}$ the set $X$ is a lattice, whose edges have length one, and in $\{|y|\le W\}$ it coincides with $Y$ on the square in question if $k$ is large; we choose its Delaunay triangulation such that it agrees there with that of $Y$. So $S_X(\mathsf q_{12})\le S(Y)$ and, by \eqref{eq:p2-stripstrain},
+\[
+ \mathsf b=\eps S_X(\mathsf q_{12})+\eps\le C_0(u+C\mathsf e_k).
+\]
+On the square $\mathsf q_1$ the microscopic orientation is $B$ for $y>\frac W2+C$ and $A$ for $y<-\frac W2-C$, on sets of at least the fraction $\frac12-\frac Ck$ of the area each. If $\mathsf b\le\mathsf b_1$, \eqref{eq:p2-rigidity} and the triangle inequality give
+\[
+ \theta\le C_1\big(\psi(\mathsf b)+\sqrt{\eps\mathsf b}\big),\qquad\psi(t)=\frac t{\log(e/t)} .
+\]
+Choose competitors with $u\to G:=G_\Phi(A,B,\nu)$ as $k\to\infty$. If $C_0G\ge\mathsf b_1$, then $G\ge(\mathsf b_1/C_0)\,\omega_2(\theta)$, since $\omega_2\le1$. Otherwise the limit is $\theta\le C_1\psi(C_0G)$, where we may assume $C_1\ge1$. The function $\varphi(a)=a\log(e/a)$ increases on $[0,1]$, and $\varphi(\psi(t))\le2t$ for $0<t\le1$, because $\log(e/\psi(t))=\log(e/t)+\log\log(e/t)\le2\log(e/t)$. So $2C_0G\ge\varphi(\theta/C_1)\ge C_1^{-1}\omega_2(\theta)$.
+\end{proof}
+\noindent The angle law is proved here on the strip itself. The source derives it from the recovery on a flat torus and the orientation theorem; the doubling makes the coercivity available for every single competitor.
+
+\subsection{Small-angle joins}
+Let $\varrho_0$ be a smooth probability density on $\R$ supported in $[-1,1]$, $\varrho_y=y^{-1}\varrho_0(\cdot/y)$, and let $\xi$ be a smooth function with $\xi=1$ on $(-\infty,\frac1{32}]$ and $\xi=0$ on $[\frac1{16},\infty)$.
+\begin{lemma}[Small-angle join \stR]\label{lem:p2-join}
+There are constants $\mathsf D_0\ge2$ and $\theta_0\in(0,\frac1{64\mathsf D_0}]$ with the following property. Let $0<\theta\le\theta_0$ and $\mathsf l=1/\theta$, let $A,B\in\SO(2)$ with $|A-B|\le C_0\theta$, where $C_0$ is a fixed constant, and
+\[
+ F^-(x,y)=A^{-1}\big((x,y)-\tau_-\big),\qquad F^+(x,y)=B^{-1}\big((x,y)-\tau_+\big)
+\]
+with translations $\tau_\pm$. Let the \emph{cores} be the points $(j\mathsf l,0)$, $j\in\Z$, and let $\mathsf D$ be the minimum of $\mathsf l$ and of the distance from the cores. There is a map $F$ of the plane into itself with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $F=F^-$ for $y\le0$ and $F=F^+$ for $y\ge\mathsf l/16$.
+\item On every open disc $\mathsf B$ that contains no core there is a map $\mathsf G$ of class $C^2$ such that $\mathsf G\in\Lambda$ exactly where $F\in\Lambda$; it is equal to $F$ for $y>0$ and to $F^--\mathsf p$ with some $\mathsf p\in\Lambda$ for $y\le0$, and
+\begin{equation}\label{eq:p2-joinmap}
+ |D\mathsf G-B^{-1}|\le\frac C{\mathsf D},\qquad|D^2\mathsf G|\le\frac C{\mathsf D^2}.
+\end{equation}
+\item Let $p>4$ and $L>0$. If a set $X$ with fixed spacing bounds coincides with $\{F\in\Lambda\}$ at the points whose distance from the cores is at least $4\mathsf D_0$, then its rows at the sites with $0\le x\le L$ and $|y|\le\frac{\mathsf l}8$ add up to at most $C(\frac L{\mathsf l}+1)(1+\log\mathsf l)$ in absolute value.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\Delta=F^--F^+$, an affine map with $|D\Delta|\le C\theta$, and for $j\in\Z$ let $\mathsf p_j$ be a point of $\Lambda$ nearest to the value of $\Delta$ at the centre of the \emph{tile} $((j-1)\mathsf l,j\mathsf l)\times\{0\}$; then $|\Delta-\mathsf p_j|\le C$ within the distance $2\mathsf l$ of the tile, and $|\mathsf p_j-\mathsf p_{j+1}|\le C$. Let $\mathsf p(x)=\mathsf p_j$ on the $j$-th tile and $\mathsf p_y=\mathsf p*\varrho_y$ for $y>0$. Put
+\[
+ F=F^-\quad(y\le0),\qquad F=F^++\xi(y/\mathsf l)\,(\Delta-\mathsf p_y)\quad(y>0).
+\]
+Property (i) is clear. The function $\mathsf p$ jumps only at the cores. For $0<y\le\frac{\mathsf l}{32}$, if no core has a first coordinate within $y$ of $x$, then $\mathsf p_y=\mathsf p$ near $x$ and $F=F^--\mathsf p$. So on a disc without cores, which meets the line $\{y=0\}$ in an interval without cores or not at all, the map $\mathsf G$ is well defined and of class $C^2$ if $\mathsf p$ is the value of the function $\mathsf p(x)$ on this interval. Where $\mathsf p_y$ is not locally constant, the distance from the cores is between $y$ and $\sqrt2y$; since the derivatives in $x$ and $y$ of the kernel $\varrho_y(x-x')$ have mean zero and the values of $\mathsf p$ within $\frac{\mathsf l}8$ of $x$ differ by at most $C$,
+\begin{equation}\label{eq:p2-pmoll}
+ |D\mathsf p_y|\le\frac Cy,\qquad|D^2\mathsf p_y|\le\frac C{y^2}\qquad\Big(0<y\le\frac{\mathsf l}{16}\Big).
+\end{equation}
+The derivatives of $\xi(y/\mathsf l)$ contribute at most $C/\mathsf l$ and $C/\mathsf l^2$, because $|\Delta-\mathsf p_y|\le C$. As $\mathsf D\le\mathsf l=1/\theta$, \eqref{eq:p2-joinmap} follows.
+
+(iii) Fix $\mathsf D_0$ so that the right-hand side of the first inequality in \eqref{eq:p2-joinmap} is at most $\frac1{16}$ for $\mathsf D\ge\mathsf D_0$. Let $x_i$ be a site as in (iii). If its distance from a core is at most $8\mathsf D_0$, use that the rows are bounded; there are at most $C$ such sites for each core. Otherwise let $D=\frac14\mathsf D(x_i)$; the disc $B(x_i,D)$ keeps the distance $4\mathsf D_0$ from the cores, so $X$ is given there by a label map $\mathsf G$, and \eqref{eq:p2-labelrow} gives $|w_i|\le C(\mathsf D^{-2}+\mathsf D^{2-p})\le C\mathsf D^{-2}$, because $p>4$. The region contains at most $C(\frac L{\mathsf l}+1)R^2$ sites with $\mathsf D\le R$, for $1\le R\le\mathsf l$. Summing over the dyadic $R$ we get the assertion.
+\end{proof}
+\begin{proposition}[Upper angle law and continuity \stR]\label{prop:p2-upperlaw}
+Let $p>4$. There is $C$ depending only on $\Phi$ such that for all orientations and normals
+\[
+ G_\Phi(A,B,\nu)\le C\,\omega_2\big(\dG(A,B)\big),
+\]
+and $G_\Phi(\tilde A,\tilde B,\nu)\le G_\Phi(A,B,\nu)+C\big[\omega_2(\dG(A,\tilde A))+\omega_2(\dG(B,\tilde B))\big]$.
+\end{proposition}
+\begin{proof}
+It suffices to construct competitors with spacing bounds that depend only on $\Phi$ (\cref{lem:p2-spacingclass}).
+
+\emph{Upper bound.} Choose representatives with $|A^{-1}B-I|\le C\theta$, $\theta=\dG(A,B)$. Let $\theta\le\theta_0$ and $\mathsf l=1/\theta$, let $F$ be the map of \cref{lem:p2-join} for these two orientations and arbitrary translations $\tau_\pm$, and let $X$ be the set that \cref{lem:p2-patch} provides for $X''=\{F\in\Lambda\}$ and $\mathcal W$ the set of the cores, with $q=\frac9{10}$, $Q_1=1$ and $Q=2\mathsf D_0$; the hypothesis of that lemma holds, because $X''$ is given by a label map on the disc of radius $\mathsf D_0$ about a point at distance at least $2\mathsf D_0$ from the cores. It coincides with $B\Lambda+\tau_+$ for $y\ge\mathsf l/16$ and with $A\Lambda+\tau_-$ for $y\le-4\mathsf D_0$; so it is a competitor for all $L$ and all $W\ge\mathsf l$. By \cref{lem:p2-join}(iii) its rows with $|y|\le\mathsf l/8$ add up to at most $C(\frac L{\mathsf l}+1)(1+\log\mathsf l)$ in absolute value over $0\le x<L$; and at the sites with $|y|\ge\mathsf l/8$ it is a lattice within the distance $|y|/2$, so that these rows add up to at most $CL\,\mathsf l^{3-p}\le CL/\mathsf l$. Letting $L\to\infty$, $G_\Phi(A,B,\nu)\le C\mathsf l^{-1}(1+\log\mathsf l)=C\omega_2(\theta)$. For $\theta\ge\theta_0$ let $X''$ be $A\Lambda+\tau_-$ for $y<0$ and $B\Lambda+\tau_+$ for $y\ge0$, and $\mathcal W=\{y=0\}$; \cref{lem:p2-patch}, with $Q_1=1$ and $Q=2$, gives a competitor whose rows are at most $C(1+|y|)^{2-p}$ in absolute value, so its cost is bounded, and $\omega_2(\theta)\ge\omega_2(\theta_0)$.
+
+\emph{Continuity.} Let $X$ be a competitor for $(A,B;L,W)$ with the bounds $(q_*,Q_*)$ and the cost $u$, $L,W\ge k$, $W/L\le1/k$, where $k$ is larger than $64\mathsf D_0$ and than the numbers $1/\dG(B,\tilde B)$, $1/\dG(A,\tilde A)$, if these are finite. Let $X^+$ be the set just constructed for the lower lattice $B\Lambda+\tau_+$ of $X$ and an upper lattice $\tilde B\Lambda$, with its line at the height $2W$, and $X^+=B\Lambda+\tau_+$ if $\tilde B=B$; let $X^-$ be defined symmetrically at the height $-2W$ for $\tilde A$ below and $A\Lambda+\tau_-$ above. The set $\tilde X$ that consists of the points of $X$ with $|y|\le W$, of $X^+$ with $y>W$ and of $X^-$ with $y<-W$ has fixed spacing bounds, because the three sets coincide with the lattices of $X$ for $\frac W2\le|y|\le2W-4\mathsf D_0$; it is a competitor for $(\tilde A,\tilde B;L,6W)$. By \cref{lem:p2-cut}(b) its rows differ from those of $X$, $X^\pm$ by at most $CW^{2-p}$ at the sites with $|y|\le\frac32W$, respectively with $|y|\ge\frac32W$, and the rows with $W\le|y|\le\frac32W$ are at most $CW^{2-p}$. So its cost is at most $u+C[\omega_2(\dG(A,\tilde A))+\omega_2(\dG(B,\tilde B))]+C(W^{3-p}+L^{-1}\log W)$, and $k\to\infty$ proves the claim.
+\end{proof}
+\begin{proof}[Proof of \cref{prop:p2-G}]
+The bounds, the vanishing for $A=B$, the continuity in $A$ and $B$ and the symmetry under the exchange of $A$ and $B$ are \cref{prop:p2-lowerlaw,prop:p2-upperlaw}. The identity $G_\Phi(A,B,\nu)=G_\Phi(B,A,-\nu)$ holds by the convention. Let $\tilde\nu=\mathsf R\nu$ with a rotation $\mathsf R$ by the angle $\beta$. By the definition $G_\Phi(A,B,\tilde\nu)=G_\Phi(\mathsf R^{-1}A,\mathsf R^{-1}B,\nu)$, and $\dG(A,\mathsf R^{-1}A)\le|\beta|$; so rotating the normal changes $G_\Phi$ by at most $C\omega_2(\min\{|\beta|,1\})$. The statements for $G_{q,Q}$ follow from \cref{lem:p2-spacingclass}.
+\end{proof}

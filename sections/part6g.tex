@@ -1,0 +1,247 @@
+% ---------------------------------------------------------------------
+\section{Fixed geometry II: the plate problem and the upper bound}\label{sec:p3-plate}
+This section and the next contain the argument of \cite[Sect.~5]{OKU} for the input \textup{(P3)}: on a fixed manifold the scaled excess converges to the minimum of an interface energy whose density is defined by a cell problem for two lattices separated by a plate. The present section defines the density, proves its elementary properties and the upper bound, and proves the lower bound in flat space; \cref{sec:p3-lower} contains the lower bound on a manifold and the proof of the theorem.
+
+\subsection{Statement and the cell problem}
+Rows are in spacing units, $w_i$ as in \eqref{eq:p3-row}; $H=1/h$ denotes the number of spacings per unit length, and auxiliary points carry the row zero.
+
+\emph{The cell problem.} Let $c^\pm$ be two classes of oriented orthonormal frames modulo $G_3$, with representatives $A^\pm\in\SO(3)$, and $\nu$ a unit vector; use orthonormal coordinates with last axis $\nu$ and height $z$. For $L,W>0$ let $P_{L,W}=[0,L)^2\times[-W,W)$. For $0<q<Q<\infty$ and an integer $k$ let
+\begin{equation}\label{eq:p3-plate-inf}
+ S^k_{q,Q}(c^-,c^+,\nu)=\inf_{L,W,X}\ \frac1{L^2}\sum_{x_i\in P_{L,W}}w_i(X),\qquad\tau_{3,s}(c^-,c^+,\nu)=\inf_{q,Q}\ \lim_{k\to\infty}S^k_{q,Q},
+\end{equation}
+where the infimum is over $L,W\ge k$ with $W/L\le1/k$ and over all sets $X\subset\R^3$ that are $q$-separated and $Q$-covering and coincide with $A^\pm L_3+\mathsf t^\pm$ on $\{\pm z\ge W/2\}$, the translations $\mathsf t^\pm$ being free. The rows are those of the whole set $X$. The limit in $k$ exists by monotonicity. (The source writes $\sigma_s$ for $\tau_{3,s}$.)
+\begin{theorem}[Plate identification \stR, given \cref{thm:p3-W}]\label{thm:p3-plate}
+Let $s\ge s_0$, the absolute threshold of \cref{thm:p3-W}. On a smooth compact connected oriented Riemannian three-manifold $M$ without boundary, with the geodesic distance or with the chords of a fixed smooth isometric embedding,
+\[
+ \lim_{N\to\infty}D_{3,s,N}(M)=\min_{U\in\cA_3(M)}\int_{J_U}\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2,\qquad c_s\,\omega(\theta)\le\tau_{3,s}\le C_s\,\omega(\theta),
+\]
+where $\theta=\dG(c^-,c^+)$. No finiteness of the area of $J_U$ and no lower semicontinuity of the integral is assumed.
+\end{theorem}
+This is the assertion of the input \textup{(P3)}: the threshold is that of \cref{thm:p3-W}, which does not depend on the manifold. The proof is completed in \cref{sec:p3-plateproof}. It rests on three properties of configurations with fixed separation and covering bounds, established in the preceding sections:
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item \emph{Positive rows} (\cref{prop:p3-positive}): there are $\widetilde w_i$ with $c_sq_i\le\widetilde w_i\le C_sq_i$, $q_i\ge0$ bounded, and
+\[
+ \Big|\sum_if_i(w_i-\widetilde w_i)\Big|\le C\sum_i\sqrt{q_i}\sum_DD^{14-s}\osc_{B(x_i,CDh)}f+\mathsf e_h\|f\|_\infty,
+\]
+with $\mathsf e_h=O(h^{-1})$ on $M$ by \eqref{eq:p3-E-smooth} and $\mathsf e_h=0$ in flat space; a perfect lattice deep inside an exterior phase has zero charges.
+\item \emph{Recognition} (\cref{prop:p3-recognition}): site errors $t_i$ with $\sum t_i^2\le C\sum q_i$ on fixed microscopic enlargements, and two-way local matches with error $O(t_i+h)$, without the term $h$ for flat arrays.
+\item \emph{Compactness and the small-charge estimate} (\cref{thm:p3-coframe,prop:p3-measured}): for bounded scaled charges the observed orientations are locally compact with limits in $\cA_3$, and on a box of diameter comparable to $r$ in centred normal coordinates the mean distance of the observed orientation to one class is at most
+\begin{equation}\label{eq:p3-small-charge}
+ C\Big[\frac{\mathsf b}{\log(e/\mathsf b)}+\sqrt{\eps\mathsf b}+r^2\Big],\qquad\mathsf b=\mathsf m+r+\eps,\quad\mathsf m=\eps^2\sum_{\rm buffer}q_i,\quad\eps=\frac hr,
+\end{equation}
+for small $\mathsf b$; in flat geometry the terms $r$ and $r^2$ are omitted.
+\end{enumerate}
+\checked{The three properties rest on \cref{thm:p3-W,prop:p3-recognition}, which are proved in \cref{sec:p3-W,sec:p3-W2,sec:p3-W3,sec:p3-W4} from the statements \textup{(K1)--(K6)}, and on \cref{thm:p3-coframe,prop:p3-measured,cor:p3-I3}, which are proved in \cref{sec:p3-coframe}. The upper bound of \cref{thm:p3-plate} is \cref{prop:p3-upper}, proved in \cref{sec:p3-upper,sec:p3-gridfield,sec:p3-leaves,sec:p3-gridrows,sec:p3-count}; the properties of the tension are proved in \cref{prop:p3-tension}; and the lower bound is \cref{prop:p3-lower}, proved in \cref{sec:p3-flatlower,sec:p3-complements,sec:p3-lower}. So the theorem is proved, given \textup{(K1)--(K6)}.}
+
+\subsection{Rows of patches and repairs}\label{sec:p3-rows}
+In this subsection lengths are in spacing units, in $\R^3$ or on the manifold $M$, where $H=1/h$ is the number of spacings per unit length; all sets of sites are $q$-separated and $Q$-covering with fixed $0<q\le1\le Q$, and constants $C$ depend on $q$, $Q$, $s$ and $M$. A ball of radius $R\ge1$ contains at most $CR^3$ sites. The Voronoi cell of a site $x$ lies in $B(x,Q)$, and it is determined by the sites within $2Q$ of $x$: a point of the cell has a site within $Q$, hence $x$ within $Q$; and a site $x'$ can cut the cell only if a point within $Q$ of $x$ is nearer to $x'$. We assume $s>6$.
+\begin{lemma}[Rows \stR]\label{lem:p3-rows}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Locality.)} If two sets contain the site $x$ and coincide in $B(x,D)$, their rows at $x$ differ by at most $C(1+D)^{3-s}$.
+\item \textup{(Joining.)} Let $X'$ be $q$-separated, and let $\mathsf F$ be a maximal set of points at distance at least $Q$ from one another and from $X'$. Then $X'\cup\mathsf F$ is $q$-separated and $Q$-covering, and every point of $\mathsf F$ has distance at least $Q$ from $X'$. In particular, if $X'$ consists of portions of sets that are $Q'$-covering for some $Q'<Q$, each restricted to a region, then every point of $\mathsf F$ lies within $Q'$ of a point of such a set that was removed or lies outside the region of the set.
+\item \textup{(Rectangles.)} The set of the points within $R\ge1$ of a planar rectangle with sides $B\le L$, $B,L\ge1$, contains at most $C(LBR+LR^2+R^3)$ sites. Consequently $\sum_x(1+\dist(x,\mathsf P))^{3-s}\le C\,LB$ for every such rectangle $\mathsf P$, the sum being over all sites.
+\item \textup{(Patch estimate.)} Let $x_i$ be a site, $D\ge1$, and let $u$ be Euclidean coordinates centred at $x_i$ in $\R^3$, respectively the normal coordinates at $x_i$ in spacing units on $M$, with $D\le r_MH$. Let $\mathsf G$ be a map of class $C^2$ from the ball $\{|u|<D\}$ into $\R^3$ with $\Lambda_0^{-1}|u-u'|\le|\mathsf G(u)-\mathsf G(u')|\le\Lambda_0|u-u'|$, such that the sites in this ball are exactly the points with $\mathsf G(u)\in L_3$. Let $\mathsf e$ be the distance of $D\mathsf G(0)$ from the orthogonal group and $\mathsf h=\sup|D^2\mathsf G|$. Then, with $C$ depending also on $\Lambda_0$,
+\begin{equation}\label{eq:p3-newpatch}
+ |w_i|\le C\big\{\mathsf e^2+\mathsf h+H^{-2}+(1+D)^{3-s}\big\},
+\end{equation}
+the term $H^{-2}$ being absent in $\R^3$.
+\item \textup{(Displacements.)} If the sites of two sets correspond bijectively with displacements at most $\varsigma\le q/4$, in $\R^3$ or in normal coordinates at the root on $M$ within the radius $r_MH$, the rows at corresponding sites differ by at most $C(\varsigma+H^{-2})$, without the term $H^{-2}$ in $\R^3$.
+\item \textup{(Copies.)} Let $X\subset M$, $x_i\in X$, $4\le D\le r_MH$, and let $u$ be normal coordinates at $x_i$ in spacing units. Let $X^\flat\subset\R^3$ be a set of sites which contains $0$, and suppose that the sites of $X$ in $B(x_i,D)$ correspond bijectively to the points of a set $X^\flat_1\subset X^\flat$ which contains $X^\flat\cap B(0,D-1)$, the site $x_i$ to $0$, with $|u(x_k)-x_k^\flat|\le\varsigma\le q/4$. Then $|w_i(X)-w_0(X^\flat)|\le C(\varsigma+H^{-2}+D^{3-s})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $D\ge2Q$ the Voronoi cells of $x$ coincide, and the rows differ by pair terms beyond the distance $D$; a shell $\{R\le|\cdot-x|<2R\}$ contains at most $CR^3$ sites, so these terms add up to at most $\sum_{R\ge D}CR^{3-s}\le CD^{3-s}$ over the dyadic $R$. If $D<2Q$, use that the rows are bounded.
+
+(b) The points of $\mathsf F$ are at distance at least $Q\ge q$ from all other points. If a point of the space had distance larger than $Q$ from $X'\cup\mathsf F$, it could be added to $\mathsf F$. If a point $y$ has distance at least $Q$ from $X'$ and $X'$ is obtained from $Q'$-covering sets $X_k$, $Q'<Q$, restricted to regions, by removing points, then a site of $X_k$ within $Q'$ of $y$, for the region of $y$, does not belong to $X'$: it was removed, or it lies outside the region.
+
+(c) The set has volume at most $C(LBR+LR^2+R^3)$, and its sites have disjoint balls of radius $q/2$ in the set of radius $R+1$. For the sum, the sites at a distance between $R$ and $2R$ contribute at most $C(LBR+LR^2+R^3)R^{3-s}$, and $\sum_R(LBR^{4-s}+LR^{5-s}+R^{6-s})\le C(LB+L+1)$ because $s>6$.
+
+(d) \emph{The flat case.} Let $\mathsf B=D\mathsf G(0)$ and $X^\circ=\mathsf B^{-1}L_3$, a lattice through $0$; note $\mathsf G(0)\in L_3$. Its row at $0$ is
+\[
+ \mathsf f(\mathsf B^{-1})=\sum_{y\in L_3\setminus\{0\}}|\mathsf B^{-1}y|^{-s}-Z_{3,s}+p_{3,s}\big(|\det\mathsf B|^{-1}-1\big),
+\]
+the Voronoi cells of a lattice being fundamental domains. The function $\mathsf f$ is smooth on the invertible matrices, since $s>3$; it vanishes on the orthogonal group; and its derivative vanishes there: by \cref{lem:pressure}, and by the invariance under rotations, the derivative of the sum at an orthogonal $O$ in the direction $OB$ is $-p_{3,s}\tr B$, and that of $|\det|$ is $\tr B$. As $\mathsf B^{-1}$ ranges in a compact set, $|\mathsf f(\mathsf B^{-1})|\le C\mathsf e^2$. Next we compare $X$ with $X^\circ$. The map $\mathsf G$ is injective, its image is open by the invariance of domain, and the boundary points of the image are limits of values at points whose norms tend to $D$; so the image contains the ball of radius $D/\Lambda_0$ about $\mathsf G(0)$. Also $|\mathsf B|\le\Lambda_0$ and $|\mathsf B^{-1}|\le\Lambda_0$. For a site $x_j$ in the ball let $y_j=\mathsf G(x_j)-\mathsf G(0)\in L_3$ and $x_j^\circ=\mathsf B^{-1}y_j$. By Taylor's formula $|y_j-\mathsf Bx_j|\le\frac12\mathsf hR_j^2$ with $R_j=|x_j|$, so $|x_j^\circ-x_j|\le\Lambda_0\mathsf hR_j^2$; and $\Lambda_0^{-2}R_j\le|x_j^\circ|\le\Lambda_0^2R_j$. The points $x_j^\circ$ are distinct, and they include all points of $X^\circ$ within $D/\Lambda_0^2$ of $0$. We may assume $\mathsf h\le1$ and $D\ge D_0$ for a large constant $D_0$, since the rows are bounded. For the pairs with $R_j\le\Lambda_0^{-4}D$: if $\Lambda_0^3\mathsf hR_j\le\frac12$, then $\big||x_j|^{-s}-|x_j^\circ|^{-s}\big|\le C\mathsf hR_j^{1-s}$, and a dyadic shell contributes at most $C\mathsf hR^{4-s}$; otherwise both terms are at most $CR_j^{-s}$, and the shells with $R\ge c/\mathsf h$ contribute at most $C\mathsf h^{s-3}\le C\mathsf h$. The remaining terms of the two rows concern points at distance at least $cD$ and are at most $CD^{3-s}$. Finally, the cell of $0$ in each of the two sets is determined by the points within a fixed distance, which correspond with displacements at most $C\mathsf h$; moving one of boundedly many points by $\varsigma$ moves a bisecting plane by at most $C\varsigma$ in the relevant ball and changes the volume of the cell by at most $C\varsigma$. So the two cells differ in volume by at most $C\mathsf h$. Altogether $|w_i-\mathsf f(\mathsf B^{-1})|\le C(\mathsf h+D^{3-s})$.
+
+\emph{The manifold.} In the normal coordinates at $x_i$ the geodesic distance from $x_i$ is the Euclidean norm, so the pair terms of the row within the radius $D$ are those of the Euclidean set of the points $u(x_j)$; for the chord distance they differ by relative errors $O(R^2/H^2)$ (\cref{lem:p3-normal}), which add up to at most $\sum_RCR^{3-s}R^2H^{-2}\le CH^{-2}$. The pairs beyond $D$ contribute at most $CD^{3-s}$. Within the distance $2Q$ of $x_i$ the metric coefficients in these coordinates differ from the Euclidean ones by $O(H^{-2})$; so the distances between points there differ from the Euclidean ones by relative errors $O(H^{-2})$, the bisecting surfaces lie within $CH^{-2}$ of the Euclidean bisecting planes, the volume element is $1+O(H^{-2})$, and the volume of the cell differs from that of the Euclidean cell by at most $CH^{-2}$. This reduces the statement to the flat case, applied to the points $u(x_j)$, $|u(x_j)|<D$, completed outside the ball to a separated and covering set, with an error $CD^{3-s}$ by (a).
+
+(e) In $\R^3$: the pair terms change by at most $\sum_jCR_j^{-s-1}\varsigma\le C\varsigma$, and the cell by at most $C\varsigma$ as in (d). On $M$ the reduction to the Euclidean sets in normal coordinates costs $CH^{-2}$ for each of the two rows, as in (d); beyond the radius $r_MH$ the pair terms are at most $C(r_MH)^{3-s}\le CH^{-2}$.
+
+(f) By the reduction in (d), $w_i(X)$ differs by at most $C(H^{-2}+D^{3-s})$ from the row at $0$ of every separated and covering set in $\R^3$ that coincides with $\{u(x_k)\}$ in the ball of radius $D-3$. Let $Y$ consist of the points $u(x_k)$ with $x^\flat_k\in B(0,D-2)$ and of the points of $X^\flat$ outside this ball. It coincides with $\{u(x_k)\}$ in $B(0,D-3)$, it is $\frac12q$-separated and $(Q+\varsigma)$-covering, and it corresponds to $X^\flat$ with displacements at most $\varsigma$; so $|w_0(Y)-w_0(X^\flat)|\le C\varsigma$ by (e).
+\end{proof}
+\checked{The lemma follows \cite[Sect.~5]{OKU}. The patch estimate is stated for a label map in the normal coordinates at the root; the cancellation of the linear term is \cref{lem:pressure}.}
+
+\subsection{Properties of the tension}\label{sec:p3-tension}
+For a set $X\subset\R^3$ and a bounded Borel set $\mathsf P$ let $w(X;\mathsf P)=\sum_{x_i\in X\cap\mathsf P}w_i(X)$. In the coordinates of the cell problem a \emph{column} is a set $\mathsf S\times[-W,W)$ with a square $\mathsf S$ of side $L$ in the plane $z=0$ whose sides are parallel to the tangential axes, and a \emph{competitor} for $(c^-,c^+,\nu;L,W)$ with the net bounds $(q,Q)$ is a set as in \eqref{eq:p3-plate-inf}; its \emph{cost} is $w(X;\mathsf S\times[-W,W))/L^2$. A tangential translate of a competitor is a competitor, so the position of the square is immaterial. Let $b=v^{-1/3}$ be the contact length in spacing units. A lattice $AL_3+\mathsf t$ is $b$-separated, every point of the space is within $b/\sqrt2$ of it, and its rows vanish. In contact units a set with the net bounds $(q,Q)$ is $(q/b)$-separated and $(Q/b)$-covering.
+\begin{proposition}[Fixed net bounds, positivity and the angle law \stR; \textup{(b)} given \cref{thm:p3-W}]\label{prop:p3-tension}
+Let $s\ge s_0$, let $\zeta$ be the pruning parameter fixed in the proof of \cref{thm:p3-W}, and
+\[
+ q_*=(1+\zeta)^{-1}b,\qquad Q_*=2b .
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\tau_{3,s}=\lim_{k\to\infty}S^k_{q,Q}$ for all $q\le q_*$ and all $Q\ge Q_*$.
+\item $\tau_{3,s}\ge0$, and $\tau_{3,s}(c^-,c^+,\nu)\ge c\,\omega(\dG(c^-,c^+))$.
+\item $\tau_{3,s}(c^-,c^+,\nu)\le C\,\omega(\dG(c^-,c^+))$.
+\item $\tau_{3,s}$ does not depend on the choice of the tangential axes; $\tau_{3,s}(Oc^-,Oc^+,O\nu)=\tau_{3,s}(c^-,c^+,\nu)$ for every rotation $O$; $\tau_{3,s}(c^-,c^+,\nu)=\tau_{3,s}(c^+,c^-,-\nu)$; and for classes $\tilde c^\pm$ and a unit vector $\tilde\nu$ at the angle $\angle(\nu,\tilde\nu)\in[0,\pi]$ from $\nu$,
+\[
+ \big|\tau_{3,s}(\tilde c^-,\tilde c^+,\tilde\nu)-\tau_{3,s}(c^-,c^+,\nu)\big|\le C\sum_\pm\omega\big(\dG(c^\pm,\tilde c^\pm)\big)+C\,\omega\big(\angle(\nu,\tilde\nu)\big).
+\]
+\end{enumerate}
+The constants $c,C>0$ depend only on $s$. In particular $\tau_{3,s}$ is a continuous tension in the sense of \cref{sec:particles}, and it satisfies \eqref{eq:RS}.
+\end{proposition}
+\begin{proof}
+Constants $C$ depend on $s$; $C_{q,Q}$ depends also on the net bounds. The gauge $\omega$ is increasing and concave on $[0,\pi]$, with $\omega(t)\ge t$; hence $\omega(\min\{\pi,t+t'\})\le\omega(t)+\omega(t')$ for $t,t'\in[0,\pi]$.
+
+\smallskip
+\emph{\textup{(a)} Uniform competitors.} The class of the competitors grows if $q$ decreases and $Q$ increases, so $S^k_{q,Q}\le S^k_{q_*,Q_*}$ for $q\le q_*$, $Q\ge Q_*$, and for arbitrary net bounds $S^k_{q,Q}\ge S^k_{\min\{q,q_*\},\max\{Q,Q_*\}}$. It therefore suffices to show $\lim_kS^k_{q_*,Q_*}\le\lim_kS^k_{q,Q}$ for $q\le q_*$, $Q\ge Q_*$. Let $k\ge7$ and let $X$ be a competitor for $(L,W)$ with the bounds $(q,Q)$, $L,W\ge k$, $W/L\le1/k$; then $L\ge kW\ge k^2$. We apply \cref{lem:p3-reduction}, in which $c_0=q/b\le1$ and $R_0=Q/b\ge2$. The points of $X$ at the heights $|z|\ge W/2+b$ are lattice points, and all other points of $X$ are at distance at least $b$ from each of them, because the open ball of radius $b$ about such a point lies in $\{|z|>W/2\}$. Let $X'\subset X$ be a maximal subset with mutual distances at least $q_*$ which contains these points, $\mathsf F$ a maximal set of points at distance at least $Q_*$ from one another and from $X'$, and $Y=X'\cup\mathsf F$. A point at a height $|z|\ge W/2+2b$ has a lattice point of $X'$ within $b/\sqrt2<Q_*$; so it does not belong to $\mathsf F$. Hence all edits lie in the slab $|z|<W/2+2b$, $Y$ coincides with the two lattices on $\{\pm z\ge W/2+2b\}$, and $Y$ is a competitor for $(L,W')$, $W'=W+4b$, with the bounds $(q_*,Q_*)$. Let $f$ be the indicator of $\mathsf P'=[0,L)^2\times[-W',W')$ on the sites. Both brackets in \eqref{eq:p3-red-low} are positive for $s\ge s_0$ (\cref{sec:p3-conclusion}), and $w=2v^{s/3}r$; so
+\[
+ w(Y;\mathsf P')\le w(X;\mathsf P')+C_{q,Q}\,\flux_0(f),\qquad\flux_0(f)=\sum_{i\ \mathrm{edit}}\sum_DD^{4-s}\osc_{B(i,C_{q,Q}D)}f .
+\]
+The oscillation vanishes unless the ball meets the boundary of $\mathsf P'$. An edit whose ball of radius $C_{q,Q}D$ meets the lateral boundary lies in the slab and has tangential distance at most $C_{q,Q}D$ from the boundary of the square; the deletions being $q$-separated and the additions $Q_*$-separated, there are at most $C_{q,Q}(W+1)(LD+D^2)$ of them. If the ball of an edit meets the top or the bottom, then $C_{q,Q}D\ge W/2$, and there are at most $C_{q,Q}(W+1)(L+D)^2$ such edits. Summing over the dyadic $D$, with $s>6$ and $W\le L$, we get $\flux_0(f)\le C_{q,Q}\big((W+1)L+L^2W^{5-s}\big)$. The points of $X$ in $\mathsf P'\setminus P_{L,W}$ are lattice points, and $X$ coincides with their lattice within the distance $W/2$ of each of them; so their rows are at most $C_{q,Q}W^{3-s}$ by \cref{lem:p3-rows}(a), and there are at most $C_{q,Q}L^2$ of them. Therefore
+\[
+ \frac{w(Y;\mathsf P')}{L^2}\le\frac{w(X;P_{L,W})}{L^2}+C_{q,Q}\big(k^{-1}+k^{5-s}\big),\qquad\frac{W'}L\le\frac2k .
+\]
+This gives $S^{\lfloor k/2\rfloor}_{q_*,Q_*}\le S^k_{q,Q}+C_{q,Q}(k^{-1}+k^{5-s})$, and $k\to\infty$ proves the claim.
+
+\smallskip
+\emph{\textup{(b)} Lower bound.} Let $X$ be a competitor with the bounds $(q_*,Q_*)$ and the cost $u$, for $L,W\ge k$, $W/L\le1/k$. We apply \cref{thm:p3-W} to $X$ in $\R^3$, where $\cE=0$ and no site is marked.
+
+\emph{Locality.} Let $i\in X\cup Y$ be such that $X$ coincides with one lattice $AL_3+\mathsf t$ in $B(x_i,4b)$. A lattice point $p$ within $3b$ of $x_i$ has all other points of $X$ at distance at least $b>q_*$, so $p\in X'$ for every choice of $X'$ in \cref{lem:p3-reduction}; and no point within $2b$ of $x_i$ is an addition, because it has such a lattice point within $b/\sqrt2$. So $i$ is no edit, and the sites of $Y$ within $2b$ of $x_i$ are the lattice points. By the definitions of \cref{sec:p3-marks}, which involve only the sites within $(1+\delta)/(1+\zeta)<\frac98$ contact lengths of $i$, the site $i$ is regular of cubic type and its contacts have the strain $d_e=0$. Hence $q_i=0$ by \eqref{eq:p3-charges}. Let $\mathsf r=12$ be the matching radius of \cref{sec:p3-measured} and $C_{\rm loc}=(\rho_{\mathsf r}+K+5)\,b$. If $X$ coincides with a lattice in $B(x_i,C_{\rm loc})$, then all charges vanish in the padded neighbourhood of $i$ and the contacts in it have no strain, so the site error is $t_i=0$ (\cref{sec:p3-recognition}). In particular
+\[
+ q_i=0\quad\text{unless }|z_i|<W/2+C_{\rm loc},\qquad t_i=0\quad\text{if }|z_i|\ge W/2+C_{\rm loc}.
+\]
+
+\emph{Positivity.} Let $f$ be the indicator of $P_{L,W}$ on the sites, and $W\ge4C_{\rm loc}$. As for $\flux_0$ in (a), with the weights $D^{14-s}$, with $\sqrt{q_i}\le2$ and $s>16$, $\flux(f)\le C\big((W+1)L+L^2W^{15-s}\big)$. The first inequality in \eqref{eq:p3-W} gives
+\begin{equation}\label{eq:p3-platecharge}
+ c\sum_{x_i\in P_{L,W}}q_i\le w(X;P_{L,W})+C\big((W+1)L+L^2W^{15-s}\big)\le L^2\big(u+Ck^{-1}\big).
+\end{equation}
+In particular $u\ge-C/k$; so $S^k_{q_*,Q_*}\ge-C/k$ and $\tau_{3,s}\ge0$ by (a).
+
+\emph{The angle law.} Let $\theta=\dG(c^-,c^+)$, $r=L/26$, and consider the chart of \cref{sec:p3-measured} at the point $x_0=(L/2,L/2,0)$ and the radius $r$, in the flat space $\R^3$ with $h=1$ and with the coordinates of the cell problem. Its cube $Q_{12}$ has the side $24r<L$, so the sites in it with a positive charge lie in $P_{L,W}$; hence $\eps=1/r$ and, by \eqref{eq:p3-platecharge},
+\[
+ \mathsf m=\eps^2\sum_{y_k\in Q_{12}}q_k\le C(u+k^{-1}),\qquad\mathsf b=\mathsf m+\eps\le C_0\big(u+k^{-1}\big).
+\]
+For a site $i$ with $\pm z_i\ge W/2+C_{\rm loc}$ the site error vanishes, the window of the standard coordinates has no error, and by \cref{prop:p3-recognition}(b) the observed frame satisfies $bU_i\mathsf z(k)=x_k-x_i$ for the sites $k$ near $i$; so $U_iL=A^\pm L$, $U_i\in A^\pm\mathsf G$, and the observed orientation is $c^\pm$. Every point of $Q_1$ with $\pm z\ge W/2+C_{\rm loc}+Q_*$ has such a nearest site. Thus the observed orientation equals $c^+$ and $c^-$ on two subsets of the cube $Q_1$ of the chart, each of which has at least the fraction $\frac12-Ck^{-1}$ of its volume. Let $\mathsf b_1$ be so small that \cref{cor:p3-I3}(a) applies for $\mathsf b\le\mathsf b_1$ and $\eps\le\eps_1$. If $\mathsf b\le\mathsf b_1$, it gives a class whose mean distance from the observed orientation over $Q_1$ is at most $C[\psi(\mathsf b)+\sqrt{\eps\mathsf b}]$, $\psi(t)=t/\log(e/t)$; by the triangle inequality for $\dG$,
+\begin{equation}\label{eq:p3-anglelaw}
+ \big(\tfrac12-Ck^{-1}\big)\,\theta\le C_1\big[\psi(\mathsf b)+\sqrt{\eps\mathsf b}\,\big].
+\end{equation}
+Choose competitors $X_k$ with costs $u_k\to\tau_{3,s}$. If $C_0\tau_{3,s}\ge\mathsf b_1$, then $\tau_{3,s}\ge\mathsf b_1/C_0\ge\mathsf b_1\,\omega(\theta)/(\pi C_0)$, because $\omega\le\pi$. Otherwise \eqref{eq:p3-anglelaw} holds for large $k$; as $\eps\to0$ and $\psi$ is continuous and increasing on $[0,1]$, the limit is $\theta\le2C_1\psi(C_0\tau_{3,s})$, where we may assume $2C_1\ge\pi$. The function $\varphi(a)=a\log(e/a)$ increases on $[0,1]$, and $\varphi(\psi(t))\le2t$ for $0<t\le1$, because $\log(e/\psi(t))=\log(e/t)+\log\log(e/t)\le2\log(e/t)$. Applying $\varphi$ to $a=\theta/(2C_1)\le\psi(C_0\tau_{3,s})$,
+\[
+ 2C_0\,\tau_{3,s}\ \ge\ \frac\theta{2C_1}\log\frac{2eC_1}\theta\ \ge\ \frac1{2C_1}\,\omega(\theta).
+\]
+
+\smallskip
+\emph{\textup{(c)} Upper bound.} We construct competitors with the net bounds $(\frac12b,2b)$; this suffices by (a). Choose the representatives so that $A^+=A^-\exp\mathsf W$ with a skew matrix of norm $|\mathsf W|\le C\theta$, $\theta=\dG(c^-,c^+)$. Translations $\mathsf t^\pm$ of the two lattices are admitted in the following constructions; for brevity we write them for $\mathsf t^\pm=0$.
+
+\emph{Large angles.} Let $X'$ consist of the points of $A^-L_3$ with $z\le-b$ and of $A^+L_3$ with $z\ge b$, let $\mathsf F$ be a maximal set of points at distance at least $2b$ from one another and from $X'$, and $X=X'\cup\mathsf F$. Then $X'$ is $b$-separated, and $\mathsf F$ has no point with $|z|\ge2b$, since such a point has a point of $X'$ within $b/\sqrt2$. So $X$ is a competitor for all $L$ and all $W\ge4b$ (\cref{lem:p3-rows}(b)); its rows are bounded, and the row of a site at the height $z$ is at most $C(1+|z|)^{3-s}$ by \cref{lem:p3-rows}(a). A column contains at most $CL^2$ sites in each layer of unit height, so $\sum_i|w_i|\le CL^2$ over the sites of every column, and $\tau_{3,s}\le C\le C\omega(\theta)/\omega(\theta_0)$ for $\theta\ge\theta_0$, for every fixed $\theta_0>0$.
+
+\emph{Small angles: the label map.} Let $\theta\le\theta_0$, where $\theta_0$ is fixed below, and $\mathsf l=1/\theta$. Let $F^\pm(x)=(A^\pm)^{-1}x$ be the label maps of the two lattices and $\Delta=F^--F^+$, a linear map with $|D\Delta|\le C\theta$. Divide the plane $z=0$ into squares of side $\mathsf l$, the \emph{tiles}; the union of their boundaries is the \emph{grid}, a subset of the plane. Write $x=(x',z)$. Let $\mathsf p$ be the function of $x'$ which on each open tile is a point of $L_3$ nearest to the value of $\Delta$ at the centre of the tile; then $|\Delta(x',0)-\mathsf p(x')|\le C$, because $\mathsf l\theta=1$, and the values of $\mathsf p$ on adjacent tiles differ by at most $C$. For $z>0$ let $\mathsf p_z=\mathsf p*\varrho_z$, $\varrho_z=z^{-2}\varrho_0(\cdot/z)$, with a fixed smooth probability density $\varrho_0$ supported in the unit disc. Let $\xi$ be a smooth function with $\xi=1$ on $[0,\frac1{32}]$ and $\xi=0$ on $[\frac1{16},\infty)$, and
+\[
+ F=F^-\quad\text{for }z\le0,\qquad F=F^++\xi(z/\mathsf l)\,(\Delta-\mathsf p_z)\quad\text{for }z>0 .
+\]
+On $\{z>0\}$ this is a smooth map. Let $\mathsf d'(x)$ be the distance of $x'$ from the grid and $\mathsf D(x)=(\mathsf d'(x)^2+z^2)^{1/2}$ the distance of $x$ from the grid. The \emph{wedge} is the set $\{0<z,\ \mathsf d'\le z\}$; in it $z\le\mathsf D\le\sqrt2\,z$. Outside the wedge, for $z>0$, $\mathsf p_z=\mathsf p$ is locally constant; so $F=F^--\mathsf p$ there if $z\le\mathsf l/32$. In the wedge, for $z\le\mathsf l/16$, the disc of radius $z$ about $x'$ meets at most four tiles, and since the derivatives of $\varrho_z$ have mean zero, $|D\mathsf p_z|\le C/z$ and $|D^2\mathsf p_z|\le C/z^2$. Moreover $|\Delta-\mathsf p_z|\le C$ for $z\le\mathsf l/16$, and $F=F^+$ for $z\ge\mathsf l/16$. Consequently, for $z>0$,
+\begin{equation}\label{eq:p3-RSmap}
+ |DF-(A^+)^{-1}|\le\frac C{\mathsf D}+C\theta,\qquad|D^2F|\le\frac C{\min\{\mathsf D,\mathsf l\}^2},
+\end{equation}
+the terms with derivatives of $\xi(z/\mathsf l)$ being at most $C\theta$, respectively $C\theta^2$, and supported in $\{z\ge\mathsf l/32\}$. Let $\mathsf B$ be an open ball that does not meet the grid. If it meets the plane $z=0$, it does so in a disc inside one open tile; let $\mathsf p_0$ be the value of $\mathsf p$ there, and otherwise $\mathsf p_0=0$. The map
+\[
+ \mathsf G=F\ \text{ on }\mathsf B\cap\{z>0\},\qquad\mathsf G=F^--\mathsf p_0\ \text{ on }\mathsf B\cap\{z\le0\}
+\]
+is of class $C^2$: every point of the disc has a neighbourhood in which $F=F^--\mathsf p_0$ for $z>0$. It satisfies \eqref{eq:p3-RSmap}, and $\mathsf G(x)\in L_3$ exactly if $F(x)\in L_3$.
+
+\emph{The competitor.} Fix $\mathsf D_0\ge2b$ and $\theta_0\le1/(64\mathsf D_0)$ so that the right-hand side of the first bound in \eqref{eq:p3-RSmap} is at most $\frac18$ where $\mathsf D\ge\mathsf D_0$. Let $x$ be a point with $\mathsf D(x)\ge2\mathsf D_0$ and $\mathsf B=B(x,\mathsf D(x)/2)$. On $\mathsf B$ we have $\mathsf D\ge\mathsf D_0$, so $\frac78|y-y'|\le|\mathsf G(y)-\mathsf G(y')|\le\frac98|y-y'|$ for $y,y'\in\mathsf B$, and the image of a concentric ball of radius $\varrho\le\mathsf D(x)/2$ contains the ball of radius $\frac78\varrho$ about $\mathsf G(x)$ (as in the proof of \cref{lem:p3-rows}(d)). Let
+\[
+ X'=\{x:\ \mathsf D(x)\ge2\mathsf D_0,\ F(x)\in L_3\}.
+\]
+Two points of $X'$ at a distance less than $\mathsf D_0$ lie in such a ball and have distinct images in $L_3$; so their distance is at least $\frac89b$, and $X'$ is $\frac12b$-separated. Every point $x$ with $\mathsf D(x)\ge4\mathsf D_0$ has a point of $X'$ within $b$: the image of $B(x,b)$ contains the ball of radius $\frac78b>b/\sqrt2$ about $\mathsf G(x)$, hence a point of $L_3$, and its preimage $x''$ has $\mathsf D(x'')\ge2\mathsf D_0$. Let $\mathsf F$ be a maximal set of points at distance at least $2b$ from one another and from $X'$, and $X=X'\cup\mathsf F$. Then $\mathsf F\subset\{\mathsf D<4\mathsf D_0\}$, and $X$ is $\frac12b$-separated and $2b$-covering. For $z\ge\mathsf l/16$ we have $\mathsf D\ge4\mathsf D_0$ and $F=F^+$; for $z\le-4\mathsf D_0$, $F=F^-$. So $X$ coincides with $A^+L_3$ on $\{z\ge\mathsf l/16\}$ and with $A^-L_3$ on $\{z\le-4\mathsf D_0\}$, and it is a competitor for all $L$ and all $W\ge\mathsf l/8$.
+
+\emph{Its cost.} Let $x_i\in X$. If $\mathsf D_i=\mathsf D(x_i)<8\mathsf D_0$, we use that the rows are bounded. Let $\mathsf D_i\ge8\mathsf D_0$ and $|z_i|\le\mathsf l/8$; then $\mathsf D_i<\mathsf l$, because $\mathsf d'\le\mathsf l/2$. On the ball $B(x_i,\mathsf D_i/2)$ we have $\mathsf D\ge4\mathsf D_0$, so the sites in it are exactly the points with $\mathsf G\in L_3$, and \eqref{eq:p3-newpatch} with \eqref{eq:p3-RSmap} gives
+\[
+ |w_i|\le C\big\{(\mathsf D_i^{-1}+\theta)^2+\mathsf D_i^{-2}+\mathsf D_i^{3-s}\big\}\le C\,\mathsf D_i^{-2}.
+\]
+If $z_i\ge\mathsf l/8$ or $z_i\le-\mathsf l/8$, then $X$ is a lattice within the distance $|z_i|/2$ of $x_i$, and $|w_i|\le C|z_i|^{3-s}$ by \cref{lem:p3-rows}(a). Consider a column with a square of side $L\ge\mathsf l$. The grid has length at most $CL^2/\mathsf l$ within the distance $2\mathsf l$ of the square; so the column contains at most $CL^2R^2/\mathsf l$ sites with $\mathsf D<2R$, for $1\le R\le\mathsf l$. With dyadic $R$,
+\begin{equation}\label{eq:p3-RScost}
+ \frac1{L^2}\sum_i|w_i|\le C\Big[\frac{\mathsf D_0^2}{\mathsf l}+\sum_{8\mathsf D_0\le R\le\mathsf l}\frac{R^2}{\mathsf l}\cdot\frac1{R^2}+\sum_{R\ge\mathsf l/8}R\cdot R^{3-s}\Big]\le C\,\frac{\log(e\mathsf l)}{\mathsf l}\le C\,\omega(\theta),
+\end{equation}
+the sum on the left being over the sites of the column. By (a), $\tau_{3,s}\le C\omega(\theta)$.
+
+\smallskip
+\emph{\textup{(d)} Tiling.} Let $X$ be a competitor for $(c^-,c^+,\nu;L,W)$ with the bounds $(q_*,Q_*)$ and the cost $u$, in tangential axes $e_1,e_2$, with $L,W\ge k$ and $W/L\le1/k$. Let $T\ge T_0$ for a large constant $T_0$, let $\mathsf S$ be a square of side $\mathsf L$ in the plane $z=0$ with arbitrary axes, and $\mathcal T$ the set of the squares $\mathsf T_{\mathsf a}=[0,L)^2+\mathsf a$, $\mathsf a=L(a_1e_1+a_2e_2)$ with integers $a_1,a_2$, that are contained in $\mathsf S$. The exterior lattices of the new competitor may be slightly rotated: let $\tilde A^\pm$ be rotations with
+\[
+ |\tilde A^\pm-A^\pm|\le\vartheta,\qquad0\le\vartheta\le\vartheta_0,\qquad\vartheta\,(L+W+T)\le1,
+\]
+where $\vartheta_0>0$ is a small constant, and let $\tilde c^\pm$ be their classes; for the invariance properties only the case $\tilde A^\pm=A^\pm$, $\vartheta=0$, is needed. Fix translations $\hat{\mathsf t}^\pm$, and let $X_0$ consist of the points of $\tilde A^+L_3+\hat{\mathsf t}^+$ with $z\ge b$ and of $\tilde A^-L_3+\hat{\mathsf t}^-$ with $z\le-b$. Let $\chi$ be a smooth function with $\chi=0$ on $(-\infty,\frac14]$ and $\chi=1$ on $[\frac34,\infty)$. For each $\mathsf a$ let $x^\pm_{\mathsf a}$ be the point over the centre of $\mathsf T_{\mathsf a}$ at the height $\pm W$, and
+\[
+ \mathsf s^\pm_{\mathsf a}(x)=(\tilde A^\pm)^{-1}(x-\hat{\mathsf t}^\pm)-(A^\pm)^{-1}(x-\mathsf t^\pm-\mathsf a)+\mathsf p^\pm_{\mathsf a},
+\]
+an affine map, where $\mathsf p^\pm_{\mathsf a}\in L_3$ is chosen so that $|\mathsf s^\pm_{\mathsf a}(x^\pm_{\mathsf a})|\le b$. Then $|D\mathsf s^\pm_{\mathsf a}|\le\vartheta$, and $|\mathsf s^\pm_{\mathsf a}|\le b+2$ at the points over $\mathsf T_{\mathsf a}$ with $W\le\pm z\le W+T+b$. Define a set $X''$ as follows. Over a square $\mathsf T_{\mathsf a}\in\mathcal T$ it consists of the points of $X+\mathsf a$ with $|z|\le W$ and of the points $x$ with $\pm z>W$ and
+\[
+ G^\pm_{\mathsf a}(x):=(A^\pm)^{-1}(x-\mathsf t^\pm-\mathsf a)+\chi\Big(\frac{|z|-W}T\Big)\mathsf s^\pm_{\mathsf a}(x)\in L_3 ;
+\]
+outside the columns over the squares of $\mathcal T$ it consists of the points of $X_0$. Since $X+\mathsf a$ is the lattice $A^\pm L_3+\mathsf t^\pm+\mathsf a$ on $\{\pm z\ge W/2\}$, the description by $G^\pm_{\mathsf a}$ holds over $\mathsf T_{\mathsf a}$ for all $\pm z\ge W/2$, with $\chi=0$ up to the height $W+T/4$; and for $\pm z\ge W+3T/4$, where $G^\pm_{\mathsf a}=(\tilde A^\pm)^{-1}(\cdot-\hat{\mathsf t}^\pm)+\mathsf p^\pm_{\mathsf a}$, the set $X''$ is the lattice $\tilde A^\pm L_3+\hat{\mathsf t}^\pm$, over the whole plane, with $G^\pm_{\mathsf a}-G^\pm_{\mathsf a'}\in L_3$ there. The \emph{walls} are the parts at the heights $|z|\le W+T+b$ of the vertical planes over the sides of the squares of $\mathcal T$. Let $X'$ be the set of the points of $X''$ at distance at least $b$ from all walls, $\mathsf F$ a maximal set of points at distance at least $3b$ from one another and from $X'$, and
+\[
+ \hat X=X'\cup\mathsf F,\qquad\hat W=2(W+T+5b).
+\]
+Let $\mathsf N$ be the union of the set of the points within $3b$ of the walls and of the set of the points with $|z|<2b$ that lie outside the columns over the squares of $\mathcal T$.
+
+\emph{$\hat X$ is a competitor.} Let $\mathsf C_{\mathsf a}$ be the convex set of the points at horizontal distance at most $L$ from $\mathsf T_{\mathsf a}$. On $\mathsf C_{\mathsf a}$ we have $|\mathsf s^\pm_{\mathsf a}|\le b+3$ at the heights $W\le\pm z\le W+T+b$, hence $|DG^\pm_{\mathsf a}-(A^\pm)^{-1}|\le\vartheta+C/T$ everywhere. So for $T\ge T_0$ and $\vartheta\le\vartheta_0$ the map $G^\pm_{\mathsf a}$ changes the distances on $\mathsf C_{\mathsf a}$ by factors between $\frac78$ and $1+\vartheta+C/T$; two points of $X''$ over one square, at the heights $\pm z\ge W/2$, are at distance at least $b(1+\vartheta+C/T)^{-1}\ge q_*$; and every ball $B(y,b)\subset\mathsf C_{\mathsf a}$ contains a point with $G^\pm_{\mathsf a}\in L_3$, because its image contains the ball of radius $\frac78b$ about $G^\pm_{\mathsf a}(y)$, as in the proof of \cref{lem:p3-rows}(d); $X+\mathsf a$ is $q_*$-separated and $2b$-covering; and $X_0$ is $b$-separated. Let $p,p'\in X'$ lie over different squares, or one of them over a square and the other outside the columns. If the segment between them crosses the vertical planes over the sides at heights $|z|\le W+T+b$ only, it meets a wall when it leaves the region of $p$ and when it enters that of $p'$, and $|p-p'|\ge2b$. Otherwise one of the points lies at a height $|z|>W+T+b$, and either both belong to the same lattice $\tilde A^\pm L_3+\hat{\mathsf t}^\pm$, or their heights differ by more than $T/4$. So $X'$ is $q_*$-separated, and $\hat X$ is $q_*$-separated and $3b$-covering by \cref{lem:p3-rows}(b). Next, $\mathsf F\subset\mathsf N$. Indeed, let $y\notin\mathsf N$. If $|z_y|\le W+T+b$, the point $y$ has horizontal distance larger than $3b$ from the sides of the squares, so the point of $X''$ within $2b$ of $y$ which the covering property of the set of its region provides, namely of $X+\mathsf a$ if $|z_y|\le W$, of $\{G^\pm_{\mathsf a}\in L_3\}$ if $|z_y|>W$, or of a lattice of $X_0$ if $|z_y|\ge2b$ outside the columns, lies in the same region and at distance larger than $b$ from the walls; it belongs to $X'$. If $|z_y|>W+T+b$, a point of the lattice $\tilde A^\pm L_3+\hat{\mathsf t}^\pm$ within $b/\sqrt2$ of $y$ has distance larger than $2b$ from the walls and belongs to $X'$. In both cases $y\notin\mathsf F$. Consequently $\hat X\setminus\mathsf N=X''\setminus\mathsf N$, the set $\hat X$ coincides with $\tilde A^\pm L_3+\hat{\mathsf t}^\pm$ on $\{\pm z>W+T+4b\}$, and it is a competitor for $(\tilde c^-,\tilde c^+,\nu;\mathsf L,\hat W)$ in the axes of $\mathsf S$, with the net bounds $(q_*,3b)$.
+
+\emph{Its cost.} Let $\hat{\mathsf S}=\mathsf S\times[-\hat W,\hat W)$, and for a site $x_i\in\hat X$ let $\mathsf d_i$ be its distance from the walls. The rows are bounded. We divide the sites of $\hat X$ in $\hat{\mathsf S}$ into five groups.
+
+\emph{1. Sites in $\mathsf N$.} The walls of one square have area at most $CL(W+T+1)$, and the part of $\mathsf S$ outside the squares of $\mathcal T$ lies within $2L$ of the boundary of $\mathsf S$ and has area at most $C\mathsf LL$. So there are at most $C|\mathcal T|L(W+T+1)+C\mathsf LL$ such sites.
+
+\emph{2. Cores.} Let $x_i\in\hat X\setminus\mathsf N$ lie in $\mathsf T_{\mathsf a}\times[-W,W)$. In the ball of radius $\rho_i=\min\{\mathsf d_i-3b,\,W+T/4-|z_i|\}$ about $x_i$ the set $\hat X$ coincides with $X+\mathsf a$: the ball stays over the square, outside $\mathsf N$, and at heights at most $W+T/4$. By \cref{lem:p3-rows}(a),
+\[
+ w_i(\hat X)\le w_i(X+\mathsf a)+C(1+\mathsf d_i-3b)^{3-s}+C\big(1+W+T/4-|z_i|\big)^{3-s}.
+\]
+The sites of $X+\mathsf a$ in $\mathsf T_{\mathsf a}\times[-W,W)$ have the rows of $X$ in $P_{L,W}$, with the sum $uL^2$; those of them that lie in $\mathsf N$ number at most $CL(W+1)$. The sites over the square with $\mathsf d_i<3b+2R$ and $|z_i|\le W$ number at most $CL(W+1)R$, for $R\ge1$. Hence the rows of this group add up to at most
+\begin{align*}
+ uL^2+CL(W+1)&+CL(W+1)\sum_RR\cdot R^{3-s}+CL^2\sum_{j\ge0}\big(1+T/4+j\big)^{3-s}\\
+ &\le uL^2+CL(W+1)+CL^2T^{4-s}.
+\end{align*}
+
+\emph{3. Strips.} Let $x_i\in\hat X\setminus\mathsf N$ lie over $\mathsf T_{\mathsf a}$ with $W\le\pm z_i<W+T$, and $D_i=\min\{\mathsf d_i-3b,W/2\}$. A ball about $x_i$ of radius $D_i$ does not meet $\mathsf N$ and lies in $\{\pm z\ge W/2\}$; it can leave the column over $\mathsf T_{\mathsf a}$ only at heights above $W+T+b$, where $\hat X$ is the lattice $\tilde A^\pm L_3+\hat{\mathsf t}^\pm=\{G^\pm_{\mathsf a}\in L_3\}$. So the sites in this ball are exactly the points with $G^\pm_{\mathsf a}\in L_3$. On this ball, which lies in $\mathsf C_{\mathsf a}$, the map $G^\pm_{\mathsf a}$ is smooth and bi-Lipschitz with the constant $2$, with $|DG^\pm_{\mathsf a}-(A^\pm)^{-1}|\le\vartheta+C/T$ and $|D^2G^\pm_{\mathsf a}|\le C/T^2+C\vartheta/T$. If $D_i\ge1$, \eqref{eq:p3-newpatch} gives
+\[
+ |w_i|\le C\big\{T^{-2}+\vartheta^2+\vartheta/T+(1+\mathsf d_i-3b)^{3-s}+W^{3-s}\big\}.
+\]
+There are at most $CL^2T$ such sites over one square, and at most $CLTR$ of them with $\mathsf d_i<3b+2R$. Since $T\vartheta\le1$, the rows of this group, for one square, add up to at most $CL^2/T+CL^2\vartheta+CLT+CL^2TW^{3-s}$.
+
+\emph{4. Sites above the strips.} Let $x_i\in\hat X\setminus\mathsf N$ lie over $\mathsf T_{\mathsf a}$ with $W+T\le\pm z_i<\hat W$. Then $\hat X$ coincides with the lattice $\tilde A^\pm L_3+\hat{\mathsf t}^\pm$ in the ball of radius $\max\{\mathsf A_i,\min\{\mathsf d_i-3b,\mathsf C_i\}\}$ about $x_i$, where $\mathsf A_i=|z_i|-W-T-4b$ and $\mathsf C_i=|z_i|-W-3T/4\ge T/4$. Its row is at most $C(1+\mathsf C_i)^{3-s}$ if $\mathsf d_i-3b\ge\mathsf C_i$, and at most $C(1+\max\{\mathsf A_i,\mathsf d_i-3b\})^{3-s}$ otherwise. The first bounds add up to at most $CL^2T^{4-s}$ for one square. The second add up to at most $CL$: there are at most $CLR$ sites with $\mathsf A_i\le0$ and $\mathsf d_i<3b+2R$, and at most $CLR^2$ sites with $0<\mathsf A_i<2R$ and $\mathsf d_i<3b+2R$.
+
+\emph{5. Sites outside the columns.} Let $x_i\in\hat X\setminus\mathsf N$ lie over $\mathsf S$ but over no square of $\mathcal T$; then $|z_i|\ge2b$, and $\hat X$ coincides with a lattice in the ball of radius $\min\{|z_i|-2b,\max\{\mathsf d_i-3b,\mathsf A_i\}\}$ about $x_i$. Its row is at most $C(1+|z_i|-2b)^{3-s}+C(1+\max\{\mathsf d_i-3b,\mathsf A_i\})^{3-s}$. The first terms add up to at most $C\mathsf LL$. The sides of the squares which bound this region have total length at most $C\mathsf L$; so the second terms add up to at most $C\mathsf L(W+T+1)$, as in the groups 2 and 4.
+
+\emph{Conclusion.} We have $|\mathcal T|L^2\le\mathsf L^2$, $\mathsf L^2-|\mathcal T|L^2\le C\mathsf LL$, and $u\ge-C/k$ by (b); so $|\mathcal T|uL^2\le u\mathsf L^2+C\mathsf LL$. Adding the five groups and dividing by $\mathsf L^2$,
+\begin{equation}\label{eq:p3-newtile}
+ \frac{w(\hat X;\hat{\mathsf S})}{\mathsf L^2}\le u+C\Big(\frac{W+T+1}L+\frac1T+T^{4-s}+TW^{3-s}+\vartheta+\frac{L+W+T}{\mathsf L}\Big).
+\end{equation}
+
+\emph{Independence of the axes.} Write $\tau(e)$ for the tension defined with the tangential axes $e=(e_1,e_2)$, and let $e'$ be other axes. Given $k\ge T_0$, choose $X$ as above in the axes $e$ with $u\le S^k_{q_*,Q_*}(e)+1/k\le\tau(e)+1/k$, and apply the construction with $T=W$, $\tilde A^\pm=A^\pm$ and $\vartheta=0$ to squares $\mathsf S$ in the axes $e'$. The competitor $\hat X$ is admitted in the cell problem with the axes $e'$, the net bounds $(q_*,3b)$ and the index $k'=\lfloor\hat W\rfloor\ge k$ as soon as $\mathsf L\ge k'\hat W$. Letting $\mathsf L\to\infty$ in \eqref{eq:p3-newtile},
+\[
+ S^k_{q_*,3b}(e')\le S^{k'}_{q_*,3b}(e')\le u+C\Big(\frac{2W+1}L+\frac1W+2W^{4-s}\Big)\le\tau(e)+\frac Ck .
+\]
+By (a) the left-hand side tends to $\tau(e')$ as $k\to\infty$. So $\tau(e')\le\tau(e)$, and by symmetry the two are equal.
+
+\emph{Rotations and exchange.} If $X$ is a competitor for $(c^-,c^+,\nu)$ in the axes $e_1,e_2$ and $O$ is a rotation, then $OX$ is a competitor for $(Oc^-,Oc^+,O\nu)$ in the axes $Oe_1,Oe_2$, with the same cost. The rotation $(x_1,x_2,z)\mapsto(x_2,x_1,-z)$ exchanges the two half-spaces; so a competitor $X$ for $(c^-,c^+,\nu;L,W)$ in the axes $e_1,e_2$ is one for $(c^+,c^-,-\nu;L,W)$ in the axes $e_2,e_1$. The two costs differ only by the rows of the sites at the heights $\pm W$, which lie on the boundary of the column; these are lattice sites with rows at most $CW^{3-s}$, at most $CL^2$ in number. With the independence of the axes this gives the two invariances.
+
+\emph{Continuity in the traces.} Let $\theta^\pm=\dG(c^\pm,\tilde c^\pm)$ and $\mathsf l^\pm=1/\theta^\pm$, and let $X$ be a competitor for $(c^-,c^+,\nu;L,W)$ with the bounds $(q_*,Q_*)$ and the cost $u$, where $L,W\ge k$, $W/L\le1/k$, and $k$ is so large that $k\ge64\mathsf D_0$ and $k\ge\mathsf l^\pm$ whenever $0<\theta^\pm\le\theta_0$. If $\theta^+>0$, let $X^+$ be the configuration of (c), small or large angles, for the lower lattice $A^+L_3+\mathsf t^+$ of $X$ and an upper lattice of the class $\tilde c^+$, placed with its plane at the height $2W$; the construction of (c) applies with $\Delta$ affine. It coincides with $A^+L_3+\mathsf t^+$ on $\{z\le2W-4\mathsf D_0\}$ and with a lattice of the class $\tilde c^+$ on $\{z\ge2W+\mathsf l^+/16\}$, respectively on $\{z\ge2W+2b\}$. If $\theta^+=0$ let $X^+=A^+L_3+\mathsf t^+$. Define $X^-$ in the same way, with the upper lattice $A^-L_3+\mathsf t^-$ of the construction reached at the height $-2W$. Let $\tilde X$ consist of the points of $X$ with $|z|\le W$, of $X^+$ with $z>W$ and of $X^-$ with $z<-W$. On $\{W/2\le\pm z\le2W-4\mathsf D_0\}$ the three sets coincide with the lattices of $X$; so $\tilde X$ is $\frac12b$-separated and $2b$-covering, and it is a competitor for $(\tilde c^-,\tilde c^+,\nu;L,6W)$. By \cref{lem:p3-rows}(a) its rows at the sites with $|z|\le W$ differ from those of $X$ by at most $CW^{3-s}$, the rows of the sites with $W<|z|\le\frac32W$ are at most $CW^{3-s}$, and the rows of the sites with $\pm z>\frac32W$ differ from those of $X^\pm$ by at most $CW^{3-s}$. With \eqref{eq:p3-RScost} for $X^\pm$, respectively the bound for large angles,
+\[
+ \frac{w(\tilde X;[0,L)^2\times[-6W,6W))}{L^2}\le u+C\sum_\pm\omega(\theta^\pm)+CW^{4-s}.
+\]
+Hence $S^{\lfloor k/6\rfloor}_{b/2,2b}(\tilde c^-,\tilde c^+,\nu)\le S^k_{q_*,Q_*}(c^-,c^+,\nu)+C\sum_\pm\omega(\theta^\pm)+Ck^{4-s}$, and $k\to\infty$ gives, by (a), $\tau_{3,s}(\tilde c^-,\tilde c^+,\nu)\le\tau_{3,s}(c^-,c^+,\nu)+C\sum_\pm\omega(\theta^\pm)$. The roles can be exchanged.
+
+\emph{Continuity in the normal.} Let $O$ be the rotation by the angle $\angle(\nu,\tilde\nu)$ with $O\nu=\tilde\nu$. Then $\tau_{3,s}(\tilde c^-,\tilde c^+,\tilde\nu)=\tau_{3,s}(O^{-1}\tilde c^-,O^{-1}\tilde c^+,\nu)$, and $\dG(c^\pm,O^{-1}\tilde c^\pm)\le\dG(c^\pm,\tilde c^\pm)+\angle(\nu,\tilde\nu)$, because $\dG(O^{-1}\tilde c,\tilde c)$ is at most the angle of $O$. The estimate follows from the continuity in the traces and the subadditivity of $\omega$.
+\end{proof}
+\checked{The statements are those of \cite[Sect.~5]{OKU}; the proofs are written out here in full. (a) is an application of \cref{lem:p3-reduction}; (b) uses \cref{thm:p3-W} and \cref{cor:p3-I3}(a); (c) is the construction of Read and Shockley \cite{RS}, in which the two label maps are matched on tiles of side $1/\theta$ and the mismatch is spread over a wedge above the grid, with the count $\sum_{R\le\mathsf l}R^2\mathsf l^{-1}R^{-2}\le C\log(e\mathsf l)/\mathsf l$; (d) is a tiling argument, written so that the exterior lattices may be rotated by a small angle $\vartheta$; this is used in \cref{lem:p3-templates}. The filler in (d) is taken at the distance $3b$, larger than the covering bound $2b$ of the pieces, so that no point is added away from the cuts. The source takes the height $T=\sqrt L$ for the transition strips; this does not make the term $TW^{3-s}$ small when $L$ is much larger than $W^{2(s-3)}$, and $T=W$ is used here.}
+\begin{lemma}[Uniform templates \stR]\label{lem:p3-templates}
+Let $s\ge s_0$. For every integer $k\ge1$ there are $L,W\ge k$ with $W/L\le1/k$ such that for every pair of classes $c^\pm$, every unit vector $\nu$ and every choice of the tangential axes there is a competitor for $(c^-,c^+,\nu;L,W)$ with the net bounds $(q_*,3b)$ and with cost at most $\tau_{3,s}(c^-,c^+,\nu)+C/k$. The constant $C$ depends only on $s$.
+\end{lemma}
+\begin{proof}
+We may assume $k\ge T_0$ and $k\ge1/\vartheta_0$, in the notation of the tiling construction in the proof of \cref{prop:p3-tension}(d). A \emph{datum} is a triple $\mathsf d=(c^-,c^+,\nu)$; the data form a compact space $\mathcal D$, on which $\tau_{3,s}$ is continuous. For each datum $\mathsf d_0=(c_0^-,c_0^+,\nu_0)$ choose a competitor $X_0$ for $(\mathsf d_0;L_0,W_0)$ with the bounds $(q_*,Q_*)$, $L_0,W_0\ge k$, $W_0/L_0\le1/k$, and with cost $u_0\le\tau_{3,s}(\mathsf d_0)+1/k$ (\cref{prop:p3-tension}(a)). Let $\vartheta(\mathsf d_0)=1/(L_0+2W_0)\le\vartheta_0$, and let $\mathcal V(\mathsf d_0)$ be the open set of the data $\mathsf d=(c^-,c^+,\nu)$ with
+\[
+ \angle(\nu,\nu_0)<\tfrac14\vartheta(\mathsf d_0),\qquad\dG(c^\pm,c_0^\pm)<\tfrac14\vartheta(\mathsf d_0),\qquad\tau_{3,s}(\mathsf d_0)<\tau_{3,s}(\mathsf d)+\tfrac1k .
+\]
+Let $\mathsf d\in\mathcal V(\mathsf d_0)$, and let $O$ be the rotation by the angle $\angle(\nu_0,\nu)$ with $O\nu_0=\nu$. Then $OX_0$ is a competitor for $(Oc_0^-,Oc_0^+,\nu;L_0,W_0)$ with the cost $u_0$, and $\dG(Oc_0^\pm,c^\pm)<\frac12\vartheta(\mathsf d_0)$, because $\dG(Oc,c)$ is at most the angle of $O$; so the classes $c^\pm$ have representatives $\tilde A^\pm$ whose distance from the representatives $OA_0^\pm$ of the lattices of $OX_0$ is at most $\sqrt2$ times the angle between them, hence less than $\vartheta(\mathsf d_0)$. The tiling construction with $T=W_0$, for which $\vartheta\,(L_0+W_0+T)\le1$, gives for every large $\mathsf L$ and for arbitrary tangential axes of the large square a competitor for $(\mathsf d;\mathsf L,\hat W_0)$, $\hat W_0=2(2W_0+5b)$, with the bounds $(q_*,3b)$ and, by \eqref{eq:p3-newtile}, with cost at most
+\[
+ u_0+C\Big(\frac{2W_0+1}{L_0}+\frac1{W_0}+2W_0^{4-s}+\vartheta(\mathsf d_0)+\frac{L_0+2W_0}{\mathsf L}\Big)\le\tau_{3,s}(\mathsf d)+\frac Ck+C\,\frac{L_0+2W_0}{\mathsf L}.
+\]
+By compactness finitely many sets $\mathcal V(\mathsf d_1),\dots,\mathcal V(\mathsf d_n)$ cover $\mathcal D$. Let $W=\max_j\hat W_j$ and $L=k\max\{W,\max_j(L_j+2W_j)\}$. For $\mathsf d\in\mathcal V(\mathsf d_j)$ the competitor for $(\mathsf d;L,\hat W_j)$ just constructed is also a competitor for $(\mathsf d;L,W)$; its cost increases at most by the rows of the lattice sites at the heights $\hat W_j\le|z|<W$, divided by $L^2$, which is at most $Ck^{4-s}$ by \cref{lem:p3-rows}(a).
+\end{proof}

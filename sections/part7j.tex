@@ -1,0 +1,378 @@
+% ---------------------------------------------------------------------
+\subsection{The inverse cube}\label{sec:p2-cube}
+For $\Phi(t)=t^{-s}$ with $2<s\le3$ the local energies \eqref{eq:p2-w} still converge, but the strip problem of \cref{def:p2-G} loses its meaning.
+\begin{proposition}[The strip problem without a cutoff \stR]\label{prop:p2-unscreened}
+Let $\Phi(t)=t^{-s}$ with $2<s\le3$, and let $A$ be an orientation. Then $G_{q,Q}(A,A)=-\infty$ for all $q\le1$ and $Q\ge2/\sqrt3$.
+\end{proposition}
+\begin{proof}
+Let $\Lambda'=A\Lambda$, and for $L\ge W\ge32$ let $X$ consist of the points $(x,y)$ of $\Lambda'$ with $0\le x<L$ or $|y|\ge\frac W2$ and of the points of $2\Lambda'$ with $x\notin[0,L)$ and $|y|<\frac W2$. As $2\Lambda'\subset X\subset\Lambda'$, its separation is at least one and its covering radius at most $2/\sqrt3$; so $X$ is a competitor for $(A,A;L,W)$. Its sites in the window $[0,L)\times[-W,W)$ are the points of $\Lambda'$ there. The cell of such a site is bounded, and it is equal to its cell in $\Lambda'$ unless one of the six points of $\Lambda'$ next to it is missing in $X$; this happens for at most $CW$ sites. Hence
+\[
+ L\,C(X;L,W)\ \le\ CW-\sum_x\ \sum_{z\in\Lambda'\setminus X}|x-z|^{-s},
+\]
+the first sum over the points $x\in\Lambda'$ in the window. Let $2\le t\le\frac W{16}$. There are at least $ctW$ points $x=(x_1,x_2)\in\Lambda'$ with $t\le x_1<2t$ and $|x_2|\le\frac W4$, and for each of them there are at least $ct^2$ points $z=(z_1,z_2)\in\Lambda'\setminus2\Lambda'$ with $-4t\le z_1<0$ and $|z_2-x_2|\le2t$. These are missing in $X$, because $|z_2|\le\frac W4+\frac W8<\frac W2$, and $|x-z|\le7t$. Adding the contributions of the numbers $t=2^j$, we see that the double sum is at least $cW\sum_tt\cdot t^{2-s}$, that is, for large $W$, at least $cW\log W$ if $s=3$ and at least $cW^{4-s}$ if $s<3$. So
+\[
+ C(X;L,W)\le\frac WL\,(C-c\log W)\quad(s=3),\qquad C(X;L,W)\le\frac WL\,(C-c\,W^{3-s})\quad(2<s<3).
+\]
+Let $L\to\infty$ with $W=L/\sqrt{\log L}$ in the first case and with $W=L^\beta$, $\frac1{4-s}<\beta<1$, in the second one. Then $W/L\to0$, and the right-hand sides tend to $-\infty$.
+\end{proof}
+\noindent The points that are missing beside the window lower the energies of the rows in the window, and the price for the sparse regions is paid outside the window. For a cutoff of the profile the effect is at most of the order $C_\eps W/L$ and disappears in the limit of long strips. So the cutoff must be removed after this limit.
+
+\paragraph{The screened interface energy} Let $\mu_\Phi$ satisfy \eqref{eq:p2-profile} and $\int_{(0,1]}v^{-1}\dd\mu_\Phi<\infty$, as in \cref{sec:p2-cutstrips}. By \eqref{eq:p2-twocut} the interface energies of the cutoffs increase as $\eps$ decreases, the limit
+\begin{equation}\label{eq:p2-Gscr}
+ G_{{\rm scr},\Phi}(A,B,\nu)=\lim_{\eps\to0}G_{\Phi_\eps}(A,B,\nu)
+\end{equation}
+exists, and with $\kappa_\eps=\int_{(0,\eps)}v^{-1}\dd\mu_\Phi$, which tends to zero with $\eps$,
+\begin{equation}\label{eq:p2-scrcomp}
+ G_{\Phi_\eps}\le G_{{\rm scr},\Phi}\le(1+C\kappa_\eps)\,G_{\Phi_\eps}\qquad(0<\eps\le\eps_0).
+\end{equation}
+By \cref{lem:p2-cutcont}, whose constants do not depend on the cutoff, $G_{{\rm scr},\Phi}$ has all the properties stated in \cref{prop:p2-G}, where the last sentence is to be read with the limits of the numbers $G_{q,Q}$ of the cutoffs (\cref{lem:p2-cutclass}), and it lies between two positive multiples of $\omega_2(\dG(A,B))$. If \eqref{eq:p2-p} holds with $p>3$, then $G_{{\rm scr},\Phi}=G_\Phi$ by \cref{thm:p2-cutoff}(2). For $\Phi(t)=t^{-s}$ we write $G_{{\rm scr},s}$, and $G_{\rm scr}=G_{{\rm scr},3}$. For $U\in\mathcal U$ let
+\[
+ I_\eps(U)=\int_{J_U}G_{\Phi_\eps}(U^-,U^+,\nu)\,\dd\HH^1,\qquad I_{\rm scr}(U)=\int_{J_U}G_{{\rm scr},\Phi}(U^-,U^+,\nu)\,\dd\HH^1 ;
+\]
+both numbers are finite, and $I_\eps(U)\le I_{\rm scr}(U)\le(1+C\kappa_\eps)I_\eps(U)$.
+\begin{lemma}[The centred tail \stR]\label{lem:p2-centred}
+Let $\Phi$ satisfy \eqref{eq:p2-L1}, let $0<\eps\le1$, and let $X_N\subset M$ be sets of exactly $N$ points with separation at least $q\mathsf a$, covering radius at most $Q\mathsf a$ and strain $S(X_N)\le C_0\mathsf H$. For the intrinsic or the chord distance, and with the number $R_{\mathsf H}$ of \eqref{eq:p2-L2} for the same distance,
+\[
+ \limsup_{N\to\infty}\frac1{\mathsf H}\Big|E_N^{\Psi_\eps}(X_N)-NZ_{\Psi_\eps}-R_{\mathsf H}\Big|\ \le\ C\sqrt\eps\ \limsup_{N\to\infty}\frac{S(X_N)}{\mathsf H},
+\]
+where $C$ depends on $\Phi$, $M$, $q$ and $Q$ only.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:p2-L1}, summing over dyadic intervals, $\int_{(0,w)}v^{-1}\dd\mu_\Phi\le C\sqrt w$ and $\int_{[w,1]}v^{-2}\dd\mu_\Phi\le Cw^{-1/2}$ for $0<w\le1$. With $\mathsf D_v$ and $\mathsf B_v$ as in \cref{sec:p2-rigidity}
+\[
+ E_N^{\Psi_\eps}(X_N)-NZ_{\Psi_\eps}-R_{\mathsf H}=\int_{(0,\eps)}(\mathsf D_v-\mathsf B_v)\,\dd\mu_\Phi(v)-\int_{[\eps,1]}\mathsf B_v\,\dd\mu_\Phi(v).
+\]
+By \eqref{eq:p2-L16} $|\mathsf B_v|\le C\min\{v^{-2},\mathsf H^2v^{-1}\}$; so the last integral is bounded for fixed $\eps$. Let $u\ge1$. By \cref{lem:p2-gausstail} the part of the first integral with $v\ge u\mathsf H^{-2}$ is at most $C\sqrt\eps\,(S+1)+C\mathsf Hu^{-1/2}$, and the part with $v\le u^{-1}\mathsf H^{-2}$ is at most
+\[
+ C\mathsf H^4(u\mathsf H^2)^{-3/2}+C\mathsf H^2(u\mathsf H^2)^{-1/2}\le C\mathsf Hu^{-1/2}.
+\]
+By \cref{lem:p2-density} with $\varrho=1$ and $S\le C_0\mathsf H$ the measures $N^{-1}\sum_i\delta_{x_i}$ converge weakly to the normalised area. So, as was shown in Step~2 of the proof of \cref{thm:p2-L3}, $\mathsf D_v-\mathsf B_v=o(\mathsf H^4)$ uniformly for $u^{-1}\le\mathsf H^2v\le u$, for every fixed $u$; the measure of this range is at most $C u^{3/2}\mathsf H^{-3}$, and its contribution is $o(\mathsf H)$. Let $N\to\infty$ and then $u\to\infty$.
+\end{proof}
+\noindent The inequality \eqref{eq:p2-L16} and the part of Step~2 of the proof of \cref{thm:p2-L3} that was used here do not depend on \textup{(GM)}.
+\begin{theorem}[The inverse cube \stR, given \textup{(GM)}]\label{thm:p2-cube}
+Assume \textup{(GM)}. Let $\Phi(t)=t^{-3}$ or, more generally, let $\Phi$ satisfy \eqref{eq:p2-profile} and \eqref{eq:p2-L1}. Let $\dist$ be the intrinsic or the chord distance and $R_{\mathsf H}$ the reference term \eqref{eq:p2-L2} for this distance. Then
+\[
+ \lim_{N\to\infty}\frac{E_{\min}(N)-NZ^\triangle_\Phi-R_{\mathsf H}}{\mathsf H}=\min_{U\in\mathcal U}\int_{J_U}G_{{\rm scr},\Phi}(U^-,U^+,\nu)\,\dd\HH^1 .
+\]
+The minimum is attained; it is the same for the two distances, zero if $M$ is flat and positive otherwise. Every subsequence of the minimisers has a further one along which the microscopic orientations converge in measure to a field that attains it.
+\end{theorem}
+\begin{proof}
+Under \eqref{eq:p2-L1} $\kappa_\eps\le C\sqrt\eps$. Let $\eps_0$, $q_*$, $Q_*$ be as in \cref{lem:p2-cutclass}, and $0<\eps\le\eps_0$.
+
+\emph{Upper bound.} Let $U\in\mathcal U$, and let $X_N$ be the sets of \cref{thm:p2-recovery} for the profile $\Phi_\eps$ and the field $U$. They have exactly $N$ points, their spacing bounds do not depend on $\eps$, and $E_N^{\Phi_\eps}(X_N)-NZ_{\Phi_\eps}\le\mathsf H(I_\eps(U)+o(1))$. The first inequality of \eqref{eq:p2-coercive} holds here, too, because $\Phi_\eps$ satisfies \eqref{eq:p2-p} with every exponent and $c$ depends only on the part of $\mu_\Phi$ on a compact interval in $[v_0,\infty)$; so $c\,S(X_N)\le\mathsf H(I_\eps(U)+o(1))$ with $c$ independent of $\eps$, and \cref{lem:p2-centred} gives
+\begin{align*}
+ \limsup_{N\to\infty}\frac{E_{\min}(N)-NZ_\Phi-R_{\mathsf H}}{\mathsf H}&\le\limsup_{N\to\infty}\frac{E_N^\Phi(X_N)-NZ_\Phi-R_{\mathsf H}}{\mathsf H}\\
+ &\le(1+C\sqrt\eps)\,I_\eps(U)\le(1+C\sqrt\eps)\,I_{\rm scr}(U).
+\end{align*}
+Let $\eps\to0$ and take the infimum over $U$.
+
+\emph{Lower bound.} Let $X_N$ be minimisers. They have fixed spacing bounds by \cref{lem:p2-spacing}, and by the upper bound and \eqref{eq:p2-L3} $S(X_N)\le C_0\mathsf H$. Take a subsequence along which the quotient in the theorem converges to its lower limit; by \cref{thm:p2-orientation} along a further one the microscopic orientations converge to a field $U\in\mathcal U$. Fix $\eps\le\eps_0$. As $R_{\mathsf H}=O(\mathsf H)$ (\cref{thm:p2-L3}), \cref{lem:p2-centred} gives $E^{\Phi_\eps}_N(X_N)-NZ_{\Phi_\eps}\le C\mathsf H$. So \cref{cor:p2-energymeasure,thm:p2-lower} apply to these sets and the profile $\Phi_\eps$, and $\liminf_N(E^{\Phi_\eps}_N(X_N)-NZ_{\Phi_\eps})/\mathsf H\ge I_\eps(U)$. With \cref{lem:p2-centred} once more
+\[
+ \liminf_{N\to\infty}\frac{E_{\min}(N)-NZ_\Phi-R_{\mathsf H}}{\mathsf H}\ \ge\ I_\eps(U)-CC_0\sqrt\eps\ \ge\ \frac{I_{\rm scr}(U)}{1+C\sqrt\eps}-CC_0\sqrt\eps .
+\]
+Let $\eps\to0$: the lower limit is at least $I_{\rm scr}(U)$. Together with the upper bound this shows that the limit exists, that it is the infimum of $I_{\rm scr}$, and that $U$ attains it. The argument applies along every subsequence and for both distances. If $M$ is flat, a parallel field exists and the minimum is zero; otherwise it is positive, by the lower bound for $G_{{\rm scr},\Phi}$ and \cref{thm:p2-curv}(2), as in the proof of \cref{thm:p2-curv}(1).
+\end{proof}
+\noindent For $p>3$ this contains \cref{thm:p2-main} again, since then $R_{\mathsf H}=o(\mathsf H)$ and $G_{{\rm scr},\Phi}=G_\Phi$. For $\Phi(t)=t^{-3}$ the reference term is \eqref{eq:p2-L19}; it is at most of the order $\mathsf H$, depends on the distance and may have either sign. The strain bound $S\le C\mathsf H$ holds for the minimisers here, too; so by \cref{prop:p2-bothsigns} the statement of \cref{cor:p2-defects} is true for the inverse cube.
+
+\subsection{Chord distances below the inverse cube}\label{sec:p2-below}
+From here on $M$ is embedded in a Euclidean space, $2<s<3$, $\Phi(t)=t^{-s}$, $\dd\mu_\Phi=v^{s/2-1}\dd v/\Gamma(\frac s2)$, and
+\[
+ r(x,y)=\mathsf H\,|x-y|,\qquad r_{ij}=r(x_i,x_j),\qquad\vartheta=\mathsf H^{2-s}.
+\]
+The energy of the uniform continuum is now of order $\mathsf H^{4-s}$, larger than that of the interfaces. If the potential of the uniform density is not constant on the surface, the density of a minimiser deviates from it by $O(\vartheta)$. For $s<\frac52$ the energy that is gained in this way is larger than $\mathsf H$, and so is the strain of the minimiser in the metric $g$. We therefore compare with a density $\varrho=1+O(\vartheta)$ and apply the local theory to the metric $\varrho g$, in which this density is uniform.
+
+\paragraph{Finite parts} For a function $\varrho$ on $M$ let $\mathsf I_v[\varrho](x)=\int e^{-vr(x,y)^2}\varrho(y)\,\dd A_{\mathsf H}(y)$.
+\begin{lemma}[The potential of a density \stR]\label{lem:p2-finitepart}
+Let $2<s<4$ and $\varrho\in C^\infty(M)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The limit
+\[
+ V_s[\varrho](x)=\lim_{\delta\to0}\Big(\int_{|x-y|>\delta}\frac{\varrho(y)}{|x-y|^s}\,\dd A(y)-\frac{2\pi}{s-2}\,\varrho(x)\,\delta^{2-s}\Big)
+\]
+exists uniformly in $x$. It is a smooth function of $x$, its norm in $C^k(M)$ is at most $C_k$ times the norm of $\varrho$ in $C^{k+2}(M)$, and $\int\varrho'\,V_s[\varrho]\,\dd A=\int\varrho\,V_s[\varrho']\,\dd A$.
+\item For all $v>0$ and $x\in M$, with $C$ depending on $M$ and the norm of $\varrho$ in $C^2(M)$,
+\[
+ \Big|\mathsf I_v[\varrho](x)-\frac{\pi\varrho(x)}v\Big|\le C\min\Big\{\frac1{\mathsf H^2v^2},\frac1v\Big\},\qquad\int_0^\infty\Big(\mathsf I_v[\varrho](x)-\frac{\pi\varrho(x)}v\Big)\dd\mu_\Phi(v)=\mathsf H^{2-s}\,V_s[\varrho](x).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\varphi$ be a unit tangent vector at $x$. The function $\tau\mapsto|x-\exp_x(\tau\varphi)|^2$ is smooth in $(x,\varphi,\tau)$, invariant under $(\varphi,\tau)\mapsto(-\varphi,-\tau)$, and equal to $\tau^2+O(\tau^4)$. So for small $|\tau|$ its square root with the sign of $\tau$ is a smooth function $t(x,\varphi,\tau)$, odd under this reflection, with $\partial_\tau t=1$ at $\tau=0$. Hence there is $t_0>0$ such that the points $y$ with $0<|x-y|<t_0$ are described by $t=|x-y|$ and $\varphi$, and $\dd A(y)=t\,\mathsf J(x,\varphi,t)\,\dd t\,\dd\varphi$, with a function $\mathsf J$ that is smooth for $|t|<t_0$, $\mathsf J(x,\varphi,0)=1$ and $\mathsf J(x,-\varphi,-t)=\mathsf J(x,\varphi,t)$. The function
+\[
+ \mathsf m(x,t)=\int\varrho\big(y(x,\varphi,t)\big)\,\mathsf J(x,\varphi,t)\,\dd\varphi,
+\]
+the integral over the unit circle of $T_xM$, is smooth in $(x,t)$ and even in $t$, and $\mathsf m(x,0)=2\pi\varrho(x)$; so $\mathsf m(x,t)=2\pi\varrho(x)+t^2\mathsf n(x,t)$ with a smooth function $\mathsf n$ whose norm in $C^k$ is bounded by that of $\varrho$ in $C^{k+2}$.
+
+(a) Let $\chi_1$ be a smooth function on $[0,\infty)$ which is equal to one near zero and vanishes on $[\frac12t_0,\infty)$. For small $\delta$
+\begin{multline*}
+ \int_{|x-y|>\delta}\frac{\varrho(y)}{|x-y|^s}\,\dd A(y)=\int\frac{1-\chi_1(|x-y|)}{|x-y|^s}\,\varrho(y)\,\dd A(y)\\
+ +2\pi\varrho(x)\int_\delta^{t_0}\chi_1(t)\,t^{1-s}\,\dd t+\int_\delta^{t_0}\chi_1(t)\,t^{3-s}\,\mathsf n(x,t)\,\dd t .
+\end{multline*}
+The first term is a smooth function of $x$; the integral in the second one is $\delta^{2-s}/(s-2)$ plus a constant; and the last integral converges as $\delta\to0$, because $s<4$, together with all its derivatives in $x$. This proves the first two assertions. The double integral over $\{|x-y|>\delta\}$ and the subtracted term are symmetric in $\varrho$ and $\varrho'$, and so is the limit.
+
+(b) Let $\varsigma_x$ be the image of the measure $\varrho\,\dd A$ under $y\mapsto|x-y|$ minus the measure $2\pi\varrho(x)\,t\,\dd t$ on $(0,\infty)$. On $(0,t_0)$ it has the density $t^3\mathsf n(x,t)$. Since $\int_0^\infty2\pi te^{-ut^2}\dd t=\pi/u$, with $u=\mathsf H^2v$
+\[
+ \mathsf I_v[\varrho](x)-\frac{\pi\varrho(x)}v=\mathsf H^2\int e^{-ut^2}\,\dd\varsigma_x(t),
+\]
+whose absolute value is at most $C\mathsf H^2\big(\int_0^{t_0}t^3e^{-ut^2}\dd t+(1+u^{-1})e^{-ut_0^2}\big)\le C\mathsf H^2\min\{u^{-2},u^{-1}\}$. This is the first assertion. As $\int t^{-s}\,\dd|\varsigma_x|(t)<\infty$ for $2<s<4$ and $\int_0^\infty e^{-v\mathsf H^2t^2}\dd\mu_\Phi(v)=(\mathsf Ht)^{-s}$, Fubini's theorem gives $\mathsf H^{2-s}\int t^{-s}\,\dd\varsigma_x(t)$ for the integral in the second assertion; and this is $\mathsf H^{2-s}V_s[\varrho](x)$, because $\int_\delta^\infty2\pi t^{1-s}\dd t=\frac{2\pi}{s-2}\delta^{2-s}$.
+\end{proof}
+
+\paragraph{The bulk energy of a density} For a density $\varrho\in\mathfrak R$ (\cref{sec:p2-kernels}) let
+\begin{equation}\label{eq:p2-bulk}
+\begin{aligned}
+ \mathcal B_{\mathsf H}[\varrho]&=\frac{\mathsf H^2Z^\triangle_s}{b_\triangle}\int_M\varrho^{1+s/2}\,\dd A+\frac{\mathsf H^{4-s}}{b_\triangle^2}\int_M\varrho\,V_s[\varrho]\,\dd A,\\
+ \lambda_{\mathsf H}[\varrho]&=\Big(1+\frac s2\Big)Z^\triangle_s\,\varrho^{s/2}+\frac2{b_\triangle}\,\mathsf H^{2-s}\,V_s[\varrho].
+\end{aligned}
+\end{equation}
+The first integral is the lattice energy of particles with the density $\mathsf H^2\varrho/b_\triangle$ per unit area, which are locally arranged in triangular lattices of the spacing $\varrho^{-1/2}$ in contact units; the second is the finite part of the energy of this density. By the symmetry of $V_s$, $\frac{\dd}{\dd t}\mathcal B_{\mathsf H}[\varrho+tf]=\frac{\mathsf H^2}{b_\triangle}\int\lambda_{\mathsf H}[\varrho]f\,\dd A$ at $t=0$. For the uniform density
+\[
+ \mathcal B_{\mathsf H}[1]=NZ^\triangle_s+\frac{\mathsf H^{4-s}}{b_\triangle^2}\int_MV_s[1]\,\dd A .
+\]
+\begin{lemma}[The reference density \stR]\label{lem:p2-refdensity}
+Let $\mathsf c_s=\frac s2(1+\frac s2)Z^\triangle_s$, $\bar V=\frac1A\int V_s[1]\,\dd A$, and let $m$ be an integer with $(m+1)(s-2)>1$. There are smooth functions $f_1,\dots,f_m$ on $M$ with mean zero, which depend on the embedded surface and on $s$ only, such that for large $\mathsf H$ the density
+\[
+ \varrho_{\mathsf H}=1+\sum_{j=1}^m\vartheta^jf_j,\qquad\vartheta=\mathsf H^{2-s},\qquad f_1=-\frac2{b_\triangle\mathsf c_s}\,\big(V_s[1]-\bar V\big),
+\]
+has the property that $\lambda_{\mathsf H}[\varrho_{\mathsf H}]$ differs from a constant by at most $C\vartheta^{m+1}$ on $M$. Moreover
+\begin{equation}\label{eq:p2-gain}
+ \mathcal B_{\mathsf H}[\varrho_{\mathsf H}]=\mathcal B_{\mathsf H}[1]-\frac{2\,\mathsf H^{6-2s}}{b_\triangle^3\,\mathsf c_s}\int_M\big(V_s[1]-\bar V\big)^2\dd A+O(\mathsf H^{8-3s}).
+\end{equation}
+If $V_s[1]$ is constant, then $\varrho_{\mathsf H}=1$. The density depends on the choice of $m$, but another admissible choice changes $\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]$ only by $o(1)$.
+\end{lemma}
+\begin{proof}
+Let $f_0=1$ and let $f_1,\dots,f_m$ be smooth. By Taylor's formula and the linearity of $V_s$, $\lambda_{\mathsf H}[\varrho_{\mathsf H}]=\sum_{j=0}^m\vartheta^j\lambda_j+O(\vartheta^{m+1})$, where $\lambda_0$ is constant and
+\[
+ \lambda_j=\mathsf c_sf_j+\mathsf g_j,\qquad\mathsf g_j=\mathsf p_j(f_1,\dots,f_{j-1})+\frac2{b_\triangle}V_s[f_{j-1}]\qquad(1\le j\le m),
+\]
+with polynomials $\mathsf p_j$ without constant term, $\mathsf p_1=0$. Define $f_j$ successively as $-\mathsf c_s^{-1}$ times $\mathsf g_j$ minus its mean; by \cref{lem:p2-finitepart}(a) these functions are smooth, and all $\lambda_j$ are constant. If $V_s[1]$ is constant, then $f_1=0$, and by induction all $\mathsf g_j$, $j\ge2$, and all $f_j$ vanish.
+
+Let $f=\varrho_{\mathsf H}-1=\vartheta f_1+O(\vartheta^2)$, a function of mean zero. Expanding to the second order,
+\[
+ \mathcal B_{\mathsf H}[1+f]=\mathcal B_{\mathsf H}[1]+\frac{\mathsf H^2}{b_\triangle}\Big(\int\lambda_{\mathsf H}[1]\,f\,\dd A+\frac{\mathsf c_s}2\int f^2\,\dd A\Big)+O(\mathsf H^2\vartheta^3),
+\]
+because the quadratic term of the second part of $\mathcal B_{\mathsf H}$ is $O(\mathsf H^2\vartheta\cdot\vartheta^2)$. As $f$ has mean zero, the first integral is $\frac2{b_\triangle}\vartheta^2\int(V_s[1]-\bar V)f_1+O(\vartheta^3)=-\frac4{b_\triangle^2\mathsf c_s}\vartheta^2\int(V_s[1]-\bar V)^2+O(\vartheta^3)$, and the second term is $\frac2{b_\triangle^2\mathsf c_s}\vartheta^2\int(V_s[1]-\bar V)^2+O(\vartheta^3)$. This gives \eqref{eq:p2-gain}, since $\mathsf H^2\vartheta^2=\mathsf H^{6-2s}$ and $\mathsf H^2\vartheta^3=\mathsf H^{8-3s}$. Finally let $m'>m$ be another choice; as the functions $f_j$ are determined successively, the two densities differ by a function $f'$ of mean zero and of the order $\vartheta^{m+1}$. Since $\lambda_{\mathsf H}[\varrho_{\mathsf H}]$ is constant up to $O(\vartheta^{m+1})$, the numbers $\mathcal B_{\mathsf H}$ differ by at most $C\mathsf H^2\vartheta^{2(m+1)}=C\mathsf H^{2-2(m+1)(s-2)}=o(1)$.
+\end{proof}
+\noindent For $s=\frac52$ the term with the integral of $(V_s[1]-\bar V)^2$ in \eqref{eq:p2-gain} is of the order $\mathsf H$, exactly that of the interfaces; for smaller $s$ it is larger.
+
+\paragraph{The energy against a density} Let $\varrho\in\mathfrak R$, and let $X\subset M$ be a set of exactly $N$ points whose spacing bounds, cells and strain $S$ are formed in the metric $\mathsf H^2\varrho g$; $\nu=\sum_i\delta_{x_i}-b_\triangle^{-1}\varrho\,\dd A_{\mathsf H}$ is the measure \eqref{eq:p2-nu}, with $\nu(M)=0$.
+\begin{lemma}[Flat Gaussians \stR]\label{lem:p2-flatgauss}
+For these sets
+\[
+ \Big|\iint e^{-vr(x,y)^2}\dd\nu(x)\,\dd\nu(y)\Big|\le\begin{cases}C\big(v^{-1}(S+1)+\mathsf H^2\big)&\mathsf H^{-2}\le v\le1,\\C\,\mathsf H^2(S+1)&0<v\le\mathsf H^{-2}.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Let $V_i$ be the cells and $a_i=\int_{V_i}\varrho\,\dd A_{\mathsf H}$ their areas in the metric $\mathsf H^2\varrho g$. Write $\nu=\nu_1+\nu_2$ with
+\[
+ \nu_1=\sum_i\Big(1-\frac{a_i}{b_\triangle}\Big)\delta_{x_i},\qquad\nu_2=\sum_i\nu_2^i,\qquad\nu_2^i=\frac{a_i}{b_\triangle}\,\delta_{x_i}-\frac1{b_\triangle}\,\varrho\,\dd A_{\mathsf H}\res V_i .
+\]
+The Gaussian of the chord distance is a positive semidefinite kernel; so the double integral is nonnegative and at most twice the sum of the double integrals formed with $\nu_1$ and with $\nu_2$. The rows $\sum_je^{-vr_{ij}^2}$ are at most $C/v$ for $\mathsf H^{-2}\le v\le1$ and at most $N$ for all $v$. By Schur's test and \cref{lem:p2-density} the integral for $\nu_1$ is at most the maximum of the rows times $b_\triangle^{-2}\sum_i(a_i-b_\triangle)^2\le C(S+1)$. The measures $\nu_2^i$ have total mass zero and bounded variation, and they are supported in sets of bounded diameter in contact units. In the ambient space the mixed second derivatives of $e^{-v|x-y|^2}$ are at most $Cv\,e^{-v|x-y|^2/2}$; so
+\[
+ \Big|\iint e^{-vr(x,y)^2}\dd\nu_2^i(x)\,\dd\nu_2^j(y)\Big|\le Cv\,e^{-cvr_{ij}^2}\qquad(v\le1),
+\]
+and the sum over $j$ is at most $Cv\min\{v^{-1},N\}\le C$. So the integral for $\nu_2$ is at most $CN\le C\mathsf H^2$.
+\end{proof}
+\begin{proposition}[Energy against a density \stR]\label{prop:p2-identity}
+Let $\varrho_N\in\mathfrak R$ with $\|\varrho_N-1\|_{C^2(M)}\le C_1\vartheta$, let $h_N=\varrho_Ng$, let $X$, $S$ and $\nu$ be as above for $\varrho=\varrho_N$, let $0<\eps\le1$, and let
+\[
+ \mathsf W_\eps(X)=\sum_{i\ne j}\Phi_\eps(\ell_{ij})-NZ_{\Phi_\eps}
+\]
+with the intrinsic distances $\ell_{ij}$ of the metric $\mathsf H^2h_N$. For $\mathsf H\ge\mathsf H_\eps$
+\begin{equation}\label{eq:p2-identity}
+\begin{gathered}
+ \sum_{i\ne j}r_{ij}^{-s}=\mathcal B_{\mathsf H}[\varrho_N]+\mathsf W_\eps(X)+\int_M\lambda_{\mathsf H}[\varrho_N]\,\dd\nu+\mathsf R,\\
+ |\mathsf R|\le\big(C\,\eps^{s/2-1}+C_\eps\,\vartheta\big)(S+1)+C\,\mathsf H^{2-s/2}+C_\eps ,
+\end{gathered}
+\end{equation}
+where $C$ does not depend on $\eps$.
+\end{proposition}
+\begin{proof}
+We write $\varrho=\varrho_N$, $\kappa_i=\varrho(x_i)$ and $\mu=\mu_\Phi$; $a_i$ is the area of the cell of $x_i$ in the metric $\mathsf H^2h_N$, so $\sum_ia_i=b_\triangle N$; and $O_\eps(\cdot)$ marks bounds with constants that may depend on $\eps$. For functions $\mathsf f$ on $M$
+\begin{equation}\label{eq:p2-sumnu}
+ \sum_i\mathsf f(x_i)=\int\mathsf f\,\dd\nu+\frac1{b_\triangle}\int\mathsf f\varrho\,\dd A_{\mathsf H}.
+\end{equation}
+
+\emph{Step 1: splitting.} With the two parts of a Gaussian of \cref{sec:p2-filter}
+\[
+ t^{-s}=F(t)+\int_{(0,\eps)}K^{\rm lo}_v(t)\,\dd\mu(v),\qquad F=\Phi_\eps+\int_{(0,\eps)}K^{\rm hi}_v\,\dd\mu(v).
+\]
+As a function of $t^2$, $F$ and its first three derivatives are $O_\eps((1+t^2)^{-12})$ for $t$ bounded below, by \cref{lem:p2-loHi}(a) and because $\Phi_\eps$ decays exponentially in $t^2$. For $\kappa>0$ let $F_\kappa(t)=F(\kappa^{-1/2}t)$.
+
+\emph{Step 2: the local part in the metric $h_N$.} We claim
+\begin{equation}\label{eq:p2-id1}
+ \sum_{i\ne j}F(r_{ij})=\sum_{i\ne j}F_{\kappa_i}(\ell_{ij})+O_\eps(1).
+\end{equation}
+Let $x,y\in M$ be near to each other, $m$ the midpoint of the shortest geodesic of $g$ between them, and $x=\exp_m(z/2)$, $y=\exp_m(-z/2)$ with $z\in T_mM$. As functions of $z$, $|x-y|^2$ and $\dist_{h_N}(x,y)^2$ are smooth and even near $z=0$, and their quadratic parts are $|z|^2$ and $\varrho(m)|z|^2$; so they are equal to $|z|^2+O(|z|^4)$ and $\varrho(m)|z|^2+O(|z|^4)$. In the same way $\varrho(m)=\frac12(\varrho(x)+\varrho(y))+O(|z|^2)$. Hence, with $\bar\kappa_{ij}=\frac12(\kappa_i+\kappa_j)$,
+\[
+ r_{ij}^2=\bar\kappa_{ij}^{-1}\,\ell_{ij}^2\,\big(1+O(\mathsf H^{-2}\ell_{ij}^2)\big),\qquad|\kappa_i-\kappa_j|\le C\mathsf H^{-1}\ell_{ij}
+\]
+for the pairs at distance at most a small constant in the metric $g$. By Taylor's formula, first in the argument and then in $\kappa$, the difference between $F(r_{ij})$ and $\frac12\big(F_{\kappa_i}(\ell_{ij})+F_{\kappa_j}(\ell_{ij})\big)$ is $O_\eps(\mathsf H^{-2}(1+\ell_{ij})^{-10})$ for these pairs, and for the others both terms are $O_\eps(\mathsf H^{-20})$. The sum over all pairs is $O_\eps(1)$, and \eqref{eq:p2-id1} follows by symmetry.
+
+\emph{Step 3: the rows.} Let $K_x=F_{\varrho(x)}-\Phi_\eps=(F_{\varrho(x)}-F)+\int_{(0,\eps)}K^{\rm hi}_v\,\dd\mu$. By Step~1 these kernels satisfy \eqref{eq:p2-kernelbounds} for $y\ge y_0$ with
+\[
+ \mathsf A\le C\int_{(0,\eps)}e^{-c/v}\dd\mu+C_\eps\vartheta\le C\eps^{s/2-1}+C_\eps\vartheta,\qquad\mathsf A_1\le C_\eps\vartheta ,
+\]
+by the bound for $\varrho-1$. So \cref{lem:p2-signed}(a) in the metric $\mathsf H^2h_N$, with $\sum_i(a_i-b_\triangle)=0$, gives
+\begin{equation}\label{eq:p2-id2}
+ \sum_{i\ne j}F_{\kappa_i}(\ell_{ij})=\mathsf W_\eps(X)+\sum_i\big[Z_{F_{\kappa_i}}-P_{F_{\kappa_i}}(a_i-b_\triangle)\big]+O\big((C\eps^{s/2-1}+C_\eps\vartheta)(S+1)\big).
+\end{equation}
+Let $\zeta(\kappa)=Z_{F_\kappa}$; by \eqref{eq:p2-ZPkappa}, $b_\triangle P_{F_\kappa}=\kappa\zeta'(\kappa)$. In the metric $\mathsf H^2h_N$ the second derivatives of $\varrho\zeta'(\varrho)$ are $O_\eps(\mathsf H^{-2})$ and the first ones $O_\eps(\mathsf H^{-1})$; so by \cref{lem:p2-quad}
+\[
+ \sum_iP_{F_{\kappa_i}}a_i=\frac1{b_\triangle}\int\varrho\,\zeta'(\varrho)\,\varrho\,\dd A_{\mathsf H}+O_\eps(1).
+\]
+With \eqref{eq:p2-sumnu} for $\mathsf f=\zeta(\varrho)+\varrho\zeta'(\varrho)$ the sum over $i$ in \eqref{eq:p2-id2} is therefore
+\begin{equation}\label{eq:p2-id3}
+ \int\big(\zeta(\varrho)+\varrho\,\zeta'(\varrho)\big)\,\dd\nu+\frac1{b_\triangle}\int\zeta(\varrho)\,\varrho\,\dd A_{\mathsf H}+O_\eps(1).
+\end{equation}
+
+\emph{Step 4: the lattice constant.} By \cref{lem:p2-loHi}(b), for $\frac12\le\kappa\le2$,
+\[
+ \zeta(\kappa)=\kappa^{s/2}Z^\triangle_s-\int_{(0,\eps)}\Big(\frac{\pi\kappa}{b_\triangle v}-K^{\rm lo}_v(0)\Big)\dd\mu(v).
+\]
+Insert this in \eqref{eq:p2-id3}. As $\nu(M)=0$ and $b_\triangle^{-1}\int\varrho\,\dd A_{\mathsf H}=N$, we obtain
+\begin{multline*}
+ \int\Big[\Big(1+\frac s2\Big)Z^\triangle_s\varrho^{s/2}-\frac2{b_\triangle}\int_{(0,\eps)}\frac{\pi\varrho}v\,\dd\mu\Big]\dd\nu+\frac{\mathsf H^2Z^\triangle_s}{b_\triangle}\int\varrho^{1+s/2}\,\dd A\\
+ -\frac1{b_\triangle^2}\int\varrho\int_{(0,\eps)}\frac{\pi\varrho}v\,\dd\mu\,\dd A_{\mathsf H}+N\int_{(0,\eps)}K^{\rm lo}_v(0)\,\dd\mu+O_\eps(1).
+\end{multline*}
+
+\emph{Step 5: the low frequencies.} Let $\mathsf J_v(x)=\int K^{\rm lo}_v(r(x,y))\,\varrho(y)\,\dd A_{\mathsf H}(y)$. Since $\sum_i\delta_{x_i}=\nu+b_\triangle^{-1}\varrho\,\dd A_{\mathsf H}$,
+\[
+ \sum_{i\ne j}K^{\rm lo}_v(r_{ij})=\iint K^{\rm lo}_v(r)\,\dd\nu\,\dd\nu+\frac2{b_\triangle}\int\mathsf J_v\,\dd\nu+\frac1{b_\triangle^2}\int\mathsf J_v\,\varrho\,\dd A_{\mathsf H}-NK^{\rm lo}_v(0).
+\]
+Integrate over $(0,\eps)$ and add the result of Step~4. The terms with $K^{\rm lo}_v(0)$ cancel, and the function $\int_{(0,\eps)}(\mathsf J_v-\pi\varrho/v)\,\dd\mu$ appears, integrated against $\frac2{b_\triangle}\nu$ and against $b_\triangle^{-2}\varrho\,\dd A_{\mathsf H}$. We claim that uniformly on $M$
+\[
+ \int_{(0,\eps)}\Big(\mathsf J_v-\frac{\pi\varrho}v\Big)\dd\mu(v)=\mathsf H^{2-s}\,V_s[\varrho]+O_\eps(\mathsf H^{-2}).
+\]
+By \cref{lem:p2-finitepart}(b) the left-hand side with $\mathsf I_v[\varrho]$ in the place of $\mathsf J_v$ is equal to $\mathsf H^{2-s}V_s[\varrho]$ up to an error of at most $C\mathsf H^{-2}\int_\eps^\infty v^{s/2-3}\dd v$. The difference $\mathsf I_v[\varrho](x)-\mathsf J_v(x)$ is the integral of $K^{\rm hi}_v(r(x,y))\,\varrho(y)$. In normal coordinates $Y$ of $M_{\mathsf H}$ at $x$ the density of the area and the quotient $r/|Y|$ are $1+O(|Y|^2\mathsf H^{-2})$, and $\varrho(y)$ is $\varrho(x)$ plus a linear function of $Y$ plus $O(|Y|^2\mathsf H^{-2})$. As $K^{\rm hi}_v$ is radial with integral zero, \cref{lem:p2-loHi}(a) bounds the integral by $Ce^{-c/v}\mathsf H^{-2}$. This proves the claim. Since the masses of $|\nu|$ and of $\varrho\,\dd A_{\mathsf H}$ are at most $C\mathsf H^2$, the errors contribute $O_\eps(1)$, and by \eqref{eq:p2-bulk} we arrive at \eqref{eq:p2-identity} with
+\[
+ \mathsf R=\int_{(0,\eps)}\iint K^{\rm lo}_v(r(x,y))\,\dd\nu(x)\,\dd\nu(y)\,\dd\mu(v)+O\big((C\eps^{s/2-1}+C_\eps\vartheta)(S+1)\big)+O_\eps(1).
+\]
+
+\emph{Step 6: the quadratic term.} Let $\mathsf H\ge1/\eps$. On $[\mathsf H^{-1},\eps)$ \cref{lem:p2-lowfreq} bounds its contribution by
+\[
+ C(S+1)\int_{(0,\eps)}v^{-1}\dd\mu+C\int_{[\mathsf H^{-1},\eps)}v^{-2}\dd\mu\le C\eps^{s/2-1}(S+1)+C\mathsf H^{2-s/2}.
+\]
+On $(0,\mathsf H^{-1})$ replace $K^{\rm lo}_v$ by the Gaussian; since discs of radius $R\ge1$ have $|\nu|$-measure at most $CR^2$, the error is at most $Ce^{-c\mathsf H}\mathsf H^2$. By \cref{lem:p2-flatgauss} the range $[\mathsf H^{-2},\mathsf H^{-1})$ contributes at most $C\mathsf H^{1-s/2}(S+1)+C\mathsf H^2\cdot\mathsf H^{-s/2}$, and the range $(0,\mathsf H^{-2})$ at most $C\mathsf H^2(S+1)\,\mathsf H^{-s}$. As $\mathsf H^{1-s/2}\le\eps^{s/2-1}$ and $\mathsf H^{2-s}\le\mathsf H^{1-s/2}$, this proves the bound for $\mathsf R$.
+\end{proof}
+\noindent The exponent $2-\frac s2$ is less than one exactly because $s>2$. So for a density for which $\lambda_{\mathsf H}[\varrho_N]$ is nearly constant the energy is the sum of a number that does not depend on the arrangement and of the energy of the cutoff in the metric $h_N$, up to a small multiple of the strain and $o(\mathsf H)$.
+
+\paragraph{Converging metrics} The metrics $\varrho_{\mathsf H}g$ vary with $N$. The results of the preceding sections were stated for a fixed metric; we check that they hold along such a sequence.
+\begin{proposition}[Converging metrics \stR, given \textup{(GM)}]\label{prop:p2-metrics}
+Assume \textup{(GM)}, and let $\Phi$ satisfy \eqref{eq:p2-profile} and \eqref{eq:p2-p} with $p>4$. Let $\varrho_N\in\mathfrak R$ converge to one in $C^k(M)$ for every $k$, and $h_N=\varrho_Ng$. For sets $X\subset M$ of exactly $N$ points let the spacing bounds, the strain $S$ and
+\[
+ \mathsf W(X)=\sum_{i\ne j}\Phi(\ell_{ij})-NZ^\triangle_\Phi
+\]
+be formed with the intrinsic distance of the metric $\mathsf H^2h_N$. For $U\in\mathcal U$ let $I(U)=\int_{J_U}G_\Phi(U^-,U^+,\nu)\,\dd\HH^1$ in the metric $g$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For fixed spacing bounds there are $c>0$ and $C$ with $\mathsf W(X)\ge cS-C\mathsf H^{2/3}$ for all large $N$ and all $X$ with these bounds. The number $c$ depends on $\Phi$ only through the restriction of $\mu_\Phi$ to a compact interval of positive measure in $[v_0,\infty)$; here $v_0\ge1$ depends on the spacing bounds and the geometry.
+\item For every $U\in\mathcal U$ and all large $N$ there are sets $X_N$ of exactly $N$ points, with spacing bounds that depend on $\Phi$ only through $q_*$ and $Q_*$, such that $\limsup_N\mathsf H^{-1}\mathsf W(X_N)\le I(U)$.
+\item Let $X_N$ be sets of exactly $N$ points with fixed spacing bounds and $\mathsf W(X_N)\le C_0\mathsf H$. Then $S(X_N)\le C\mathsf H$, a subsequence of the microscopic orientations converges in $L^1(M)$ to a field $U\in\mathcal U$, and $\liminf_N\mathsf H^{-1}\mathsf W(X_N)\ge I(U)$ along it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The metrics $h_N$ and $g$ have the area $A$, form a compact set in $C^\infty$ and have a common lower bound for the injectivity radius. They are conformal to each other; so angles, unit normals of curves and orientations, which are directions modulo $\frac\pi3$, mean the same for all of them. An orthonormal frame for $h_N$ is $\varrho_N^{-1/2}$ times one for $g$.
+
+\emph{Quantitative statements.} The proofs of \cref{lem:p2-novariation,lem:p2-cut}, of \cref{prop:p2-mesh,lem:p2-regular,lem:p2-develop,lem:p2-charge}, of \cref{prop:p2-L7,prop:p2-L14,lem:p2-L16}, of \cref{prop:p2-measured,prop:p2-rigidity}, of \cref{lem:p2-quad,prop:p2-positivity,prop:p2-flattening} and of \cref{lem:p2-leafmap} use the metric only through the exponential map on balls of a fixed radius, bounds for finitely many derivatives of the metric in normal coordinates, the total area and the lower bound for the injectivity radius. So their constants, and the threshold for $\mathsf H$ beyond which they hold, are common to all $h_N$. (a) follows, because for $p>\frac{10}3$ the bound was obtained in Step~1 of the proof of \cref{thm:p2-L3} from these statements alone, and $c$ came from \eqref{eq:p2-L14} on a compact interval.
+
+\emph{Orientations.} We show that \cref{thm:p2-orientation} holds for the metrics $h_N$, with limits in $\mathcal U$ for the metric $g$. In \cref{thm:p3-coframe} the coframe $E$ may depend on $\eps$: \emph{if $B_\eps=R_\eps E_\eps$ and $E_\eps\to E$ in $C^2$ on compact sets, then \textup{(i)}, \textup{(ii)} and \textup{(iii)} hold with the limit $E$ and its metric.} In the proof of (i), $B_\eps\to B$ and $BE^{-1}$ is a rotation almost everywhere. The affine comparison fields are formed with $E_\eps$ and the Christoffel symbols of $g_\eps=E_\eps^\top E_\eps$; the hypotheses of \cref{prop:p3-localA} hold with uniform constants, and as $\eps\to0$ for a fixed cube the comparison fields converge uniformly to the one formed with $E$; so \eqref{eq:p3-B} holds for the limit field with this comparison field. The proofs of (ii) and (iii) use only \eqref{eq:p3-B} and concern only the limit. Now let $x_0\in M$, and let $u_N$ be normal coordinates of $h_N$ at $x_0$ in orthonormal frames that converge to an orthonormal frame of $g$. They converge, with all derivatives, to normal coordinates $u$ of $g$ on a fixed ball, and the coframes $E_N=h_N^{1/2}$ in these coordinates converge to that of $g$. By \cref{prop:p2-measured} in the coordinates $u_N/r$ and \cref{lem:p2-product} the microscopic orientations define pairs with bounded measures, and the proof of \cref{thm:p2-orientation} applies, with the extended form of \cref{thm:p3-coframe}.
+
+\emph{Proof of} (c). By (a), $S(X_N)\le C\mathsf H$; so the preceding paragraph gives a subsequence whose orientations converge to $U\in\mathcal U$. By \cref{prop:p2-positivity} with common constants \cref{cor:p2-energymeasure} holds: along a further subsequence the measures $\mathsf a\sum_iw_i\delta_{x_i}$, with the local energies for $h_N$, converge on functions of class $C^2$ to a measure $\lambda\ge0$ with $\lambda(M)=\lim_N\mathsf H^{-1}\mathsf W(X_N)$. It remains to show $\lambda\ge G_\Phi(U^-,U^+,\nu)\,\HH^1\res J_U$ by the proof of \cref{thm:p2-lower}. Let $u$ be normal coordinates of $g$ at $x_0$ as there, and use $E_N=h_N^{1/2}$ in these coordinates in the place of $E$, for the matrices $A_{\mathsf c}=E_N(\mathsf c)$ and for the fields $U^u$. The charts $v_{\mathsf c}$ are normal coordinates of $h_N$ at $\mathsf c$, and \eqref{eq:p2-transition} holds with common constants, since $\Psi_{\mathsf c}^{-1}$ depends smoothly on $\mathsf c$ and $v$, uniformly in $N$. \Cref{lem:p2-localfields} is proved by contradiction along a sequence with $\mathsf a_n\to0$, that is, $N_n\to\infty$; its limit objects are planar, and the statements that it uses have common constants. So it holds for all $h_N$ with one number $\mathsf a_2$. In the proof of \cref{thm:p2-lower} the masks and the squares are fixed in the coordinates $u$; the only change is $|A_i-I|\le C(d^2+\mathsf k_N)$ with $\mathsf k_N\to0$, which is at most $2Cd^2$ for fixed $d$ and large $N$. So \eqref{eq:p2-lbdensity} follows, and with it (c).
+
+\emph{Proof of} (b). Let $\mathfrak S$ be a regular coarse structure for the metric $g$, with the classes $\mathsf b_Z$. We repeat the constructions of \cref{sec:p2-leaves,sec:p2-config} with the same regions, coordinates, coarse squares and leaves, but with the metric $h_N$: the tree frames are formed with its parallel transport and start with $h_N$-orthonormal representatives of the classes $\mathsf b_Z$, and the maps $\Psi_{c,\mathsf f}$ are those of $h_N$. For large $N$ the metric lies between $\frac13$ and $3$ times the Euclidean one in all charts, and all constants are common. Let $\mathsf f^j$ and $\mathsf f_N^j$ be the tree frames of generation $j$ for the metrics $g$ and $h_N$. For fixed $j$ they arise from $j+1$ parallel transports along coordinate segments; so $\mathsf f_N^j\to\mathsf f^j$ uniformly as $N\to\infty$. By \eqref{eq:p2-tree} for both metrics
+\[
+ |\mathsf f^m_N-\mathsf f^\infty|\le|\mathsf f^m_N-\mathsf f_N^j|+|\mathsf f_N^j-\mathsf f^j|+|\mathsf f^j-\mathsf f^\infty|\le CK(r2^{-j})^2+o(1)\qquad(j\le m)
+\]
+away from the dyadic lines; hence for $m=m(N)\to\infty$ the classes of $\mathsf f_N^m$ converge uniformly to the classes $\mathsf c^\infty_Z$ of the structure for $g$. Lengths and distances for $h_N$ and $g$ differ by factors $1+o(1)$; so the condition \textup{(R2)} for $g$ controls the exceptional set $\mathcal E$ for $h_N$, and $X^{\rm pre}$ is labelled along $\mathcal S$ in the sense of \ref{it:p2-B}, with the classes $\mathsf c^\pm$ of the structure for $g$. All further steps, the boxes, the corrections, the count of the points by the areas of the cells, whose sum is $\mathsf H^2A=b_\triangle N$, and the dilations, are unchanged. We obtain \eqref{eq:p2-recgoal}, with the integral over $\mathcal S$ in the metric $h_N$, which converges to that in the metric $g$. With \cref{lem:p2-gridfield} for the metric $g$ this proves (b). The spacing bounds are $q_\sharp=\frac14q_*$ and $Q_\sharp=4Q+5$ as before.
+\end{proof}
+\noindent In \cref{prop:p2-metrics} the triangulations and the orientations are formed in the metrics $h_N$. The next lemma compares them with those of the metric $g$.
+\begin{lemma}[Two triangulations \stR]\label{lem:p2-twotri}
+Let $\varrho_N$ and $h_N$ be as in \cref{prop:p2-metrics}, and let $X_N\subset M$ be sets of exactly $N$ points with fixed spacing bounds. Let $T_N'$ be Delaunay triangulations of $X_N$ in the metric $\mathsf H^2h_N$, $\ell'$ the distance of this metric and $S'$ the strain of $T_N'$, and let $T_N$ be Delaunay triangulations in the metric $\mathsf H^2g$. For large $N$
+\[
+ \hat S:=\sum_{e\in T_N}(\ell'_e-1)^2\le CS',
+\]
+and the same holds for the edges of $T_N$ with midpoint in a set $B$ and the strain of $T_N'$ in the neighbourhood of radius $C\mathsf a$ of $B$. The microscopic orientations of $X_N$ that are formed with $T_N$ in the metric $g$ and with $T_N'$ in the metric $h_N$ differ by at most $C\mathsf H^{-1}$ outside a set of area at most $C(\mathsf a^2S'+\mathsf a)$ in $M$.
+\end{lemma}
+\begin{proof}
+Let $\eps_*$ be a small constant, and call a site \emph{fit} if $|\ell'_e-1|\le\eps_*$ for all edges $e$ of $T'_N$ with midpoint within $16Q$ of it. All but $CS'$ sites are fit. As in the proof of \cref{prop:p2-flattening}(b), in normal coordinates of $\mathsf H^2h_N$ at a fit site $x_i$ the sites within $10Q$ are within $C(\eps_*+\mathsf H^{-2})$ of a triangular lattice, and the faces at $x_i$ are given by the six neighbours in cyclic order. On this disc the metric $\mathsf H^2g$ is $\varrho_N(x_i)^{-1}$ times $\mathsf H^2h_N$ up to a relative error of $O(\mathsf H^{-1})$, and a constant factor does not change the Voronoi cells; so for small $\eps_*$ and large $N$ the faces of $T_N$ and of $T_N'$ at $x_i$ have the same vertices. The edges of $T_N$ have bounded lengths, and boundedly many of them end at each site. This gives the bound for $\hat S$ and its local form.
+
+Let $\mathsf T\in T_N$ be a face with fit vertices and $\mathsf T'\in T_N'$ the face with the same vertices. The charts of the two faces that take the vertices to the same points of $\Lambda$ are, in normal coordinates of $\mathsf H^2h_N$ at a vertex, within $C\mathsf H^{-1}$ in $C^1$ of one affine map, by \cref{prop:p2-mesh}(d) for the two metrics; and the metrics are proportional up to a relative error of $O(\mathsf H^{-1})$, so that the rotations in the polar decompositions of the differentials differ by at most $C\mathsf H^{-1}$. The two faces themselves differ by a set that lies within $C\mathsf H^{-1}$ of the boundary of $\mathsf T$ in contact units. These sets have an area of at most $CN\mathsf a^2\mathsf H^{-1}\le C\mathsf a$ in $M$, and the faces with a vertex that is not fit an area of at most $C\mathsf a^2S'$.
+\end{proof}
+
+\paragraph{The theorem} Let $\bar V$, $\mathsf c_s$, $f_1$ and $\varrho_{\mathsf H}$ be as in \cref{lem:p2-refdensity}.
+\begin{theorem}[Chord distances below the inverse cube \stR, given \textup{(GM)}]\label{thm:p2-below}
+Assume \textup{(GM)}. Let $M$ be embedded in a Euclidean space, $2<s<3$, and let $E_N$ be the energy of $\Phi(t)=t^{-s}$ for the chord distance.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item As $N\to\infty$
+\[
+ \min E_N=\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]+\mathsf H\,\min_{U\in\mathcal U}\int_{J_U}G_{{\rm scr},s}(U^-,U^+,\nu)\,\dd\HH^1+o(\mathsf H).
+\]
+The minimum on the right is attained; it is zero if $M$ is flat and positive otherwise. Every subsequence of the minimisers has a further one along which the microscopic orientations converge in measure to a field that attains it.
+\item If $\frac52<s<3$, or if $V_s[1]$ is constant on $M$, then $\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]$ may be replaced by $\mathcal B_{\mathsf H}[1]$.
+\item If $2<s<\frac52$, the empirical measures of minimisers satisfy for every smooth function $f$
+\[
+ \mathsf H^{s-2}\Big(\frac1N\sum_{i=1}^Nf(x_i)-\frac1A\int_Mf\,\dd A\Big)\ \longrightarrow\ \frac1A\int_Mf\,f_1\,\dd A .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For large $\mathsf H$, $\varrho_{\mathsf H}$ belongs to a set $\mathfrak R$ as in \cref{sec:p2-kernels}, it converges to one in every $C^k$, and $\|\varrho_{\mathsf H}-1\|_{C^2}\le C\vartheta$. Let $h_N=\varrho_{\mathsf H}g$, and let strain and spacing bounds be formed in the metric $\mathsf H^2h_N$. As $|\nu|(M)\le C\mathsf H^2$ and $\nu(M)=0$, the property of $\lambda_{\mathsf H}[\varrho_{\mathsf H}]$ gives
+\[
+ \Big|\int\lambda_{\mathsf H}[\varrho_{\mathsf H}]\,\dd\nu\Big|\le C\,\mathsf H^2\,\vartheta^{m+1}=C\,\mathsf H^{2-(m+1)(s-2)}=o(\mathsf H).
+\]
+So \cref{prop:p2-identity} says for every set $X$ of exactly $N$ points with fixed spacing bounds and every $0<\eps\le1$
+\begin{equation}\label{eq:p2-reduced}
+ \big|E_N(X)-\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]-\mathsf W_\eps(X)\big|\le\big(C\eps^{s/2-1}+o_\eps(1)\big)(S+1)+o_\eps(\mathsf H),
+\end{equation}
+with $C$ independent of $\eps$. The profile $\Phi_\eps$ satisfies \eqref{eq:p2-p} with every exponent, so \cref{prop:p2-metrics} applies to it; and for $\eps\le\eps_0$ the number $c$ in part (a) and the spacing bounds in part (b) do not depend on $\eps$. By \eqref{eq:p2-scrcomp}, with $\kappa_\eps\le C\eps^{s/2-1}$, $I_\eps(U)\le I_{\rm scr}(U)\le(1+C\eps^{s/2-1})I_\eps(U)$.
+
+\emph{Upper bound.} Let $U\in\mathcal U$ and $\eps\le\eps_0$, and let $X_N$ be the sets of \cref{prop:p2-metrics}(b) for the profile $\Phi_\eps$. By part (a) $cS(X_N)\le\mathsf H(I_\eps(U)+o(1))$, and \eqref{eq:p2-reduced} gives
+\[
+ \limsup_{N\to\infty}\frac{\min E_N-\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]}{\mathsf H}\le(1+C\eps^{s/2-1})\,I_\eps(U)\le(1+C\eps^{s/2-1})\,I_{\rm scr}(U).
+\]
+Let $\eps\to0$.
+
+\emph{Lower bound.} Let $X_N$ be minimisers. By \cref{lem:p2-spacing} they have fixed spacing bounds in the metric $\mathsf H^2g$ and hence in $\mathsf H^2h_N$. Choose $\eps_1\le\eps_0$ such that $C\eps_1^{s/2-1}\le\frac c4$ for the constant $C$ of \eqref{eq:p2-reduced}. By the upper bound, \eqref{eq:p2-reduced} for $\eps_1$ and \cref{prop:p2-metrics}(a)
+\[
+ c\,S-C\mathsf H^{2/3}\le\mathsf W_{\eps_1}(X_N)\le C\mathsf H+\Big(\frac c4+o(1)\Big)(S+1)+o(\mathsf H),
+\]
+so $S(X_N)\le C_0\mathsf H$. For every $\eps\le\eps_0$, by \eqref{eq:p2-reduced}, $\mathsf W_\eps(X_N)\le C\mathsf H$. Pass to a subsequence along which $(\min E_N-\mathcal B_{\mathsf H}[\varrho_{\mathsf H}])/\mathsf H$ converges to its lower limit and the orientations, formed in the metrics $h_N$, converge to a field $U\in\mathcal U$. By \cref{lem:p2-twotri} the orientations formed in the metric $g$ converge in measure to the same field. By \cref{prop:p2-metrics}(c) and \eqref{eq:p2-reduced} the lower limit is at least
+\[
+ I_\eps(U)-CC_0\,\eps^{s/2-1}\ \ge\ \frac{I_{\rm scr}(U)}{1+C\eps^{s/2-1}}-CC_0\,\eps^{s/2-1}
+\]
+for every $\eps\le\eps_0$, hence at least $I_{\rm scr}(U)$. With the upper bound this proves the expansion and shows that $U$ attains the minimum. The sign of the minimum is found as in the proof of \cref{thm:p2-cube}.
+
+(2) By \eqref{eq:p2-gain} the difference of the two numbers is $O(\mathsf H^{6-2s}+\mathsf H^{8-3s})=o(\mathsf H)$ if $s>\frac52$, and $\varrho_{\mathsf H}=1$ if $V_s[1]$ is constant.
+
+(3) By \cref{lem:p2-density} with $\varrho=\varrho_{\mathsf H}$ and $S\le C_0\mathsf H$, $\big|\sum_if(x_i)-\frac{\mathsf H^2}{b_\triangle}\int f\varrho_{\mathsf H}\,\dd A\big|\le C_f\mathsf H^{3/2}$. Divide by $N=\mathsf H^2A/b_\triangle$ and multiply by $\mathsf H^{s-2}$: the error is at most $C_f\mathsf H^{s-5/2}\to0$, and $\mathsf H^{s-2}\frac1A\int f(\varrho_{\mathsf H}-1)\,\dd A\to\frac1A\int ff_1\,\dd A$.
+\end{proof}
+\begin{corollary}[Bulk terms, and the sphere \stR, given \textup{(GM)}]\label{cor:p2-bulk}
+Let $\cE_s(N)=\min\sum_{i\ne j}|x_i-x_j|^{-s}$, the minimum over $N$ points of the embedded surface.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $2<s<3$
+\begin{align*}
+ \min E_N&=NZ^\triangle_s+\frac{\mathsf H^{4-s}}{b_\triangle^2}\int V_s[1]\,\dd A-\frac{2\,\mathsf H^{6-2s}}{b_\triangle^3\mathsf c_s}\int\big(V_s[1]-\bar V\big)^2\dd A+O\big(\mathsf H^{8-3s}+\mathsf H\big),\\
+ \cE_s(N)&=Z^\triangle_s\Big(\frac{b_\triangle}A\Big)^{s/2}N^{1+s/2}+\frac{N^2}{A^2}\int V_s[1]\,\dd A+O(N^\kappa),
+\end{align*}
+with $\kappa=\max\{\frac{s+1}2,\,3-\frac s2\}<2$.
+\item On the unit sphere in $\R^3$, for $2<s\le3$, with $\mathsf V_s=2^{1-s}/(2-s)$,
+\[
+ \cE_s(N)=Z^\triangle_s\Big(\frac{b_\triangle}{4\pi}\Big)^{s/2}N^{1+s/2}+\mathsf V_sN^2+\Big(\frac{b_\triangle}{4\pi}\Big)^{(s+1)/2}\mathfrak c_{\rm scr}\,N^{(s+1)/2}+o\big(N^{(s+1)/2}\big),
+\]
+where $\mathfrak c_{\rm scr}=\min_{U\in\mathcal U}\int_{J_U}G_{{\rm scr},s}\,\dd\HH^1>0$. In particular
+\[
+ \lim_{N\to\infty}\frac{\cE_3(N)-Z^\triangle_3(b_\triangle/4\pi)^{3/2}N^{5/2}}{N^2}=-\frac14+\Big(\frac{b_\triangle}{4\pi}\Big)^2\mathfrak c_{\rm scr}\ >\ -\frac14 .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+We use $\cE_s(N)=\mathsf H^s\min E_N$ and $\mathsf H^2=b_\triangle N/A$. (a) The first formula is \cref{thm:p2-below}(1) with \eqref{eq:p2-gain}. Multiply by $\mathsf H^s$: the second term becomes $\mathsf H^4b_\triangle^{-2}\int V_s[1]=N^2A^{-2}\int V_s[1]$, and the terms $\mathsf H^{6-s}$, $\mathsf H^{8-2s}$ and $\mathsf H^{s+1}$ are $O(N^{3-s/2}+N^{(s+1)/2})$. (b) On the unit sphere the points at chord distance less than $t\le2$ from a given point form a cap of area $\pi t^2$. So
+\[
+ V_s[1]=\lim_{\delta\to0}\Big(\int_\delta^22\pi t^{1-s}\,\dd t-\frac{2\pi}{s-2}\,\delta^{2-s}\Big)=-\frac{2\pi}{s-2}\,2^{2-s}
+\]
+is constant, and $A^{-2}\int V_s[1]\,\dd A=V_s[1]/(4\pi)=\mathsf V_s$. For $s<3$ apply \cref{thm:p2-below}(2). For $s=3$ apply \cref{thm:p2-cube}: by \eqref{eq:p2-L19}, $R_{\mathsf H}=\frac{\mathsf H}{b_\triangle^2}\int V_3[1]\,\dd A+O(1)$, so $\mathsf H^3R_{\mathsf H}=\mathsf V_3N^2+O(N^{3/2})$ with $\mathsf V_3=-\frac14$. In both cases $\mathsf H^{s+1}=(b_\triangle/4\pi)^{(s+1)/2}N^{(s+1)/2}$. The sphere is not flat, so $\mathfrak c_{\rm scr}>0$.
+\end{proof}
+\noindent The source compares the last formula with a conjecture of Brauchart, Hardin and Saff for the unit sphere, in whose discussion the terms with $N^{1+s/2}$ and $N^2$, the second with the coefficient $\mathsf V_s$, are described as the two leading ones \cite[Sect.~9.4]{OKP}. For $2<s<3$ this agrees with \cref{cor:p2-bulk}. At $s=3$ the interfaces contribute to the same power $N^2$, and the limit of the quotient is strictly larger than $\mathsf V_3$; for $3<s<4$ the term of the interfaces, of order $N^{(s+1)/2}$, is larger than $N^2$. For the intrinsic distance and $s<3$ no expansion is claimed: this distance is not smooth at the cut locus, and the regularity of the corresponding potential, on which the construction of the reference density in \cref{lem:p2-refdensity} rests, has not been examined.
+\begin{proof}[Proof of \cref{thm:p2-chord}]
+For $s>3$ the statement is \cref{thm:p2-main} for the chord distance and $\Phi(t)=t^{-s}$, with \cref{thm:p2-cutoff}(4),(5) and \cref{thm:p2-curv}(1). For $s=3$ it is \cref{thm:p2-cube}, which covers the intrinsic distance, and for $2<s<3$ it is \cref{thm:p2-below}; the properties of the screened energies were stated after \eqref{eq:p2-scrcomp}.
+\end{proof}
+\checked{The statements are those of \cite[Prop.~9.3, Thm.~9.5, 9.7, Cor.~9.6, 9.8, Prop.~9.9, Thm.~E.1]{OKP}. The constants of the reference density and of \eqref{eq:p2-gain}, the cancellation of the terms with $K^{\rm lo}_v(0)$ and of the terms $\pi\varrho/v$ in \cref{prop:p2-identity}, and the powers of $N$ in \cref{cor:p2-bulk} were recomputed. For $s\to3$ the identity is consistent with \cref{thm:p2-cube}: $\mathcal B_{\mathsf H}[1]=NZ^\triangle_3+R_{\mathsf H}+O(1)$, and $\int\lambda_{\mathsf H}[1]\,\dd\nu=\frac2{b_\triangle\mathsf H}\int V_3[1]\,\dd\nu=O(\sqrt{S+1})$ by \cref{lem:p2-density}.}

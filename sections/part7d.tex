@@ -1,0 +1,256 @@
+% ---------------------------------------------------------------------
+\section{Orientation: jumps, rigidity and loops}\label{sec:p2-orientation}
+This section shows that arrangements with bounded strain per unit length have a limiting orientation, that this limit can only jump, that every jump is paid for by strain with a logarithmic gain, and that curvature forces jumps. It corresponds to \cite[Sect.~5, Parts~G, O and~Q]{OKP}, which draw on the ball construction of Lauteri and Luckhaus \cite{LaL}, its use by Fortuna, Garroni and Spadaro \cite{FGS} and its abstract form in \cite{CoS}. The analytic part is not repeated: a planar pair of fields is a section of a pair in space that does not depend on the third coordinate, so that \cref{thm:p3-coframe} applies to it. Only the measurement of the pair from an arrangement is specific to the plane, and it is simpler than in space because the Delaunay triangulation is available.
+
+\subsection{Planar pairs}
+Let $\mathsf q_l=(-l,l)^2$, let $\delta>0$ and $\mathsf h\ge1$. A \emph{planar pair with spacing $\delta$} on an open square $\mathsf q$ consists of matrix fields $A\in L^2(\mathsf q;\R^{2\times2})$ and $B\in BV(\mathsf q;\R^{2\times2})\cap L^\infty$ and of finitely many points $z_i\in\R^2$ such that
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item the curl of the rows, $\partial_1A_{\cdot2}-\partial_2A_{\cdot1}$, is an $\R^2$-valued measure of finite total variation, concentrated on the union of the closed discs of radius $\mathsf h\delta$ about the points $z_i$;
+\item for every point of $\mathsf q$ and almost every radius, the curl of the disc with this centre and radius lies in $\delta\Lambda$, provided that its closure lies in $\mathsf q$ and that its boundary does not meet these closed discs.
+\end{enumerate}
+Its measure is $\lambda_\delta=|DB|+|\operatorname{curl}A|+\delta^{-1}|A-B|^2\,\dd x+\delta\sum_i\delta_{z_i}$.
+\begin{lemma}[Planar pairs as sections of pairs in space \stR]\label{lem:p2-product}
+Let $(A,B)$ be a planar pair on $\mathsf q_l$ with spacing $\delta\le l$ and points $z_i$. On the cube $Q_l=\mathsf q_l\times(-l,l)$ let $\hat A(x,x_3)=A(x)\oplus1$ and $\hat B(x,x_3)=B(x)\oplus1$, block matrices with last entry one, and take the points $(z_i,k\delta)$, $k\in\Z$, $|k|\delta\le l+\mathsf h\delta$. They form a pair with spacing $\delta$ on $Q_l$ in the sense of \cref{sec:p3-coframe}, for the same $\mathsf h$ and the lattice $\Lambda\times\Z$. For Borel sets $\mathsf e\subset\mathsf q_l$ and intervals $\mathsf j\subset(-l,l)$ of length at least $\delta$ its measure satisfies $\hat\lambda_\delta(\mathsf e\times\mathsf j)\le C_{\mathsf h}\,|\mathsf j|\,\lambda_\delta(\mathsf e)$.
+\end{lemma}
+\begin{proof}
+The only components of $\dd\hat A$ that do not vanish are those of $\operatorname{curl}A\otimes\dd x_3$. On a section $\{x_3=s\}$ the curl of the tangential part of $\hat A$ is $(\operatorname{curl}A,0)$, which is concentrated on the discs of radius $\mathsf h\delta$ about the points $z_i$; these are projections of points $(z_i,k\delta)$ with $|k\delta-s|\le\delta/2<\mathsf h\delta$; and its values on the admissible discs lie in $\delta(\Lambda\times\{0\})$. On a section $\{x_1=s\}$ the tangential columns are $(A_{12}(s,x_2),A_{22}(s,x_2),0)$ and $(0,0,1)$; the derivative of the second with respect to $x_2$ and that of the first with respect to $x_3$ vanish, so the curl is zero. The same holds for $\{x_2=s\}$. The first three terms of the measure are products with the Lebesgue measure, and each point $z_i$ gives at most $|\mathsf j|/\delta+1\le2|\mathsf j|/\delta$ points in $\mathsf e\times\mathsf j$, with the weight $\delta^2$ each.
+\end{proof}
+
+\subsection{The pair of an arrangement}
+\emph{The chart.} Let $x_0\in M$ and $0<r\le r_M$, where $r_M$ is small. As in \cref{sec:p3-measured} let $u$ be normal coordinates of $M$ at $x_0$ and $y=u/r$ on $\mathsf q_{12}$. With lengths in units of $r$ the metric has coefficients $g(y)$ with $\|g-I\|_{C^3(\mathsf q_{12})}\le C\varrho$, $\varrho=r^2$; let $E=g^{1/2}$, whose rows are an orthonormal coframe, $\|E-I\|_{C^3}\le C\varrho$. For the plane or a flat torus $g=E=I$ and $\varrho=0$, and in the plane every $r>0$ is allowed. Classes of orientations are described in the frame of $E$ as follows. For $\mathsf R\in\SO(2)$ let $P(\mathsf R)=(\mathsf R_{11}+i\mathsf R_{21})^6$, a unit complex number; $P\colon\SO(2)\to\Sph^1$ is a covering with six sheets, and $P(\mathsf R)=P(\mathsf R')$ exactly if $\mathsf R'=\mathsf g\mathsf R$ with a rotation $\mathsf g$ by a multiple of $\frac\pi3$. The isometry $\mathsf RE(y)\colon T_yM\to\R^2$ determines the class of the lattice $(\mathsf RE(y))^{-1}\Lambda$, and hence $P$ identifies the classes at $y$ with the points of $\Sph^1$; distances $\dG$ of classes are comparable to distances in $\Sph^1$. Let $\mathsf Y_{\rm obs}(y)\in\Sph^1$ be the point that corresponds to the microscopic orientation $U_X(y)$ of \eqref{eq:p2-micro}.
+
+\emph{The arrangement.} Let $X\subset M$ have separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, let $T$ be a Delaunay triangulation of $X$, and
+\[
+ \eps=\frac{\mathsf a}r,\qquad\mathsf m=\eps\,S(\mathsf q_{12}),\qquad b_0=\mathsf m+\varrho+\eps ,
+\]
+where $S(\cdot)$ is the strain of \cref{sec:p2-develop}, taken over the edges whose midpoints have their chart position in the given set. In the chart the contact length is $\eps$. Constants depend on $M$, $q$ and $Q$, and $\eps\le\eps_1$ is small.
+\begin{proposition}[The pair of an arrangement \stR]\label{prop:p2-measured}
+There are constants $\mathsf h$, $C$ and $\eps_1$ such that for $\eps\le\eps_1$ there are $R_\eps\in BV(\mathsf q_4;\SO(2))$, $A_\eps\in L^\infty(\mathsf q_4;\R^{2\times2})$ and finitely many points $z_j$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $A_\eps$, $B_\eps=R_\eps E$ and the points $z_j$ form a planar pair with spacing $\eps$ on $\mathsf q_4$, and $\lambda_\eps(\mathsf q_4)\le Cb_0$.
+\item $\int_{\mathsf q_4}|P(R_\eps)-\mathsf Y_{\rm obs}|^2\,\dd y\le C\eps b_0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proof follows that of \cref{prop:p3-measured}; the mesh is now the Delaunay triangulation, and developments replace the labels of the patches.
+
+\emph{Step 1: the mesh.} For a face $\mathsf T$ of $T$ with a vertex in $\mathsf q_{11}$ let $\hat{\mathsf T}$ be the triangle with straight sides in the chart that has the same vertices. By \cref{prop:p2-mesh}(d), in the situation (ii) described after \eqref{eq:p2-almostflat}, the maps $\Upsilon_{\mathsf T}\colon\mathsf T\to\hat{\mathsf T}$ satisfy $|D\Upsilon_{\mathsf T}-I|\le C\varrho\eps$ and $|\Upsilon_{\mathsf T}-\mathrm{id}|\le C\varrho\eps^2$ in the coordinates $y$. They agree on common edges, on which both are affine in arc length, and define a map $\Upsilon$ of the union of these faces. If $\eps_1$ is small, $\Upsilon$ is injective on the convex set $\mathsf q_{10.5}$, being a Lipschitz perturbation of the identity, and covers $\mathsf q_{10}$. So the triangles $\hat{\mathsf T}$ that meet $\mathsf q_{10}$ have disjoint interiors, cover $\mathsf q_{10}$ and meet along common edges. Let $0<\eps_{\rm g}\le\frac1{100}$ be a small constant, to be fixed in Step~4; let $\mathfrak M$ be the set of the triangles $\hat{\mathsf T}$ for which the three edges of $\mathsf T$ have lengths $\ell_e$ with $|\ell_e-1|\le\eps_{\rm g}$, and $\mathsf G$ the union of the triangles in $\mathfrak M$. As in \cref{lem:p2-regular}(a), at most $C\mathsf m/\eps$ of the triangles that meet $\mathsf q_{10}$ do not belong to $\mathfrak M$; hence
+\begin{equation}\label{eq:p2-holes}
+ |\mathsf q_{10}\setminus\mathsf G|\le C\eps\mathsf m,\qquad\text{and the total length of the edges of these triangles is at most }C\mathsf m .
+\end{equation}
+
+\emph{The fields.} For $\hat{\mathsf T}\in\mathfrak M$ let $\zeta$ be an orientation preserving affine map of $\hat{\mathsf T}$ onto $\eps$ times a triangle of $\mathcal K$, $F=D\zeta$, and let $FE(y)^{-1}=R(y)(I+S(y))$ be the polar decomposition, $R(y)\in\SO(2)$, $S(y)$ symmetric. Another choice of $\zeta$ multiplies $F$ and $R$ from the left by a rotation by a multiple of $\frac\pi3$ and does not change $S$. Since $\eps^{-1}\zeta\circ\Upsilon$ is a chart of the face $\mathsf T$,
+\begin{equation}\label{eq:p2-RS}
+ |S|\le C\mathsf e_{\mathsf T},\qquad|\nabla R|+|\nabla S|\le C\varrho,\qquad\mathsf e_{\mathsf T}:=\sum_{e\subset\partial\mathsf T}|\ell_e-1|+\varrho\eps ,
+\end{equation}
+by \cref{lem:p2-regular}(b), \cref{prop:p2-mesh}(d) and $\mathsf H^{-2}=\eps^2\varrho$; and $\mathsf Y:=P(R)$ satisfies $|\mathsf Y-\mathsf Y_{\rm obs}|\le C\varrho\eps$ on $\hat{\mathsf T}$ outside a set of area $C\varrho\eps^3$, where the face at $y$ is another one. Let $\mathsf Y=P(R)$ on $\mathsf G$, let $L_R(W)=\frac{\dd}{\dd\sigma}P(R\exp(\sigma W))|_{\sigma=0}$ for skew $W$, and
+\[
+ V_{ab}=L_R\big((SEe_a)\wedge E^{-\top}e_b\big)\quad(a,b=1,2),\qquad\mathsf Y=0,\ V=0\ \text{ outside }\mathsf G .
+\]
+There are at most $C\eps^{-2}$ triangles, of area comparable to $\eps^2$ and with edges of length comparable to $\eps$; so
+\begin{equation}\label{eq:p2-Sbounds}
+ \int_{\mathsf q_{10}}|V|^2\le C\eps^2\sum_{\mathsf T}\mathsf e_{\mathsf T}^2\le C\eps b_0,\qquad\eps\sum_{\mathsf T}\mathsf e_{\mathsf T}^2\le Cb_0,\qquad\int_{\mathsf q_{10}}|\mathsf Y-\mathsf Y_{\rm obs}|^2\le C\eps b_0 ,
+\end{equation}
+the last bound with \eqref{eq:p2-holes}.
+
+\emph{Step 2: the flux identity.} In $\mathsf q_{10}$
+\begin{equation}\label{eq:p2-DT}
+ \partial_a\mathsf Y=\sum_b\partial_bV_{ab}+\mu_a,\qquad|\mu|(\mathsf q_{10})\le Cb_0 .
+\end{equation}
+The absolutely continuous part of $\mu$ is $O(\varrho)$ by \eqref{eq:p2-RS}; the edges that do not belong to two triangles of $\mathfrak M$ contribute at most $C\mathsf m$ by \eqref{eq:p2-holes}. On a common edge of two triangles of $\mathfrak M$ choose the two maps $\zeta$ so that they agree on the edge; then the tangential derivatives of $\zeta$ agree there, $[F]=\mathsf a'\otimes\xi$ with the unit conormal $\xi$, and the computation in Step~2 of the proof of \cref{prop:p3-measured} applies with indices in $\{1,2\}$: on the line $\mathsf n^\perp$, $\mathsf n=E^{-\top}\xi$, the two rotations differ by at most $\mathsf t=|S^-|+|S^+|$, so $|R^+-R^-|\le C\mathsf t$, and the density of $\mu$ on the edge is $O(\mathsf t^2)$. The sum over the edges is at most $C\eps\sum_{\mathsf T}\mathsf e_{\mathsf T}^2\le Cb_0$ by \eqref{eq:p2-Sbounds}.
+
+\emph{Step 3: a rotation field of bounded variation.} Regard $\mathsf Y$, $V$ and $\mu$ as functions, respectively a measure, on $\mathsf q_{10}\times(-10,10)$ that do not depend on $x_3$; then $\nabla\mathsf Y=\mu\otimes\dd x_3+\operatorname{div}V$ there, with the components for $a=3$ or $b=3$ equal to zero. By \cref{lem:p3-splitting}(b) with $l=5$, $\mathsf Y=\mathrm{const}+\mathsf q+e$ on $\mathsf q_5\times(-5,5)$ with $|D\mathsf q|\le Cb_0$ and $\|e\|_2^2\le C\eps b_0$. For almost every $s$ the restriction of $\mathsf q$ to $\{x_3=s\}$ is of bounded variation, and by Fubini's theorem there is $s$ such that $\mathsf Y_1=\mathrm{const}+\mathsf q(\cdot,s)$ satisfies
+\[
+ |D\mathsf Y_1|(\mathsf q_5)\le Cb_0,\qquad\|\mathsf Y-\mathsf Y_1\|_{L^2(\mathsf q_5)}^2\le C\eps b_0 .
+\]
+From here the construction in Step~3 of the proof of \cref{prop:p3-measured} applies with $\Sph^1\subset\C$ in place of $\cO_3$ and the covering $P\colon\SO(2)\to\Sph^1$ in place of $\SO(3)\to\cO_3$: by the coarea formula the function $\mathsf Y_1$ is replaced by $\mathsf Y_1/|\mathsf Y_1|$ where $|\mathsf Y_1|$ is near to one, and by a constant elsewhere, and local inverses of $P$ are chosen on finitely many arcs whose end points are selected by the coarea formula. It gives
+\begin{equation}\label{eq:p2-Reps}
+ R_\eps\in BV(\mathsf q_5;\SO(2)),\qquad|DR_\eps|(\mathsf q_5)+\eps^{-1}\|P(R_\eps)-\mathsf Y\|^2_{L^2(\mathsf q_5)}\le Cb_0 .
+\end{equation}
+With \eqref{eq:p2-Sbounds} this proves (ii).
+
+\emph{Step 4: selection of the branches.} Let $\mathsf w$ be the measure $|DR_\eps|+\eps^{-1}\big(|P(R_\eps)-\mathsf Y|^2+|S|^2\ind_{\mathsf G}\big)\dd y$ on $\mathsf q_5$; $\mathsf w(\mathsf q_5)\le Cb_0$. For $\hat{\mathsf T}\in\mathfrak M$ let $\mathfrak B_{\mathsf T}$ be the disc of radius $4\eps$ about the barycentre of $\hat{\mathsf T}$. The triangle \emph{survives} if $\mathfrak B_{\mathsf T}\subset\mathsf q_5\cap\mathsf G$ and $\mathsf w(\mathfrak B_{\mathsf T})\le\alpha\eps$, with a small constant $\alpha$. Let $\hat{\mathsf T}$ survive and let $\mathsf m_{\mathsf T}$ be the mean of $R_\eps$ over $\mathfrak B_{\mathsf T}$. By the Poincar\'e inequality \ref{bv:compact}
+\begin{equation}\label{eq:p2-ballmean}
+ \frac1{|\mathfrak B_{\mathsf T}|}\int_{\mathfrak B_{\mathsf T}}|R_\eps-\mathsf m_{\mathsf T}|\le C\alpha,\qquad\frac1{|\mathfrak B_{\mathsf T}|}\int_{\mathfrak B_{\mathsf T}}|P(R_\eps)-\mathsf Y|\le C\sqrt\alpha .
+\end{equation}
+The triangles that meet $\mathfrak B_{\mathsf T}$, a bounded number, belong to $\mathfrak M$. For two adjacent ones among them, with maps $\zeta$ that agree on the common edge, the rotations $R$ differ by at most $C(\eps_{\rm g}+\eps_1)$, by \eqref{eq:p2-RS}; so $|\mathsf Y-P(R_{\mathsf T})|\le C(\eps_{\rm g}+\eps_1)$ on $\mathfrak B_{\mathsf T}$, where $R_{\mathsf T}$ is the rotation at the barycentre for a choice of $\zeta=\zeta_{\mathsf T}$. By \eqref{eq:p2-ballmean} there is a point of the disc at which $|R_\eps-\mathsf m_{\mathsf T}|\le C\alpha$ and $|P(R_\eps)-P(R_{\mathsf T})|\le C(\sqrt\alpha+\eps_{\rm g}+\eps_1)$, and therefore a rotation $\mathsf g=\mathsf g_{\mathsf T}$ by a multiple of $\frac\pi3$ with
+\begin{equation}\label{eq:p2-select}
+ |\mathsf m_{\mathsf T}-\mathsf g_{\mathsf T}R_{\mathsf T}|\le C_3(\sqrt\alpha+\eps_{\rm g}+\eps_1).
+\end{equation}
+Fix $\alpha$, then $\eps_{\rm g}$ and $\eps_1$, so small that the right-hand side is less than $\frac1{16}$ of the least distance of two different rotations by multiples of $\frac\pi3$, and that the same holds for $C\alpha$ in \eqref{eq:p2-ballmean}. Then $\mathsf g_{\mathsf T}$ is unique. Put $A_\eps=\mathsf g_{\mathsf T}D\zeta_{\mathsf T}$ on the surviving triangles, which does not depend on the choice of $\zeta_{\mathsf T}$, and $A_\eps=0$ on the rest of $\mathsf q_4$. If two surviving triangles $\hat{\mathsf T}$, $\hat{\mathsf T}'$ have a common edge and $\zeta_{\mathsf T}=\zeta_{\mathsf T'}$ on it, then $|R_{\mathsf T}-R_{\mathsf T'}|\le C(\eps_{\rm g}+\eps_1)$, and $|\mathsf m_{\mathsf T}-\mathsf m_{\mathsf T'}|\le C\alpha$ because the two discs have a fixed fraction of their areas in common; so, for a suitable choice of the constants,
+\begin{equation}\label{eq:p2-consistent}
+ \mathsf g_{\mathsf T}=\mathsf g_{\mathsf T'} .
+\end{equation}
+
+\emph{Step 5: the pair.} A triangle that meets $\mathsf q_4$ and does not survive lies within $C\eps$ of a triangle that does not belong to $\mathfrak M$, or its disc has $\mathsf w$-measure larger than $\alpha\eps$; since the discs have bounded overlap, there are at most $Cb_0/\eps$ such triangles. So there are a constant $\mathsf h$ and at most $Cb_0/\eps$ points $z_j$ such that the discs of radius $\frac12\mathsf h\eps$ about them cover these closed triangles; and the complement $\mathcal N$ in $\mathsf q_4$ of the surviving triangles has area at most $C\eps b_0$.
+
+\emph{The curl.} $A_\eps$ is constant on every surviving triangle, and across a common edge of two surviving triangles it is the gradient of a continuous piecewise affine map, by \eqref{eq:p2-consistent}. So $\operatorname{curl}A_\eps$ is a measure carried by the edges of surviving triangles that do not belong to two of them. They lie in the discs just described, their number is at most $Cb_0/\eps$, and $|\operatorname{curl}A_\eps|(\mathsf q_4)\le Cb_0$.
+
+\emph{Quantisation.} Consider a disc whose closure lies in $\mathsf q_4$ and whose boundary does not meet the closed discs of radius $\mathsf h\eps$ about the points $z_j$. For all but finitely many radii the circle avoids the vertices and crosses the edges transversally. It runs through a cyclic sequence of surviving triangles $\hat{\mathsf T}_1,\dots,\hat{\mathsf T}_N$, passing from $\hat{\mathsf T}_j$ to $\hat{\mathsf T}_{j+1}$ at a point $p_j$ of a common edge. Let $\zeta_j=\mathsf g_{\mathsf T_j}\zeta_{\mathsf T_j}$, an affine map with gradient $A_\eps$ which takes the vertices of $\hat{\mathsf T}_j$ into $\eps\Lambda$. By \eqref{eq:p2-consistent} $\zeta_{j+1}-\zeta_j$ is a constant $\mathsf k_j$ on the common edge, and $\mathsf k_j\in\eps\Lambda$ because both maps take the end points of the edge into $\eps\Lambda$. The curl of the disc is the circulation of $A_\eps$ along the circle, $\sum_j(\zeta_j(p_j)-\zeta_j(p_{j-1}))=-\sum_j\mathsf k_j\in\eps\Lambda$.
+
+\emph{The measure.} We have $|DB_\eps|\le C|DR_\eps|+C\varrho$. Let $\hat{\mathsf T}$ survive. At the points of $\hat{\mathsf T}$ where $|R_\eps-\mathsf m_{\mathsf T}|$ is less than a small constant $\mathsf g_1$, both $R_\eps$ and $\mathsf g_{\mathsf T}R$ are near to $\mathsf g_{\mathsf T}R_{\mathsf T}$, and $P$ is a diffeomorphism near this point; so $|R_\eps-\mathsf g_{\mathsf T}R|\le C|P(R_\eps)-\mathsf Y|$ and $|A_\eps-R_\eps E|\le C(|S|+|P(R_\eps)-\mathsf Y|)$. The other points of $\hat{\mathsf T}$ form a set of area at most $\mathsf g_1^{-1}\int_{\mathfrak B_{\mathsf T}}|R_\eps-\mathsf m_{\mathsf T}|\le C\eps|DR_\eps|(\mathfrak B_{\mathsf T})$. Hence
+\[
+ \int_{\mathsf q_4}|A_\eps-R_\eps E|^2\le C\eps\,\mathsf w(\mathsf q_5)+C|\mathcal N|\le C\eps b_0 .
+\]
+Altogether $\lambda_\eps(\mathsf q_4)\le Cb_0$.
+\end{proof}
+
+\subsection{The orientation theorem and quantitative rigidity}
+For an arrangement $X$ on $M$ with the Delaunay triangulation $T$ let $\sigma_X=\mathsf a\sum_e(\ell_e-1)^2\delta_{\mathsf c_e}$, the sum over the edges of $T$, with the midpoints $\mathsf c_e$; this is the \emph{strain measure}, $\sigma_X(M)=\mathsf aS$.
+\begin{theorem}[Orientation theorem \stR]\label{thm:p2-orientation}
+Let $X_N\subset M$ be sets of $n_N$ points with separation at least $q\mathsf a$, covering radius at most $Q\mathsf a$, $\mathsf a\to0$ and $\mathsf aS\le C_0$. Then there are a subsequence, a field $U\in\mathcal U$ and a measure $\sigma$ on $M$ such that the microscopic orientations converge, $\int_M\dG(U_{X_N},U)\,\dd A\to0$, $\sigma_{X_N}\rightharpoonup\sigma$, and
+\begin{equation}\label{eq:p2-jumpcost}
+ \omega_2\big(\dG(U^-,U^+)\big)\,\HH^1\res J_U\ \le\ C\,\sigma ,
+\end{equation}
+with a constant $C$ that depends only on $M$, $q$ and $Q$. The same holds on flat tori, and locally for sets in the plane: if $O\subset\R^2$ is open, $X_n\subset\R^2$ have separation at least $q\eps_n$ and covering radius at most $Q\eps_n$, $\eps_n\to0$, and $\eps_nS(O)$ is bounded, then a subsequence of the microscopic orientations converges in $L^1_{\rm loc}(O)$ to a field that is admissible on every open set with compact closure in $O$ and satisfies \eqref{eq:p2-jumpcost} for the weak limit $\sigma$ of the strain measures.
+\end{theorem}
+\begin{proof}
+Fix a chart as above, with centre $x_0$ and radius $r$. The numbers $\mathsf m=r^{-1}\mathsf aS(\mathsf q_{12})$ are bounded, so by \cref{prop:p2-measured} and \cref{lem:p2-product} the fields $\hat A_\eps$, $\hat B_\eps=(R_\eps\oplus1)(E\oplus1)$ form pairs on $Q_4$ with bounded measures. By \cref{thm:p3-coframe}(i)--(iii), along a subsequence $\lambda_\eps\rightharpoonup\lambda$, $A_\eps$ and $R_\eps E$ converge in $L^1_{\rm loc}(\mathsf q_4)$ to $A=RE$ with $R\in BV_{\rm loc}(\mathsf q_4;\SO(2))$: the limits do not depend on $x_3$ and have the block form. The covariant derivative of $A\oplus1$ for the metric $g\oplus1$ is concentrated on $J_A\times(-4,4)$, and
+\begin{equation}\label{eq:p2-localjump}
+ \Psi(|[A]|)\,\HH^1\res J_A\le C\lambda ,
+\end{equation}
+where $\Psi(q)=q\log(eC_*/q)$; indeed, for an open set $\mathsf e$ with compact closure in $\mathsf q_4$, the inequality \eqref{eq:p3-jump-log} on $\mathsf e\times(-1,1)$ and \cref{lem:p2-product} give $2\int_{J_A\cap\mathsf e}\Psi(|[A]|)\,\dd\HH^1\le C\lambda(\overline{\mathsf e})$, and compact sets are approximated from outside by such sets. By \cref{prop:p2-measured}(ii), $\mathsf Y_{\rm obs}-P(R_\eps)\to0$ in $L^2(\mathsf q_4)$. So the microscopic orientations converge in $L^1(\mathsf q_1)$ to the field $U$ of the classes of the lattices $(RE)^{-1}\Lambda$, whose tensor $T_2(U)$ in the frame of $E$ is the complex conjugate of $P(R)$. As in \cref{cor:p3-admissible} this field is admissible: its components are a smooth function of $R$, its covariant derivative has no diffuse part by the chain rule in $BV$, and $J_U\subset J_A$ up to a null set, with $\dG(U^-,U^+)\le C|[A]|$.
+
+Finitely many charts of one fixed radius cover $M$, and the limits agree on the overlaps. This defines $U\in\cA_2(M)$ along a subsequence. For \eqref{eq:p2-jumpcost} let $x\in M$ and let $r$ be small. In the chart of $x$ at the radius $r$, $\lambda_\eps(\mathsf q_4)\le C(\mathsf m+r^2+\eps)$ with $\mathsf m=r^{-1}\sigma_{X_N}(\mathsf q_{12})$, so $\lambda(\mathsf q_2)\le C(r^{-1}\sigma(\overline B(x,Cr))+r^2)$ for a weak limit; lengths in the chart are lengths in $M$ divided by $r$, and \eqref{eq:p2-localjump} gives
+\[
+ \int_{J_U\cap B(x,r)}\omega_2\big(\dG(U^-,U^+)\big)\,\dd\HH^1\le C\big(\sigma(\overline B(x,Cr))+r^3\big),
+\]
+because $\omega_2(\dG(U^-,U^+))\le C\Psi(|[A]|)$: for $t\le Cq$ and $t\le\frac\pi6$, $t\log(e/t)\le C'q\log(eC_*/q)$, both functions being increasing for the values in question and comparable. A compact set $K\subset M$ is covered by at most $Cr^{-2}$ balls $B(x_j,r)$ such that the balls $B(x_j,Cr)$ have bounded overlap. Summing, $\int_{J_U\cap K}\omega_2\,\dd\HH^1\le C\sigma(K_{Cr})+Cr$, and $r\to0$ proves \eqref{eq:p2-jumpcost} for compact sets, hence for Borel sets. In particular $U\in\mathcal U$. The last statement is proved in the same way in the charts $y=(x-x_0)/r$ of the plane, in which $\varrho=0$.
+\end{proof}
+\begin{proposition}[Quantitative rigidity \stR]\label{prop:p2-rigidity}
+Let $x_0\in M$, and let $X$ be an arrangement as in \cref{prop:p2-measured}, in the chart of $x_0$ at the radius $r$. There are $\mathsf b_1>0$ and $C$, depending only on $M$, $q$ and $Q$, such that if $\mathsf b=\mathsf m+r+\eps\le\mathsf b_1$, there is a constant $\mathsf c\in\Sph^1$ with
+\begin{equation}\label{eq:p2-rigidity}
+ \frac1{|\mathsf q_1|}\int_{\mathsf q_1}|\mathsf Y_{\rm obs}-\mathsf c|\,\dd y\ \le\ C\Big[\frac{\mathsf b}{\log(e/\mathsf b)}+\sqrt{\eps\mathsf b}+r^2\Big].
+\end{equation}
+In the plane, for every $r>0$, the same holds with $\mathsf b=\mathsf m+\eps$ and without the term $r^2$.
+\end{proposition}
+\begin{proof}
+Apply \cref{thm:p3-coframe}(iv) to the pair of \cref{prop:p2-measured}, extended to space by \cref{lem:p2-product}; its $d_0$ is at most $C\mathsf b$. Let $\psi(t)=t/\log(e/t)$, the function that is called $\Phi$ in \cref{sec:p3-coframe}. There is $R_*\in\SO(3)$ such that the mean of $|A_\eps\oplus1-R_*|$ over $Q_1$ is at most $C(\psi(C\mathsf b)+\sqrt{\eps\mathsf b}+r^2)=:\mathsf e'$. The third column shows that $R_*$ maps $e_3$ to a vector within $\mathsf e'$ of $e_3$; so $R_*$ is within $C\mathsf e'$ of $\mathsf R\oplus1$ with some $\mathsf R\in\SO(2)$, and the mean of $|A_\eps-\mathsf R|$ over $\mathsf q_1$ is at most $C\mathsf e'$. Now $\int|A_\eps-R_\eps E|\le C\sqrt{\eps b_0}$, $|E-I|\le Cr^2$ and $\int|P(R_\eps)-\mathsf Y_{\rm obs}|\le C\sqrt{\eps b_0}$, and \eqref{eq:p2-rigidity} follows with $\mathsf c=P(\mathsf R)$. In the plane $E=I$, so the hypothesis $\|E-I\|_{C^1}\le C_Er^2$ of \cref{thm:p3-coframe}(iv) holds with every positive number in the place of $r$. We apply it with the number $\eps$; then $d_0\le C(\mathsf m+\eps)$, and the last term $\eps^2$ is at most $\sqrt{\eps\mathsf b}$.
+\end{proof}
+\noindent These are \cite[Thm.~5.1, Prop.~5.2]{OKP}. The square there has side $r$ and the metric is written in an isothermal chart that is normalised at the centre; normal coordinates have the same property, that the frame turns against parallel transport only by $O(r^2)$. The first term is small compared with $\mathsf b$, by the factor $1/\log(e/\mathsf b)$; this gain is what makes the sum over many boxes in \cref{sec:p2-lower} small.
+
+\subsection{A jump needs strain and defects}
+Let $k_i$ be the number of the faces of $T$ at $x_i$, call the sites with $k_i\ne6$ \emph{defects}, and let $\kappa_X=\mathsf a\sum_{k_i\ne6}\delta_{x_i}$ be the \emph{defect measure}. By \cref{lem:p2-regular}(c), $\kappa_X(K)\le C\sigma_X(K_{C\mathsf a})$ for every set $K$. The following inequality is \cite[(G1), Prop.~10.1]{OKP}. The orientation theorem bounds the jumps by the strain alone; here the bound is by the geometric mean of the strain and the number of the defects.
+\begin{proposition}[Strain and defects \stR]\label{prop:p2-straindefect}
+Let $X_N$ be as in \cref{thm:p2-orientation}, and let $U_{X_N}\to U$, $\sigma_{X_N}\rightharpoonup\sigma$ and $\kappa_{X_N}\rightharpoonup\kappa$ along a subsequence. Then for every open set $V\subset M$
+\[
+ \int_{J_U\cap V}\dG(U^-,U^+)\,\dd\HH^1\ \le\ C\sqrt{\sigma(\overline V)\,\kappa(\overline V)} ,
+\]
+with a constant that depends only on $M$, $q$ and $Q$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: fields on a larger scale.} Consider a chart with centre $x_0$ and radius $r$ as in \cref{prop:p2-measured}, fix a number $L\ge1$, and let $\eps$ be so small that $\mathsf t=L\eps\le\frac1{100}$. For $y\in\mathsf q_9$ let $\mathsf d(y)=C_0(\sum_{e\subset\partial\mathsf T}|\ell_e-1|+\mathsf H^{-2})$, where $\mathsf T$ is the face that contains $y$, so that
+\begin{equation}\label{eq:p2-dint}
+ \int_{\mathsf q_9}\mathsf d^2\,\dd y\le C(\eps^2S(\mathsf q_{12})+\mathsf H^{-4})\le C(\eps\mathsf m+\eps^4\varrho^2).
+\end{equation}
+Call $y\in\mathsf q_7$ \emph{clean} if no defect has its chart position in $B(y,8\mathsf t)$. By \cref{lem:p2-develop}(a), applied to a geodesic ball that contains $B(y,4\mathsf t)$ and lies in $B(y,8\mathsf t)$ (its radius in $M$ is at most $8\mathsf tr\le r_M$, which is less than the number $c_M$ of that lemma), there is then a development on $B(y,4\mathsf t)$; let $\zeta_y$ be $\eps$ times this map. It is Lipschitz with a bounded constant, because the faces are uniformly shape regular, and for a suitable $C_0$
+\[
+ \dist\big(D\zeta_yE^{-1},\SO(2)\big)\le\mathsf d\qquad\text{almost everywhere in }B(y,4\mathsf t);
+\]
+this holds on irregular faces as well. Let $\mathsf d_y^2=\mathsf t^{-2}\int_{B(y,4\mathsf t)}\mathsf d^2$. By the rigidity theorem of Friesecke, James and M\"uller \cite[Thm.~3.1]{FJM}, applied to $\zeta_y\circ E(y)^{-1}$ on a disc, and since $E$ varies by at most $C\varrho\mathsf t$ on $B(y,4\mathsf t)$, there is $R_y\in\SO(2)$ with
+\[
+ \mathsf t^{-2}\int_{B(y,2\mathsf t)}|D\zeta_y-R_yE(y)|^2\le C(\mathsf d_y^2+\varrho^2\mathsf t^2).
+\]
+Let $\varphi_{\mathsf t}$ be a smooth radial probability density with support in $B(0,\mathsf t)$ and $|\varphi_{\mathsf t}|+\mathsf t|\nabla\varphi_{\mathsf t}|\le C\mathsf t^{-2}$, and $\mathsf F=\varphi_{\mathsf t}*D\zeta_y$ on $B(y,\mathsf t)$. Then $\mathsf F$ is smooth, its rows are closed, and on $B(y,\mathsf t)$
+\begin{equation}\label{eq:p2-Fest}
+ |\mathsf F-R_yE(y)|\le C(\mathsf d_y+\varrho\mathsf t),\qquad|D\mathsf F|\le C\mathsf t^{-1}(\mathsf d_y+\varrho\mathsf t).
+\end{equation}
+Divide the plane into closed squares of side $\mathsf t$. Let $\mathsf N$ be the union of those squares meeting $\mathsf q_5$ which contain a point that is not clean or a point $y$ with $\mathsf d_y>c_1$, with a small constant $c_1$, and $\mathsf W$ the union of the other squares meeting $\mathsf q_5$. A square with a point that is not clean has a defect within $C\mathsf t$; a square with a clean point $y$ and $\mathsf d_y>c_1$ has $\int_{B(y,4\mathsf t)}\mathsf d^2>c_1^2\mathsf t^2$. By bounded overlap and \eqref{eq:p2-dint} the number of the squares in $\mathsf N$ is at most
+\begin{equation}\label{eq:p2-Ncount}
+ C\Big(\frac{\hat\kappa}\eps+\frac{\eps\mathsf m+\eps^4\varrho^2}{\mathsf t^2}\Big),\qquad\hat\kappa=\eps\,\#\{\text{defects with position in }\mathsf q_7\}.
+\end{equation}
+On $\mathsf W$ let $\mathsf FE^{-1}=R(I+\mathsf S)$ be the polar decomposition; by \eqref{eq:p2-Fest} it is defined if $c_1$ and $\eps$ are small, and with $\mathsf d_y$ formed at the point $y$ itself
+\begin{equation}\label{eq:p2-Sest}
+ |\mathsf S|\le C(\mathsf d_y+\varrho\mathsf t),\qquad|DR|+|D\mathsf S|\le C\big(\mathsf t^{-1}\mathsf d_y+\varrho\big).
+\end{equation}
+Two developments differ by an element of $\Gamma$; so $R$ is determined up to the multiplication from the left by a rotation by a multiple of $\frac\pi3$, and $\mathsf S$ is determined. Hence $\mathsf Y_L=P(R)$ and $V_{ab}=L_R((\mathsf SEe_a)\wedge E^{-\top}e_b)$ are well-defined smooth fields on $\mathsf W$. Let $\mathsf Y_L=0$ and $V=0$ on $\mathsf N$.
+
+\emph{Step 2: the flux identity for a smooth closed field.} We claim that on the interior of $\mathsf W$
+\begin{equation}\label{eq:p2-smoothflux}
+ \Big|\partial_a\mathsf Y_L-\sum_b\partial_bV_{ab}\Big|\le C\big(|\mathsf S|\,|DR|+\varrho\big).
+\end{equation}
+Let $W_a=R^\top\partial_aR$, a skew matrix, and $\mathsf M_a=R^\top(\partial_a\mathsf F)E^{-1}$. Differentiate $\mathsf FE^{-1}=R(I+\mathsf S)$ and use $|DE|\le C\varrho$: $W_a+\partial_a\mathsf S=\mathsf M_a+O(|\mathsf S||DR|+\varrho)$. Taking the skew and the symmetric parts, $W_a=\operatorname{skew}\mathsf M_a$ and $\partial_a\mathsf S=\operatorname{sym}\mathsf M_a$, up to errors of the same order. As the rows of $\mathsf F$ are closed, $\partial_a\mathsf Fe_b=\partial_b\mathsf Fe_a$, that is, $\mathsf M_aEe_b=\mathsf M_bEe_a$. Since $\sum_bEe_b\otimes E^{-\top}e_b=I$,
+\[
+ \sum_b(\mathsf M_bEe_a)\wedge E^{-\top}e_b=\sum_b(\mathsf M_aEe_b)\wedge E^{-\top}e_b=\mathsf M_a-\mathsf M_a^\top ,
+\]
+and $\sum_b(\mathsf M_b^\top Ee_a)\wedge E^{-\top}e_b=0$, because the bilinear form of this matrix at the pair $Ee_c$, $Ee_d$ is $\pm Ee_a\cdot(\mathsf M_dEe_c-\mathsf M_cEe_d)=0$. Adding the two and dividing by two, $\sum_b(\partial_b\mathsf S\,Ee_a)\wedge E^{-\top}e_b=\operatorname{skew}\mathsf M_a+O(|\mathsf S||DR|+\varrho)=W_a+O(|\mathsf S||DR|+\varrho)$. Apply $L_R$, and note that $\partial_a\mathsf Y_L=L_R(W_a)$ and that $L_R$ depends smoothly on $R$. This is \eqref{eq:p2-smoothflux}.
+
+\emph{Step 3: the limit in one chart.} On $\mathsf q_5$ we have $\partial_a\mathsf Y_L=\sum_b\partial_bV_{ab}+\mu_a$ with a measure $\mu$. By \eqref{eq:p2-smoothflux} and \eqref{eq:p2-Sest} its density on $\mathsf W$ is at most $C(\mathsf t^{-1}\mathsf d_y^2+\varrho)$, and by \eqref{eq:p2-dint} and Fubini's theorem the integral of $\mathsf t^{-1}\mathsf d_y^2$ over $\mathsf q_5$ is at most $C\mathsf t^{-1}(\eps\mathsf m+\eps^4\varrho^2)\le C(\mathsf m/L+\varrho)$. Its part on the boundary of $\mathsf N$ is at most $C\mathsf t$ times the number in \eqref{eq:p2-Ncount}. Hence
+\begin{equation}\label{eq:p2-muL}
+ |\mu|(\mathsf q_5)\le C\Big(\frac{\mathsf m}L+L\hat\kappa+\varrho\Big).
+\end{equation}
+Now let $N\to\infty$ along the subsequence, with $r$ and $L$ fixed. By \eqref{eq:p2-Sest}, $\|V\|_{L^2(\mathsf q_5)}^2\le C(\eps\mathsf m+\eps^4\varrho^2+\varrho^2\mathsf t^2)\to0$. Moreover $\mathsf Y_L-\mathsf Y_{\rm obs}\to0$ in $L^1(\mathsf q_5)$: at a point of $\mathsf W$ in a regular face, $\mathsf Y_{\rm obs}$ is $P$ of the polar rotation of $D\zeta_yE^{-1}$, so $|\mathsf Y_L-\mathsf Y_{\rm obs}|\le C(|\mathsf F-D\zeta_y|+|\mathsf S|+\mathsf d)$, whose square has an integral of order $\eps\mathsf m+\varrho^2\mathsf t^2$; the irregular faces have an area of order $\eps\mathsf m$; and $|\mathsf N|\le C(\mathsf t^2\hat\kappa/\eps+\eps\mathsf m+\eps^4\varrho^2)\to0$. So $\mathsf Y_L$ converges in $L^1(\mathsf q_5)$ to the field $\mathsf Y$ of the limiting orientation $U$ in the frame of $E$, and $D\mathsf Y$ is the weak limit of the measures $\mu$. With \eqref{eq:p2-muL}, and since lengths in $M$ are $r$ times those in the chart,
+\[
+ \int_{J_U\cap B(x_0,r)}\dG(U^-,U^+)\,\dd\HH^1\le Cr\,|D\mathsf Y|(\mathsf q_4)\le C\Big(\frac{\sigma(\overline B(x_0,Cr))}L+L\,\kappa(\overline B(x_0,Cr))+r^3\Big).
+\]
+
+\emph{Step 4: conclusion.} Let $K\subset V$ be compact and cover it by at most $Cr^{-2}$ balls $B(x_j,r)$ such that the balls $B(x_j,Cr)$ have bounded overlap. Summing, and letting $r\to0$ and then $K\uparrow V$, we get
+\[
+ \int_{J_U\cap V}\dG(U^-,U^+)\,\dd\HH^1\le C\Big(\frac{\sigma(\overline V)}L+L\,\kappa(\overline V)\Big)\qquad\text{for every }L\ge1 .
+\]
+If $\kappa(\overline V)=0$ let $L\to\infty$. Otherwise take $L=\max\{1,(\sigma(\overline V)/\kappa(\overline V))^{1/2}\}$; if this is one, then $\sigma(\overline V)\le\kappa(\overline V)\le C\sigma(\overline V)$, the second inequality because $\kappa\le C\sigma$, and the right-hand side is again at most $C\sqrt{\sigma(\overline V)\kappa(\overline V)}$.
+\end{proof}
+
+\subsection{Curvature forces jumps}
+\begin{lemma}[Loop law on circles \stR]\label{lem:p2-loop}
+Let $U\in\cA_2(M)$ and let $D_\varrho$ be the geodesic disc of radius $\varrho$ about a point, below the injectivity radius. For almost every $\varrho$
+\[
+ \sum_{x\in J_U\cap\partial D_\varrho}\dG(U^-(x),U^+(x))\ \ge\ \dist\Big(\int_{D_\varrho}K\,\dd A,\ \tfrac\pi3\Z\Big).
+\]
+\end{lemma}
+\begin{proof}
+Polar coordinates about the point are a sweep in the sense of \cref{def:sweep} on every annulus, with loops $\partial D_\varrho$, and the holonomy of $\partial D_\varrho$ is the rotation by the angle $\int_{D_\varrho}K\,\dd A$. The stabiliser of a class consists of the rotations by multiples of $\frac\pi3$. So the lemma is \eqref{eq:looplaw}.
+\end{proof}
+\begin{proposition}[The local law \stR]\label{prop:p2-locallaw}
+Let $D$ be a geodesic disc of radius $r$, with $2r$ below the injectivity radius, such that on the concentric disc of radius $2r$ the curvature has one sign and $0<k_-\le|K|\le k_+$, with $k_+r^2$ smaller than an absolute constant. Then
+\[
+ c\,k_-r^3\log\frac1{k_-r^2}\ \le\ \inf_{U\in\mathcal U}\int_{J_U\cap D}\omega_2\big(\dG(U^-,U^+)\big)\,\dd\HH^1\ \le\ C\,k_+r^3\log\frac1{k_+r^2}
+\]
+with absolute constants $c,C>0$.
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} For $\varrho\in(\frac r2,\frac{3r}4)$ the integral of $|K|$ over $D_\varrho$ lies between $ck_-r^2$ and $\frac\pi6$. By \cref{lem:p2-loop} the jump angles on $\partial D_\varrho$ add up to at least $ck_-r^2$, for almost every $\varrho$. The function $t\mapsto\omega_2(\min\{t,1\})$ is nondecreasing and concave on $[0,\infty)$ and vanishes at zero; so it is subadditive, and the sum of $\omega_2$ over the jumps is at least $\omega_2(ck_-r^2)$. Integrate over $\varrho$; by \eqref{eq:coarea} with $\Lambda_\Phi=1$,
+\[
+ \int_{J_U\cap D}\omega_2\,\dd\HH^1\ge\frac r4\,\omega_2(ck_-r^2)\ge c'k_-r^3\log\frac1{k_-r^2}.
+\]
+\emph{Upper bound.} In normal coordinates about the centre take the open square $Q_0$ of side $\frac52r$. It contains $D$ and lies in the disc of radius $2r$, on which the metric lies between $\frac12$ and $2$ times the Euclidean one, since $k_+r^2$ is small, and the curvature matrix satisfies $|F|_\infty\le Ck_+$. \Cref{lem:dyadic} with $d=2$, $f=\omega_2$, extended by $\omega_2(1)$ to $[1,\pi]$, gives $U\in\cA_2(Q_0)$ with
+\[
+ \int_{J_U\cap Q_0}\omega_2\,\dd\HH^1\le Cr\sum_{k\ge0}2^k\omega_2(Ck_+r^24^{-k})\le C'r\,\omega_2(k_+r^2),
+\]
+by the computation in the proof of \cref{thm:local}. Let $E_0\subset Q_0$ be the closed concentric square of side $\frac94r$. It contains $\overline D$ in its interior. By \cref{lem:glue} the field that is equal to $U$ on $E_0$ and, on $M\setminus E_0$, to a field of finite cost on $M$ (\cref{prop:finite}) belongs to $\mathcal U$; the new interface lies in $\partial E_0$, which has finite length and does not meet $D$.
+\end{proof}
+\begin{proposition}[Interfaces at all scales \stR]\label{prop:p2-scales}
+Let $U\in\mathcal U$ and let $D_0$ be a geodesic disc of radius $R_0$, below the injectivity radius, on which the curvature has one sign and $|K|\ge k>0$, with $R_0^2\sup_{D_0}|K|$ smaller than an absolute constant. Write $\theta=\dG(U^-,U^+)$ and, for $0<t\le1$,
+\[
+ \mathsf l(t)=\HH^1\big(J_U\cap D_0\cap\{\theta>t\}\big),\qquad\mathsf j(t)=\int_{J_U\cap D_0\cap\{\theta\le t\}}\theta\,\dd\HH^1 .
+\]
+Then $\mathsf l(t)<\infty$, $\mathsf j(t)>0$, and
+\begin{equation}\label{eq:p2-lm}
+ \mathsf l(t)\,\mathsf j(t)\ge c\,k\,|D_0|^2\qquad\text{for all sufficiently small }t .
+\end{equation}
+Consequently $\mathsf l(t)/\log(1/t)\to\infty$ as $t\to0$, and $\limsup_{t\to0}\sqrt t\,\mathsf l(t)\ge c\sqrt k\,|D_0|$.
+\end{proposition}
+\begin{proof}
+As $\omega_2$ is increasing, $\mathsf l(t)\le\omega_2(t)^{-1}\int_{J_U}\omega_2(\theta)\,\dd\HH^1<\infty$. Let $0<\varrho\le\frac12R_0$. The disc $D_0$ contains at least $c_0|D_0|/\varrho^2$ disjoint discs of radius $\varrho$. In each of them, by \cref{lem:p2-loop}, for almost every $\varsigma\in(\frac\varrho2,\frac{3\varrho}4)$ the jump angles on the concentric circle of radius $\varsigma$ add up to at least $ck\varrho^2$. The radii whose circle meets $J_U\cap\{\theta>t\}$ have measure at most the length of this set in the disc, by the coarea inequality for the distance to the centre; for all discs together they have measure at most $\mathsf l(t)$. For the other radii the whole sum comes from jumps with $\theta\le t$. Integrating over these radii, and using the coarea inequality for the function $\theta$ on $J_U\cap\{\theta\le t\}$,
+\begin{equation}\label{eq:p2-lm1}
+ c\,k\varrho^2\Big(\frac{c_0|D_0|}{4\varrho}-\mathsf l(t)\Big)\le\mathsf j(t)\qquad(0<\varrho\le\tfrac12R_0).
+\end{equation}
+If $\mathsf j(t)$ were zero, then $\mathsf l(t)\ge c_0|D_0|/(4\varrho)$ for all small $\varrho$, which is impossible. By dominated convergence $\mathsf e(t):=\int_{J_U\cap\{\theta\le t\}}\omega_2(\theta)\,\dd\HH^1\to0$ as $t\to0$, and $\omega_2(\theta)\ge\theta\log(e/t)$ for $\theta\le t$; so
+\begin{equation}\label{eq:p2-lm2}
+ \mathsf j(t)\le\frac{\mathsf e(t)}{\log(e/t)}\longrightarrow0 .
+\end{equation}
+If $\mathsf l(t)$ were bounded along a sequence $t\to0$, a small fixed $\varrho$ would make the left-hand side of \eqref{eq:p2-lm1} positive and independent of $t$, against \eqref{eq:p2-lm2}. So $\mathsf l(t)\to\infty$, and for small $t$ the choice $\varrho=c_0|D_0|/(8\mathsf l(t))$ is admissible in \eqref{eq:p2-lm1}. This is \eqref{eq:p2-lm}. With \eqref{eq:p2-lm2}, $\mathsf l(t)/\log(e/t)\ge ck|D_0|^2/\mathsf e(t)\to\infty$. For the last assertion, $\mathsf j(t)=\int_0^t(\mathsf l(\tau)-\mathsf l(t))\,\dd\tau\le\int_0^t\mathsf l(\tau)\,\dd\tau$ by Fubini's theorem. If $\sqrt\tau\,\mathsf l(\tau)\le\mathsf s$ for all $\tau\le t$, then $\mathsf j(t)\le2\mathsf s\sqrt t$ and $\mathsf l(t)\mathsf j(t)\le2\mathsf s^2$, so $\mathsf s^2\ge\frac12ck|D_0|^2$ by \eqref{eq:p2-lm}.
+\end{proof}
+\noindent The dyadic field of \cref{prop:p2-locallaw} has $\mathsf l(t)\le C|D_0|\sqrt{k/t}$ on a square where $|K|$ is comparable to $k$: the interfaces with jumps above $t$ separate squares of side at least $c\sqrt{t/k}$. So the rate $t^{-1/2}$ cannot be improved.
+\begin{proof}[Proof of \cref{thm:p2-curv}\textup{(2)}, \textup{(3)}]
+Assertion (2) is \cref{prop:p2-locallaw} and its proof. For (3), the open set $V\cap\{K\ne0\}$ contains a disc $D_0$ as in \cref{prop:p2-scales}, and $\ell(t)\ge\mathsf l(t)$.
+\end{proof}
+\begin{proposition}[Defects of both signs \stR]\label{prop:p2-bothsigns}
+Let $X_N\subset M$ be sets with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, $\mathsf a\to0$, whose Delaunay triangulations $T_N$ have strain $S\le C_0\mathsf H$. In every open set $V$ that meets $\{K\ne0\}$ the number of the vertices of $T_N$ with fewer than six neighbours and the number of those with more than six are at least $c\,\mathsf H$ for large $N$, with $c>0$ depending on $M$, $V$, $q$, $Q$ and $C_0$, and both are at most $C\mathsf H$.
+\end{proposition}
+\begin{proof}
+The upper bound is \cref{lem:p2-regular}(c). For the lower bound let $D$ be a disc as in \cref{prop:p2-locallaw}, with $\overline D\subset V$. If there were no constant $c$ such that the number of the defects in $V$ is at least $c\mathsf H$ for all sets of the class with large $N$, there would be sets of the class, along a sequence $N\to\infty$, with $\mathsf H^{-1}\#\{\text{defects in }V\}\to0$, along which the conclusions of \cref{thm:p2-orientation} hold and $\kappa_{X_N}\rightharpoonup\kappa$, so that $\kappa(\overline D)=0$. By \cref{prop:p2-straindefect}, $\int_{J_U\cap D}\dG\,\dd\HH^1=0$; but by \cref{lem:p2-loop} and the coarea inequality this integral is at least $ck_-r^3>0$. So the number of the defects in $V$ is at least $2c_2\mathsf H$ for large $N$, with $c_2>0$ depending only on the data stated; the same holds, with another $c_2$, for an open set $D'$ in place of $V$ whose closure is a compact subset of $V$ and which contains $\overline D$. Let $\psi$ be a Lipschitz function on $M$ with $0\le\psi\le1$, $\psi=1$ on $D'$ and support in $V$. By \cref{lem:p2-charge}, $|\sum_i(6-k_i)\psi(x_i)|\le C(1+\sqrt{S+1})\le C\sqrt{\mathsf H}$. Hence the sums of $(6-k_i)_+\psi(x_i)$ and of $(6-k_i)_-\psi(x_i)$ differ by at most $C\sqrt{\mathsf H}$, and their sum is at least the number of the defects in $D'$. So each of them is at least $\frac12c_2\mathsf H$ for large $N$. As the valences are bounded, the number of the sites with $k_i<6$ in $V$ and that of the sites with $k_i>6$ are at least $c\mathsf H$.
+\end{proof}
+\begin{proof}[Proof of \cref{cor:p2-defects}, given \cref{thm:p2-main}]
+Minimisers have uniform spacing bounds by \cref{lem:p2-spacing}, and by \cref{thm:p2-main} their excess is at most $C\mathsf H$; so $S\le C\mathsf H$ by \cref{cor:p2-strain}. Apply \cref{prop:p2-bothsigns}, and note that $\mathsf H$ is comparable to $\sqrt N$. In the triangulation the number of the neighbours of a vertex equals the number of its faces.
+\end{proof}

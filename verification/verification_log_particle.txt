@@ -1,0 +1,99 @@
+run started 2026-12-28T09:07:00Z
+python 3.13.18 numpy 2.5.3
+PASS  P1 e_12 - 6 < 0.1527 < 1/6   [e_12 - 6 = 0.065940]
+PASS  P1 (100/99)^14 (e_12 - 6) < 0.176 < 7/36   [0.075903]
+PASS  P1 numerical constants of the proof   [sum of adverse coefficients 2.145379]
+PASS  P1 lower bound: Delta >= (s/5) sum d_u^2 on 3276 deformations, s = 12 ... 30   [smallest ratio 15.5631]
+PASS  P1 upper bound: Delta <= C_s sum d_u^2   [largest ratio 3.85e-02]
+PASS  P1 Delta >= (17/42) s H^2   [smallest Delta/(s H^2) = 1.5468]
+PASS  P1 12/25 H^2 <= sum d_u^2 <= 2 H^2 (equality on the right for dilations)   [range of sum d_u^2 / H^2: 0.4969 ... 2.0000]
+PASS  P2 shells of D_3: 12 vectors of norm 2, 6 of norm 4, 24 of norm 6
+PASS  P2 enclosure of Z_{3,20} agrees with the source to 18 digits   [1.19117384798913958797 <= Z <= 1.19117384798914114175]
+PASS  P3 hexagonal packing: twelve contacts at unit density
+PASS  P3 hexagonal minus cubic row at s = 20, radius 6: about 2.89e-6   [2.8888e-06]
+PASS  P4 the remainder of the flux identity is quadratic in the jump   [largest coefficient of the residual quartic / h^2 = 0.5244, 0.5122, 0.5061, 0.5031; largest tensor entry / h^2 = 0.1748, 0.1707, 0.1687, 0.1677]
+PASS  P4 the four values reported in the source are ours times sqrt(3)/2, to the reported digits   [quotients 0.8664, 0.8662, 0.8660, 0.8661; sqrt(3)/2 = 0.8660]
+PASS  P5 cube: solid angle of the orthant = 2 pi^2 / 16   [1.233700550136]
+PASS  P5 cube: 3 * integral of n = sum beta (x-y)/|x-y| = (pi/2)(1,1,1,1)   [3*integral = 1.570796326795, pi/2 = 1.570796326795]
+PASS  P5 right simplex, vertex e_1: beta = pi/2, pi, pi, pi   [1.570796, 3.141593, 3.141593, 3.141593]
+PASS  P5 right simplex, vertex e_1: 3 * integral of n = sum beta (x-y)/|x-y|   [max difference 1.43e-11]
+PASS  P5 product of two triangles: the identity holds although the polytope is not compatible   [max difference 8.30e-14]
+PASS  P6 cube vertex: sum beta = 2 pi, d = 12, link area 2 pi = d pi/6
+PASS  P6 right simplex, vertex e_1: sum beta = 7 pi/2, d = 3, link area pi/2 = d pi/6   [link area 1.570796326795]
+PASS  P7 exact array on the torus: scaled excess O(a^(s-4))   [n=3: -2.495e+00; n=4: -1.341e+00; n=6: -5.750e-01; n=8: -3.192e-01]
+PASS  P7 displaced array: the increase of the scaled excess is O(a^(2 gamma - 1))   [n=3: -1.879e+00 (increase / (eta^2 a^0.5) = 106.813); n=4: -8.211e-01 (increase / (eta^2 a^0.5) = 103.941); n=6: -1.554e-01 (increase / (eta^2 a^0.5) = 102.763); n=8: +4.327e-02 (increase / (eta^2 a^0.5) = 102.520)]
+PASS  P7 gradient on a subcell = (tau/3) e_2 (x) (-4 s_1, 2 s_2, 2 s_3); its skew part depends on s_3
+PASS  P8 fivefold wedge: 2 pi - 5 arccos(1/3) = 7.3561 degrees   [7.35610]
+PASS  P8 sphere constant (4 pi^2 / sqrt 15) log(4e) = 24.32...   [24.32418]
+PASS  P8 Poincare formula on the unit three-sphere: great circle and great sphere meet twice on average
+PASS  P8 circle with cos(phi) = 7/8: length pi sqrt(15)/4, holonomy angle pi/4
+PASS  P8 exponents of the recovery on rounded polytopes: rho^2/h = h/rho = L^2 = h^(1/3), h/L^3 = h^(1/2)
+PASS  P8 power count at alpha = 3/10, gamma = 11/20
+PASS  P8 Steiner polynomial of the unit four-cube: area 8 + 12 pi r + 16 pi r^2 + 2 pi^2 r^3
+PASS  P9 delta_oct = 0.7209..., pt = 0.0553...   [delta_oct = 0.7209029495, pt = 0.0553736457]
+PASS  P9 identity 8 pt = 16 pi/3 - 16 sqrt2 delta_oct
+PASS  P9 identity 4 arccos(-1/3) - 2 pi = (4 sqrt2/3) delta_oct
+PASS  P9 identity pt = -(2 sqrt2/3) delta_oct + (4/3)(3 arccos(1/3) - pi)
+PASS  P9 regular tetrahedron of edge 2: volume 2 sqrt2/3, solid angle 3 arccos(1/3) - pi, G/4 = pt   [G/4 - pt = 3.3e-16]
+PASS  P9 ideal quarter: volume 2 sqrt2/3 and G = 0   [G = 4.4e-16]
+PASS  P9 ideal quarter: solid angle/(3 delta_oct) = 1/4, 1/4, 1/2, 1/2 of the piece (1/6)(8 sqrt2/3)
+PASS  P9 ideal quarter: sampled volumes of the points nearest to each vertex agree with these shares   [max deviation 9.1e-04]
+PASS  P9 derivative of the compression in each edge length at the regular tetrahedron = -(sqrt2/3) delta_oct   [-0.33983691 against -0.33983691]
+PASS  P9 all six derivatives are below -(sqrt2/6) delta_oct on the box 1 <= x_e <= 1.05 (64 corners, 4000 random points)   [largest value at a corner -0.29491, at a random point -0.30260, bound -0.16992]
+PASS  P9 sampled: compression <= pt - (sqrt2/6) delta_oct sum(x_e - 1) on that box   [smallest ratio 1.9322]
+PASS  P9 cubic star: every unit vector has scalar product >= 1/sqrt2 with a spoke (400000 samples)   [smallest sampled maximum 0.70790]
+PASS  P9 cubic star: 24 pairs at distance 1, all other distances >= sqrt2, 8 triangles, 2 at each spoke   [squared distances 1, 2, 3, 4]
+PASS  P9 hexagonal star: every unit vector has scalar product >= 1/sqrt2 with a spoke (400000 samples)   [smallest sampled maximum 0.70725]
+PASS  P9 hexagonal star: 24 pairs at distance 1, all other distances >= sqrt2, 8 triangles, 2 at each spoke   [squared distances 1, 2, 2.667, 3, 3.667, 4]
+PASS  P9 cubic star: the bound 1/sqrt2 is attained at the centre of a square face
+PASS  P9 rho^2 + 1 - sqrt2 rho <= 1 - 0.19 < 0.81 on [1, 1.255]   [min rho(sqrt2 - rho) = 0.19981]
+PASS  P9 Barlow packing (random stacking): squared distances below 3 from inner sites are 1, 2, 8/3, 3 or a subset   [1, 2, 2.6667, 3]
+PASS  P9 Barlow packing: twelve contacts at each inner site, each site in eight unit tetrahedra
+PASS  P9 Barlow packing: a pair at distance sqrt2 has four common neighbours, on the empty sphere of an octahedron
+PASS  P10 cubic star: two adjacent spokes have exactly one common adjacent spoke
+PASS  P10 hexagonal star: the pairs (e_2m, e_2m+1) have two, the pairs (e_2m+1, e_2m+2) none, all others one   [two: [(0, 1), (2, 3), (4, 5)], none: [(0, 5), (1, 2), (3, 4)]]
+PASS  P10 hexagonal planes: four in the cubic star, containing every adjacent pair; one in the hexagonal star
+PASS  P10 sum of u (x) u over the spokes = 4 I for both stars
+PASS  P10 the 48 signed permutations act faithfully on the twelve spokes of the cubic star
+PASS  P10 the graph of the cubic star has exactly 48 automorphisms, all induced by signed permutations   [48 automorphisms]
+PASS  P10 cubic star: the orthogonal maps taking a spoke with its four neighbours to such a set are signed permutations   [48 maps]
+PASS  P10 the four spokes adjacent to a spoke form a rectangle with the sides 1 and sqrt2   [[0.0, 1.0, 1.414213562, 1.732050808]]
+PASS  P10 w, w'-w, w''-w are linearly independent and w'-w, w''-w are spokes
+PASS  P10 model cells: volumes 1/(6 sqrt2) and sqrt2/3; the fourteen ideal shares at a site add up to v = 1/sqrt2
+PASS  P10 coefficient of a contact: 2 * 3 V_T/6 + 2 * 3 V_O/12 = v/2, and 2 * (3 sqrt2/12) = sqrt2/2
+PASS  P10 model cells: volume - V0 - (3 V0/#edges) sum d_e = O(eps^2) for 400 random displacements of size 1e-5   [remainder/eps^2 at most 3.56 (tetrahedron), 9.62 (octahedron)]
+PASS  P10 octahedron: sum of the three diagonals - 3 sqrt2 - (sqrt2/4) sum d_e = O(eps^2)   [remainder/eps^2 at most 18.21]
+PASS  P10 rigidity matrices of the two model cells have the ranks 6 and 12 (isostatic)
+PASS  P10 sqrt(8/3) < T' < rho < rho' < sqrt3, sqrt3 - rho' > 0.0047, rho' - rho = 3/110
+PASS  P10 switch: 0 <= p' <= 2 and |p''| <= 60   [max p' = 1.8750, max |p''| = 5.7735]
+PASS  P10 bands: nonnegative, supported in [max(rho, D/2), 2D], sum to chi W, and |W_D| + |W_D'| + |W_D''| <= A_D   [largest ratio to A_D: 1.439e-05; partition error 2.2e-16; smallest W_D/W -8.9e-16]
+PASS  P10 sum over D of D^14 A_D <= 1e6 2^30 (1+s)^2 (17/10)^(-s) for s = 19, 20, 25, 40, 80, 160
+PASS  P10 exact cancellation 6 k + 6 sum alpha-bar_D = 0 at s = 19 (lattice sum through radius 13)   [2.16e-13; s e_s = 114.0857]
+PASS  P10 exact cancellation 6 k + 6 sum alpha-bar_D = 0 at s = 24 (lattice sum through radius 13)   [3.66e-13; s e_s = 144.0181]
+PASS  P10 squared lengths of L below 4.41 are 1, 2, 3, 4: none between rho^2 and rho'^2, 12 and 6 vectors in the first two shells
+PASS  P10 greedy step: rho^2 - 2 rho (1/sqrt2 - 1e-4) + (1 + 1e-4)^2 <= (rho - 1/3)^2 for rho >= 2
+PASS  P10 basis (1,1,0), (1,0,1), (0,1,1)/sqrt2: |det| = covolume 1/sqrt2, inverse of norm sqrt2, l1 norm of the coefficients <= sqrt6 |z|   [largest l1 norm on the unit sphere 2.345208]
+PASS  P10 every nonzero z in L with |z| <= 13 has a spoke w with |z - w|^2 <= |z|^2 - sqrt2 |z| + 1 < |z|^2
+PASS  P10 squared distances in L are integers
+PASS  P10 Barlow packing: squared distances below 11/3 are 1, 2, 8/3, 3; the value 8/3 only for aligned points two layers apart   [[np.float64(1.0), np.float64(2.0), np.float64(2.666667), np.float64(3.0)]]
+PASS  P10 contact remainder: W(1+d) - 1 + s d >= s^2 d^2 / (2 (1 + s delta_0)) for -1 < d <= delta_0   [smallest ratio 1.0557]
+PASS  P10 numerical margins: (sqrt(8/3) - 1/40)/(1 + 1/160) > 3/2, sqrt(8/3) + 1/40 < 5/3, 1.75 > (1 + 1/480)(1 + 1/160) 19/11
+PASS  P11 graph of the cubic star: 12 vertices, 24 edges, connected after the removal of any two vertices
+PASS  P11 graph of the cubic star: eight triangles, two at every vertex   [8 triangles, per vertex [2]]
+PASS  P11 cubic star: no other spoke lies in the closed cone over a triangle of the star   [some barycentric coefficient is below -1.000]
+PASS  P11 graph of the hexagonal star: 12 vertices, 24 edges, connected after the removal of any two vertices
+PASS  P11 graph of the hexagonal star: eight triangles, two at every vertex   [8 triangles, per vertex [2]]
+PASS  P11 hexagonal star: no other spoke lies in the closed cone over a triangle of the star   [some barycentric coefficient is below -0.667]
+PASS  P12 long bonds: n^T sym(grad u) n is a combination of the edge variations on both cells   [residual 1.6e-15]
+PASS  P12 long bonds: absolute sums of the coefficients at most 3 (tetrahedron) and 31/3 (octahedron)   [largest on 4000 directions 2.9995 and 3.0568]
+PASS  P12 octahedron: the formulas for the gradient in terms of the means of the edge variations   [largest error 3.6e-15]
+PASS  P12 6144 pi <= 19302, 2 pi^2 <= 20, 34 * 19302 / 2^16 < 11 < 44
+PASS  P12 cut-off: e^(1/2) / (1 - e^(-2)) < 2   [1.9068]
+PASS  P12 constant C_P: 715*64*6*54 = 14826240, and with 4*8*20*54 = 34560 it is covered by 1.5e7 * 19302^4 * 30^3
+PASS  P12 short shells: 19*20/1.3^21 <= 1.54, 19/1.3^20 <= 0.1, 32*48*54 <= 10^5, 14 (28 + 1) = 406
+PASS  P12 bands: 343*267*36000^2 <= 1.2e14, 2.4e14 <= (7000*3600)^2, and 18 K^2 + (21*192 + 54*1375) K <= 23 K^2 for K = 19302
+PASS  P12 at most 343 D^3 nonzero points of L in the ball of radius 2D + 1   [{1: 176, 2: 766, 4: 4320}]
+PASS  P12 threshold: 378*4/(2 sqrt 2) < 540, 2/111 < 1/51 <= log(51/50), (10/17)(5/3) = 50/51
+PASS  P12 size of the search: 8 C_P > 10^29, K > 8*10^29 and 540*19302*K^3 > 10^96 for every admissible tuple   [16 C_P >= 8.995e+29]
+
+All checks of particle.py passed.

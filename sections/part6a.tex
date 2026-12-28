@@ -1,0 +1,325 @@
+% =====================================================================
+\clearpage
+\part{The particle argument in three dimensions}\label{part:p3}
+\Cref{part:particles} reduced Theorem~B to the inputs \textup{(P2)}, \textup{(P3)} and \textup{(P3$'$)}. This part proves \textup{(P3)} and \textup{(P3$'$)}. It writes out the argument of the Unified edition \cite{OKU}, together with the results of that edition which were left aside in Parts~I--V, in the notation of this manuscript; where the source is condensed the missing steps are supplied, and where they could not be supplied along the lines of the source another proof is given. One group of statements is quoted from the literature and not proved: the six statements \textup{(K1)--(K6)} of \cref{sec:p3-hales}. The convex geometry on which the argument for \textup{(P3$'$)} ends is contained in \cref{sec:zeroset} to \cref{sec:p3-straight}.
+
+% ---------------------------------------------------------------------
+\section{Conventions, the joint statement and the net bounds}\label{sec:p3-conv}
+\subsection{How the statements are marked}\label{sec:p3-status}
+In this part and in the next the headings of the statements carry a mark.
+\begin{description}[leftmargin=3.2em,labelwidth=2.6em,labelsep=.6em,font=\normalfont]
+\item[\stR] The statement is proved in this manuscript. The proof uses only textbook results, published results that are cited at the point of use, and other statements with this mark.
+\item[\stR, \textup{given \dots}] The same, but the proof rests on one of the hypotheses \textup{(K1)--(K6)}, \textup{(GM)}, or on a statement that rests on them. The words \emph{given \cref{thm:p3-W}} mean: given \textup{(K1)--(K6)}, which enter through that theorem alone.
+\end{description}
+The mark refers to the relation with the source: the letter stands for \emph{re-proved}. It was assigned after the proof had been written out and checked line by line; the further checks are described in \cref{sec:audit}. Notes headed \emph{Checked} record what was verified beyond this, for instance by computation, and where the proof differs from that of the source.
+
+\subsection{Units}\label{sec:p3-units}
+Throughout this part $d=3$, $s>3$, and $D_3$, $L_3=2^{-1/3}D_3$, $Z_{3,s}$, $p_{3,s}=sZ_{3,s}/3$ are as in \cref{sec:intro-def,lem:lattices,lem:pressure}. A space of volume $A$ carries $N$ sites; the \emph{spacing} is $h=(A/N)^{1/3}$. The packing arguments use a second unit, in which nearest neighbours of the reference lattice are at distance one. Put
+\[
+ v=\frac1{\sqrt2},\qquad b=h\,v^{-1/3},\qquad L=2^{-1/2}D_3=v^{1/3}L_3 .
+\]
+The lattice $L$ has shortest vectors of length $1$, twelve of them, and covolume $v$; $b$ is the \emph{contact length}. Lengths divided by $b$ are said to be in \emph{contact units}. Write
+\begin{equation}\label{eq:p3-halfrow}
+ W(t)=t^{-s},\qquad e_s=\frac12\sum_{y\in L\setminus\{0\}}W(|y|),\qquad P_s=\frac{s\,e_s}{3v},
+\end{equation}
+so that $Z_{3,s}=\sum_{y\in L\setminus\{0\}}(v^{-1/3}|y|)^{-s}=2v^{s/3}e_s$. For a finite set $X=\{x_i\}$ in a metric measure space let $\ell_{ij}=\dist(x_i,x_j)/b$, let $u_i$ be the volume of the Voronoi cell of $x_i$ divided by $b^3$ (ties are broken by a fixed measurable order), and $V_i=u_i/v$ the same volume divided by $h^3$. The \emph{excess row} of the site $i$ is
+\begin{equation}\label{eq:p3-row}
+ r_i=\frac12\sum_{j\ne i}W(\ell_{ij})-e_s+P_s\,(u_i-v),\qquad
+ w_i=2v^{s/3}r_i=\sum_{j\ne i}\Big(\frac{\dist(x_i,x_j)}h\Big)^{-s}-Z_{3,s}+p_{3,s}\,(V_i-1).
+\end{equation}
+The second expression follows from $2v^{s/3}P_s(u_i-v)=\frac{sZ_{3,s}}3(V_i-1)$. If the cells are those of all $N$ sites of a space of volume $A=Nh^3$, then $\sum_iV_i=N$ and
+\begin{equation}\label{eq:p3-sumrows}
+ \sum_iw_i=h^sE_s(X)-NZ_{3,s},\qquad D_{3,s,N}=h^2\min_X\sum_iw_i .
+\end{equation}
+For a subfamily of the sites, or for the cells of a subdomain, there is no such identity, and the pressure term must be kept. This is why it appears in \eqref{eq:p3-row}.
+
+\paragraph{Dictionary} The source writes $a$ for the spacing $h$, $h_i$ for the excess row $r_i$, $e$ and $P$ for $e_s$ and $P_s$, $m_N$ for $h^s\cM_{3,s}$, $\sigma_s$ for the tension $\tau_{3,s}$, $G$ for $G_3$ and $\mathcal T$ for the tensor $T_3$ of \cref{sec:classes}. Its relaxed quantity $\mathcal R_s(K)$ is $\cR_s(K)$ of \eqref{eq:relax}.
+
+\subsection{The joint statement of the source}\label{sec:p3-joint-statement}
+The source combines its assertions for $d=3$ in one theorem \cite[Thm.~1.1]{OKU}. In the present notation it reads as follows.
+\begin{quote}
+\emph{There is $s_0<\infty$ such that for every $s\ge s_0$:}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{on every smooth compact connected oriented Riemannian three-manifold $M$ without boundary, with the geodesic distance or with the chords of a fixed smooth isometric embedding, a relaxed two-lattice plate problem defines a continuous tension $\tau_{3,s}$ with $c_s\omega(\theta)\le\tau_{3,s}\le C_s\omega(\theta)$, and $\lim_ND_{3,s,N}(M)=\min_{U\in\cA_3(M)}\int_{J_U}\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2$;}
+\item \emph{for convex bodies $K\subset\R^4$ of three-area $A$ and volume at least $v_0$, with chords, $\cR_s(K)\ge0$, with equality precisely when $K$ is a convex polytope whose regular part has the common frame property, and every such polytope admits recovering trials at all sufficiently large counts.}
+\end{enumerate}
+\end{quote}
+Part~(i) is the input \textup{(P3)}. Part~(ii) follows from \textup{(P3$'$)}, from the recovery of \cref{thm:facet3} and from \textup{(P3)}, as shown in the proof of Theorem~B (\cref{sec:thmB}); conversely \textup{(P3$'$)} is the form in which part~(ii) is applied to minimisers on converging shells. The source derives (i) from its Theorems~3.1, 4.1 and 5.1 and (ii) from its Theorem~3.1, Proposition~3.3, Theorem~6.1 and Proposition~6.2. These are written out in \cref{sec:p3-conv} to \cref{sec:p3-leading} and in the sections that follow.
+
+\subsection{Uniform geometry of the admissible spaces}
+The particle estimates need two facts about the space that carries the sites: balls have volume comparable to the cube of their radius, and in the embedded cases the two distances are comparable. Both hold with constants that are uniform on the class $\cK_{A,v_0}$.
+\begin{lemma}[Uniform geometry \stR]\label{lem:p3-geometry}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $M$ be a compact connected Riemannian three-manifold, $\Phi\colon M\to\R^m$ a smooth isometric embedding and $d$ the geodesic distance. There are constants $0<c_1\le C_1$ and $C_\Phi\ge1$ with $c_1r^3\le\Vol B_r(x)\le C_1r^3$ for $x\in M$, $0<r\le\diam M$, and $|\Phi(x)-\Phi(y)|\le d(x,y)\le C_\Phi|\Phi(x)-\Phi(y)|$.
+\item Let $K\in\cK_{A,v_0}$ be a convex body in $\R^4$. Then $K$ contains a ball $B(o,r_{\rm in})$ with $r_{\rm in}=v_0/A$ and has diameter at most $D_0=3A^3/(4\pi v_0^2)$. With $L_1=3D_0^2/r_{\rm in}$, for all $x,y\in\partial K$ and $0<r\le D_0$,
+\[
+ c_1r^3\le\HH^3\big(\partial K\cap B(x,r)\big)\le2\pi^2r^3,\qquad |x-y|\le d_{\partial K}(x,y)\le\frac{\pi L_1}{2r_{\rm in}}\,|x-y|,
+\]
+where $d_{\partial K}$ is the intrinsic distance of $\partial K$ and $c_1=\frac{16}{3\pi}(r_{\rm in}/L_1)^3$. The radial projection $\varpi(x)=(x-o)/|x-o|$ is a bijection of $\partial K$ onto the unit sphere about $o$, it is $(1/r_{\rm in})$-Lipschitz, and its inverse is $L_1$-Lipschitz for the spherical distance.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) In a normal coordinate ball of fixed small radius the metric is comparable to the Euclidean one, which gives both volume bounds for small $r$; for the remaining radii the volume lies between a positive constant and $\Vol M$. The first inequality for $\Phi$ holds because $\Phi$ preserves the length of curves. For the second, $d(x,y)/|\Phi(x)-\Phi(y)|$ is continuous on the complement of the diagonal in $M\times M$ and tends to $1$ at the diagonal, since $\Phi$ is an immersion; by compactness it is bounded.
+
+(b) \emph{Inradius and diameter.} For $t\ge0$ let $K_{-t}$ be the set of points of $K$ at distance at least $t$ from the complement. It is convex, and it is empty for $t$ larger than the inradius $r(K)$. The distance from the complement is $1$-Lipschitz with gradient of norm one almost everywhere in $K$, and its level sets are the boundaries $\partial K_{-t}$. By the coarea formula and the monotonicity of the surface area of convex bodies under inclusion \cite[Sect.~4.2]{Sch},
+\[
+ |K|=\int_0^{r(K)}\HH^3(\partial K_{-t})\,\dd t\le r(K)\,\HH^3(\partial K).
+\]
+Hence $r(K)\ge v_0/A$. The diameter bound is \cref{lem:diameter}.
+
+\emph{Radial projection.} Let $B(o,r_{\rm in})\subset K$. For $x\in\partial K$ we have $r_{\rm in}\le|x-o|\le D_0$. The map $y\mapsto y/|y|$ is $(1/r)$-Lipschitz on $\{|y|\ge r\}$, so $\varpi$ is $(1/r_{\rm in})$-Lipschitz. It is a bijection onto the sphere because every ray from the interior point $o$ meets $\partial K$ exactly once. Let $\varrho=\varpi^{-1}$, $\varrho(u)=o+\rho(u)u$. Let $u,u'$ be unit vectors at angle $\theta\le\frac\pi3$, with $\rho=\rho(u)\ge\rho'=\rho(u')$, and let $\alpha\in(0,\frac\pi6]$ be given by $\sin\alpha=r_{\rm in}/(2\rho)$. The convex hull of $B(o,r_{\rm in}/2)$ and $x=\varrho(u)$ lies in $K$; it contains the cone with apex $x$ and half-angle $\alpha$ about the segment $[x,o]$, cut off by the ball. As $\alpha+\theta\le\frac\pi2$, the ray from $o$ in the direction $u'$ stays in this hull up to the distance $t$ at which it leaves the cone, and the law of sines in the triangle with vertices $o$, $x$ and the exit point gives $t=\rho\sin\alpha/\sin(\alpha+\theta)$. Hence $\rho'\ge t$ and
+\[
+ 0\le\rho-\rho'\le\rho\,\frac{\sin(\alpha+\theta)-\sin\alpha}{\sin(\alpha+\theta)}\le\frac{\rho\,\theta}{\sin\alpha}=\frac{2\rho^2\theta}{r_{\rm in}}\le\frac{2D_0^2}{r_{\rm in}}\,\theta .
+\]
+So $\rho$ is Lipschitz with constant $2D_0^2/r_{\rm in}$ for the spherical distance, first for $\theta\le\frac\pi3$ and then in general by subdividing a great arc. Therefore $|\varrho(u)-\varrho(u')|\le|\rho-\rho'|+\rho'|u-u'|\le(2D_0^2/r_{\rm in}+D_0)\theta\le L_1\theta$, because $D_0\ge2r_{\rm in}$.
+
+\emph{Volume of balls.} The set $\partial K\cap B(x,r)$ is contained in the boundary of the convex body $K\cap\overline B(x,r)\subset\overline B(x,r)$, whose area is at most that of the sphere, $2\pi^2r^3$. For the lower bound, $\partial K\cap B(x,r)$ contains the image under $\varrho$ of the open spherical cap of angular radius $\theta=r/L_1\le\frac\pi2$ about $\varpi(x)$. As $\varpi$ is $(1/r_{\rm in})$-Lipschitz, the area of this image is at least $r_{\rm in}^3$ times the area of the cap, which is $4\pi\int_0^\theta\sin^2t\,\dd t\ge\frac{16}{3\pi}\theta^3$.
+
+\emph{Distances.} The image under $\varrho$ of the shorter great arc from $\varpi(x)$ to $\varpi(y)$ is a curve in $\partial K$ of length at most $L_1$ times the angle, and the angle is at most $\frac\pi2|\varpi(x)-\varpi(y)|\le\frac\pi{2r_{\rm in}}|x-y|$.
+\end{proof}
+In the situation of (b) the constants depend only on $A$ and $v_0$. A \emph{space of the admissible kind} is, in this part, one of the following, with the measure $\mu$ given by the Riemannian volume or by $\HH^3$: a manifold $M$ as in (a) with the geodesic distance or with chords; the boundary of a body $K\in\cK_{A,v_0}$ with chords or with the intrinsic distance. In all cases balls of radius $0<r\le\diam$ satisfy
+\begin{equation}\label{eq:p3-ahlfors}
+ c_1r^3\le\mu(B(x,r))\le C_1r^3 ,
+\end{equation}
+with constants that are uniform on $\cK_{A,v_0}$ in the second case; for $r$ larger than the diameter the upper bound persists trivially.
+\begin{lemma}[The measure is the Hausdorff measure of the distance \stR]\label{lem:p3-hausdorff}
+In a space of the admissible kind, with distance $d$ and measure $\mu$, let $\mathsf G$ be a Borel set and $\psi\colon\mathsf G\to\R^3$ a map with $\mathsf a\,d(x,y)\le|\psi(x)-\psi(y)|\le\mathsf A\,d(x,y)$ for all $x,y\in\mathsf G$, where $0<\mathsf a\le\mathsf A$. Then
+\[
+ \mathsf a^3\mu(\mathsf G)\le\LL^3(\psi(\mathsf G))\le\mathsf A^3\mu(\mathsf G).
+\]
+\end{lemma}
+\begin{proof}
+Let $\HH^3_d$ be the three-dimensional Hausdorff measure of the metric space, with the normalisation for which it is the Lebesgue measure in $\R^3$. A map between metric spaces with Lipschitz constant $\mathsf A$ multiplies $\HH^3$ by at most $\mathsf A^3$; applied to $\psi$ and to $\psi^{-1}$ this gives the two inequalities with $\HH^3_d$ in place of $\mu$. So it suffices to show $\mu=\HH^3_d$ in the four cases. For the geodesic distance of a Riemannian manifold, $\HH^3_d$ is the Riemannian volume: in a chart in which the metric lies between $(1-\eps)^2$ and $(1+\eps)^2$ times a Euclidean one, the geodesic distance lies between $(1-\eps)$ and $(1+\eps)$ times the Euclidean distance on small balls, and so do the cube roots of both measures. For the chord distance of an embedded manifold or of $\partial K$, the space is isometric to a subset of a Euclidean space, and $\HH^3_d$ is the measure $\HH^3$ of that space restricted to it; for an embedded manifold this is the Riemannian volume by the area formula. Let finally $d=d_{\partial K}$ be the intrinsic distance of the boundary of a convex body. Since $|x-y|\le d(x,y)$, $\HH^3_d\ge\HH^3\res\partial K$. Conversely, $d\le C|x-y|$ by \cref{lem:p3-geometry}(b), so the set $\mathsf N$ of the boundary points with more than one unit normal, which is $\HH^3$-null \cite[Sect.~2.2]{Sch}, is $\HH^3_d$-null. Let $x\notin\mathsf N$ and $\eps>0$. By \cref{lem:normals} there is $r_1>0$ such that all unit normals at the points of $\partial K\cap B(x,r_1)$ are within $\eps$ of the normal $n_x$. The tangent cone of $K$ at $x$ is a half-space, so $-n_x$ points into the interior of $K$, and near $x$ the boundary is the graph, in the direction $n_x$, of a concave function $g$ over a neighbourhood of the projection of $x$ in the hyperplane $n_x^\perp$. A supergradient $q$ of $g$ at a point where $n$ is a unit normal has $|q|\le|n-n_x|(1-|n-n_x|^2)^{-1/2}$. Hence, for $r>0$ small enough, $\partial K\cap B(x,r)$ lies in the graph of $g$ over a ball of $n_x^\perp$ on which the supergradients of $g$ have norm at most $2\eps$, and the lift to the graph of the segment between the projections of two of its points $y,y'$ is a curve in $\partial K$ of length at most $(1+4\eps^2)^{1/2}|y-y'|$. So $d\le(1+4\eps^2)^{1/2}|\cdot|$ on $\partial K\cap B(x,r)$, and $\HH^3_d\le(1+4\eps^2)^{3/2}\HH^3$ on the Borel subsets of this set. Countably many such sets cover $\partial K\setminus\mathsf N$, and $\eps$ is arbitrary.
+\end{proof}
+
+\subsection{Volume and counting conditions}\label{sec:p3-counting}
+The weighted comparison of \cref{sec:p3-W} uses the volume bounds \eqref{eq:p3-ahlfors} in two ways only: as an upper bound for the measure of balls of a fixed radius, and as a bound for the number of points of a separated set in a ball. Its threshold depends on the constants in these two bounds. They can be chosen once for all the spaces of this part, and this is what makes the threshold independent of the space. Let $(\mathsf M,d,\mu)$ be a metric space with a Borel measure, let $\mathsf U_\circ,\mathsf K_\circ\ge1$ and $0<\mathsf R_\circ\le\infty$. Consider the conditions
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item $\mu(B(x,2))\le8\,\mathsf U_\circ$ for every $x\in\mathsf M$;
+\item for $0<c\le t$, every $c$-separated set that is contained in a ball of radius $t$ has at most $\mathsf K_\circ\max\{1,(t/\mathsf R_\circ)^{1/2}\}\,(t/c)^3$ points.
+\end{enumerate}
+A set is \emph{$c$-separated} if its distinct points are at distance at least $c$; the balls in the two conditions are closed; and for $\mathsf R_\circ=\infty$ the maximum is $1$. Condition \textup{(G2)} lets the counting constant grow beyond the radius $\mathsf R_\circ$. This is needed on a manifold, where the count is that of Euclidean space only at small scales. From now on
+\begin{equation}\label{eq:p3-UK}
+ \mathsf U_\circ=2\pi^2,\qquad\mathsf K_\circ=6144\,\pi .
+\end{equation}
+For $\lambda>0$ the \emph{rescaled space} is $(\mathsf M,d/\lambda,\mu/\lambda^3)$; for $\lambda=b$ it is the space in contact units. A \emph{flat torus} is a quotient $\R^3/\Lambda$ by a lattice $\Lambda=\mathsf B\Z^3$, $\mathsf B$ an invertible matrix, with the quotient distance and the Lebesgue measure.
+\begin{lemma}[Volume and counting \stR]\label{lem:p3-counting}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\R^3$ and every flat torus satisfy \textup{(G1)} and \textup{(G2)} with $\mathsf R_\circ=\infty$.
+\item Let $K\subset\R^4$ be a convex body with interior points, with the chord distance or with the intrinsic distance of $\partial K$, and $\mu=\HH^3$. Then $\partial K$ and all its rescaled spaces satisfy \textup{(G1)} and \textup{(G2)} with $\mathsf R_\circ=\infty$.
+\item Let $M$ and $\Phi$ be as in \cref{lem:p3-geometry}\textup{(a)}, with the geodesic distance or with chords. There are $r_M>0$ and $\mathsf K_M\ge\mathsf K_\circ$ such that for $0<\lambda\le r_M/2$ the rescaled space satisfies \textup{(G1)}, and \textup{(G2)} with
+\[
+ \mathsf R_\circ=\frac{r_M}\lambda\Big(\frac{\mathsf K_\circ}{\mathsf K_M}\Big)^2 .
+\]
+\end{enumerate}
+The constants \eqref{eq:p3-UK} are the same in all three cases.
+\end{lemma}
+\begin{proof}
+(a) Let $S$ be a $c$-separated set in a ball $B(x,t)\subset\R^3$, $c\le t$. The open balls of radius $c/2$ about its points are disjoint and lie in the open ball of radius $t+c/2$ about $x$, so $\#S\le(1+2t/c)^3\le27\,(t/c)^3$; and $|B(x,2)|=\frac{32\pi}3\le8\,\mathsf U_\circ$. Let $\mathsf T=\R^3/\Lambda$ be a flat torus with the projection $\mathsf q$, and $\mathsf F=\{w:|w|\le|w-z|\text{ for all }z\in\Lambda\}$ the Dirichlet cell of the lattice. It is a convex polytope which contains the origin, its translates by $\Lambda$ cover $\R^3$, and their interiors are disjoint. The distance of $\mathsf T$ is $d(\mathsf q(p),\mathsf q(p'))=\min_{z\in\Lambda}|p-p'-z|$, which is $|w|$ if $p'=p+w$ with $w\in\mathsf F$. Hence the ball of radius $t$ about $\mathsf q(p)$, closed or open, is the image under $\mathsf q$ of the corresponding part of $p+(\mathsf F\cap B(0,t))$, and as $\mathsf q$ is injective on the interior of $p+\mathsf F$ and preserves the measure, all closed and all open balls of radius $t$ have the measure
+\[
+ \mathsf v(t)=|\mathsf F\cap B(0,t)|\le\frac{4\pi}3\,t^3,\qquad\mathsf v(t')\le\Big(\frac{t'}t\Big)^3\mathsf v(t)\quad\text{for }t'\ge t>0 .
+\]
+The second inequality holds because $\mathsf F\cap B(0,t')\subset\frac{t'}t\,(\mathsf F\cap B(0,t))$, the set $\mathsf F$ being convex with $0\in\mathsf F$. This gives \textup{(G1)}. Let $S$ be $c$-separated in a ball of radius $t\ge c$ of $\mathsf T$. The open balls of radius $c/2$ about the points of $S$ are disjoint, each has the measure $\mathsf v(c/2)$, and they lie in a ball of radius $t+c/2$, of measure at most $(1+2t/c)^3\,\mathsf v(c/2)$. Hence $\#S\le(1+2t/c)^3\le27\,(t/c)^3$ as before.
+
+(b) A rescaled space of $\partial K$ is isometric to the boundary of the convex body $\lambda^{-1}K$ with the distance of the same kind; so it suffices to treat $\partial K$. The intrinsic distance $d_{\partial K}(y,y')$ is the infimum of the lengths of the curves in $\partial K$ from $y$ to $y'$. It is finite by \cref{lem:p3-geometry}(b), applied with $A=\HH^3(\partial K)$ and $v_0=|K|$, and $d_{\partial K}(y,y')\ge|y-y'|$. For every convex body $K'\subset\R^4$ with interior points, every $x\in\R^4$ and every $r>0$,
+\begin{equation}\label{eq:p3-capbound}
+ \HH^3\big(\partial K'\cap\overline B(x,r)\big)\le2\pi^2r^3 .
+\end{equation}
+Indeed, the set on the left lies in the boundary of the convex set $K'\cap\overline B(x,r)$. If this set has interior points, its surface area is at most that of the ball which contains it \cite[Sect.~4.2]{Sch}. If not, it lies in a hyperplane, and the left-hand side is at most the volume $\frac{4\pi}3r^3$ of a three-dimensional ball. A ball of radius $2$ about $x\in\partial K$, for either distance, lies in $\partial K\cap\overline B(x,2)$; so \eqref{eq:p3-capbound} gives \textup{(G1)}.
+
+For \textup{(G2)} let $S\subset\partial K$ be $c$-separated for one of the two distances and contained in a ball of radius $t\ge c$ about a point $x\in\partial K$. In both cases
+\[
+ d_{\partial K}(y,y')\ge c\quad\text{for distinct }y,y'\in S,\qquad|y-x|\le t\quad\text{for }y\in S .
+\]
+Let $r=c/2$ and $K_r=\{z:\dist(z,K)\le r\}$, a convex body, and let $\mathsf p$ be the nearest-point map of $\R^4$ onto $K$. It is $1$-Lipschitz \cite[Sect.~1.2]{Sch}, and it maps $\partial K_r=\{z:\dist(z,K)=r\}$ into $\partial K$; so the image under $\mathsf p$ of a curve in $\partial K_r$ is a curve in $\partial K$ which is not longer. For $y\in S$ choose a unit outer normal $n_y$ of $K$ at $y$ and put $y^+=y+rn_y$. Then $\mathsf p(y^+)=y$, $y^+\in\partial K_r$, the ball $\overline B(y,r)$ lies in $K_r$, and $K_r$ lies in the half-space $\{z:(z-y^+)\cdot n_y\le0\}$, because $K$ lies in $\{z:(z-y)\cdot n_y\le0\}$.
+
+\emph{A graph near $y^+$.} Choose coordinates $z=(z',z_4)\in\R^3\times\R$ with $y^+=0$ and $n_y=e_4$. For $|z'|<r$ let $g(z')=\max\{z_4:(z',z_4)\in K_r\}$; the maximum is over a nonempty compact set, because the ball $\overline B(-re_4,r)$ lies in $K_r$. Then $(z',g(z'))\in\partial K_r$, the function $g$ is concave because $K_r$ is convex, and
+\[
+ -\big(r-\sqrt{r^2-|z'|^2}\,\big)\le g(z')\le0 .
+\]
+We claim that $g$ is $1$-Lipschitz on $\{|z'|\le r/4\}$. Let $z'\ne w'$ be two points of this ball, $\mathsf e=(z'-w')/|z'-w'|$ and $p'=z'+\frac r4\mathsf e$; then $|p'|\le r/2$, and $z'$ lies between $w'$ and $p'$. The difference quotients of a concave function along a line decrease, so
+\[
+ \frac{g(z')-g(w')}{|z'-w'|}\ \ge\ \frac{g(p')-g(z')}{r/4}\ \ge\ -\frac4r\Big(r-\sqrt{r^2-r^2/4}\,\Big)\ \ge\ -1 ,
+\]
+and the same holds with $z'$ and $w'$ exchanged. Let $\Gamma_y$ be the graph of $g$ over the open ball $\{|z'|<r/4\}$. It is a subset of $\partial K_r$ with $\HH^3(\Gamma_y)\ge\frac{4\pi}3(r/4)^3$, since the projection to the first three coordinates does not increase $\HH^3$. Each point $(z',g(z'))$ of $\Gamma_y$ is joined to $y^+$ by the curve $\tau\mapsto(\tau z',g(\tau z'))$, $0\le\tau\le1$, which lies in $\partial K_r$ and has length at most $\sqrt2\,|z'|<c/4$.
+
+\emph{Counting.} The sets $\Gamma_y$, $y\in S$, are pairwise disjoint: a common point of $\Gamma_y$ and $\Gamma_{y'}$ would give a curve in $\partial K_r$ from $y^+$ to $y'^+$ of length less than $c/2$, and its image under $\mathsf p$ would be a curve in $\partial K$ from $y$ to $y'$ of length less than $c/2$. They lie in $\overline B(x,t+c)$, because $|z-x|\le|z-y^+|+r+|y-x|$ for $z\in\Gamma_y$. By \eqref{eq:p3-capbound} for the body $K_r$,
+\[
+ \#S\cdot\frac{4\pi}3\Big(\frac c8\Big)^3\le2\pi^2(t+c)^3,\qquad\text{that is,}\qquad\#S\le768\,\pi\,\Big(1+\frac tc\Big)^3\le6144\,\pi\,\Big(\frac tc\Big)^3 .
+\]
+
+(c) Let $d$ be one of the two distances, $c_1$, $C_1$ the constants of \eqref{eq:p3-ahlfors} for it, $C_\Phi$ as in \cref{lem:p3-geometry}(a), and $d_g$ the geodesic distance; thus $d\le d_g$. Choose $r_1>0$ such that for every $x\in M$ the exponential map $\exp_x$ is $\frac{11}{10}$-Lipschitz on the ball $B(0,4r_1)$ of the tangent space at $x$, as a map into $(M,d_g)$. This is possible by compactness, because the differential of $\exp_x$ at the origin is the identity. As $M$ is complete, $\exp_x$ maps $B(0,\varrho)$ onto the ball $B_{d_g}(x,\varrho)$ for every $\varrho$. Choose $r'>0$ such that $d_g(x,y)\le\frac{11}{10}|\Phi(x)-\Phi(y)|$ whenever $d_g(x,y)\le r'$; this is possible because the quotient tends to $1$ at the diagonal. Put $r_M=\min\{r_1,r'/C_\Phi\}$. If $|\Phi(x)-\Phi(y)|\le r_M$, then $d_g(x,y)\le C_\Phi r_M\le r'$, and hence $d_g(x,y)\le\frac{11}{10}|\Phi(x)-\Phi(y)|$. So for both distances and for $\varrho\le r_M$
+\[
+ B_d(x,\varrho)\subset B_{d_g}\big(x,\tfrac{11}{10}\varrho\big)=\exp_x\big(B(0,\tfrac{11}{10}\varrho)\big),\qquad\mu\big(B_d(x,\varrho)\big)\le\Big(\frac{11}{10}\Big)^6\,\frac{4\pi}3\,\varrho^3\le2\pi^2\varrho^3 .
+\]
+For the second inequality, a map with the Lipschitz constant $\frac{11}{10}$ multiplies the measure $\HH^3$ by at most $(\frac{11}{10})^3$, and the Riemannian volume is the measure $\HH^3$ of the distance $d_g$ (proof of \cref{lem:p3-hausdorff}).
+
+Let $S$ be $c$-separated for $d$ in a ball $B_d(x,t)$ with $c\le t\le r_M$. Its points are $c$-separated for $d_g$, and they are the images under $\exp_x$ of points of $B(0,\frac{11}{10}t)$. These points are $\frac{10}{11}c$-separated, because the segment between two of them lies in $B(0,4r_1)$. By (a), $\#S\le(1+\frac{121}{50}\,t/c)^3\le41\,(t/c)^3$.
+
+Let now $S$ be $c$-separated for $d$ in a ball $B_d(x,t)$ with arbitrary $0<c\le t$. If $c$ exceeds the diameter of $(M,d)$, then $\#S\le1$. Otherwise the open balls of radius $c/2$ about the points of $S$ are disjoint, have measure at least $c_1(c/2)^3$ by \eqref{eq:p3-ahlfors}, and lie in a ball of radius $\frac32t$, whose measure is at most $C_1(\frac32t)^3$. Hence $\#S\le\mathsf K_M\,(t/c)^3$ with $\mathsf K_M=\max\{\mathsf K_\circ,27\,C_1/c_1\}$.
+
+\emph{Rescaling.} Let $0<\lambda\le r_M/2$. A $c$-separated set in a ball of radius $t$ of the rescaled space is a $\lambda c$-separated set in a ball of radius $\lambda t$ of $(M,d)$. So it has at most $41\,(t/c)^3$ points if $t\le r_M/\lambda$, and at most $\mathsf K_M(t/c)^3$ points in general. With $\mathsf R_\circ$ as in the statement we have $\mathsf R_\circ\le r_M/\lambda$, and for $t>r_M/\lambda$
+\[
+ \mathsf K_\circ\Big(\frac t{\mathsf R_\circ}\Big)^{1/2}\ \ge\ \mathsf K_\circ\Big(\frac{r_M}{\lambda\,\mathsf R_\circ}\Big)^{1/2}=\mathsf K_M .
+\]
+This is \textup{(G2)}. A ball of radius $2$ of the rescaled space is a ball of radius $2\lambda\le r_M$ of $(M,d)$, of measure at most $2\pi^2(2\lambda)^3$; after division by $\lambda^3$ this is \textup{(G1)}.
+\end{proof}
+On a manifold $M$ with the spacing $h$, the space in contact units is the rescaled space with $\lambda=b=2^{1/6}h$ (\cref{sec:p3-units}). For a number $\rho_0\ge2$ the radius $\mathsf R_\circ$ of \textup{(c)} is at least $\rho_0$, and $b\le r_M/2$, as soon as
+\begin{equation}\label{eq:p3-hM}
+ h\le h_M(\rho_0):=2^{-1/6}\,\frac{r_M}{\rho_0}\Big(\frac{\mathsf K_\circ}{\mathsf K_M}\Big)^2 .
+\end{equation}
+On $\R^3$, on flat tori and on the boundaries of convex bodies there is no condition on the spacing.
+
+\subsection{Minimisers are separated and covering}
+\begin{lemma}[Net bounds \stR]\label{lem:p3-net}
+Let $(S,\dist,\mu)$ be a compact metric space with a Borel measure of total mass $A$ satisfying \eqref{eq:p3-ahlfors}. Let $s>3$, $N\ge2$, $h=(A/N)^{1/3}$, and let $X=\{x_1,\dots,x_N\}$ minimise $E_s$ among the sets of $N$ points of $S$. There are constants $C_{\rm row}$, $0<c_0\le1\le R_0$, depending only on $s$, $c_1$ and $C_1$, such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sum_{j\ne i}(\dist(x_i,x_j)/h)^{-s}\le C_{\rm row}$ for every $i$, and $\dist(x_i,x_j)\ge c_0h$ for $i\ne j$;
+\item every point of $S$ lies within distance $R_0h$ of $X$;
+\item every ball $B(y,th)$, $t>0$, contains at most $8(C_1/c_1)(1+t/c_0)^3$ points of $X$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $\rho>0$ and $x\in S$ the dyadic shells about $x$ and the upper bound in \eqref{eq:p3-ahlfors} give
+\begin{equation}\label{eq:p3-tail}
+ \int_{S\setminus B(x,\rho)}\dist(y,x)^{-s}\,\dd\mu(y)\le\sum_{k\ge0}(2^k\rho)^{-s}C_1(2^{k+1}\rho)^3=\frac{8C_1}{1-2^{3-s}}\,\rho^{3-s}.
+\end{equation}
+(i) Fix $i$, put $\rho=\kappa h$ with $\kappa=(2C_1)^{-1/3}$ and $\Omega_i=S\setminus\bigcup_{j\ne i}B(x_j,\rho)$. The removed balls have total mass at most $(N-1)C_1\kappa^3h^3<A/2$, so $\mu(\Omega_i)\ge A/2$. For $y\in S$ let $r_i(y)=\sum_{j\ne i}(\dist(y,x_j)/h)^{-s}$. By \eqref{eq:p3-tail} and $(N-1)h^3\le A$,
+\[
+ \frac1{\mu(\Omega_i)}\int_{\Omega_i}r_i\,\dd\mu\le\frac2A\,(N-1)\,h^s\,\frac{8C_1}{1-2^{3-s}}\,(\kappa h)^{3-s}\le\frac{16\,C_1\kappa^{3-s}}{1-2^{3-s}}=:C_{\rm row}.
+\]
+Hence there is $y\in\Omega_i$ with $r_i(y)\le C_{\rm row}$, and $y$ is different from all $x_j$, $j\ne i$. Replacing $x_i$ by $y$ changes the energy by $2h^{-s}(r_i(y)-r_i(x_i))$, which is nonnegative by minimality. So $r_i(x_i)\le C_{\rm row}$. Each summand of $r_i(x_i)$ is then at most $C_{\rm row}$, which gives the separation with $c_0=\min\{1,C_{\rm row}^{-1/s}\}$.
+
+(iii) The balls $B(x,c_0h/2)$, $x\in X\cap B(y,th)$, are disjoint, lie in $B(y,(t+c_0/2)h)$ and have mass at least $c_1(c_0h/2)^3$ each, because $c_0h\le\diam S$. The upper bound in \eqref{eq:p3-ahlfors} gives the count $(C_1/c_1)(1+2t/c_0)^3\le8(C_1/c_1)(1+t/c_0)^3$.
+
+(ii) Let $\rho_{\min}$ be the least distance between two points of $X$. The balls of radius $\rho_{\min}/2$ about the points are disjoint, so $Nc_1(\rho_{\min}/2)^3\le A$ and $\rho_{\min}\le C_2h$ with $C_2=2c_1^{-1/3}$. Choose $i$ and $j$ with $\dist(x_i,x_j)=\rho_{\min}$; then $r_i(x_i)\ge C_2^{-s}$. Suppose that $y\in S$ has distance at least $Rh$ from $X$, with $R\ge1$. Counting the points of $X$ in the balls $B(y,2^{k+1}Rh)$ by (iii),
+\[
+ r_i(y)\le\sum_{k\ge0}\frac{8C_1}{c_1}\Big(\frac{2^{k+2}R}{c_0}\Big)^3(2^kR)^{-s}=\frac{512\,C_1}{c_1c_0^3(1-2^{3-s})}\,R^{3-s}=:C_3R^{3-s}.
+\]
+If $C_3R^{3-s}<C_2^{-s}$, moving $x_i$ to $y$ lowers the energy, which is impossible. So (ii) holds with $R_0=\max\{1,(C_3C_2^s)^{1/(s-3)}\}$.
+\end{proof}
+The lemma concerns minimisers. A single pair of very close sites in an arbitrary configuration obeys no such bound; this is why the comparison of \cref{sec:p3-W} begins by modifying the configuration.
+
+\begin{remark}[Which implication is tested]\label{rem:p3-tested}
+Let $X_N$ be a minimiser for the chord distance on a convex shell and write $E^{\rm ch}$, $E^{\rm int}$ for the energies of the \emph{same} configuration with chords and with intrinsic distances. The source applies its weighted comparison to the intrinsic rows of $X_N$ and obtains, on converging shells, an inequality of the form
+\[
+ D_N\ \ge\ c_s\,h^2\sum_iq_i\ +\ h^{2+s}\big(E^{\rm ch}(X_N)-E^{\rm int}(X_N)\big)\ -\ o(1),
+\]
+with nonnegative charges $q_i$ that measure the local departure from lattice order; the second term is nonnegative because chords are shorter than intrinsic distances. If $D_N\to0$, both terms tend to zero, and the necessity argument for \textup{(P3$'$)} uses only this. In particular it does not use the identification of the tension in \textup{(P3)}. The inequality is \cref{cor:p3-null}.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{The leading term and the contact calculation}\label{sec:p3-leading}
+\subsection{The leading term}
+Before the scale of interfaces can be reached, the bulk term must be identified. The following statement does this at the precision $o(N)$, without any hypothesis on crystallisation. It is not used in the proof of Theorem~B; it shows that the normalisation by $NZ_{3,s}$ in \eqref{eq:D} is the only possible one.
+
+For a compact set $\Omega\subset\R^3$ let $\cE_s(n;\Omega)$ be the minimum of $E_s$ over the sets of $n$ points of $\Omega$. Hardin and Saff proved \cite{HS} that for $s>3$ and every compact $\Omega$ of positive volume
+\begin{equation}\label{eq:p3-HS}
+ \lim_{n\to\infty}n^{-1-s/3}\,\cE_s(n;\Omega)=C_{s,3}\,|\Omega|^{-s/3},
+\end{equation}
+where $0<C_{s,3}<\infty$ is the value of the limit for the unit cube. The convention for pairs is that of $E_s$.
+\begin{proposition}[Uniform leading term \stR]\label{prop:p3-leading}
+Let $s>3$ and let $\cK_{A,v_0}$ be nonempty. With the chord distance and with the intrinsic distance,
+\[
+ \lim_{N\to\infty}\ \sup_{K\in\cK_{A,v_0}}\ \Big|\frac{h^s\,\cM_{3,s}(\partial K,N)}N-C_{s,3}\Big|=0 .
+\]
+\end{proposition}
+\begin{proof}
+Write $\lambda_N(K)=h^s\cM_{3,s}(\partial K,N)/N$. If the assertion fails, there are $\eps>0$, $N_m\to\infty$ and $K_m\in\cK_{A,v_0}$ with $|\lambda_{N_m}(K_m)-C_{s,3}|\ge\eps$. By \cref{lem:diameter} and the Blaschke selection theorem we may assume, after translation, that $K_m\to K\in\cK_{A,v_0}$. It therefore suffices to prove $\lambda_{N_m}(K_m)\to C_{s,3}$ for such a sequence. We write $N$ for $N_m$. Fix $\delta\in(0,\frac1{16})$.
+
+\emph{Step 1: flat patches.} At $\HH^3$-almost every $x\in\partial K$ the unit normal $n_x$ is unique \cite[Sect.~2.2]{Sch}. For such $x$ there is $r_x>0$ such that every unit normal of $K$ at a point of $\partial K\cap\overline B(x,2r_x)$ lies within $\delta$ of $n_x$; otherwise \cref{lem:normals} would produce a second normal at $x$. The closed balls $\overline B(x,r)$, $0<r\le r_x$, form a fine cover of the set of these points. By the Vitali--Besicovitch covering theorem \cite[Sect.~2.4]{AFP}, applied to the Radon measure $\HH^3\res\partial K$, countably many of them are disjoint and cover $\HH^3$-almost all of $\partial K$. Take finitely many, $\overline B(x_j,r_j)$, $1\le j\le J$, which cover all of $\partial K$ but a set of area at most $\delta A$. Let $T_j$ be the hyperplane through $x_j$ orthogonal to $n_j=n_{x_j}$ and $\pi_j$ the orthogonal projection onto it. Choose $r_j'\in((1-2\delta)r_j,(1-\delta)r_j)$ with $\HH^3(\partial K\cap\partial B(x_j,r_j'))=0$ and put
+\[
+ G_j=\partial K\cap\overline B(x_j,r_j'),\qquad G_j^m=\partial K_m\cap\overline B(x_j,r_j'),\qquad \beta_j=\tfrac{4\pi}3r_j'^3 .
+\]
+Over the three-ball $B_j''$ of radius $\frac32r_j$ about $x_j$ in $T_j$, the part of $\partial K$ near $x_j$ is the graph of a concave function whose supergradients have norm at most $2\delta$, because the normals are within $\delta$ of $n_j$. By \cref{lem:normals} the same holds, with $4\delta$, for $\partial K_m$ and all large $m$: otherwise points $y_m\in\partial K_m\cap\overline B(x_j,2r_j)$ with normals at distance more than $2\delta$ from $n_j$ would accumulate at a point of $\partial K\cap\overline B(x_j,2r_j)$ with such a normal. Consequently, for large $m$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the sets $G_j^m$ are pairwise at distance at least $\eta=\delta\min_jr_j$;
+\item for $x,y\in G_j^m$, both $|x-y|$ and the intrinsic distance of $\partial K_m$ are at most $(1+16\delta^2)^{1/2}|\pi_jx-\pi_jy|\le(1+2\delta)|\pi_jx-\pi_jy|$; for the intrinsic distance use the lift of the segment $[\pi_jx,\pi_jy]\subset B_j''$;
+\item $\pi_j(G_j^m)$ is contained in the closed three-ball of volume $\beta_j$ about $x_j$ in $T_j$, and contains the concentric ball of radius $(1-8\delta)r_j'$, of volume $\beta_j'=(1-8\delta)^3\beta_j$: the point of $\partial K_m$ over $x_j$ tends to $x_j$, so a point of the graph over this smaller ball has distance from $x_j$ at most $r_j'$ times $((1-8\delta)^2+(4\delta+o(1))^2)^{1/2}\le1$;
+\item $\HH^3(G_j^m)\to\HH^3(G_j)$, by the weak continuity of the curvature measure $\HH^3\res\partial K_m$ of the bodies, as measures on $\R^4$ \cite[Sect.~4.2]{Sch}, and the choice of $r_j'$.
+\end{enumerate}
+Moreover $\HH^3(G_j)\ge\beta_j'$ by (3) for $K$, and $\HH^3(\partial K\cap\overline B(x_j,r_j)\setminus G_j)\le C\delta r_j^3$, the area of a graph of slope at most $2\delta$ over a spherical shell of width $2\delta r_j$. With the lower bound in \eqref{eq:p3-ahlfors} this gives
+\begin{equation}\label{eq:p3-cover}
+ \sum_j\HH^3(G_j)\ge(1-C\delta)A,\qquad\sum_j\beta_j'\ge(1-C\delta)\,A,\qquad\sum_j\beta_j\le(1+C\delta)A,
+\end{equation}
+with a constant $C$ depending only on $A$ and $v_0$; the last inequality uses $\beta_j'\le\HH^3(G_j)$ and disjointness.
+
+\emph{Step 2: lower bound.} Let $X$ be a minimiser on $\partial K_m$. By \cref{lem:p3-net,lem:p3-geometry} its points are $c_0h$-separated with $c_0$ independent of $m$. The set $S_m=\partial K_m\setminus\bigcup_jG_j^m$ has area $A-\sum_j\HH^3(G_j^m)\le C\delta A+o(1)$ by (4) and \eqref{eq:p3-cover}. The points of $\partial K_m$ within $c_0h/2$ of $S_m$ lie in $S_m$ or in one of the sets $\partial K_m\cap(\overline B(x_j,r_j')\setminus B(x_j,r_j'-c_0h/2))$, each of area at most $Cr_j^2h$. Disjoint balls of radius $c_0h/2$ about the points of $X\cap S_m$ therefore give
+\[
+ \#(X\cap S_m)\le\frac{C\delta A+o(1)+C_Jh}{c_1(c_0h/2)^3}=C'\delta N+o(N).
+\]
+Let $\mathsf n_j=\#(X\cap G_j^m)$. Along a subsequence $\mathsf n_j/N\to p_j$ with $\sum_jp_j\ge1-C'\delta$. Keep only the pairs inside one patch. By (2), (3) and the monotonicity of $\cE_s(n;\cdot)$ under inclusion,
+\[
+ E_s(X)\ge\sum_jE_s(X\cap G_j^m)\ge(1+2\delta)^{-s}\sum_j\cE_s\big(\mathsf n_j;\overline B_j\big),
+\]
+where $\overline B_j$ is a closed three-ball of volume $\beta_j$. Multiply by $h^s/N=A^{s/3}N^{-1-s/3}$ and apply \eqref{eq:p3-HS} to the indices with $p_j>0$:
+\[
+ \liminf\frac{h^sE_s(X)}N\ge(1+2\delta)^{-s}C_{s,3}\,A^{s/3}\sum_jp_j^{1+s/3}\beta_j^{-s/3}
+ \ge(1+2\delta)^{-s}C_{s,3}\,A^{s/3}\,\frac{(\sum_jp_j)^{1+s/3}}{(\sum_j\beta_j)^{s/3}} .
+\]
+The second inequality holds because $(p,\beta)\mapsto p^{1+s/3}\beta^{-s/3}$ is convex and positively homogeneous of degree one on $(0,\infty)^2$, being $\beta\,(p/\beta)^{1+s/3}$; it is therefore subadditive, $\phi(\sum_jp_j,\sum_j\beta_j)\le\sum_j\phi(p_j,\beta_j)$. By \eqref{eq:p3-cover} the right-hand side is at least $(1+2\delta)^{-s}(1-C'\delta)^{1+s/3}(1+C\delta)^{-s/3}C_{s,3}$.
+
+\emph{Step 3: upper bound.} Let $B_j'$ be the three-ball of volume $\beta_j'$ in $T_j$ from (3), and choose integers $\mathsf n_j$ with $\sum_j\mathsf n_j=N$ and $|\mathsf n_j-N\beta_j'/\sum_i\beta_i'|\le1$. Lift a minimiser of $\cE_s(\mathsf n_j;\overline{B_j'})$ to $G_j^m$ along the normal $n_j$; this is possible by (3) for large $m$. The union $X'$ of the lifted sets has $N$ points. Neither distance on $\partial K_m$ is smaller than the distance of the projections, so the pairs inside the patches contribute at most $\sum_j\cE_s(\mathsf n_j;\overline{B_j'})$. By (1) the remaining pairs contribute at most $N^2(\eta/2)^{-s}$ to $E_s$, hence at most $N\cdot A^{s/3}N^{1-s/3}(\eta/2)^{-s}=o(N)$ to $h^sE_s$, because $s>3$. With \eqref{eq:p3-HS},
+\begin{align*}
+ \limsup\frac{h^s\cM_{3,s}(\partial K_m,N)}N&\le C_{s,3}A^{s/3}\sum_j\Big(\frac{\beta_j'}{\sum_i\beta_i'}\Big)^{1+s/3}\beta_j'^{-s/3}\\
+ &=C_{s,3}\Big(\frac A{\sum_i\beta_i'}\Big)^{s/3}\le(1-C\delta)^{-s/3}C_{s,3}.
+\end{align*}
+Letting $\delta\to0$ in Steps 2 and 3 proves the claim, since every subsequence has a further subsequence along which Step~2 applies.
+\end{proof}
+\begin{corollary}[Identification of the constant \stR, given \textup{(P3)} and \textup{(P3$'$)}]\label{cor:p3-constant}
+If \textup{(P3)} and \textup{(P3$'$)} hold for an exponent $s$, then $C_{s,3}=Z_{3,s}$.
+\end{corollary}
+\begin{proof}
+Let $Q$ be a four-cube and $A=\HH^3(\partial Q)$, $v_0=|Q|$. By Theorem~B\,(B3), $\cR^{\infty,+}_s(Q)=0$; with \textup{(P3$'$)}(i) and a diagonal choice, as in the proof of Theorem~B, there are $K_N\in\cK^\infty_{A,v_0}$ with $K_N\to Q$ and $D_N(K_N)\to0$. Then $h^s\cM_{3,s}(\partial K_N,N)=NZ_{3,s}+o(h^{-2})=NZ_{3,s}+o(N)$, and \cref{prop:p3-leading} gives the claim.
+\end{proof}
+\begin{remark}[The Gaussian premise of the planar theory has no cubic analogue \stR]\label{rem:p3-theta}
+For a lattice $\Lambda\subset\R^3$ of covolume one let $\Theta_\Lambda(t)=\sum_{x\in\Lambda}e^{-\pi t|x|^2}$. The dual of $D_3$ is $\Z^3\cup(\Z^3+\frac12(1,1,1))$, so the dual of $L_3=2^{-1/3}D_3$ is the body-centred cubic lattice $L_3^*=2^{1/3}(\Z^3\cup(\Z^3+\frac12(1,1,1)))$. The shortest vectors of $L_3$ have length $2^{1/6}=1.122\ldots$, those of $L_3^*$ have length $2^{1/3}\sqrt3/2=1.091\ldots$. For $t\to\infty$ the theta functions are governed by the shortest vectors, so $\Theta_{L_3}(t)<\Theta_{L_3^*}(t)$ for large $t$. The Poisson summation formula gives $\Theta_\Lambda(t)=t^{-3/2}\Theta_{\Lambda^*}(1/t)$, hence $\Theta_{L_3}(t)>\Theta_{L_3^*}(t)$ for small $t$. No lattice of the two minimises $\Theta$ for all $t$. A sharp Gaussian lower bound that selects the face-centred cubic lattice at every parameter, the analogue of the premise of the planar theory (\cref{sec:particles}), is therefore false in three dimensions. The comparison for steep powers in \cref{sec:p3-W} rests on a different mechanism, the local theorems on sphere packings.
+\end{remark}
+
+\subsection{The contact identity on a perfect patch}\label{sec:p3-contact}
+This subsection contains the reference computation behind the weighted comparison: on a perfect lattice patch, the first variation of every pair distance, however long, is a combination of the first variations of the nearby contacts, and the pressure in \eqref{eq:p3-row} is exactly the number that cancels the sum of the resulting coefficients. Recognition of lattice patches in an actual configuration is a separate matter (\cref{sec:p3-W}).
+
+The Delaunay cells of $L$ are regular tetrahedra and regular octahedra with edges of length one, the contacts; they fill $\R^3$. Let $u\colon L\to\R^3$ be a displacement. Its \emph{interpolant} is affine on each tetrahedron; on an octahedron the centre receives the mean of the six vertex values, and the interpolant is affine on each of the eight tetrahedra spanned by the centre and a face. It is continuous and piecewise affine. For sites $x\ne y$ the first variation of the distance is $\delta\ell_{xy}=n\cdot(u(y)-u(x))$, $n=(y-x)/|y-x|$.
+\begin{lemma}[The two cells are isostatic \stR]\label{lem:p3-isostatic}
+On a regular tetrahedron and on a regular octahedron a displacement of the vertices whose first variations $\delta\ell$ vanish on all edges is an infinitesimal rigid motion $x\mapsto c+\Omega x$, $\Omega$ skew. Consequently the symmetric gradient of the interpolant on each tetrahedron, and on each of the eight pieces of an octahedron, is a linear function of the first variations of the edges of the cell, with coefficients bounded by an absolute constant.
+\end{lemma}
+\begin{proof}
+\emph{Tetrahedron.} Let the vertices be $0,a_1,a_2,a_3$ and subtract a translation so that $u(0)=0$; let $B$ be the linear map with $Ba_i=u(a_i)$. The variations of the six edges are the numbers $a_i\cdot Ba_i$ and $(a_i-a_j)\cdot B(a_i-a_j)$. If they vanish, the quadratic form of the symmetric part of $B$ vanishes on $a_i$ and on $a_i-a_j$, hence by polarisation on all pairs $(a_i,a_j)$, so the symmetric part is zero.
+
+\emph{Octahedron.} Let the vertices be $\sigma e_i$, $\sigma=\pm1$, $1\le i\le3$, up to scaling, and write $u(\sigma e_i)=b_i+\sigma w_i$. For $i\ne j$ the edge from $\tau e_j$ to $\sigma e_i$ has variation proportional to
+\[
+ (\sigma e_i-\tau e_j)\cdot(b_i-b_j+\sigma w_i-\tau w_j)
+ =(w_i)_i+(w_j)_j+\sigma(b_i-b_j)_i-\tau(b_i-b_j)_j-\sigma\tau\big((w_i)_j+(w_j)_i\big).
+\]
+If this vanishes for the four choices of signs, then $(w_i)_i+(w_j)_j=0$, $(b_i-b_j)_i=(b_i-b_j)_j=0$ and $(w_i)_j+(w_j)_i=0$. The three equations of the first kind give $(w_i)_i=0$ for all $i$. The second kind gives $b_1=b_2=b_3=:c$: for instance the third component of $b_1-b_2$ is the sum of those of $b_1-b_3$ and $b_3-b_2$. Hence $u(x)=c+\Omega x$ at the vertices, where $\Omega$ is the matrix with entries $\Omega_{ji}=(w_i)_j$, which is skew.
+
+\emph{Consequence.} The space of vertex displacements modulo infinitesimal rigid motions has dimension $12-6=6$ for the tetrahedron and $18-6=12$ for the octahedron, the numbers of edges. By the first part the linear map to the edge variations is injective on this quotient, hence bijective. The symmetric gradient of the interpolant is a linear function of the vertex displacements which vanishes on rigid motions; for the octahedron this uses that the mean of a rigid motion over the vertices is its value at the centre. So it factors through the edge variations. The cells are congruent, so the coefficients are bounded.
+\end{proof}
+\begin{lemma}[Long bonds from contacts \stR]\label{lem:p3-bonds}
+For sites $x\ne y$ of $L$, with $r=|y-x|$ and $n=(y-x)/r$,
+\begin{equation}\label{eq:p3-line}
+ \delta\ell_{xy}=\int_{[x,y]}n^\top(\operatorname{sym}\nabla u)\,n\,\dd\HH^1=\sum_c\kappa_{xy,c}\,\delta\ell_c ,
+\end{equation}
+where $c$ runs through the contacts in the cells met by the segment, and the coefficients, which do not depend on $u$, satisfy $\sum_c|\kappa_{xy,c}|\le Cr$. The coefficients can be chosen equivariant under the symmetry group of $L$. If $W_D$ is a function with $|W_D'|\le C_sD^{-s-1}$ supported in $[D/2,2D]$, $D\ge1$, then
+\begin{equation}\label{eq:p3-bandrow}
+ \delta\sum_{y\ne x}W_D(\ell_{xy})=\sum_ca^D_{x,c}\,\delta\ell_c,\qquad\sum_c|a^D_{x,c}|\le C_sD^{3-s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The interpolant is locally Lipschitz, so $t\mapsto n\cdot u(x+tn)$ is absolutely continuous with derivative $n^\top\nabla u\,n=n^\top(\operatorname{sym}\nabla u)n$ wherever the segment is interior to a piece; where it runs inside a face of the decomposition, the derivative along $n$ is the same from both sides by continuity, and either value may be used. This is the first equality. On each piece $\operatorname{sym}\nabla u$ is a bounded linear function of the contact variations of the cell by \cref{lem:p3-isostatic}; summing over the pieces met by the segment, with the lengths of the intersections as weights, gives the second equality and the bound $Cr$. Averaging the coefficients over the finite stabiliser of the configuration and transporting them by the symmetry group gives an equivariant choice. For \eqref{eq:p3-bandrow}, $\delta W_D(\ell_{xy})=W_D'(r)\,\delta\ell_{xy}$, there are at most $CD^3$ sites $y$ with $r\le2D$, and each contributes coefficients of total size at most $C_sD^{-s-1}\cdot CD$.
+\end{proof}
+The second statement has the following use. If an actual configuration is the image of a lattice patch under a chart whose distance factors lie in $[1-\eta,1+\eta]$, then replacing the true distances by those of the chart changes the row of a band $W_D$ by at most $\#\{y\}\cdot C_sD^{-s-1}\cdot2D\eta\le C_sD^{3-s}\eta$, and the same bound holds when the linear terms are carried back to the physical contacts.
+\begin{lemma}[Edge coefficients and the pressure \stR]\label{lem:p3-pressure-edge}
+Let $W=\sum_DW_D$ be a locally finite decomposition into bands as in \cref{lem:p3-bonds}. With equivariant coefficients, the number $\alpha_D=\sum_{x\in L}a^D_{x,c}$ does not depend on the contact $c$, and
+\[
+ 6\,\alpha_D=\sum_{y\in L\setminus\{0\}}|y|\,W_D'(|y|).
+\]
+Likewise the first variation of the volume of a cell is a combination of the variations of its contacts, and the sum of the coefficients of a given contact over all cells is $\beta=v/2$. Consequently
+\[
+ \tfrac12\sum_D\alpha_D+P_s\,\beta=0 .
+\]
+\end{lemma}
+\begin{proof}
+The symmetry group of $L$ maps the decomposition to itself and acts transitively on the contacts, so $\alpha_D$ is independent of $c$ by equivariance. The identity \eqref{eq:p3-bandrow} holds for every displacement of $L$, bounded or not. Apply it at $x=0$ to the dilation $u(x)=\eps x$, for which $\delta\ell_{xy}=\eps|y-x|$ and $\delta\ell_c=\eps$: this gives $\sum_{y\ne0}|y|W_D'(|y|)=\sum_ca^D_{0,c}$. The contacts form six classes under the translations of $L$, one for each pair of opposite shortest vectors. Summing first over a class, $\sum_{z\in L}a^D_{0,c+z}=\sum_za^D_{-z,c}=\alpha_D$, so $\sum_ca^D_{0,c}=6\alpha_D$. The volume of the image of a piece under $\mathrm{id}+u$ has first variation $|\text{piece}|\tr(\operatorname{sym}\nabla u)$, a linear function of the contact variations of the cell; by equivariance the total coefficient $\beta$ of a contact is constant. The cells have volume $v$ per site, and under the dilation the volume per site changes by $3v\eps$; counting six contacts per site gives $6\beta=3v$. Finally $\sum_D\sum_{y\ne0}|y|W_D'(|y|)=\sum_{y\ne0}|y|W'(|y|)=-2s\,e_s$ by \eqref{eq:p3-halfrow}, so $\frac12\sum_D\alpha_D=-\frac{s\,e_s}6=-P_s\frac v2$.
+\end{proof}
+In words: for the excess row \eqref{eq:p3-row}, which carries the factor $\frac12$ in front of the pair sum, the first-order response to the change of a single contact, summed over all sites, vanishes, when the volumes are accounted through the Delaunay cells, which have the same total as the Voronoi cells. The weighted comparison of the next section tests the rows against a weight $f$; the cancellation then leaves terms that are controlled by the oscillation of $f$. The factor $\frac12$ must be kept apart from the convention of ordered pairs used in $E_s$: confusing the two would produce an error of a factor two in the pressure.

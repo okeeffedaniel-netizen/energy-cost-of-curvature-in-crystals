@@ -1,0 +1,20 @@
+run started 2026-12-28T09:18:18Z
+python 3.13.18 numpy 2.5.3 scipy 1.18.1
+PASS  Q1 lattice sum = 6 zeta(s/2) L_{-3}(s/2), direct summation to radius 60   [largest relative difference 1.7e-07]
+PASS  Q1 periodic (Ewald) summation of the lattice agrees with the closed form for s = 3, 3.5, 5, 8   [1.4e-14]
+PASS  Q1 first variation of the lattice sum = -(s Z_s / 2) tr C_0   [relative difference 5.7e-10 (truncated sums)]
+PASS  Q1 Poisson summation: Theta(v) = (pi / (b v)) sum over the dual lattice   [4.4e-16]
+PASS  Q1 B_v = 6 v e^{-v} + O(v e^{-3v})   [constant 18.44]
+PASS  Q2 lens: 3 h(1) = pi/3 - b and h'(1) = -1/sqrt 3
+PASS  Q2 one-bond inequality on 0.3 <= t <= 3 for v = 5, 6, 10, 20 (it fails for v = 4)   [v=4: -0.1388, v=5: 0.0011, v=6: 0.0053, v=10: 0.0136, v=20: 0.0199]
+PASS  Q3 periodic Delaunay triangulations have 3 n edges
+PASS  Q3 sum of the local energies / strain is positive on 44 periodic arrangements   [s=3: at least 3.06, s=3.5: at least 3.79, s=5: at least 6.47, s=8: at least 13.55]
+PASS  Q3 strict estimate for steep Gaussians: (sum - n (Theta - 1) - B_v (n - N)) / (v e^{-v} S) is positive   [v=6: at least 3.95, v=8: at least 4.71, v=12: at least 6.30]
+PASS  Q4 the interactions with the missing points, divided by W, grow like log W, with a coefficient near the continuum value 3/(2 b^2) = 2   [values 6.410, 7.803, 9.221, 10.629; increments per unit of log W 2.190, 2.138, 2.077]
+PASS  Q5 sphere: V_s[1] = -2 pi 2^(2-s)/(s-2) and the Gaussian potential (pi/u)(1 - e^{-4u})   [3.9e-13]
+PASS  Q5 sphere, s = 3: R_H = -4 pi^2 H / b^2 up to exponentially small terms, that is -N^2/4 in unscaled energy   [quotient 1.000000000014]
+PASS  Q6 sphere, s = 2.5: energy above the lattice and continuum terms (coefficient of N^2 without them -0.70711)   [N=32: -0.70061, 1.67; N=72: -0.70146, 1.78; N=132: -0.70172, 1.97; N=212: -0.70130, 2.39]
+PASS  Q6 sphere, s = 3: energy above the lattice and continuum terms (coefficient of N^2 without them -0.25000)   [N=32: -0.23875, 2.37; N=72: -0.23794, 2.54; N=132: -0.23659, 2.82; N=212: -0.23341, 3.49]
+PASS  Q6 sphere, s = 5: energy above the lattice and continuum terms (coefficient of N^2 without them 0.00000)   [N=32: 0.04810, 4.59; N=72: 0.14896, 6.32; N=132: 0.32924, 7.62; N=212: 0.65712, 9.47]
+
+All checks of planar.py passed.

@@ -1,0 +1,112 @@
+% ---------------------------------------------------------------------
+\section{Complements to the geometric theory}\label{sec:p3-geo-complements}
+The source proves the planar faceting theorem in a form in which the volume of the approximating bodies is prescribed exactly, not only bounded from below, and it determines the order of the cost and of the bending energy of the rounded polytopes \cite[Sect.~12.4]{OKU}. These statements belong to the geometric layer and do not involve particles. They are proved here with the tools of Parts~I and~III, the first of them also for $d=3$, where the source does not state it. The notation is that of \cref{sec:smoothing}: $P$ is a polytope in $\R^n$, $n=d+1$, with facets $F_k$, outer normals $n_k$ and $\ell_k(x)=n_k\cdot x-b_k$; $f=\max_k\ell_k$, $f_\rho=f*\chi_\rho$, $P_\rho=\{f_\rho\le0\}$, $M_\rho=\partial P_\rho$; $I_\rho(x)$ is the set of the indices $k$ with $\ell_k=f$ somewhere on $\overline B_\rho(x)$, $\Sigma_m$ the union of the faces of dimension at most $m$, and $O_\rho=\{x\in M_\rho:\dist(x,\Sigma_{n-3})>C_0\rho\}$.
+
+\subsection{Gluing with small jumps}
+\begin{lemma}[Gluing parallel fields \stR]\label{lem:p3-glue2}
+In the situation of \cref{lem:glue} let every $U_i$ be a smooth parallel field on $O_i$, and let $f\colon[0,\pi]\to[0,\infty)$ be a Borel function. Then the glued field $U$ satisfies
+\[
+ J_f(U;O)\le\sum_{i<j}\int_{O\cap\partial E_i\cap\partial E_j}f\big(\dG(U_i,U_j)\big)\,\dd\HH^{d-1}.
+\]
+\end{lemma}
+\begin{proof}
+By \cref{lem:glue}, $U\in\cA_d(O)$ and $J_U\subset\bigcup_i\partial E_i$ up to a null set. Let $x\in J_U$ and let $\mathsf k(x)$ be the set of indices $k$ with $x$ in the closure of $E_k$. Near $x$ the field $U$ takes only the values of the fields $U_k$, $k\in\mathsf k(x)$, which are defined and continuous near $x$. So the one-sided traces of $U$ at $x$ are $U_k(x)$ and $U_l(x)$ for two indices $k\ne l$ in $\mathsf k(x)$. A point in the closures of two of the disjoint sets belongs to the boundary of both. Hence $f(\theta_U(x))\le\sum_{k<l}\ind_{\partial E_k\cap\partial E_l}(x)f(\dG(U_k(x),U_l(x)))$.
+\end{proof}
+
+\subsection{Prescribed area and volume}
+For a convex body $K\subset\R^{d+1}$ with $\HH^d(\partial K)=A$ and $|K|=V$ let $\Fbar^{\,=}_d(K)$ be the infimum of $\liminf_j\FF_d(\partial K_j)$ over the sequences of convex bodies $K_j\to K$ with $C^\infty$ boundary, $\HH^d(\partial K_j)=A$ and $|K_j|=V$. This class is smaller than $\cK^\infty_{A,V}$, so $\Fbar^{\,=}_d(K)\ge\Fbar_d(K)$, the latter with the floor $v_0=V$.
+\begin{theorem}[Exact area and volume \stR]\label{thm:p3-exactvol}
+Let $d\in\{2,3\}$ and let $P\subset\R^{d+1}$ be a compatible polytope with $\HH^d(\partial P)=A$ and $|P|=V$. There are $\rho_3>0$, $C_P$ and convex bodies $Q_\rho$, $0<\rho\le\rho_3$, with $C^\infty$ boundary, such that
+\[
+ \HH^d(\partial Q_\rho)=A,\qquad|Q_\rho|=V,\qquad Q_\rho\to P\ \ (\rho\to0),\qquad\FF_d(\partial Q_\rho)\le C_P\sqrt\rho\,\log\frac e\rho .
+\]
+Consequently $\Fbar^{\,=}_d(P)=0$. For $d=2$, $\Fbar^{\,=}_2(K)=0$ if and only if $K$ is a polytope whose vertex deficits are multiples of $\pi/3$; for $d=3$, $\Fbar^{\,=}_3(K)=0$ if and only if $K$ is a compatible polytope. Here $K$ is an arbitrary convex body with $\HH^d(\partial K)=A$ and $|K|=V$.
+\end{theorem}
+\begin{proof}
+The last two assertions follow from the first, from $\Fbar^{\,=}_d\ge\Fbar_d$ and from \cref{thm:facet2,thm:closure}. Translate so that $x_{\rm in}=0$.
+
+\emph{Step 1: a volume-preserving family.} Let $S$ be the diagonal matrix with entries $1,\dots,1,-d$, $\epsilon\in\{1,-1\}$ and $L_t=\exp(\epsilon tS)$, so that $\det L_t=1$. A hypersurface element with unit normal $\nu$ is mapped by $L_t$ to an element with area factor $\mathsf h_\nu(t)=|e^{-\epsilon tS}\nu|$. With the probabilities $\mathsf p_i\propto e^{-2\epsilon ts_i}\nu_i^2$ and the eigenvalues $s_i$ of $S$, differentiating $\mathsf h_\nu^2=\sum_ie^{-2\epsilon ts_i}\nu_i^2$ twice gives
+\[
+ \mathsf h_\nu'=-\epsilon\,\mathsf h_\nu\,\mathbb E[s],\qquad\mathsf h_\nu''=\mathsf h_\nu\big(2\mathbb E[s^2]-\mathbb E[s]^2\big)\ \ge\ \mathsf h_\nu\,\mathbb E[s^2]\ \ge\ \mathsf h_\nu .
+\]
+Let $\mathsf a(t)=\HH^d(\partial L_tP_\rho)=\int_{M_\rho}\mathsf h_\nu(t)\,\dd\HH^d$ and choose $\epsilon$ with $\mathsf a'(0)\ge0$. For $0\le t\le1$ we have $\mathsf h_\nu(t)\ge e^{-d}$, hence $\mathsf a''\ge e^{-d}\mathsf a(0)$ and
+\begin{equation}\label{eq:p3-shear-area}
+ \mathsf a(t)\ \ge\ \mathsf a(0)+\tfrac12e^{-d}\,\mathsf a(0)\,t^2\qquad(0\le t\le1).
+\end{equation}
+\emph{Step 2: the two constraints.} Let $\mathsf a^*=A\,(|P_\rho|/V)^{d/(d+1)}$. By \cref{lem:areavol}, $A-C\rho^2\le\mathsf a^*\le A$ and $(1-\rho/r_{\rm in})^dA\le\mathsf a(0)\le A-c_P'\rho$, so $\frac12c_P'\rho\le\mathsf a^*-\mathsf a(0)\le C\rho$ for small $\rho$. By \eqref{eq:p3-shear-area} and continuity there is $t_\rho\in(0,C\sqrt\rho\,]$ with $\mathsf a(t_\rho)=\mathsf a^*$. Let
+\[
+ Q_\rho=\mu_\rho\,L_{t_\rho}P_\rho,\qquad\mu_\rho=\Big(\frac V{|P_\rho|}\Big)^{1/(d+1)}\in[1,1+C\rho^2].
+\]
+Then $|Q_\rho|=\mu_\rho^{d+1}|P_\rho|=V$ and $\HH^d(\partial Q_\rho)=\mu_\rho^d\,\mathsf a^*=A$; the boundary is smooth, and $Q_\rho\to P$. By \eqref{eq:scaling} it remains to show, for $|t|\le t_1$ with a small $t_1>0$ and $M'=\partial L_tP_\rho$,
+\begin{equation}\label{eq:p3-shear-cost}
+ \FF_d(M')\le C_P\big(\rho+\omega(C_P|t|)\big).
+\end{equation}
+\emph{Step 3: the flat part of $M'$.} Let $n_k'=L_t^{-\top}n_k/|L_t^{-\top}n_k|$, the outer normal of the facet $L_tF_k$ of $L_tP$; $|n_k'-n_k|\le C|t|$. In $O_\rho$ let $A_k=\{I_\rho=\{k\}\}$ and, for a ridge $F_i\cap F_j$, $A_{ij}=\{I_\rho=\{i,j\}\}$. By \cref{lem:locality}(b) these sets cover $O_\rho$; $A_k$ and $A_i\cup A_{ij}\cup A_j=\{I_\rho\subset\{i,j\}\}$ are open in $M_\rho$, because $I_\rho(x')\subset I_\rho(x)$ for $x'$ near $x$. By \cref{lem:cylinder}(a), $M_\rho$ is a piece of the hyperplane of $F_k$ near $A_k$ and a piece of a cylinder $\Gamma\times L_{ij}$ near $A_{ij}$. The image under $L_t$ of the first is a piece of a hyperplane with normal $n_k'$. The image of the second is invariant under the translations in $L'=L_tL_{ij}=\{n_i',n_j'\}^\perp$, so it is a cylinder $\Gamma'\times L'$ over a smooth convex curve $\Gamma'$ in a plane parallel to $\spn(n_i',n_j')$; its unit normal $\nu'$ runs through the shorter great arc from $n_i'$ to $n_j'$, the image of the arc from $n_i$ to $n_j$. The proof of \cref{lem:cylinder}(a) applies to this cylinder: on the open set $\mathcal W_{ij}=L_t(A_i\cup A_{ij}\cup A_j)$ the metric of $M'$ is flat and the parallel transport from $x'$ to $x''$ is the restriction of $R(\nu'(x')\to\nu'(x''))$.
+
+Let $(c_k)$ be the facet classes of $P$ (\cref{lem:facetclasses}) and
+\[
+ c_k'=R(n_k\to n_k')\,c_k ,\qquad U'_k(x)=R\big(n_k'\to\nu'(x)\big)\,c_k'\quad\text{on }O_k'=\bigcup_j\mathcal W_{kj},
+\]
+the union over the ridges of $F_k$. Then $U_k'$ is a smooth parallel field on the open set $O_k'$. Let $F_i\cap F_j$ be a ridge. On $\mathcal W_{ij}$ the normal $\nu'$ lies on the arc from $n_i'$ to $n_j'$, so $R(n_i'\to\nu')=R(n_j'\to\nu')R(n_i'\to n_j')$ by the composition rule of \cref{sec:smoothing}, and by the invariance of $\dG$ under rotations, at every point of $\mathcal W_{ij}$,
+\[
+ \dG(U_i',U_j')=\dG\big(R(n_i'\to n_j')R(n_i\to n_i')\,c_i,\ R(n_j\to n_j')R(n_i\to n_j)\,c_i\big)\le C_P|t| .
+\]
+Here $c_j=R(n_i\to n_j)c_i$ was used; the two rotations in the display depend smoothly on $t$ and both equal $R(n_i\to n_j)$ at $t=0$, the normals of adjacent facets not being opposite.
+
+Let $E_k=L_t\big(A_k\cup\bigcup_{j>k}A_{kj}\big)$. These sets are pairwise disjoint with union $O'=L_t(O_\rho)$. The closure of $E_k$ relative to $O'$ lies in $L_t\{k\in I_\rho\}\subset O_k'$. The boundaries of the $E_k$ in $O'$ lie in the images of the sets $\overline{A_i}\cap A_{ij}$. If $x$ is in such a set, then $\ell_i(x)=0$, being a limit of points of $A_i$; moreover $\ell_i-\ell_j\ge|n_i-n_j|\rho$ on $A_i$, where $\ell_i\ge\ell_j$ on $\overline B_\rho$, and $\ell_i-\ell_j\le|n_i-n_j|\rho$ at $x$, where $j\in I_\rho(x)$. So $x$ lies in the affine subspace $\{\ell_i=0,\ \ell_j=-|n_i-n_j|\rho\}$ of dimension $d-1$, and in a fixed ball; the $\HH^{d-1}$-measure of all these sets is at most $C_P$. By \cref{lem:p3-glue2} the field $U'$ equal to $U_k'$ on $E_k$ belongs to $\cA_d(O')$, and since $\omega$ is increasing,
+\[
+ J_\omega(U';O')\le C_P\,\omega(C_P|t|).
+\]
+\emph{Step 4: the caps.} The proof of \cref{lem:scale} uses only the bounds $|\nabla f_\rho|\ge c_P$ on $M_\rho$, $|\nabla f_\rho|\le1$ and $|D^jf_\rho|\le C_j\rho^{1-j}$; they hold for $f_\rho\circ L_t^{-1}$, with other constants, uniformly for $|t|\le1$. So \cref{lem:scale} holds for $M'$. Now repeat the proof of \cref{prop:recovery}(a) with $M'$, $O'$, $U'$ in place of $M_\rho$, $O_\rho$, $U^0_\rho$: the compact set $M'\setminus O'$ is covered by $N\le C\rho^{2-d}$ sets $\hat Q_i$ carrying fields of cost at most $C_1\rho^{d-1}$, and \cref{lem:glue} gives \eqref{eq:p3-shear-cost}.
+
+\emph{Step 5: conclusion.} With $t=t_\rho\le C\sqrt\rho$, \eqref{eq:p3-shear-cost} and \eqref{eq:scaling} give $\FF_d(\partial Q_\rho)\le\mu_\rho^{d-1}C_P(\rho+\omega(C\sqrt\rho))\le C_P'\sqrt\rho\log(e/\rho)$.
+\end{proof}
+\noindent The linear map destroys the compatibility of the polytope by an amount of order $t$: the holonomy of the flat part of $M'$ around a rounded vertex (for $d=2$) or edge (for $d=3$) differs from an element of $G_d$ by $O(t)$. The field pays for this with jumps of size $O(t)$ along the rounded ridges, where the gauge $\omega$ charges $\omega(t)$ per unit area. The volume floor of the class $\cK_{A,v_0}$ is therefore not essential for the zero set.
+
+\subsection{The order of the cost and the bending energy}
+For a smooth hypersurface $M\subset\R^{d+1}$ let $\mathcal B(M)=\int_M\mathsf H^2\,\dd\HH^d$ be the bending energy, $\mathsf H$ the sum of the principal curvatures.
+\begin{proposition}[Cost and bending of the rounded polytope \stR]\label{prop:p3-order}
+Let $d\in\{2,3\}$ and let $P\subset\R^{d+1}$ be a compatible polytope. There are $0<c_P\le C_P$ such that for all small $\rho$
+\[
+ c_P\,\rho\le\FF_d(M_\rho)\le C_P\,\rho,\qquad\frac{c_P}\rho\le\mathcal B(M_\rho)\le\frac{C_P}\rho .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Cost, upper bound:} \cref{prop:recovery}(a).
+
+\emph{Cost, lower bound, $d=2$.} Let $v$ be a vertex and $r_v>0$ so small that on $B(v,2r_v)$ only the facets through $v$ are active, $f=\max_{k:\,v\in F_k}\ell_k$. With $\mathsf g(y)=\max_{k:\,v\in F_k}n_k\cdot y$ we get $f_\rho(v+\rho y)=\rho\,(\mathsf g*\chi)(y)$ for $|y|\le r_v/\rho$, so
+\[
+ M_\rho\cap B(v,r_v)=v+\rho\,\big(M^v\cap B(0,r_v/\rho)\big),\qquad M^v=\{\mathsf g*\chi=0\},
+\]
+with a fixed smooth convex surface $M^v$. Every unit vector in the interior of the normal cone of $P$ at $v$ is the normal of $M^v$ at some point, because $\mathsf g\le\mathsf g*\chi\le\mathsf g+1$; so the Gauss image of $M^v$ has positive area and the Gauss curvature of $M^v$ is positive at some point $p$. By \cref{thm:local}(a) there is $r>0$ with $\FF_2(B_r(p))>0$. A field in $\cA_2(M_\rho)$ restricts to the open subset $v+\rho B_r(p)$, so by \eqref{eq:scaling}, $\FF_2(M_\rho)\ge\rho\,\FF_2(B_r(p))$ for $\rho\le r_v/(|p|+r)$.
+
+\emph{Cost, lower bound, $d=3$.} Let $x_E$ be a relative interior point of an edge $E$ with unit direction $\mathsf e$, and $r_E>0$ such that on $B(x_E,2r_E)$ only the facets containing $E$ are active. Their functions $\ell_k$ do not change along $\mathsf e$, and as before
+\[
+ M_\rho\cap B(x_E,r_E)=x_E+\rho\,\big((M^E\times\R\mathsf e)\cap B(0,r_E/\rho)\big)
+\]
+with a fixed smooth convex surface $M^E$ in $\mathsf e^\perp$, obtained as in the case $d=2$ from the cone of $P$ transverse to $E$ and the marginal of $\chi$. Its Gauss curvature is positive at some $p$, so the curvature tensor of the product $M^E\times\R\mathsf e$ does not vanish at the points $(p,\mathsf s)$. This product is invariant under the translations along $\mathsf e$, so \cref{lem:onescale} holds at all these points with the same constants: there are $r,\mathsf c>0$ with $\FF_3(B_r((p,\mathsf s)))\ge\mathsf c$ for all $\mathsf s$. Among the points $(p,\mathsf s)$ with $|\mathsf s|\le r_E/(2\rho)$ there are at least $r_E/(4r\rho)$ with pairwise disjoint balls of radius $r$. The cost is superadditive on disjoint open sets and scales by $\rho^2$, so $\FF_3(M_\rho)\ge(r_E/(4r\rho))\,\rho^2\,\mathsf c$.
+
+\emph{Bending, upper bound.} The second fundamental form of the level set $M_\rho$ of $f_\rho$ is bounded by $|D^2f_\rho|/|\nabla f_\rho|\le C/\rho$ (\cref{lem:mollify}) and vanishes on the planar pieces $\{I_\rho=\{k\}\}$. The rest of $M_\rho$ lies within $C_0\rho$ of $\Sigma_{n-2}$ by \cref{lem:locality}(a), and has measure at most $C\rho$: this neighbourhood is covered by $C\rho^{-(n-2)}$ balls of radius $C\rho$, each of which meets the convex surface $M_\rho$ in a set of measure at most $C\rho^{n-1}$.
+
+\emph{Bending, lower bound.} Let $F_i\cap F_j$ be a ridge and $\mathsf B$ a ball of dimension $d-1$ in its relative interior. For small $\rho$ the part of $M_\rho$ near $\mathsf B$ is a piece $\Gamma\times\mathsf B$ of a cylinder (\cref{lem:cylinder}(a)), where the unit normal of the convex curve $\Gamma$ turns from $n_i$ to $n_j$, through the angle $\vartheta\in(0,\pi)$, within a length of at most $C\rho$. On the cylinder $\mathsf H$ is the curvature $\kappa$ of $\Gamma$, and $\int_\Gamma\kappa=\vartheta$. By the Cauchy--Schwarz inequality $\int_\Gamma\kappa^2\ge\vartheta^2/(C\rho)$, hence $\mathcal B(M_\rho)\ge\HH^{d-1}(\mathsf B)\,\vartheta^2/(C\rho)$.
+\end{proof}
+\noindent Since $\FF_d$ and $\mathcal B$ scale with the factors $\lambda^{d-1}$ and $\lambda^{d-2}$ under a homothety, the same orders hold for the bodies $K_\rho$ of \cref{prop:recovery}, which have the prescribed area. The product $\FF_d(M_\rho)\,\mathcal B(M_\rho)$ stays between two positive constants: along this family the interface cost can be lowered only at the price of bending, and conversely. With \textup{(P$d$)} the particle coefficient $\cI_{d,s}(\partial K_\rho)$ has the same order $\rho$.
+
+\begin{proposition}[Other planar symmetries \stR]\label{rem:p3-mfold}
+Let $m\ge1$, and let $G^{(m)}\subset\SO(2)$ be the group of the rotations by the multiples of $2\pi/m$. In \cref{sec:classes}, for $d=2$, replace $\rho_2$ by the representation $\rho^{(m)}(R_\varphi)z=e^{im\varphi}z$ on $V_2=\C$, with $\tau_2=1$, the group $G_2$ by $G^{(m)}$, and the angle $\theta_2^*$ by $\theta^{(m)}=2\pi/m$. Thus $E_2$ becomes the $m$-th tensor power of the tangent bundle, and for $m=6$ these are the objects of Part~I. Let $\cA^{(m)}$, $\FF^{(m)}$ and $\Fbar^{(m)}$ be defined with these objects as in \cref{def:admissible}, \eqref{eq:F} and \eqref{eq:Fbar}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The statements of Part~I for $d=2$, that is, \cref{lem:stab,lem:compare,lem:gap,lem:glue,lem:path}, \cref{thm:criterion,thm:loop}, \cref{lem:onescale,lem:dyadic}, \cref{thm:local} and \cref{prop:finite,prop:concave}, hold for these objects, with constants depending on $m$.
+\item A convex polytope $P\subset\R^3$ has the property $\PG_{G^{(m)}}$ on $(\partial P)_{\rm reg}$ if and only if every vertex deficit is a multiple of $2\pi/m$. Such a polytope has at most $2m$ vertices.
+\item Let $K\in\cK_{A,v_0}$ be a convex body in $\R^3$. Then $\Fbar^{(m)}(K)=0$ if and only if $K$ is a polytope all of whose vertex deficits are integer multiples of $2\pi/m$; and for such a polytope there are $K_\rho\in\cK^\infty_{A,v_0}$ with $K_\rho\to K$ and $\FF^{(m)}(\partial K_\rho)\le C_K\rho$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proofs of Parts~I to~III apply; we list the places where the group enters.
+
+(a) \Cref{lem:stab}: $e^{im\varphi}=1$ exactly when $\varphi\in\frac{2\pi}m\Z$. \Cref{lem:compare}: the proof uses that $T$ is smooth, \cref{lem:stab}, and the injectivity of the differential of $T$, which holds here because the derivative of $\varphi\mapsto e^{im\varphi}z$ is $im\,e^{im\varphi}z\ne0$ for $z\ne0$. \Cref{lem:gap}(a) does not involve the group. For \cref{lem:gap}(b) the proof uses that the rotation angles in $[0,\pi]$ of the elements of the group other than the identity are at least $\theta^*$; for $G^{(m)}$ these angles are the numbers $\min\{2\pi k/m,\,2\pi-2\pi k/m\}$, $1\le k<m$, which are at least $\theta^{(m)}$, and for $m=1$ the group is trivial and $\dist(R,G')=\ang R=\min\{\ang R,\,2\pi-\ang R\}$. The other proofs of Part~I use the group only through these three lemmas, through the invariance of $\dG$ under left multiplication and through the boundedness of the tensors: \cref{lem:glue} uses $|T|=|\tau_2|$; \cref{lem:path} uses \cref{lem:compare,lem:gap}(a); \cref{thm:criterion} uses \cref{lem:stab,lem:compare}; \cref{thm:loop} uses \cref{lem:path,lem:compare}; \cref{lem:onescale} uses \cref{thm:loop} and \cref{lem:gap}(b) for loops whose holonomy angle is at most $\theta^{(m)}/2$, which holds after $r_0$ has been decreased in dependence on $m$; \cref{lem:dyadic} uses \cref{lem:compare}; and \cref{thm:local,prop:finite,prop:concave} use only the statements just named.
+
+(b) As in the proof of \cref{lem:compat2}, the holonomy group of $(\partial P)_{\rm reg}$ is generated by the rotations by the vertex deficits, because $\SO(2)$ is abelian; so it lies in $G^{(m)}$, which is its only conjugate, exactly if the deficits are multiples of $2\pi/m$. The deficits are positive and add up to $4\pi$, so there are at most $2m$ of them.
+
+(c) \emph{Sufficiency.} \Cref{lem:facetclasses} holds for $G^{(m)}$ with the same proof, and so do \cref{lem:cylinder}(b), \cref{lem:scale} and \cref{prop:recovery} for $d=2$: their proofs use the group only through the facet classes and through \cref{lem:dyadic,lem:glue}, and \cref{lem:mollify,lem:locality,lem:areavol} do not involve it. With (b) this gives the bodies $K_\rho$, and $\Fbar^{(m)}(K)=0$. \emph{Necessity.} We follow the proof of \cref{thm:facet2}. Every conjugate of $G^{(m)}$ in $\SO(2)$ is $G^{(m)}$, and the distance of the rotation by $\alpha$ from it is $\dist(\alpha,\frac{2\pi}m\Z)$. So Step~1, which uses \cref{thm:loop} and \eqref{eq:coarea}, gives $\int_0^\pi\dist\big(\mu_j(B_t(q)),\frac{2\pi}m\Z\big)\,\dd t\to0$. Step~2 gives, with the discrete set $\frac{2\pi}m\Z$ in place of $\frac\pi3\Z$, that $\mu$ is a finite sum of atoms with weights in $\frac{2\pi}m\N$; their number is at most $2m$, the total mass being $4\pi$. Step~3 does not involve the group.
+\end{proof}
+\noindent For $m=4$ the cube is an example, and for $m=6$ the statement is \cref{thm:facet2}. The corresponding particle statement would need the bounds \eqref{eq:RS} for a pair interaction whose ground state has $m$-fold symmetry; none is asserted. \checked{This is the content of \cite[Sect.~12]{OKU}. For the proof the statements listed in \textup{(a)} and \textup{(c)} and their proofs were re-read with the group $G^{(m)}$ in place of $G_2$.}

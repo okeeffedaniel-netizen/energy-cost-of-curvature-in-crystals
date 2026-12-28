@@ -1,0 +1,299 @@
+% ---------------------------------------------------------------------
+\section{Complements}\label{sec:p2-complements}
+This section contains results of the planar paper that its main theorems do not use: the energy of a prescribed orientation, the place where the energy sits, the linear densities of strain and defects along the interfaces, the number of sites that fail a test of local shape, and the defects of arrangements without spacing bounds. They correspond to \cite[Sect.~F.5, G.1, G.7, G.8, M.1, O.1]{OKP}. The existence of minimisers for the model problem, which is \cite[Sect.~O.8]{OKP}, is contained in \cref{prop:existence}. The gauge of that section is $\mathsf j\log(2e/\mathsf j)$ for the jump $\mathsf j=2\sin3\theta$ of the sixth power; as a function of $\theta\in[0,\frac\pi6]$ it is concave and nondecreasing, with infinite slope at zero and the value $2$ at the right end, and it is extended to $[0,\pi]$ by the constant $2$. The gauge $\omega_2$, extended by the constant one to $[1,\pi]$, has the same properties.
+
+\subsection{Prescribed orientations}
+In this subsection $\Phi$ satisfies \eqref{eq:p2-profile} and \eqref{eq:p2-p} with $p>3$. Let $I(U)=\int_{J_U}G_\Phi(U^-,U^+,\nu)\,\dd\HH^1$ for $U\in\mathcal U$, and $I(U)=+\infty$ for all other measurable orientation fields on $M$.
+\begin{proposition}[The energy of a prescribed orientation \stR, given \textup{(GM)}]\label{prop:p2-gamma}
+Assume \textup{(GM)}. There are $0<q_\sharp<Q_\sharp$, depending only on $\Phi$ and $M$, such that the following holds for $q\le q_\sharp$ and $Q\ge Q_\sharp$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $X_N$ be sets of exactly $N$ points with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, for a sequence $N\to\infty$, whose microscopic orientations converge in measure to a field $U$. Then
+\[
+ \liminf_{N\to\infty}\frac{E_N(X_N)-NZ^\triangle_\Phi}{\mathsf H}\ \ge\ I(U).
+\]
+\item For every $U\in\mathcal U$ there are such sets, for all large $N$, for which the quotient converges to $I(U)$.
+\end{enumerate}
+\end{proposition}
+\noindent So the functionals on the left $\Gamma$-converge to $I$ with respect to the convergence of the orientations in measure. For example, let $M$ be the flat torus $\R^2/\Z^2$, and let $U$ be equal to $A$ for $0<y<\frac12$ and to $B$ for $\frac12<y<1$. Among the arrangements with these spacing bounds and with this limiting orientation the least energy is $NZ^\triangle_\Phi+2\,\mathsf H\,G_\Phi(A,B,e_2)+o(\mathsf H)$, by the symmetry $G_\Phi(A,B,\nu)=G_\Phi(B,A,\nu)$.
+\begin{proof}
+(a) Let the lower limit be finite, and pass to a subsequence along which it is the limit. By \cref{prop:p2-strain} $S(X_N)\le C\mathsf H$, and by \cref{thm:p2-orientation} a further subsequence of the orientations converges to a field of the class $\mathcal U$, which is $U$. The paragraph \emph{Lower bound} in \cref{sec:p2-allp} uses only these facts, and it gives the assertion.
+
+(b) \emph{The case $p>4$.} Let $\mathfrak S$ be a regular coarse structure, and let $U_{\mathfrak S}$ be the field that is equal to $\mathsf c^\infty_Z$ on the cell of every coarse square $Z$. Step~7 of the proof of \cref{lem:p3-gridfield} and its conclusion hold in dimension two; so for $O=M$ the structure in \cref{lem:p2-gridfield} can be chosen such that also $\int_M\dG(U_{\mathfrak S},U)\,\dd A\le\epsilon$. We claim that for a fixed structure $\mathfrak S$ and a fixed number $k$ the sets $X_N$ constructed in \cref{sec:p2-config} satisfy
+\begin{equation}\label{eq:p2-recfields}
+ \int_M\dG(U_{X_N},U_{\mathfrak S})\,\dd A\longrightarrow0\qquad(N\to\infty).
+\end{equation}
+Then the structures for $\epsilon=1/j$ and a sequence $j=j(N)$ that tends to infinity sufficiently slowly give sets whose orientations converge to $U$ and for which the upper limit of the quotient is at most $I(U)$, as in the proof of \cref{thm:p2-recovery}; by (a) it is the limit.
+
+To prove \eqref{eq:p2-recfields} let $D\ge64Q$ be a large number, and consider the points $y$ of a cell, in the leaf $\lambda$ of its coarse square, for which, in contact units, $\mathsf D_{\rm f}(y)\ge D$, $\mathsf d_{\rm c}(y)\ge D+4C_k$, and $y$ has distance at least $D$ from the squares $\mathsf Q_\lambda$. The other points lie within $CD\mathsf a$ of the cores, of which there are at most $Cr\mathsf H$, within $(D+4C_k)\mathsf a$ of $\mathcal S$, or within $D\mathsf a$ of $\mathsf n_{\rm c}\le\mathsf H^{1/4}$ squares of side at most $\mathsf s$; so they form a set whose area tends to zero. On the disc of radius $\frac D{32}$ about $y$ we have $X_N=X^\sharp=X^{\rm pre}=\{\mathsf G\in\Lambda\}$ with the map $\mathsf G$ of \cref{lem:p2-onemap}, whose differential is within $C(\mathsf s^2+D^{-1})$ of the matrix $(\mathsf f^m_\lambda(y))^{-1}\mathsf e$ on this disc, by \eqref{eq:p2-leafbounds} and the proof of that lemma. So for large $D$ and $N$ the set is near to a triangular lattice there, the faces of its Delaunay triangulation at the sites near $y$ are given by the six neighbours in cyclic order, as in the proof of \cref{prop:p2-flattening}, and the microscopic orientation at $y$ is within $C(\mathsf s^2+D^{-1}+\mathsf H^{-2})$ of the class of the frame $\mathsf f^m_\lambda(y)$. This class is $\mathsf c^m_Z(y)$, which is within $C\mathsf s^2$ of $\mathsf c^\infty_Z(y)$ by \eqref{eq:p2-tree}. Hence the upper limit of the integral in \eqref{eq:p2-recfields} is at most $C/D$, for every large $D$.
+
+\emph{The case $3<p\le4$.} Apply the first case to the cutoffs $\Phi_\eps$. By the paragraph \emph{Upper bound} in \cref{sec:p2-allp} the upper limit of the quotient formed with $\Phi$ is at most $(1+C\eps^\alpha)I_\eps(U)\le(1+C\eps^\alpha)I(U)$ for the sets obtained in this way, and their spacing bounds do not depend on $\eps$. Let $\eps\to0$ slowly.
+\end{proof}
+\begin{corollary}[Lower semicontinuity \stR, given \textup{(GM)}]\label{cor:p2-lsc}
+Assume \textup{(GM)}. The functional $I$ is lower semicontinuous with respect to convergence in measure, and its sublevel sets are compact. The same holds for the functionals $\int_{J_U}G_{{\rm scr},\Phi}(U^-,U^+,\nu)\,\dd\HH^1$ of \cref{thm:p2-cube,thm:p2-below}.
+\end{corollary}
+\begin{proof}
+Let $I(U_j)\le C$. By \cref{prop:p2-gamma}(b) there are $N_j\to\infty$ and sets $X_j$ of exactly $N_j$ points with the spacing bounds $q_\sharp$, $Q_\sharp$, such that $\int_M\dG(U_{X_j},U_j)\,\dd A\le\frac1j$ and the quotient for $X_j$ is at most $I(U_j)+\frac1j$. As in the proof of part (a), a subsequence of the orientations $U_{X_j}$, and hence of the fields $U_j$, converges to a field $U\in\mathcal U$, and $I(U)\le\liminf_jI(U_j)$ along it. This proves the first assertion. The second one follows from the first for the profiles $\Phi_\eps$, since $I_\eps\le I_{\rm scr}\le(1+C\kappa_\eps)I_\eps$ with $\kappa_\eps\to0$.
+\end{proof}
+\noindent In \cite[Sect.~11, Problem~2]{OKP} this statement is mentioned as a question; the diagonal argument through the particles is indicated there and not carried out. No proof that avoids the particles is known to us, except for the model gauges of \cref{prop:existence}.
+
+\subsection{Where the energy sits}
+Recall the energy measure $\varsigma_X=\mathsf a\sum_iw_i\,\delta_{x_i}$ of \cref{sec:p2-local} and the strain measure $\sigma_X$ of \cref{sec:p2-orientation}.
+\begin{corollary}[The energy is carried by the interfaces \stR, given \textup{(GM)}]\label{cor:p2-concentration}
+Assume \textup{(GM)}, and let $p>4$. Let $X_N$ be sets as in \cref{prop:p2-gamma}\textup{(a)} for which the quotient converges to $I(U)<\infty$; for example minimisers, along a subsequence for which their orientations converge. Then for every $\eta\in C^2(M)$
+\[
+ \lim_{N\to\infty}\int\eta\,\dd\varsigma_{X_N}=\int_{J_U}\eta\;G_\Phi(U^-,U^+,\nu_U)\,\dd\HH^1 .
+\]
+\end{corollary}
+\begin{proof}
+The total mass $\varsigma_{X_N}(M)$ is the quotient. By \cref{cor:p2-energymeasure} every subsequence has a further one along which the energy measures converge to a measure $\lambda\ge0$ with $\lambda(M)=I(U)$. By \cref{prop:p2-strain} the strain measures have bounded mass, so $\lambda\ge G_\Phi(U^-,U^+,\nu_U)\,\HH^1\res J_U$ by \cref{thm:p2-lower}. The measure on the right has the mass $I(U)$ as well; hence the two measures are equal.
+\end{proof}
+\begin{corollary}[The strain bounds the energy \stR, given \textup{(GM)}]\label{cor:p2-energystrain}
+Assume \textup{(GM)}, and let $p>6$. Let $X_N\subset M$ be sets with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, $\mathsf a\to0$ and $\mathsf aS\le C_0$, whose energy measures converge to a measure $\lambda$ in the sense of \cref{cor:p2-energymeasure} and whose strain measures converge weakly to $\sigma$. Then $0\le\lambda\le C\sigma$, with a constant that depends only on $\Phi$, $M$, $q$ and $Q$.
+\end{corollary}
+\begin{proof}
+The first inequality is part of \cref{cor:p2-energymeasure}. Let $k(y)=\Phi(\sqrt y)$. As after \eqref{eq:p2-p}, $|k^{(j)}(y)|\le C(1+y)^{-p/2-j}$ for $j=0,1,2$ and $y$ bounded below. Let $\eta\in C^2(M)$, $0\le\eta\le1$, and for $m\ge1$ let $S_m$ be the strain of the edges whose midpoint is within $C_1m$ contact units of $\supp\eta$, with a large constant $C_1$. We claim that
+\begin{equation}\label{eq:p2-energystrain}
+ \Big|\sum_i\eta(x_i)\,w_i\Big|\ \le\ C\sum_{m\ge1}m^{5-p}\,S_m+C_\eta\big(\sqrt S+1\big),
+\end{equation}
+where $C$ does not depend on $\eta$. This is the proof of \cref{lem:p2-signed}(a) for the kernels $K_x(z)=\eta(x)\,\Phi(|z|)$. Only roots in $\supp\eta$ contribute, so in the estimates for a shell of radius $R\in[m,m+1)$ the strain $S$ may be replaced by $S_m$; and we insert the decay of $k$. The shells with $m\le R<m+1$ have together at most $Cm$ vectors. We go through the errors. By the last lines of its proof, the error in \cref{lem:p2-labelexp}(a) is at most $C(|w|^3J_i(|w|)+|w|^4\mathsf H^{-2}+|w|^8\mathsf H^{-4})$. So the errors of Taylor's formula for the labelled pairs add up to at most
+\[
+ C\sum_mm\cdot\big(m^{-p}+m^{1-p}\big)\cdot m^2S_m+C\,\mathsf H^2\sum_{m\le c_0\mathsf H}m\big(m^{2-p}\mathsf H^{-2}+m^{6-p}\mathsf H^{-4}\big)\ \le\ C\sum_mm^{4-p}S_m+C .
+\]
+The rows beyond the radii $\rho_i$ contribute at most $C\sum_{x_i\in\supp\eta}(1+\rho_i)^{2-p}\le C\sum_mm^{1-p}\cdot m^2S_m+C\mathsf H^{4-p}$, by the second inequality of \eqref{eq:p2-Jsum}, which holds with $S_m$ for the roots in $\supp\eta$. The replacement of $x_i$ by $x_{\mathsf T}$ in $\eta$ costs at most $C_\eta\,\mathsf a\sum_mm\cdot m\cdot m^{-p}\cdot m^2\,(NS)^{1/2}\le C_\eta\sqrt S$. The faces that are not deep for a shell number at most $Cm^2S_m$, and each contributes at most $Cm^{-p-2}\,m^2\cdot m^2\cdot m$, for all the shells with $m\le R<m+1$ together; the sum is at most $C\sum_mm^{5-p}S_m$, and this is the term that requires $p>6$. The shells of radius larger than $c\,\mathsf H$ contribute at most $C\mathsf H^{4-p}(NS)^{1/2}+C\mathsf H^{4-p}\le C\sqrt S+C$. Step~3 of the proof of \cref{lem:p2-signed} involves bounded distances only. This proves \eqref{eq:p2-energystrain}.
+
+Let $\delta>0$. In \eqref{eq:p2-energystrain} the terms with $m\le\delta\mathsf H$ add up to at most $C$ times the strain of the edges with midpoint within the distance $C_1\delta$ of $\supp\eta$ in the metric $g$, and the others to at most $C(\delta\mathsf H)^{6-p}S$. Multiply by $\mathsf a$ and let $N\to\infty$, then $\delta\to0$: we get $\int\eta\,\dd\lambda\le C\,\sigma(\supp\eta)$. For a compact set $K$ take functions $\eta$ that are equal to one on $K$ and whose supports shrink to $K$; so $\lambda(K)\le C\sigma(K)$, and this extends to Borel sets.
+\end{proof}
+
+\subsection{Densities along the interfaces, and the Voronoi cells}
+\begin{corollary}[Linear densities \stR]\label{cor:p2-densities}
+In the situation of \cref{prop:p2-straindefect} let
+\[
+ \mathsf v(x)=\limsup_{\rho\to0}\frac{\sigma(\overline B(x,\rho))}{2\rho},\qquad\mathsf w(x)=\limsup_{\rho\to0}\frac{\kappa(\overline B(x,\rho))}{2\rho}
+\]
+with the balls of the metric $g$. At $\HH^1$-almost every point $x$ of $J_U$ these numbers are finite, and with $\theta=\dG(U^-(x),U^+(x))$
+\[
+ \omega_2(\theta)\le C\,\mathsf v(x),\qquad\theta^2\le C\,\mathsf v(x)\,\mathsf w(x).
+\]
+In particular $\sigma$ and $\kappa$ are positive on every Borel subset of $J_U$ of positive length.
+\end{corollary}
+\begin{proof}
+A finite measure has a finite upper linear density at $\HH^1$-almost every point \cite[Thm.~2.56]{AFP}. The measures $\theta_U\,\HH^1\res J_U$ and $\omega_2(\theta_U)\,\HH^1\res J_U$ are finite and concentrated on a countably rectifiable set; so at $\HH^1$-almost every $x\in J_U$ their linear densities exist and are equal to $\theta_U(x)$ and $\omega_2(\theta_U(x))$ \cite[Thm.~2.83]{AFP}. Apply \eqref{eq:p2-jumpcost} to $\overline B(x,\rho)$ and \cref{prop:p2-straindefect} to $V=B(x,\rho)$, divide by $2\rho$, and let $\rho\to0$. If a Borel set $B\subset J_U$ has positive length, $\mathsf w\ge t$ on a subset $B'$ of positive length for some $t>0$, because $\theta_U>0$ on $J_U$; and $\kappa(B)\ge\kappa(B')\ge t\,\HH^1(B')$ by \cite[Thm.~2.56]{AFP}. The same holds for $\sigma$.
+\end{proof}
+\begin{corollary}[Voronoi cells \stR]\label{cor:p2-cells}
+Let $X_N$ and $V$ be as in \cref{prop:p2-bothsigns}. For large $N$ the number of the sites in $V$ whose Voronoi cell has fewer than six sides lies between $c\,\mathsf H$ and $C\mathsf H$, and at most $C\mathsf H$ cells of $X_N$ have a number of sides different from six.
+\end{corollary}
+\begin{proof}
+By \cref{prop:p2-mesh}(b),(c) the site $x_i$ is joined by edges of $T_N$ to all sites whose cells have an arc in common with $V_i$, and perhaps to others by diagonals; so the number of the sides of $V_i$ is at most the number of the neighbours of $x_i$, and the lower bound follows from \cref{prop:p2-bothsigns}. If $|\ell_e-1|$ is smaller than a certain constant for all edges $e$ with midpoint within $16Q$ of $x_i$, the sites near $x_i$ are close to a triangular lattice, as in the proof of \cref{prop:p2-flattening}, and $V_i$ has six sides, because every vertex of a cell of the lattice has exactly three nearest lattice points and the others are farther away by a fixed amount. The other sites number at most $CS\le C\mathsf H$.
+\end{proof}
+
+\subsection{A test of the local shape}\label{sec:p2-shape}
+Let $0<\eta\le\eta_0$, where $\eta_0$ is a small constant that depends on $q$ and $Q$. Distances are geodesic distances in contact units. A site \emph{passes the shape test} with the tolerance $\eta$ if exactly six other sites have a distance less than $1.1$ from it, and if in a suitable cyclic order each of the six has a distance in $[1-\eta,1+\eta]$ from the site and from the next one. This is Gruber's criterion for a nearly regular hexagonal neighbourhood, as it is used in \cite[Sect.~G.1]{OKP}. For an open set $V$ let $\mathsf B_\eta(V)$ be the number of the sites in $V$ that fail the test. The strain bound alone gives $\mathsf B_\eta(V)\le C\eta^{-2}\mathsf H$. The next proposition is a lower bound; it shows that the number of the distorted sites of a crystal on a curved surface grows as the test becomes more exact.
+\begin{proposition}[Sites that fail the shape test \stR]\label{prop:p2-shape}
+Let $X_N$ be as in \cref{prop:p2-bothsigns}, and let $V$ be an open set that meets $\{K\ne0\}$. There are $\eta_0,c>0$ and $C$, depending on $M$, $V$, $q$, $Q$ and $C_0$, such that for all large $N$ and all $0<\eta\le\eta_0$
+\begin{equation}\label{eq:p2-shape}
+ c\,\min\Big\{N,\ \mathsf H\max\big\{\eta^{-2/7},\,\mathsf a^{1/7}\eta^{-4/7}\big\}\Big\}\ \le\ \mathsf B_\eta(V)\ \le\ C\min\big\{N,\,\eta^{-2}\mathsf H\big\} .
+\end{equation}
+\end{proposition}
+\noindent So $\mathsf B_\eta(V)$ is of the order $\mathsf H$ for a fixed small tolerance, $\mathsf B_{\eta_N}(V)/\mathsf H\to\infty$ whenever $\eta_N\to0$, and $\mathsf B_\eta(V)$ is of the order $N$ when $\eta$ is at most of the order $\mathsf a^2$. The proof uses the powers $U^m$ of the orientation with large exponents $m$: a small jump of $U$ is a jump of order one of $U^m$, and on discs of radius $m^{-1/2}$ the holonomy of $U^m$ is of order one. We begin with a compactness statement on such discs.
+\begin{lemma}[Twisted sections \stR]\label{lem:p2-twisted}
+For $0<k\le1$ there is $c_k>0$ with the following property. Let $k\le|\kappa|\le\frac1k$, let $\mathcal A$ be a one-form on $\mathsf q_1$ with $|\mathcal A-\frac\kappa2(y_2\,\dd y_1-y_1\,\dd y_2)|\le c_k$, let $s\colon\mathsf q_1\to\C$ be measurable with $|s|\le1$, $V\in L^2(\mathsf q_1;\C^{2\times2})$, and let $\mu$ be a $\C^2$-valued measure on $\mathsf q_1$ of finite variation, such that
+\[
+ \partial_as-i\mathcal A_as=\sum_b\partial_bV_{ab}+\mu_a\qquad(a=1,2)
+\]
+in the sense of distributions. Then $\int_{\mathsf q_1}(1-|s|)\,\dd y+\|V\|_{L^2(\mathsf q_1)}+|\mu|(\mathsf q_1)\ge c_k$.
+\end{lemma}
+\begin{proof}
+Otherwise there are data with $\kappa_n\to\kappa$, $|\kappa|\ge k$, for which $\mathcal A_n-\frac{\kappa_n}2(y_2\,\dd y_1-y_1\,\dd y_2)$ tends to zero uniformly and the sum on the left tends to zero. Regard $s_n$ as a function on $\mathsf q_1\times(-1,1)$ that does not depend on the third variable. Its gradient is the sum of a measure of bounded variation, given by $i\mathcal A_ns_n\,\dd y+\mu_n$, and of the divergence of a field that tends to zero in $L^2$. By \cref{lem:p3-splitting}(b), applied to the real and to the imaginary part, $s_n$ is on the cube of half the size a constant plus a function of bounded variation, uniformly in $n$, plus a function that tends to zero in $L^2$. So a subsequence of $s_n$ converges in $L^1(\mathsf q_{1/2})$ to a function $s$ with $|s|=1$ almost everywhere and $\partial_as=i\mathcal A_as$, $\mathcal A=\frac\kappa2(y_2\,\dd y_1-y_1\,\dd y_2)$. Hence $s$ is smooth, and $0=\partial_1\partial_2s-\partial_2\partial_1s=i(\partial_1\mathcal A_2-\partial_2\mathcal A_1)s=-i\kappa s$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of \cref{prop:p2-shape}]
+\emph{Upper bound.} If $|\ell_e-1|\le\eta$ for all edges with midpoint within $16Q$ of $x_i$ and $\eta_0$ is small, the sites near $x_i$ are close to a triangular lattice; the six neighbours of $x_i$ in the triangulation have the distances $\ell_e$ from it and from each other, all other sites are farther than $1.1$ from it, and it passes the test. So every site that fails has an edge with $|\ell_e-1|>\eta$ within $16Q$, and there are at most $C\eta^{-2}S\le C\eta^{-2}\mathsf H$ of them. Trivially there are at most $CN$.
+
+\emph{Good sites.} Let $x_j$ and all sites within $1.1$ of it pass the test. The directions at $x_j$ of its six partners make consecutive angles of $\pm\frac\pi3+O(\eta+\mathsf H^{-2})$; as different sites have distance at least $q$, all signs are equal, and the partners form a nearly regular hexagon. Any other site $y$ has distance at least $1.1$ from $x_j$. If this distance were at most $1.16$, then $y$ would have a distance of at most $0.6$ from the partner whose direction is nearest, since $1+d^2-2d\cos30^\circ\le0.34$ for $1.1\le d\le1.16$; this is impossible, because the partner passes the test. So the cell of $x_j$ is determined by its six partners, its vertices have exactly three nearest sites, and $x_j$ has six faces, with edges of lengths in $[1-\eta,1+\eta]$. We call such a site $x_j$ \emph{good}. Let $\mathsf R_0=4Q+4$.
+
+\emph{The chart.} We may assume $\eta\ge\mathsf a^2$; for smaller $\eta$ use $\mathsf B_\eta(V)\ge\mathsf B_{\mathsf a^2}(V)$ and $\mathsf H\,\mathsf a^{1/7}\,\mathsf a^{-8/7}=\mathsf H^2$. Choose a closed disc $D\subset V$ and $k\in(0,1]$ such that $K$ has one sign and $k\le|K|\le\frac1k$ on it. Let $m\ge m_0$ be a multiple of six, with a large constant $m_0$, and $r=m^{-1/2}$. For points $x$ in a smaller disc we use the chart of \cref{sec:p2-orientation} with the centre $x$ and the radius $r$; so $\varrho=r^2=\frac1m$, $\eps=\mathsf a/r=\mathsf a\sqrt m$, and we require that $\eps$ is small. Let $\mathsf F$ be the set of the positions in $\mathsf q_{12}$ of the sites that fail the test, $\mathsf b$ the number of those in $\mathsf q_3$, $\mathsf d$ the function in \eqref{eq:p2-dint}, and $\mathsf D=\int_{\mathsf q_3}\mathsf d^2\,\dd y$. We shall show that there is a constant $C_1$ such that for every number $\mathsf t\in(0,\frac1{100}]$
+\begin{equation}\label{eq:p2-shape1}
+ \frac1{C_1}\ \le\ m\eta+\mathsf t+\eps\,\mathsf b+\frac{m^2}{\mathsf t}\min\{\eta^2,\mathsf D\}+m^2\eta^2\min\big\{\mathsf t\,\mathsf b,\sqrt{\mathsf b}\big\},
+\end{equation}
+provided that $m\eta\le1$.
+
+\emph{Smoothing at a variable scale.} Let $\delta(y)=\min\{\dist(y,\mathsf F),\mathsf t\}$. There is a smooth function $\tau$ on $\{\delta>0\}\cap\mathsf q_2$ with
+\[
+ c_1\delta\le\tau\le\tfrac1{16}\delta,\qquad|D\tau|\le C,\qquad|D^2\tau|\le\frac C\tau :
+\]
+mollify the indicator function of each layer $\{2^{-j}\mathsf t<\delta\le2^{1-j}\mathsf t\}$, $j\ge1$, at the scale $2^{-j-4}\mathsf t$, with a radial mollifier that is positive in the interior of its support, and take a small multiple of the sum of these functions with the factors $2^{-j}\mathsf t$. Since $\delta$ is Lipschitz with constant one, at a point of the $i$-th layer only the terms with $|j-i|\le1$ can be different from zero. If the $i$-th term is small there, most of the smaller disc of radius $2^{-i-5}\mathsf t$ about the point lies in one of the adjacent layers, and the term of this layer is not small. So the sum is bounded below by a constant times $\delta$. Let $\mathsf W$ be the set of the points $y\in\mathsf q_1$ with $\dist(y,\mathsf F)>2\mathsf R_0\eps$. Let $y\in\mathsf W$ and $\mathsf l=\min\{\dist(y,\mathsf F),1\}$. As $4\tau(y)\le\frac14\mathsf l$ and $(2Q+2)\eps\le\frac14\mathsf l$, all sites within $\frac12\mathsf l$ of $y$, and among them all vertices of the faces that meet $B(y,4\tau(y))$, are good. So there is a development on $B(y,4\tau(y))$ by \cref{lem:p2-develop}(a); let $\zeta_y$ be $\eps$ times this map. As in the proof of \cref{prop:p2-straindefect}, $\dist(D\zeta_yE^{-1},\SO(2))\le\mathsf d$, and $\mathsf d\le C\eta$ on $B(y,4\tau(y))$, because the edges in question have $|\ell_e-1|\le\eta$ and $\mathsf H^{-2}=\mathsf a^2\le\eta$. Put
+\[
+ \mathsf d_y^2=\tau(y)^{-2}\int_{B(y,4\tau(y))}\mathsf d^2\le C\eta^2,\qquad\zeta^\tau(y')=\int\varphi(z)\,\zeta_y\big(y'+\tau(y')z\big)\,\dd z\quad\text{for }y'\text{ near }y,
+\]
+with an even smooth probability density $\varphi$ supported in the unit disc. This map is smooth, and another choice of the development changes it by an element of $\eps\Gamma$ only; an affine map is not changed by this mean. By the rigidity theorem \cite[Thm.~3.1]{FJM} there is $R_y\in\SO(2)$ for which the mean of $|D\zeta_y-R_yE(y)|^2$ over $B(y,2\tau(y))$ is at most $C(\mathsf d_y+\varrho\,\tau(y))^2$. Subtracting the affine map with the gradient $R_yE(y)$, differentiating under the integral, once in the form above and twice after the substitution $x=y'+\tau(y')z$, and using the Poincar\'e inequality, we get
+\begin{equation}\label{eq:p2-shape2}
+ |D\zeta^\tau(y)-R_yE(y)|\le C(\mathsf d_y+\varrho\,\tau),\qquad|D^2\zeta^\tau(y)|\le C\tau^{-1}(\mathsf d_y+\varrho\,\tau),\qquad\tau=\tau(y).
+\end{equation}
+So for small $\eta_0$ and large $m_0$ the polar decomposition $D\zeta^\tau E^{-1}=R(I+\mathsf S)$ is defined on $\mathsf W$, $R$ is smooth up to multiplications from the left by rotations by multiples of $\frac\pi3$, $\mathsf S$ is smooth, and as in \eqref{eq:p2-Sest}
+\begin{equation}\label{eq:p2-shape3}
+ |\mathsf S|\le C(\mathsf d_y+\varrho\,\tau),\qquad|DR|+|D\mathsf S|\le C\tau^{-1}(\mathsf d_y+\varrho\,\tau).
+\end{equation}
+
+\emph{The equation for the power.} Let $e^1,e^2$ be the rows of $E$, an orthonormal coframe, and let $\alpha$ be the one-form with $\dd e^1=\alpha\wedge e^2$, $\dd e^2=-\alpha\wedge e^1$. In normal coordinates $E=I+O(|y|^2)\varrho$, and computing the derivatives at the centre to the first order one finds
+\[
+ \alpha=\tfrac12\varrho\,K(x)\,(y_2\,\dd y_1-y_1\,\dd y_2)+O(r^3),\qquad|DE|\le C\varrho .
+\]
+Let $R=e^{\phi J}$ be the rotation by the angle $\phi$, $J=\big(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\big)$. With $e=(e^1,e^2)^\top$ we have $\dd e=-\alpha\wedge Je$ and $\dd\zeta^\tau=R(I+\mathsf S)e$. The exterior derivative of the last form vanishes; multiplying it by $R^{-1}$,
+\[
+ (\dd\phi-\alpha)\wedge Je=-\dd\mathsf S\wedge e-\dd\phi\wedge J\mathsf Se+\alpha\wedge\mathsf SJe .
+\]
+Comparing the coefficients of $e^1\wedge e^2$ in the two rows one obtains $\dd\phi=\alpha+\beta_1e^1+\beta_2e^2$, where, up to errors of at most $C|\mathsf S|(|D\phi|+\varrho)$, $\beta_i$ is the derivative of $\mathsf S_{i2}$ along $e_1$ minus that of $\mathsf S_{i1}$ along $e_2$. So there are functions $H_{ab}$, linear in $\mathsf S$ with smooth coefficients, such that $\partial_a\phi=\alpha_a+\sum_b\partial_bH_{ab}$ up to errors of this kind. As $m$ is a multiple of six, $s=e^{im\phi}$ is a well-defined smooth function on $\mathsf W$, $|\partial_bs|\le m|D\phi|$, and
+\[
+ \partial_as-im\alpha_as=\sum_b\partial_b\big(im\,s\,H_{ab}\big)+\mathsf r_a,\qquad|\mathsf r_a|\le Cm^2|\mathsf S|\big(|D\phi|+\varrho\big)\le\frac{Cm^2}\tau\big(\mathsf d_y^2+\varrho^2\tau^2\big),
+\]
+by \eqref{eq:p2-shape3}. Extend $s$ and $V_{ab}=im\,s\,H_{ab}$ by zero to $\mathsf q_1\setminus\mathsf W$. Then the equation of \cref{lem:p2-twisted} holds on $\mathsf q_1$ with $\mathcal A=m\alpha$, $\kappa=m\varrho K(x)=K(x)$, and with a measure $\mu$ that consists of $\mathsf r\,\dd y$ on $\mathsf W$ and of a part on $\partial\mathsf W$, whose density is at most $1+\sup|V|\le C$, since $m\eta\le1$ and $m\varrho=1$. The set $\mathsf q_1\setminus\mathsf W$ is a union of at most $\mathsf b$ discs of radius $2\mathsf R_0\eps$; its area and the length of its boundary are at most $C\eps\,\mathsf b$. For large $m_0$ the lemma applies, with a constant $c_k$, and as $m\varrho\,\tau\le\mathsf t$ and $m^2\varrho^2\tau\le\mathsf t$
+\[
+ c_k\le C\eps\,\mathsf b+C(m\eta+\mathsf t)+C\mathsf t+Cm^2\int_{\mathsf W}\frac{\mathsf d_y^2}{\tau(y)}\,\dd y .
+\]
+Where $\dist(y,\mathsf F)\ge\mathsf t$ we have $\tau\ge c_1\mathsf t$, and the integral over this set is at most $C\mathsf t^{-1}\min\{\eta^2,\mathsf D\}$, by $\mathsf d_y\le C\eta$ and Fubini's theorem. The layer $2^{-j-1}\mathsf t\le\dist(y,\mathsf F)<2^{-j}\mathsf t$ has an area of at most $C\min\{1,(2^{-j}\mathsf t)^2\mathsf b\}$; so with $t_j=2^{-j}\mathsf t$ the layers contribute at most
+\[
+ C\eta^2\sum_{j\ge0}\min\Big\{\frac1{t_j},\,t_j\,\mathsf b\Big\}\le C\eta^2\min\big\{\mathsf t\,\mathsf b,\sqrt{\mathsf b}\big\}.
+\]
+This proves \eqref{eq:p2-shape1}.
+
+\emph{A good chart.} There are at least $cm$ points $x$ in the smaller disc for which the sets $\mathsf q_{12}$ of the charts with the radius $r$ are pairwise disjoint and contained in $V$. The numbers $\mathsf b$ of these charts add up to at most $\mathsf B:=\mathsf B_\eta(V)$. As the integral of $\mathsf d^2$ over $M$ is at most $C\mathsf a^2(S+N\mathsf H^{-4})\le C\mathsf a$, the numbers $\mathsf D$ add up to at most $Cr^{-2}\mathsf a=Cm\mathsf a$. Hence one of the charts has $\mathsf b\le C\mathsf B/m$ and $\mathsf D\le C\mathsf a$. Let $\mathsf Z=\mathsf a\,m^{-1/2}\,\mathsf B$; then $\eps\,\mathsf b\le C\mathsf Z$, and \eqref{eq:p2-shape1} becomes, with a new constant,
+\begin{equation}\label{eq:p2-shape4}
+ \frac1{C_2}\le m\eta+\mathsf t+\mathsf Z+\frac{m^2}{\mathsf t}\min\{\eta^2,\mathsf a\}+m^2\eta^2\min\Big\{\frac{\mathsf t\,\mathsf B}m,\Big(\frac{\mathsf B}m\Big)^{1/2}\Big\}.
+\end{equation}
+
+\emph{Small tolerances: $\mathsf a^2\le\eta\le\mathsf a^{1/2}$.} Let $\mathsf t=\mathsf t_0$ be a constant with $C_2\mathsf t_0\le\frac1{16}$, and let $m$ be the largest multiple of six with $m\le c_2\,\mathsf a^{2/7}\eta^{-8/7}$, with a small constant $c_2$. For small $\mathsf a$ this number is larger than $m_0$, since $\mathsf a^{2/7}\eta^{-8/7}\ge\mathsf a^{-2/7}$; moreover $m\eta\le c_2(\mathsf a^2/\eta)^{1/7}\le c_2$ and $\eps=\mathsf a\sqrt m\le\sqrt{c_2}\,(\mathsf a^2/\eta)^{4/7}\le\sqrt{c_2}$. So if $c_2$ is small, the first, second and fourth term in \eqref{eq:p2-shape4} add up to at most $\frac1{4C_2}$. The last term is at most
+\[
+ m^2\eta^2\Big(\frac{\mathsf Z}{\mathsf a\,m^{1/2}}\Big)^{1/2}=m^{7/4}\eta^2\,\mathsf a^{-1/2}\,\mathsf Z^{1/2}\le c_2^{7/4}\,\mathsf Z^{1/2}.
+\]
+Hence $\mathsf Z\ge c$, that is, $\mathsf B\ge c\,\mathsf H\sqrt m\ge c'\,\mathsf H\,\mathsf a^{1/7}\eta^{-4/7}$.
+
+\emph{Larger tolerances: $\mathsf a^{1/2}\le\eta\le\eta_0$.} Let $m$ be the largest multiple of six with $m\le c_2\,\eta^{-4/7}$, which is at least $m_0$ if $\eta_0$ is small, and let $\mathsf t=C_3m^2\mathsf a$ with a large constant $C_3$. Then $\mathsf t\le C_3\,\eta^{-8/7}\mathsf a\le C_3\,\mathsf a^{3/7}$ and $\eps=\mathsf a\sqrt m$ are small for large $N$, $m\eta\le\eta_0^{3/7}$ is small, and the fourth term in \eqref{eq:p2-shape4} is at most $1/C_3$. The last term is at most $m\eta^2\,\mathsf t\,\mathsf B=C_3m^3\eta^2\mathsf a\,\mathsf B=C_3m^{7/2}\eta^2\,\mathsf Z\le C_3\mathsf Z$. Hence $\mathsf Z\ge c$, and $\mathsf B\ge c\,\mathsf H\sqrt m\ge c'\,\mathsf H\,\eta^{-2/7}$. At $\eta=\mathsf a^{1/2}$ the two bounds agree, and for each of the two ranges the bound obtained is the larger one. This proves \eqref{eq:p2-shape}.
+\end{proof}
+\checked{The exponents are those of \cite[(G3)]{OKP}. The proof there approximates by holomorphic functions on discs and patches the local fields of all scales with partitions of unity; here a mollification at a variable scale keeps the field closed, and the identity for $\dd\phi$ and a compactness argument replace the approximation. The division of the tolerances at $\mathsf a^{1/2}$ is that of the source.}
+
+\subsection{Arrangements without spacing bounds}\label{sec:p2-nobounds}
+An arrangement whose energy is close to the minimum need not have spacing bounds: it may contain a few very close pairs and a few holes. We show that curvature forces defects and distorted neighbourhoods in such arrangements as well. First, the Delaunay triangulation has to be defined for them.
+\begin{lemma}[Sets without separation \stR]\label{lem:p2-mesh2}
+There is $r_1>0$, depending only on $M$, such that for every finite set $X\subset M$ of $n$ points with covering radius at most $r_1$ in the metric $g$ the assertions \textup{(a)} and \textup{(b)} of \cref{prop:p2-mesh} hold for the intrinsic Voronoi cells, and the Delaunay polygons, cut into triangles by geodesic diagonals that do not cross, form a triangulation $T$ of $M$ with vertex set $X$, $3(n-\chi)$ edges and $2(n-\chi)$ faces. Its edges are shortest geodesics, and every face $\mathsf T$ lies in a closed disc $\overline B(c_{\mathsf T},r_{\mathsf T})$, $r_{\mathsf T}\le r_1$, which has the vertices of $\mathsf T$ on its boundary and no point of $X$ in its interior.
+\end{lemma}
+\begin{proof}
+We use the metric $g$ and choose $r_1$ so small that all discs of radius at most $8r_1$ are strictly convex and any two points in such a disc are joined by one shortest geodesic, which depends smoothly on them. The proof of \cref{prop:p2-mesh} uses the separation only for bounds that are uniform; we indicate what replaces them.
+
+\emph{Bisectors and star shape.} In normal coordinates at $x_i$ the function $\ell(y,x)^2-|y-x|^2$ vanishes together with its first derivatives in $x$ at $x=0$ and together with its first derivatives in $y$ at $y=0$; so it is $O(|x|^2|y|^2)$, and its gradient in $y$ is $O(|x|^2|y|)$. Hence
+\[
+ F_{ij}(y)=\frac{\ell(y,x_i)^2-\ell(y,x_j)^2}{2|x_j|}=y\cdot e_j-\tfrac12|x_j|+O\big(|x_j|\,|y|^2\big),\qquad\nabla F_{ij}(y)=e_j+O\big(|x_j|\,|y|\big),
+\]
+for $|x_j|\le2r_1$ and $|y|\le3r_1$, without a lower bound for $|x_j|$. If $F_{ij}(t\theta)=0$ for a unit vector $\theta$ and $0<t\le3r_1$, then $t\,\theta\cdot e_j\ge\frac13|x_j|$, and $\frac{\dd}{\dd t}F_{ij}(t\theta)\ge|x_j|\big(\frac1{3t}-Ct\big)>0$ if $r_1$ is small. So the cells are star-shaped discs, as there; and the direction of a point of $V_i\cap V_j$ makes an angle less than $\frac\pi2$ with $e_j$.
+
+\emph{Common boundaries.} Let $y$ be a point with $\ell(y,x_i)=\ell(y,x_j)=\ell(y,x_k)$ for three different sites, and let $\xi_i,\xi_j,\xi_k\in T_yM$ be their images under the inverse exponential map at $y$. They lie on a circle about $0$, so they are not collinear. The gradient of $\ell(\cdot,x_i)^2-\ell(\cdot,x_j)^2$ at $y$ is $2(\xi_j-\xi_i)$; so the derivative of $F_{ik}$ along the curve $\{F_{ij}=0\}$, in the direction obtained from $\nabla F_{ij}$ by a rotation by $\frac\pi2$, has the sign of the orientation of the triple $(\xi_i,\xi_j,\xi_k)$. This is the cyclic order of the three sites on the boundary of the strictly convex disc about $y$; it is determined by the side of the geodesic through $x_i$ and $x_j$ on which $x_k$ lies, and therefore it is the same at all such points $y$. Hence $F_{ik}$ has at most one zero on the curve and changes its sign there in a fixed direction. This is what the proof of (a) uses.
+
+\emph{The polygons and the tiling.} Consecutive nearest sites of a vertex $p$ are different points of the boundary of a strictly convex disc. So the polygon with these corners is embedded, it meets the boundary of the disc only at its corners, and its angles lie in $(0,\pi)$. In the proof of \eqref{eq:p2-winding} only this and the bound $\frac\pi2$ of the first step are used. The remaining arguments do not involve the separation.
+\end{proof}
+Now assume \textup{(GM)}, let $\Phi$ be as in \cref{thm:p2-main}, and let $X_N\subset M$ be arbitrary sets of $N$ points with
+\begin{equation}\label{eq:p2-nb0}
+ E_N(X_N)-NZ^\triangle_\Phi\le C_0\,\mathsf H .
+\end{equation}
+Let $X'$, $X_{\rm del}$ and $X_{\rm ins}$ be formed from $X_N$ as in \cref{cor:p2-L15}; $X'$ has separation at least $\frac15$ and covering radius at most $4$ in contact units, and we denote by $S'$ its strain. In this subsection a \emph{modified point} is a point of $X_{\rm del}\cup X_{\rm ins}$, a \emph{close pair} is a pair of points of $X_N$ at intrinsic distance less than $\frac15$, and constants depend on $\Phi$, $M$ and $C_0$. Lengths and areas are in contact units.
+\begin{proposition}[Defects without spacing bounds \stR, given \textup{(GM)}]\label{prop:p2-nobounds}
+Assume \textup{(GM)} and \eqref{eq:p2-nb0}, and let $V$ be an open set that meets $\{K\ne0\}$. For large $N$ the covering radius of $X_N$ in the metric $g$ is at most $C\mathsf H^{-1/2}$. Let $T_N$ be a Delaunay triangulation of $X_N$ in the sense of \cref{lem:p2-mesh2}. There are constants $c,\eta_1>0$ and $C$, depending also on $V$, such that for all large $N$
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item the number of the vertices of $T_N$ in $V$ with fewer than six neighbours, the number of those with more than six, and the number of the sites in $V$ whose Voronoi cell has fewer than six sides lie between $c\,\mathsf H$ and $C\mathsf H$;
+\item all but $C\mathsf H$ sites have exactly six neighbours in $T_N$ and a Voronoi cell with exactly six sides;
+\item the lower bound in \eqref{eq:p2-shape} holds for $0<\eta\le\eta_1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the modified points.} There are at most $C\mathsf H$ modified points and at most $C\mathsf H$ close pairs, and $S'\le C\mathsf H$. For let $I$ be a compact interval above the threshold of \cref{cor:p2-L15} with $\mu_\Phi(I)>0$. By \eqref{eq:p2-L15}, $\int_I\mathsf D_v\,\dd\mu_\Phi$ is at least a positive multiple of the sum of these numbers minus $C$; and $\int(-\mathsf D_v)_+\dd\mu_\Phi\le C\mathsf H$ by \cref{lem:p2-L16}, which rests on \cref{prop:p2-L7} and applies to arbitrary sets of $N$ points.
+
+\emph{Step 2: empty discs.} A point at distance larger than $4$ from $X_N$ lies within $4$ of an inserted point. So
+\begin{equation}\label{eq:p2-nb1}
+ |\{x:\ell(x,X_N)>4\}|\le C\mathsf H .
+\end{equation}
+If an open disc of radius $\rho>8$ contains no site, the concentric disc of radius $\frac\rho2$ is contained in this set; hence $\rho\le C\sqrt{\mathsf H}$. This proves the statement on the covering radius, and \cref{lem:p2-mesh2} applies for large $N$. For $t\in\{8,16,32,\dots\}$ let $\mathcal T_t$ be the set of the faces $\mathsf T$ of $T_N$ with $t\le r_{\mathsf T}<2t$, and let $\mathcal C_t$ be a maximal set of centres $c_{\mathsf T}$, $\mathsf T\in\mathcal T_t$, with mutual distances at least $t$. On $B(c,\frac t2)$, $c\in\mathcal C_t$, the distance to $X_N$ lies between $\frac t2$ and $\frac{5t}2$. So for a fixed $t$ these discs are disjoint, a point belongs to such discs for at most three values of $t$, and they lie in the set of \eqref{eq:p2-nb1}. Their radii are small compared with $\mathsf H$, and therefore
+\begin{equation}\label{eq:p2-nb2}
+ \sum_tt^2\,\#\mathcal C_t\le C\mathsf H ;
+\end{equation}
+every face $\mathsf T\in\mathcal T_t$ lies in the disc $B(c,3t)$ for a $c\in\mathcal C_t$ with $\ell(c,c_{\mathsf T})<t$.
+
+\emph{Step 3: the number of the faces with large discs.} We claim that
+\begin{equation}\label{eq:p2-nb3}
+ \#\mathcal T_t\le C\,\frac{\mathsf H}{\sqrt t}+C .
+\end{equation}
+Let $c\in\mathcal C_t$ and let $\mathsf P_c$ be the set of the vertices of the faces $\mathsf T\in\mathcal T_t$ with $\ell(c,c_{\mathsf T})<t$. For $p\in\mathsf P_c$ choose such a face with the vertex $p$, and let $\mathsf n_p$ be the unit vector at $p$ in the direction of $c_{\mathsf T}$. Let $p'\in\mathsf P_c$ be another point and $\upsilon=\exp_p^{-1}(p')$. The function $\ell(\cdot,c_{\mathsf T})^2$ is not smaller at $p'$ than at $p$; along the geodesic from $p$ to $p'$ its derivative at $p$ is $-2r_{\mathsf T}\,\mathsf n_p\cdot\upsilon$ and its second derivative is at most $C|\upsilon|^2$. So $\mathsf n_p\cdot\upsilon\le C|\upsilon|^2/t$. In normal coordinates $u$ at $c$ the metric is $I+O(t^2\mathsf H^{-2})$ on $B(c,8t)$, and $\upsilon=(1+O(t^2\mathsf H^{-2}))(u(p')-u(p))$; here $t^2\mathsf H^{-2}\le C\mathsf H^{-1}$. Divide $\mathsf P_c$ into at most $C_\delta$ classes such that within a class the positions differ by at most $\delta t$ and the vectors $\mathsf n_p$ by at most $\delta$. If $\mathsf n$ is one of the vectors of a class, then for two points $p,p'$ of the class, by the inequality for $p$ and for $p'$,
+\[
+ |\mathsf n\cdot(u(p')-u(p))|\le(C\delta+o(1))\,|u(p')-u(p)|\le\tfrac12|u(p')-u(p)|
+\]
+for a suitable constant $\delta$ and large $N$. So the projection to the line $\mathsf n^\perp$ multiplies the distances in the class by at least $\frac{\sqrt3}2$. The image of the class has length at most $\delta t$; divide it into intervals of length at most $\frac1{10}$. This divides $\mathsf P_c$ into at most $Ct$ parts of diameter less than $\frac15$. By \eqref{eq:p2-nb2} all sets $\mathsf P_c$, $c\in\mathcal C_t$, together are divided into at most $C\mathsf H/t$ parts. Let $\mathsf N_t$ be the number of the vertices of the faces in $\mathcal T_t$, assign each of them to one part that contains it, and let $m_{\mathsf b}$ be the numbers of the points assigned to the parts. Then $\sum_{\mathsf b}m_{\mathsf b}(m_{\mathsf b}-1)\le C\mathsf H$ by Step~1, and
+\[
+ \mathsf N_t^2=\Big(\sum_{\mathsf b}m_{\mathsf b}\Big)^2\le C\frac{\mathsf H}t\sum_{\mathsf b}m_{\mathsf b}^2\le C\frac{\mathsf H}t(\mathsf N_t+C\mathsf H),\qquad\text{so that}\quad\mathsf N_t\le C\frac{\mathsf H}{\sqrt t}.
+\]
+The vertices and edges of the faces in $\mathcal T_t$ form a simple graph in $M$, which by Euler's formula has at most $3\mathsf N_t+C$ edges; every face has three of them, and an edge belongs to two faces. This is \eqref{eq:p2-nb3}.
+
+\emph{Step 4: the other faces.} Let $\mathsf Z\subset X_N$ consist of the deleted points and of the sites within $20$ of a modified point. As $X'$ is separated, $\#\mathsf Z\le C\mathsf H$; so by Euler's formula at most $C\mathsf H$ faces have all their vertices in $\mathsf Z$. Let $\mathsf T$ be a face with $r_{\mathsf T}<8$ that has a vertex $x\notin\mathsf Z$. In $B(x,20)$ the sets $X_N$ and $X'$ coincide, and $\overline B(c_{\mathsf T},r_{\mathsf T})\subset B(x,20)$. So $c_{\mathsf T}$ is a vertex of the Voronoi diagram of $X'$, and $\mathsf T$ is one of the triangles into which the Delaunay polygon of $X'$ with the centre $c_{\mathsf T}$ can be cut. If this polygon has more than three corners, every Delaunay triangulation $T'$ of $X'$ has an irregular face in it, because the circumcentres of two regular faces on different sides of a common edge have a distance larger than $\frac12$; by \cref{lem:p2-regular}(a) there are at most $CS'$ such polygons, with a bounded number of corners. Otherwise $\mathsf T$ is a face of $T'$. Altogether, again with \cref{lem:p2-regular}(a),
+\begin{equation}\label{eq:p2-nb4}
+ \sum_{\mathsf T\text{ regular}}\ \sum_{e\subset\partial\mathsf T}(\ell_e-1)^2+\#\{\mathsf T\text{ irregular}:r_{\mathsf T}<8\}\ \le\ C\mathsf H ,
+\end{equation}
+where $\mathsf T$ runs through the faces of $T_N$, and all but $C\mathsf H$ of the regular faces of $T_N$ are faces of $T'$. From \eqref{eq:p2-nb2}, \eqref{eq:p2-nb3} and \eqref{eq:p2-nb4} we obtain, for every $L\ge8$ and all large $N$, with a constant $C$ that does not depend on $L$,
+\begin{equation}\label{eq:p2-nb5}
+\begin{gathered}
+ \sum_{\substack{\mathsf T\text{ irregular}\\r_{\mathsf T}<L}}\big(1+|\mathsf T|\big)+\frac1{\sqrt L}\sum_{\substack{\mathsf T\text{ irregular}\\r_{\mathsf T}<L}}r_{\mathsf T}\ \le\ C\mathsf H,\\
+ \big|\big\{x:\ell(x,\mathsf T)\le20L\text{ for a face $\mathsf T$ with }r_{\mathsf T}\ge L\big\}\big|\ \le\ C\mathsf H .
+\end{gathered}
+\end{equation}
+Indeed the faces have disjoint interiors, and those of $\mathcal T_t$ lie in discs with total area at most $Ct^2\#\mathcal C_t$; the sum of $r_{\mathsf T}$ over $\mathcal T_t$ is at most $2t\,(C\mathsf Ht^{-1/2}+C)$; and the points in the last set lie within $43t$ of a point of $\mathcal C_t$ for some $t>\frac L2$.
+
+\emph{Step 5: charts of irregular faces.} On an irregular face with the vertices $x_1,x_2,x_3$ we use, instead of the charts of \cref{sec:p2-develop}, the following maps onto the triangles of $\mathcal K$. On the edges the map is affine in arc length; the point that divides the geodesic from $x_1$ to a point $z$ of the opposite edge in a certain ratio is mapped to the point that divides the segment between the images of $x_1$ and $z$ in the same ratio. This is an orientation preserving homeomorphism, Lipschitz on the given face, and it fits to the charts of the adjacent faces. In polar coordinates $(\rho,\theta)$ at $x_1$ let $\varrho(\theta)$ describe the opposite edge and let $\tau(\theta)\in[0,1]$ be the normalised arc length on it. The derivatives of the map in the radial and in the angular direction are at most $C/\varrho$ and $C(|\varrho'|/\varrho^2+\tau'/\varrho)$. Hence
+\begin{equation}\label{eq:p2-nb6}
+ \int_{\mathsf T}|D\delta|\,\dd A_{\mathsf H}\le C\int\big(\varrho+|\varrho'|+\varrho\,\tau'\big)\,\dd\theta\le C\,r_{\mathsf T},
+\end{equation}
+because $\varrho$ is a convex function of the arc length on the edge, so that its variation is at most twice its maximum, and $\varrho\le2r_{\mathsf T}$. On the regular faces of $T_N$ we use the charts of \cref{sec:p2-develop}; \cref{prop:p2-mesh}(d) and \cref{lem:p2-regular}(b) hold for each of them, because their proofs concern a single geodesic triangle, whose sides here have lengths in $[\frac{99}{100},\frac{101}{100}]$. With these charts developments are defined as in \cref{def:p2-develop}, and the proof of the first assertions of \cref{lem:p2-develop}(a) applies: on a ball in which every site has exactly six faces there is a development, unique up to $\Gamma$.
+
+\emph{Step 6: no interfaces without defects.} Let $D'\subset M$ be open, and suppose that along a sequence $N\to\infty$ the microscopic orientations of the sets $X'$ converge to a field $U\in\mathcal U$ and the number of the vertices of $T_N$ in $D'$ that do not have exactly six faces is $o(\mathsf H)$. We claim that $\HH^1(J_U\cap D')=0$. To prove this we repeat Steps~1 to~4 of the proof of \cref{prop:p2-straindefect} for $T_N$, with charts whose domain lies in $D'$. Fix $L\ge8$, let $\mathsf t=L\eps$, and call $y\in\mathsf q_7$ clean if $B(y,8\mathsf t)$ contains no defect of $T_N$ and meets no face with $r_{\mathsf T}\ge L$. Let $\mathsf m_L$ be $\eps$ times the sum of all quantities bounded in \eqref{eq:p2-nb4} and \eqref{eq:p2-nb5}, taken over the faces that meet $\mathsf q_{11}$ and the points in $\mathsf q_{11}$. So $\mathsf m_L\le r^{-1}m_L(\overline B(x_0,Cr))$ for a measure $m_L$ on $M$, to which every face contributes at one of its points, and whose mass is at most a constant $C_2$ that does not depend on $L$ and $N$. For a clean point $y$ let $\zeta_y$ be $\eps$ times a development on $B(y,4\mathsf t)$, and
+\[
+ \mathsf d_y^2=\mathsf t^{-2}\Big(\int_{B(y,4\mathsf t)\cap\{\text{regular}\}}\mathsf d^2+\int_{B(y,4\mathsf t)\cap\{\text{irregular}\}}\big(1+|D\zeta_y|\big)\Big),
+\]
+where the sets are the unions of the regular and of the irregular faces. By \eqref{eq:p2-nb6}, since $\eps^2$ is the factor between areas in the chart and in contact units,
+\begin{equation}\label{eq:p2-nb7}
+ \int_{\{y\in\mathsf q_5\text{ clean}\}}\mathsf d_y^2\,\dd y\le C\big(\eps\sqrt L\,\mathsf m_L+\eps^4\varrho^2\big).
+\end{equation}
+Let $\mathsf d_y\le1$. On regular faces $|D\zeta_y|\le\lambda_0$ with a constant $\lambda_0$. By the truncation of Sobolev functions \cite[App.~A]{FJM} there is a map $\mathsf v$ on $B(y,4\mathsf t)$ with $|D\mathsf v|\le C$ which differs from $\zeta_y$ only on a set of area at most $C\int_{\{|D\zeta_y|>\lambda_0\}}|D\zeta_y|\le C\mathsf t^2\mathsf d_y^2$. Hence $\int\dist(D\mathsf vE(y)^{-1},\SO(2))^2\le C\mathsf t^2(\mathsf d_y^2+\varrho^2\mathsf t^2)$ over this disc, and the rigidity theorem gives $R_y\in\SO(2)$ with
+\[
+ \mathsf t^{-2}\int_{B(y,2\mathsf t)}|D\mathsf v-R_yE(y)|^2\le C(\mathsf d_y^2+\varrho^2\mathsf t^2),\qquad\mathsf t^{-2}\int_{B(y,2\mathsf t)}|D\zeta_y-D\mathsf v|\le C\mathsf d_y^2 .
+\]
+So the mollified field $\mathsf F=\varphi_{\mathsf t}*D\zeta_y$ satisfies \eqref{eq:p2-Fest}, because $\mathsf d_y^2\le\mathsf d_y$. Define $\mathsf N$, $\mathsf W$, $R$, $\mathsf S$, $\mathsf Y_L$ and $V$ as in that proof. A square of $\mathsf N$ has a defect of $T_N$ within $C\mathsf t$, or it lies within $20\mathsf t$ of a face with $r_{\mathsf T}\ge L$, or it contains a clean point with $\mathsf d_y>c_1$. By \eqref{eq:p2-nb5} and \eqref{eq:p2-nb7} the number of these squares is at most
+\[
+ C\Big(\frac{\hat\kappa}\eps+\frac{\eps\,\mathsf m_L}{\mathsf t^2}+\frac{\eps\sqrt L\,\mathsf m_L+\eps^4\varrho^2}{\mathsf t^2}\Big),\qquad\hat\kappa=\eps\,\#\{\text{defects of $T_N$ in }\mathsf q_7\}\to0 .
+\]
+The flux identity holds on $\mathsf W$ as before, so that in the place of \eqref{eq:p2-muL}
+\[
+ |\mu|(\mathsf q_5)\le C\Big(\mathsf t^{-1}\int\mathsf d_y^2\,\dd y+\varrho+\mathsf t\,\#\{\text{squares of }\mathsf N\}\Big)\le C\Big(\frac{\mathsf m_L}{\sqrt L}+L\hat\kappa+\varrho\Big)
+\]
+for small $\eps$. For fixed $r$ and $L$ and $N\to\infty$ again $V\to0$ in $L^2(\mathsf q_5)$ and $|\mathsf N|\to0$. Moreover $\mathsf Y_L-\mathsf Y_{\rm obs}\to0$ in measure, where $\mathsf Y_{\rm obs}$ belongs to $X'$: by \eqref{eq:p2-Fest} and the two integral bounds, $D\zeta_y$ is within any fixed distance of $\mathsf F$ outside a set whose area is at most a constant times \eqref{eq:p2-nb7} plus $\varrho^2\mathsf t^2$, and by Step~4 all points outside a set of area $O(\mathsf a)$ in $M$ belong to regular faces that $T_N$ and $T'$ have in common. So, along a subsequence for which $m_L$ converges weakly to a measure $\bar m_L$ for every integer $L$,
+\[
+ \int_{J_U\cap B(x_0,r)}\dG(U^-,U^+)\,\dd\HH^1\le C\Big(\frac{\bar m_L(\overline B(x_0,Cr))}{\sqrt L}+r^3\Big)
+\]
+for $\overline B(x_0,Cr)\subset D'$. Covering a compact subset $K$ of $D'$ by such balls with bounded overlap we get $\int_{J_U\cap K}\dG\,\dd\HH^1\le C(C_2L^{-1/2}+r)$. Let $r\to0$ and then $L\to\infty$.
+
+\emph{Step 7: the number of defects.} There is $c_2>0$ such that for large $N$ at least $4c_2\mathsf H$ vertices of $T_N$ in a certain open set $D''$ with compact closure in $V$ do not have six neighbours. For otherwise there would be a sequence as in Step~6, by \cref{thm:p2-orientation} for the sets $X'$, for which $J_U\cap D''$ has length zero, in contradiction to \cref{lem:p2-loop} on a disc in $D''\cap\{K\ne0\}$, as in the proof of \cref{prop:p2-bothsigns}. Let $\psi$ be a Lipschitz function with $0\le\psi\le1$, $\psi=1$ on $D''$ and support in $V$, and let $k_i$ be the number of the faces of $T_N$ at $x_i$. The identity of \cref{lem:p2-charge} holds for $T_N$. In its first sum the regular faces contribute at most $C\sqrt{\mathsf H}$, as there, by \eqref{eq:p2-nb4}; for an irregular face $|\psi_i-\psi_{\mathsf T}|\le C\mathsf a\,r_{\mathsf T}$, and by \eqref{eq:p2-nb3} and \eqref{eq:p2-nb4} these faces contribute at most $C\mathsf a\big(\mathsf H+\sum_{t\le C\sqrt{\mathsf H}}t(\mathsf Ht^{-1/2}+1)\big)\le C\mathsf H^{1/4}$. Hence
+\begin{equation}\label{eq:p2-nb8}
+ \Big|\sum_i(6-k_i)\,\psi(x_i)\Big|\le C\sqrt{\mathsf H} .
+\end{equation}
+Let $A_-$ and $A_+$ be the sets of the sites in $V$ with $k_i<6$ and with $k_i>6$. Always $k_i\ge3$. So the defects in $D''$ number at most
+\[
+ \#A_-+\sum_{A_+}(k_i-6)\psi(x_i)\le\#A_-+\sum_{A_-}(6-k_i)\psi(x_i)+C\sqrt{\mathsf H}\le4\,\#A_-+C\sqrt{\mathsf H},
+\]
+and $\#A_-\ge\frac12c_2\mathsf H$. In the same way they number at most $\#A_++\sum_{A_-}(6-k_i)\psi(x_i)\le\sum_{A_+}k_i+C\sqrt{\mathsf H}$. To conclude that $\#A_+\ge c\mathsf H$ we show that for every set $A$ of sites and every $t_1\ge8$
+\begin{equation}\label{eq:p2-nb9}
+ \sum_{x_i\in A}k_i\ \le\ C_{t_1}\Big(\#A+\sqrt{\mathsf H\,\#A}\Big)+C\,\frac{\mathsf H}{\sqrt{t_1}}+C\log\mathsf H .
+\end{equation}
+The edges that belong to a face with $r_{\mathsf T}\ge t_1$ are taken into account by the last two terms, by \eqref{eq:p2-nb3}. The other edges are not longer than $2t_1$. Divide $M_{\mathsf H}$ into sets of diameter less than $\frac15$ such that at most $C_{t_1}$ of them meet a disc of radius $3t_1$. Let $a_{\mathsf b}$ and $m_{\mathsf b}$ be the numbers of the points of $A$ and of $X_N$ in the set $\mathsf b$. For two sets $\mathsf b$, $\mathsf b'$ within the distance $2t_1$ the edges between $A\cap\mathsf b$ and $X_N\cap\mathsf b'$ belong to a planar graph with at most $a_{\mathsf b}+m_{\mathsf b'}$ vertices; so there are at most $3(a_{\mathsf b}+m_{\mathsf b'})$ of them. Let $\mathcal B$ be the family of the sets $\mathsf b'$ within the distance $2t_1$ of a set $\mathsf b$ with $a_{\mathsf b}\ge1$; it has at most $C_{t_1}\#A$ members. The edges in question number at most $C_{t_1}(\#A+\sum_{\mathcal B}m_{\mathsf b'})$, and by the inequality of Cauchy and Schwarz and Step~1
+\[
+ \Big(\sum_{\mathcal B}m_{\mathsf b'}\Big)^2\le\#\mathcal B\,\Big(\sum_{\mathcal B}m_{\mathsf b'}+C\mathsf H\Big),\qquad\sum_{\mathcal B}m_{\mathsf b'}\le\#\mathcal B+\sqrt{C\mathsf H\,\#\mathcal B}.
+\]
+This proves \eqref{eq:p2-nb9}. Choose $t_1$ with $C\,t_1^{-1/2}\le c_2$. Since $\sum_{A_+}k_i\ge4c_2\mathsf H-C\sqrt{\mathsf H}$, it follows that $\#A_+\ge c\mathsf H$ for large $N$.
+
+\emph{Step 8: conclusion.} Let $x\in X_N\setminus\mathsf Z$. The points of the Voronoi cell of $x$ for $X_N$ have a distance of at most $4$ from $x$: otherwise the cell, being star-shaped, would contain a point with a distance slightly larger than $4$ from $x$, and this point has a point of $X'$ within $4$, which belongs to $X_N$. So this cell is also the cell of $x$ for $X'$, and the Delaunay polygons at $x$ are the same for both sets. If all of them are triangles and all faces of $T'$ at $x$ are regular, $x$ has six neighbours in $T_N$ and its cell has six sides, by \cref{lem:p2-regular}(c). As in Step~4 this fails for at most $CS'\le C\mathsf H$ of these sites. With $\#\mathsf Z\le C\mathsf H$ we get (b) and the upper bounds in (a). The lower bounds in (a) for the vertices of $T_N$ are proved in Step~7. The number of the sides of a cell is at most the number of the neighbours of the site, since sites whose cells have an arc in common are joined by an edge; so the lower bound for the cells follows from $\#A_-\ge\frac12c_2\mathsf H$.
+
+(c) \Cref{prop:p2-shape} applies to $X'$. The outcome of the test at a site of $X_N\cap X'$ can be different for the two sets only if a modified point lies within $1.1$ of the site. As $X'$ is separated, this concerns at most $C\mathsf H$ sites. So the number of the sites of $X_N$ in $V$ that fail the test is at least the lower bound for $X'$ minus $C\mathsf H$. If $\eta_1$ is small, the lower bound is at least $2C\mathsf H$ for $\eta\le\eta_1$ and large $N$.
+\end{proof}
+\noindent So already an energy of the order of the ground states forces defects of both signs and distorted neighbourhoods in every curved region, whatever the arrangement. The energy enters the proof in Step~1 only, and the metric only through bounds for finitely many derivatives and through the curvature of its limit. So the three assertions hold more generally, with lengths, cells, triangulations and the shape test formed in metrics $h_N=\varrho_Ng$ as in \cref{prop:p2-metrics}, for all sets of $N$ points that can be changed into sets with fixed spacing bounds and with strain at most $C_0\mathsf H$ by deleting and inserting at most $C_0\mathsf H$ points, and that have at most $C_0\mathsf H$ pairs at a distance below a fixed multiple of the contact length.
+\checked{In \cite[Sect.~G.8]{OKP} the statement is made for a set that differs by $O(\mathsf H)$ points from a net with strain $O(\mathsf H)$ and that has $O(\mathsf H)$ close pairs; the proof above uses only this. The estimate \eqref{eq:p2-nb3} and its derivation are those of the source. Supplied here are the elementary charts of irregular faces, which avoid the barycentric interpolation of thin triangles, the quantitative form \eqref{eq:p2-nb9} of the remark in the source that few sites have few edges, and the reduction of Step~6 to the proof of \cref{prop:p2-straindefect}.}

@@ -1,0 +1,350 @@
+% =====================================================================
+\clearpage
+\part{Probes of a supplied geometry}\label{part:gravity}
+The programme is accompanied by three notes that ask whether the same microscopic interaction can say anything about gravitation \cite{OKG}. This part consolidates their results with proofs. The outcome has two sides. A probe made of six particles reads the scalar curvature of a three-space, and in a supplied spacetime it reads the Einstein tensor. But the equilibrium of particles on the spatial slices cannot select the clock, and hence cannot select the field equations: this is proved by explicit families in which all spatial data agree while the vacuum equations hold in one member and fail in another. Nothing in this part derives a law of motion, and nothing in it depends on Parts~I--IV beyond the definition of a cubic class.
+
+Conventions: Lorentzian metrics have signature $(-,+,+,+)$; $\Ric$ and $R_g$ are the Ricci and scalar curvatures, positive on round spheres; $G=\Ric-\frac12R_g\,g$ is the Einstein tensor. The curvature tensor is normalised such that $\Rm(X,Y,Y,X)$ is the sectional curvature of the plane of two orthonormal vectors $X,Y$, which is positive on round spheres.
+
+% ---------------------------------------------------------------------
+\section{The six-point probe}\label{sec:probe}
+Let $(\Sigma,h)$ be a smooth Riemannian three-manifold, $p\in\Sigma$, $s>0$, and let $\rho>0$ be so small that the closed geodesic ball $\overline B_\rho(p)$ is compact and lies in a strongly convex normal neighbourhood. With $V_\rho=\Vol\overline B_\rho(p)$ put
+\begin{equation}\label{eq:probe}
+ a_\rho=(V_\rho/6)^{1/3},\qquad\cE_h(p,\rho)=\min_{x_1,\dots,x_6\in\overline B_\rho(p)}\ \sum_{i\ne j}\Big(\frac{a_\rho}{d_h(x_i,x_j)}\Big)^{s}.
+\end{equation}
+This is the energy of the programme for six particles confined to the ball, in spacing units. Let $t=2^{-s/2}$.
+\begin{theorem}[The flat minimum]\label{thm:octa}
+For six points $x_1,\dots,x_6$ of the closed unit ball of $\R^3$,
+\[
+ \sum_{i\ne j}|x_i-x_j|^{-s}\ \ge\ E_*:=6t(4+t),
+\]
+with equality exactly when $\{x_i\}=\{\pm a_1,\pm a_2,\pm a_3\}$ for an orthonormal basis $(a_k)$. Hence in Euclidean space $\cE_h(p,\rho)=\cE_0:=(2\pi/9)^{s/3}E_*$ for every $\rho$.
+\end{theorem}
+\begin{proof}
+Let $f(q)=q^{-s/2}$ and $q_{ij}=|x_i-x_j|^2\in(0,4]$. Let $H$ be the quadratic polynomial with $H(2)=f(2)$, $H'(2)=f'(2)$, $H(4)=f(4)$:
+\[
+ H(q)=f(2)+f'(2)(q-2)+c(q-2)^2,\qquad c=\tfrac14\big(f(4)-f(2)-2f'(2)\big).
+\]
+Since $f$ is decreasing and strictly convex, $0<c<-f'(2)/2$. For $q\in(0,4]$ the Hermite remainder formula gives $f(q)-H(q)=\frac16f'''(\xi)(q-2)^2(q-4)$ with $\xi\in(0,4)$, and $f'''<0$; hence $f\ge H$ on $(0,4]$ with equality only at $q=2$ and $q=4$.
+
+Let $N=6$, $u_i=x_i-\bar x$ with $\bar x$ the mean, $S=\sum_i|u_i|^2\le N$ and $M=\sum_iu_i\otimes u_i$. Using $\sum_iu_i=0$,
+\[
+ \sum_{i\ne j}q_{ij}=2NS,\qquad\sum_{i\ne j}q_{ij}^2=2N\sum_i|u_i|^4+2S^2+4\tr(M^2)\ \ge\ \tfrac{16}3S^2,
+\]
+because $N\sum_i|u_i|^4\ge S^2$ and $3\tr(M^2)\ge(\tr M)^2=S^2$. Write $H(q)=a_0+bq+cq^2$ with $b=f'(2)-4c$. As $c>0$,
+\[
+ \sum_{i\ne j}f(q_{ij})\ge\sum_{i\ne j}H(q_{ij})\ge L(S):=N(N-1)a_0+2NbS+\tfrac{16}3cS^2 .
+\]
+For $0\le S\le N$, $L'(S)\le2N\big(b+\tfrac{16}3c\big)=2N\big(f'(2)+\tfrac43c\big)<0$, so $L(S)\ge L(N)$. For the six points $\pm e_k$ all inequalities are equalities: $S=N$, twenty-four ordered pairs have $q=2$ and six have $q=4$, $|u_i|=1$ and $M=2I$. Thus $L(N)=24f(2)+6f(4)=6t(4+t)$.
+
+In the case of equality $S=N$, so $\bar x=0$ and $|x_i|=1$ for all $i$, and every $q_{ij}$ is $2$ or $4$: any two of the points are orthogonal or antipodal. There are at most three mutually orthogonal lines, each carrying at most two of the points, so the six points are $\pm a_k$ for an orthonormal basis. The last statement follows since $a_\rho/\rho=(2\pi/9)^{1/3}$ in Euclidean space.
+\end{proof}
+The minimiser is unique up to rotation, and its three axes form a triad in the sense of \cref{sec:poly}: the set of minimising configurations in Euclidean space is the space $\SO(3)/G_3$ of cubic classes. In this sense the probe has the orientation variable of Parts~I--III. Nothing is proved here about the relation between the triads of probes at different points.
+
+\begin{theorem}[Curvature coefficient]\label{thm:probe}
+With $\alpha_s=\dfrac{s(1-t)}{90(4+t)}>0$,
+\[
+ \frac{\cE_h(p,\rho)}{\cE_0}=1+\alpha_s\,R_h(p)\,\rho^2+o(\rho^2)\qquad(\rho\downarrow0).
+\]
+If $x^\rho$ are minimising configurations, every limit point of the rescaled configurations $\rho^{-1}\exp_p^{-1}(x^\rho_i)$ as $\rho\to0$ is of the form $\{\pm a_k\}$ for an orthonormal basis of $T_p\Sigma$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: expansions in normal coordinates.} In normal coordinates at $p$, $g_{ij}(x)=\delta_{ij}-\frac13\Rm_p(e_i,x,x,e_j)+O(|x|^3)$, so that the volume density is $1-\frac16\Ric(x,x)+O(|x|^3)$. Integrating over the ball, with $\int_{|x|\le\rho}\Ric(x,x)\,\dd x=\frac{R_h}3\cdot\frac{4\pi}5\rho^5$,
+\begin{equation}\label{eq:volball}
+ V_\rho=\tfrac{4\pi}3\rho^3\Big(1-\frac{R_h(p)}{30}\rho^2+O(\rho^3)\Big).
+\end{equation}
+For $x=\rho u$, $y=\rho v$ with $|u|,|v|\le1$ we claim, uniformly in $u,v$,
+\begin{equation}\label{eq:d2}
+ \rho^{-2}d_h(x,y)^2=|u-v|^2-\frac{\rho^2}3\Rm_p(u,v,v,u)+O(\rho^3),
+\end{equation}
+where $\Rm_p(u,v,v,u)$ is the sectional curvature of the plane of $u,v$ times $|u\wedge v|^2$. Indeed the coordinate segment $c(\tau)=x+\tau(y-x)$ has energy $\int_0^1g_c(\dot c,\dot c)\,\dd\tau=|y-x|^2-\frac13\Rm_p(y-x,x,x,y-x)+O(\rho^5)$, the curvature term being independent of $\tau$ by the symmetries of $\Rm$, and equal to $\Rm_p(y,x,x,y)$. The Christoffel symbols are $O(\rho)$ on the ball, so the geodesic from $x$ to $y$, parametrised on $[0,1]$, differs from $c$ by $O(\rho^3)$ in $C^1$; since $c$ is a critical point of the Euclidean energy with fixed ends, replacing $c$ by the geodesic changes the energy by $O(\rho^5)$.
+
+\emph{Step 2: the rescaled energy.} For $u=(u_1,\dots,u_6)$ in the closed unit ball let $E_\rho(u)=\sum_{i\ne j}(\rho/d_h(x_i,x_j))^s$ with $x_i=\exp_p(\rho u_i)$, and let $E_0(u)=\sum_{i\ne j}f(|u_i-u_j|^2)$. By \eqref{eq:d2}, uniformly on configurations with $|u_i-u_j|\ge\delta_0>0$ for $i\ne j$,
+\[
+ E_\rho(u)=E_0(u)+\rho^2B(u)+O(\rho^3),\qquad B(u)=-\frac13\sum_{i\ne j}f'(|u_i-u_j|^2)\,\Rm_p(u_i,u_j,u_j,u_i).
+\]
+On an octahedron $\{\pm a_k\}$ the antipodal pairs do not contribute, and each of the three coordinate planes occurs in eight ordered pairs with $q=2$. Since $\sum_{k<l}K(a_k,a_l)=R_h/2$ and $f'(2)=-st/4$,
+\[
+ B(\{\pm a_k\})=-\tfrac13\cdot8f'(2)\cdot\tfrac12R_h=\tfrac{st}3R_h(p).
+\]
+\emph{Step 3: the minimum.} Testing with an octahedron gives $\min E_\rho\le E_*+\frac{st}3R_h\rho^2+O(\rho^3)$. Let $u^\rho$ be minimising. Then $E_\rho(u^\rho)\le E_*+1$ for small $\rho$, which bounds $\rho/d_h$ on every pair; as $d_h(x,y)\le2\rho|u-v|$ for small $\rho$, the configurations $u^\rho$ are $\delta_0$-separated for a fixed $\delta_0>0$, and Step~2 applies: $E_0(u^\rho)\le E_*+C\rho^2$. Every limit point $u^0$ of $u^\rho$ satisfies $E_0(u^0)\le E_*$, so it is an octahedron by \cref{thm:octa}. This proves the last assertion. By continuity of $B$ on separated configurations, $B(u^\rho)\to\frac{st}3R_h(p)$, and with $E_0\ge E_*$,
+\[
+ \min E_\rho=E_0(u^\rho)+\rho^2B(u^\rho)+O(\rho^3)\ge E_*+\tfrac{st}3R_h(p)\rho^2-o(\rho^2).
+\]
+\emph{Step 4: units.} $\cE_h(p,\rho)=(a_\rho/\rho)^s\min E_\rho$, and by \eqref{eq:volball}, $(a_\rho/\rho)^s=(2\pi/9)^{s/3}(1-\frac s{90}R_h\rho^2+O(\rho^3))$. Therefore
+\[
+ \frac{\cE_h(p,\rho)}{\cE_0}=1+\Big(\frac{st}{3E_*}-\frac s{90}\Big)R_h(p)\rho^2+o(\rho^2),\qquad\frac{st}{3E_*}-\frac s{90}=\frac s{18(4+t)}-\frac s{90}=\alpha_s.\qedhere
+\]
+\end{proof}
+\begin{remark}
+On the unit three-sphere two points at distance $\rho$ from $p$ in orthogonal directions are at distance $\arccos(\cos^2\rho)$, whose square is $2\rho^2-\rho^4/3+O(\rho^6)$, in agreement with \eqref{eq:d2}.
+\end{remark}
+\begin{proposition}[The remainder]\label{prop:probe4}
+The remainder $o(\rho^2)$ in \cref{thm:probe} is $O(\rho^4)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the flat minimum is nondegenerate.} Let $\{\pm a_k\}$ be an octahedron, and let the point $\pm a_k$ move with unit parameter speed $|v_{k\pm}|$ along the great circle with the initial velocity $v_{k\pm}\perp a_k$. For points $x,y$ of the unit sphere $q=|x-y|^2=2-2x\cdot y$. Hence along the motion, at the octahedron,
+\[
+ q'=-2(v\cdot y+x\cdot w),\qquad q''=2(|v|^2+|w|^2)\,x\cdot y-4v\cdot w
+\]
+for a pair $x,y$ with the velocities $v,w$. For orthogonal $x,y$ this is $q''=-4v\cdot w$, and for $y=-x$ it is $q'=0$, $q''=-2|v+w|^2$. We insert this in $\sum_{i\ne j}(f''(q)q'^2+f'(q)q'')$ with $f'(2)=-\frac{st}4$, $f''(2)=\frac{s(s+2)t}{16}$, $f'(4)=-\frac{st^2}8$. With $p_k=v_{k+}+v_{k-}$ and $m_k=v_{k+}-v_{k-}$, and with $x_n,y_n$ for the two numbers $p_k\cdot a_n$, $k\ne n$, the second derivative of $E_0$ is
+\[
+ \sum_{n=1}^3\Big(\tfrac12st(s+2+t)(x_n^2+y_n^2)+2st\,x_ny_n\Big)+\tfrac12s(s+2)t\sum_{k<l}(m_k\cdot a_l+m_l\cdot a_k)^2 .
+\]
+As $s+2+t>2$, it is positive unless all $p_k$ vanish and $m_k\cdot a_l=-m_l\cdot a_k$, that is, unless the velocities are those of a rotation. Moreover, if one point is moved outwards along its radius, the derivative of $E_0$ is $2\big(4f'(2)\cdot2+f'(4)\cdot4\big)=-st(4+t)<0$. Let $\mathcal O$ be the set of the labelled octahedra, a finite union of orbits of $\SO(3)$. By the two statements $E_0(u)\ge E_*+c\,\dist(u,\mathcal O)^2$ for configurations $u$ in the closed unit ball near $\mathcal O$, and by \cref{thm:octa} and compactness for all $u$, with another $c>0$.
+
+\emph{Step 2: the terms of third order.} The function $d_h(x,y)^2$ is smooth in normal coordinates near the origin. Its Taylor polynomial of degree four is given by \eqref{eq:d2}, and the terms of degree five form an odd function of $(x,y)$. So
+\[
+ E_\rho(u)=E_0(u)+\rho^2B(u)+\rho^3C(u)+O(\rho^4)
+\]
+uniformly on $\delta_0$-separated configurations, where $B$ and $C$ are Lipschitz functions; and $C=0$ on $\mathcal O$, because there the terms of the pairs $(u_i,u_j)$ and $(-u_i,-u_j)$ cancel. For the same reason $V_\rho=\frac{4\pi}3\rho^3\big(1-\frac{R_h}{30}\rho^2+O(\rho^4)\big)$.
+
+\emph{Step 3: conclusion.} By Step~2 of the preceding proof $B$ has the constant value $B_*=\frac{st}3R_h(p)$ on $\mathcal O$. Let $u^\rho$ be minimising and $D=\dist(u^\rho,\mathcal O)$. Then
+\[
+ E_*+\rho^2B_*+O(\rho^4)\ \ge\ \min E_\rho\ \ge\ E_*+c\,D^2+\rho^2(B_*-CD)-C\rho^3D-C\rho^4\ \ge\ E_*+\rho^2B_*-C'\rho^4 .
+\]
+Multiply by $(a_\rho/\rho)^s=(2\pi/9)^{s/3}\big(1-\frac s{90}R_h\rho^2+O(\rho^4)\big)$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{Rest sheets and the Einstein tensor}\label{sec:einstein}
+Let $(\mathcal M,g)$ be a smooth Lorentzian four-manifold. No field equation is assumed. For $p\in\mathcal M$ and a unit timelike vector $u\in T_p\mathcal M$, the \emph{rest sheet} $\Sigma_u$ is the image under $\exp_p$ of a small neighbourhood of $0$ in $u^\perp$. The \emph{response} of the probe in direction $u$ is
+\begin{equation}\label{eq:response}
+ \varkappa_p(u)=\lim_{\rho\downarrow0}\frac{\cE_{\Sigma_u}(p,\rho)/\cE_0-1}{2\alpha_s\rho^2},
+\end{equation}
+where $\cE_{\Sigma_u}$ is the probe energy \eqref{eq:probe} of the sheet with its induced metric.
+\begin{theorem}[The probe reads the Einstein tensor]\label{thm:einstein}
+$\Sigma_u$ is a spacelike hypersurface near $p$ whose second fundamental form vanishes at $p$, its scalar curvature satisfies $R_{\Sigma_u}(p)=2G_p(u,u)$, and
+\[
+ \varkappa_p(u)=G_p(u,u).
+\]
+\end{theorem}
+\begin{proof}
+In normal coordinates at $p$ the metric at the origin is the Minkowski metric, the Christoffel symbols vanish there, and $\Sigma_u$ is a piece of the coordinate hyperplane $u^\perp$. Hence it is spacelike near $p$, and its second fundamental form, which is given at the origin by Christoffel symbols, vanishes at $p$. By the Gauss equation the curvature tensor of $\Sigma_u$ at $p$ is then the restriction of the curvature tensor of $g$ \cite[Ch.~3]{Gou}. In an orthonormal frame $(e_0=u,e_1,e_2,e_3)$,
+\[
+ R_{\Sigma_u}(p)=\sum_{i,j=1}^3\Rm(e_i,e_j,e_j,e_i)=R_g+2\Ric(u,u)=2\big(\Ric(u,u)-\tfrac12R_g\,g(u,u)\big),
+\]
+because
+\[
+ R_g=\sum_{i,j\ge1}\Rm(e_i,e_j,e_j,e_i)-2\sum_{j\ge1}\Rm(e_j,u,u,e_j),\qquad\Ric(u,u)=\sum_{j\ge1}\Rm(e_j,u,u,e_j).
+\]
+Now apply \cref{thm:probe} to $\Sigma_u$.
+\end{proof}
+For a spacelike hypersurface with induced metric $h$ and second fundamental form $k$ the same contraction gives $2G(u,u)=R_h+(\tr k)^2-|k|^2$. A probe confined to a given slice therefore reads $G(u,u)$ only where the extrinsic term vanishes. Rest sheets in different directions $u$ are different hypersurfaces; to place probes in them one must know how spatial directions sit in a common spacetime.
+\begin{corollary}[Readings]\label{cor:readings}
+Fix an orthonormal frame $(e_0,e_1,e_2,e_3)$ at $p$ and write $G_{ab}=G_p(e_a,e_b)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $v\in\R^3$, $|v|<1$, let $u(v)=\gamma_v(e_0+\sum_iv_ie_i)$, $\gamma_v=(1-|v|^2)^{-1/2}$. Then
+\[
+ \gamma_v^{-2}\varkappa_p(u(v))=G_{00}+2\sum_iv_iG_{0i}+\sum_{i,j}v_iv_jG_{ij},
+\]
+and the ten readings at $v=0$, $\pm\delta e_i$ and $\delta(e_i+e_j)$, $i<j$, with $0<\delta<1/\sqrt2$, determine $G_p$.
+\item Let $u_\epsilon=\frac12(\sqrt7\,e_0+\epsilon_1e_1+\epsilon_2e_2+\epsilon_3e_3)$ for the four sign triples with $\epsilon_1\epsilon_2\epsilon_3=1$. These are unit timelike vectors and
+\[
+ R_g(p)=8\,\varkappa_p(e_0)-\sum_\epsilon\varkappa_p(u_\epsilon).
+\]
+\item No rule recovers $R_g(p)$ for all symmetric tensors $G_p$ from the values $G_p(u_j,u_j)$ at four unit timelike vectors.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) is \cref{thm:einstein} and the polarisation of a quadratic polynomial. (b) $g(u_\epsilon,u_\epsilon)=\frac14(-7+3)=-1$. Since $\sum_\epsilon\epsilon_i=0$ and $\sum_\epsilon\epsilon_i\epsilon_j=4\delta_{ij}$, we get $\sum_\epsilon G(u_\epsilon,u_\epsilon)=7G_{00}+\sum_iG_{ii}$, and $8G_{00}$ minus this is $G_{00}-\sum_iG_{ii}=-\tr_gG=R_g$. (c) A recovery rule must give the same value for tensors with the same readings, so the linear functional $G\mapsto\tr_gG$ vanishes on the common kernel of the readings and is a linear combination of them: $g^{-1}=\sum_{j=1}^4c_j\,u_j\otimes u_j$. As $g^{-1}$ has rank four, the $u_j$ form a basis and all $c_j\ne0$; then $g(u_j,u_k)=0$ for $j\ne k$. Two timelike vectors are never orthogonal.
+\end{proof}
+\begin{theorem}[Observer agreement]\label{thm:agreement}
+On a connected spacetime the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $p$ the response $\varkappa_p(u)$ does not depend on $u$.
+\item For every $p$ and one orthonormal frame at $p$, $\ \varkappa_p\big(\gamma(e_0+v\,e)\big)=o(\gamma^2)$ as $v\uparrow1$, for every unit vector $e\in\spn(e_1,e_2,e_3)$, where $\gamma=(1-v^2)^{-1/2}$.
+\item $G+\Lambda g=0$ for a constant $\Lambda$.
+\end{enumerate}
+In that case the common value of the response is $\Lambda$.
+\end{theorem}
+\begin{proof}
+(i) implies (ii) trivially. Assume (ii). By \cref{cor:readings}(a), $\gamma^{-2}\varkappa_p(\gamma(e_0+ve))\to G(e_0+e,e_0+e)$, so $G_{00}+2G(e_0,e)+G(e,e)=0$ for all unit spatial $e$. Comparing $e$ with $-e$ gives $G(e_0,e)=0$ and $G(e,e)=-G_{00}$; by polarisation $G=-\lambda g$ at $p$ with $\lambda=G_{00}$. So $\lambda=-\frac14\tr_gG$ is a smooth function. The contracted Bianchi identity $\operatorname{div}G=0$ gives $\dd\lambda=0$, so $\lambda$ is a constant $\Lambda$. Finally (iii) gives $\varkappa_p(u)=-\Lambda g(u,u)=\Lambda$.
+\end{proof}
+\begin{example}[Agreement is an additional postulate]\label{ex:einsteinstatic}
+Let $g=-\dd t^2+a^2\gamma_3$ with $\gamma_3$ the unit round metric of $\Sph^3$. In an adapted orthonormal frame $\Ric=\operatorname{diag}(0,2,2,2)/a^2$ and $G=\operatorname{diag}(3,-1,-1,-1)/a^2$, so
+\[
+ \varkappa_p(\cosh\eta\,e_0+\sinh\eta\,e_1)=\frac{3+2\sinh^2\eta}{a^2}.
+\]
+In every rest sheet the six particles reach their exact minimum, with the same interaction and the same flat value; nevertheless the readings disagree. Minimisation over positions does not imply observer agreement; by \cref{thm:agreement}, imposing agreement is equivalent to imposing the vacuum Einstein equations with some cosmological constant.
+\end{example}
+
+% ---------------------------------------------------------------------
+\section{The clock is not determined}\label{sec:clock}
+We now give the particles everything they can see, the complete ordered family of spatial geometries, and ask whether this determines the spacetime.
+\subsection{The expanding torus}
+Let $x,y,z$ have period $2\pi$, $1\le r\le2$, and for a smooth positive function $n$ on $[1,2]$, the \emph{lapse}, put
+\begin{equation}\label{eq:torus}
+ g_n=-n(r)^2\dd r^2+h_r,\qquad h_r=\dd x^2+\dd y^2+r^2\dd z^2,\qquad q=1/n,\qquad C=(2\pi)^3 .
+\end{equation}
+The label $r$ orders the slices; the proper time of the observers at rest is $\dd\tau=n\,\dd r$.
+\begin{theorem}[Same spatial data, different gravity]\label{thm:torus}
+Let $g_n$ and $h_r$ be as in \eqref{eq:torus}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The Riemannian manifolds $(\mathbb T^3,h_r)$, $1\le r\le2$, do not depend on $n$. Consequently every quantity defined by the ordered family of spatial metrics is the same for all lapses: the energy of every configuration on every slice, for every number of particles and every pair law depending on intrinsic distance; all minima, minimisers and Gibbs measures; the six-point probes within the slices; and the derivatives of all these with respect to $r$.
+\item The slices are flat, and the frame $(a_1,a_2,a_3)=(\partial_x,\partial_y,r^{-1}\partial_z)$ is parallel for the Levi-Civita connection of each slice and for the projected spacetime connection $D_XY=\mathrm{pr}\,\nabla_XY$, $\mathrm{pr}$ being the orthogonal projection to the slices, in every direction $X$, including the normal direction.
+\item In the orthonormal frame $(e_0=q\,\partial_r,a_1,a_2,a_3)$,
+\[
+ G=\operatorname{diag}(0,-K,-K,0),\qquad R_{g_n}=2K,\qquad K=\frac{q\,q'}{r}.
+\]
+Thus $G(e_0,\cdot)=0$ for every lapse, and $g_n$ satisfies the vacuum Einstein equations if and only if $n$ is constant, in which case $g_n$ is flat.
+\end{enumerate}
+In particular there are lapses $n_0\equiv1$ and $n_1$ with $n_1=1$ near $r=1$ and $r=2$ and $\int_1^2n_1\,\dd r=1$ such that $g_{n_0}$ is a vacuum solution and $g_{n_1}$ is not, although all the data of \textup{(a)}, the total proper time and the geometry near both ends coincide.
+\end{theorem}
+\begin{proof}
+(a) is evident from \eqref{eq:torus}. (c) In proper time $g_n=-\dd\tau^2+\dd x^2+\dd y^2+r(\tau)^2\dd z^2$. For a metric $-\dd\tau^2+\sum_ib_i(\tau)^2(\dd x^i)^2$ with $H_i=\dot b_i/b_i$ and $\theta=\sum_iH_i$, the Ricci tensor is diagonal in the orthonormal frame, with entries $-\sum_i(\dot H_i+H_i^2)$ in time and $\dot H_i+\theta H_i$ in space. Here $(H_1,H_2,H_3)=(0,0,\dot r/r)$, so the only nonzero entries are $-\ddot r/r$ and $\ddot r/r$ in the time and $z$ directions, $R=2\ddot r/r$ and $G=\operatorname{diag}(0,-\ddot r/r,-\ddot r/r,0)$. With $\dot r=q$ and $\ddot r=q\,q'$ this is the claim. If $q$ is constant, the coordinates $T=(r/q)\cosh(qz)$, $Z=(r/q)\sinh(qz)$ bring $-q^{-2}\dd r^2+r^2\dd z^2$ to the form $-\dd T^2+\dd Z^2$ locally, so $g_n$ is flat. (b) The coefficients of $h_r$ are constant on each slice. The second fundamental form of the slices is $k\,a_3\otimes a_3$ with $k=q/r$, that is $\nabla_{a_3}e_0=k\,a_3$ and $\nabla_{a_i}e_0=0$ for $i=1,2$; since $[e_0,a_3]=-k\,a_3$ and $[e_0,a_i]=0$, we get $\nabla_{e_0}a_i=\nabla_{a_i}e_0+[e_0,a_i]=k\delta_{i3}a_3-k\delta_{i3}a_3=0$. For the last statement take $n_1=1+\psi'$ with a nonzero smooth function $\psi$ compactly supported in $(1,2)$ and $|\psi'|<1$.
+\end{proof}
+Part (b) says that even the requirement that one cubic class be parallel along all paths, including paths that cross the slices, is satisfied by every member of the family. Part (c) shows where the lapse does enter. The components $G(e_0,\cdot)$, which are the constraint equations on the slices, vanish for every lapse; the lapse appears only in the spatial components, through the function $K$, which measures the rate of change of the second fundamental form in proper time: $K=\dot k+k^2$ for $k=q/r$.
+
+\subsection{A variation that separates the histories}
+Let $I[g]=\int R_g\,\dd V_g$ on $\mathbb T^3\times[1,2]$. For a smooth function $\sigma$ on $[1,2]$ consider the volume-preserving shear
+\[
+ g_{n,\sigma}=-n^2\dd r^2+e^{2\sigma}\dd x^2+\dd y^2+r^2e^{-2\sigma}\dd z^2 .
+\]
+\begin{proposition}[Action on the sheared family]\label{prop:shear}
+Let $q=1/n$ and $C=(2\pi)^3$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\displaystyle\frac{I[g_{n,\sigma}]}{2C}=\big[q\big]_1^2+\int_1^2q\,\big(r\,\sigma'^2-\sigma'\big)\,\dd r$.
+\item For $\phi$ compactly supported in $(1,2)$, $\ \displaystyle\frac{\dd}{\dd t}I[g_{n,t\phi}]\Big|_{t=0}=-2C\int_1^2q\,\phi'\,\dd r=2C\int_1^2q'\phi\,\dd r$. It vanishes for all $\phi$ if and only if $n$ is constant.
+\item Let $n=1$ near both ends and $\int_1^2n\,\dd r=1$, and let $\Xi(r)=\int_1^rn\,\dd r'-(r-1)$ be the lead of the elapsed proper time over the expansion. Then $\Xi$ is compactly supported in $(1,2)$ and
+\[
+ \frac1{2C}\frac{\dd}{\dd t}I[g_{n,t\Xi}]\Big|_{t=0}=\int_1^2\frac{(n-1)^2}n\,\dd r=\chi^2(P\,\|\,T),
+\]
+the Pearson divergence of the expansion measure $\dd P=\dd r$ from the duration measure $\dd T=n\,\dd r$. Moreover, for every $\phi$ as in \textup{(b)}, $\ \big(\frac1{2C}\frac{\dd}{\dd t}I[g_{n,t\phi}]\big)^2\le\chi^2(P\|T)\int_1^2q\,\phi'^2\,\dd r$, with equality for $\phi=\Xi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) With the notation of the preceding proof, $R=2\dot\theta+\theta^2+\sum_iH_i^2$. Here $\frac{\dd}{\dd\tau}=q\frac{\dd}{\dd r}$, $(H_1,H_2,H_3)=(q\sigma',0,q(1/r-\sigma'))$, $\theta=q/r$, and the volume element per unit coordinate volume is $nr\,\dd r$. Hence
+\[
+ nr\,R=2r\theta'+\frac qr+qr\Big(2\sigma'^2-\frac{2\sigma'}r+\frac1{r^2}\Big)=2q'+2q\big(r\sigma'^2-\sigma'\big),
+\]
+and integration gives (a). (b) follows by differentiation and an integration by parts. (c) $\Xi'=n-1$ vanishes near the ends and $\Xi(2)=0$. By (b) the derivative is $-\int q(n-1)=\int(q-1)\,\dd r$, and $\int(n-1)^2/n=\int(n-2+q)=\int(q-1)$ because $\int n=1$. Since $\int\phi'=0$, (b) also gives $-\int q\phi'=\int(1-q)\phi'=\int q\,\Xi'\phi'$, and the Cauchy--Schwarz inequality with weight $q$ gives the last statement, as $\int q\,\Xi'^2=\chi^2(P\|T)$.
+\end{proof}
+The particles supply the record of the expansion. The derivative of the gravitational action in the direction $\Xi$ measures the discrepancy between that record and the elapsed proper time, and it vanishes exactly for the vacuum history. The record alone does not contain the discrepancy.
+
+\subsection{Instantaneous actions cannot replace the gravitational action}
+\begin{theorem}[Additive instantaneous functionals]\label{thm:instant}
+Let $S$ be a functional of histories on $\mathbb T^3\times[1,2]$ of the form $S=\int_1^2\ell_r\big(h(r),\beta(r),n(r)\big)\,\dd r$, where $\ell_r$ is, for each $r$, a real function of a spatial metric, a shift vector field and a lapse function on $\mathbb T^3$. A history $(h,\beta,n)$ is called \emph{stationary} for $S$ if
+\begin{equation}\label{eq:instant}
+ \lim_{t\downarrow0}\frac1t\int_1^2\Big[\ell_r\big((h(r),\beta(r),n(r))+t\,\psi(r)\,\delta\big)-\ell_r\big(h(r),\beta(r),n(r)\big)\Big]\dd r=0
+\end{equation}
+for all triples $\delta=(\delta h,\delta\beta,\delta n)$ of smooth fields on $\mathbb T^3$ and all smooth functions $\psi$ with compact support in $(1,2)$. For the slices $h_r$ of \eqref{eq:torus}, constants $c>0$ and small $t>0$ let
+\[
+ \mathsf u_t(r,c;\delta)=\frac1t\Big[\ell_r\big((h_r,0,c)+t\,\delta\big)-\ell_r(h_r,0,c)\Big].
+\]
+Assume that for every $\delta$ and every compact interval $\mathsf j\subset(0,\infty)$ there is $t_0>0$ such that the functions $t\mapsto\ell_r((h_r,0,c)+t\delta)$ on $[0,t_0]$ have one Lipschitz constant for all $r\in[1,2]$ and $c\in\mathsf j$, that $|\mathsf u_t(r,c;\delta)-\mathsf u_t(r,c';\delta)|\le\mathsf e(|c-c'|)$ for $0<t\le t_0$, all $r$ and all $c,c'\in\mathsf j$, with a function $\mathsf e$ that tends to zero at zero, and that all these functions are measurable in $r$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If every flat history $g_c$, $c>0$ constant, is stationary for $S$, then every $g_n$ of \eqref{eq:torus} is stationary for $S$. Consequently the stationary histories of $S$ do not coincide with the vacuum solutions, even within the family \eqref{eq:torus}: either some flat history is not stationary, or the histories $g_n$ with nonconstant lapse, which are not vacuum solutions, are stationary.
+\item Let $n=1$, let $B\ne0$ be smooth with compact support in $(1,2)$, $b\ne0$, $k\ne0$, and let $\alpha$ be uniformly distributed on $[0,2\pi]$. For the shears $\sigma_k(r)=bB(r)\cos(\alpha+kr)$ and $\sigma_0(r)=bB(r)\cos\alpha$ the expectations of $S$ agree, if $\mathbb E\int_1^2|\ell_r|\,\dd r<\infty$ for one of the two, whereas
+\[
+ \mathbb E\big[I(g_{1,\sigma_k})-I(g_{1,\sigma_0})\big]=C\,b^2k^2\int_1^2rB(r)^2\,\dd r>0 .
+\]
+\end{enumerate}
+\end{theorem}
+\noindent The functions $\ell_r$ may be nonlocal in space, and they need not be differentiable. For example, $\ell_r$ may be the minimal energy of $N$ particles on the slice for a power law of the intrinsic distance. This function is in general not differentiable at a flat metric, because the minimal configurations on a flat torus form families whose members react differently to a perturbation. The assumptions hold for it: if $h$ is replaced by $h+t\,\delta h$, all distances change by factors $1+O(t)$, and so the minimal energy is a Lipschitz function of $t$; it does not depend on the lapse. The same is true for the free energy at a positive temperature.
+\begin{proof}
+(a) Let every $g_c$ be stationary, and fix $\delta$. The constants $C$ depend on $\delta$ and on a compact interval that contains the values of the lapses in question. First,
+\begin{equation}\label{eq:instant1}
+ \lim_{t\downarrow0}\int_J\mathsf u_t(r,c;\delta)\,\dd r=0\qquad\text{for every compact interval }J\subset(1,2)\text{ and every }c>0 .
+\end{equation}
+Indeed let $J'\subset(1,2)$ be a slightly larger interval, and let $\psi$ be smooth with $0\le\psi\le1$, $\psi=1$ on $J$ and $\psi=0$ outside $J'$. In \eqref{eq:instant} for $g_c$ the part of $J$ is the integral in \eqref{eq:instant1}, and the part of $J'\setminus J$ is at most $C|J'\setminus J|$, by the Lipschitz condition. Let $t\to0$ and then $J'\downarrow J$.
+
+Now let $n$ be a lapse and $\psi$ a test function. Divide the support of $\psi$ into finitely many intervals $J_i$, choose $r_i\in J_i$, and let $\psi_i=\psi(r_i)$, $c_i=n(r_i)$. On the slice $r$ the lapse of $g_n$ is the constant $n(r)$. If $\psi(r)$ is replaced by $\psi_i$ on $J_i$, the quotient in \eqref{eq:instant} for $g_n$ changes by at most $C\max_i\osc_{J_i}\psi$, by the Lipschitz condition. After this replacement it is
+\[
+ \sum_i|\psi_i|\int_{J_i}\mathsf u_{t|\psi_i|}\big(r,n(r);\operatorname{sgn}(\psi_i)\,\delta\big)\,\dd r ,
+\]
+and if $n(r)$ is replaced by $c_i$ in $\mathsf u$, it changes by at most $C\,\mathsf e(\max_i\osc_{J_i}n)$. By \eqref{eq:instant1} for $\delta$ and $-\delta$ the resulting sum tends to zero as $t\downarrow0$. So the upper limit of the modulus of the quotient is at most $C\max_i\osc_{J_i}\psi+C\,\mathsf e(\max_i\osc_{J_i}n)$, which is arbitrarily small for fine partitions. Hence $g_n$ is stationary. By \cref{thm:torus}(c) the histories $g_n$ with nonconstant lapse are not vacuum solutions.
+
+(b) For each fixed $r$ the random variables $\sigma_k(r)$ and $\sigma_0(r)$ have the same law, so the slices of the two random histories have the same law, and $\mathbb E|\ell_r|$ and $\mathbb E\,\ell_r$ agree. Integrate over $r$, with Fubini's theorem. By \cref{prop:shear}(a), $I(g_{1,\sigma})=2C\int r\sigma'^2\,\dd r$ for compactly supported $\sigma$, and $\mathbb E[\sigma_k'^2]=\frac12b^2(B'^2+k^2B^2)$, $\mathbb E[\sigma_0'^2]=\frac12b^2B'^2$.
+\end{proof}
+The theorem does not exclude theories in which neighbouring slices are coupled through additional variables. It shows that a sum over slices of static particle energies, however elaborate, has the wrong stationary set.
+
+
+\subsection{Moving probes with matched clocks}
+\begin{proposition}\label{prop:moving}
+Let $N\ge2$, $0<c_1<\dots<c_N<\frac14$, and let particles move in the histories \eqref{eq:torus} along $x_i=y_i=0$, $z_i=c_ir$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The distances are $|c_i-c_j|r^2$. Every pair energy $d^{-s}$ decreases strictly in $r$, and so does the gap $\Delta(r)=U(r)-m(r)>0$ between the energy $U$ of the configuration and the minimal energy $m$ of $N$ points on the slice.
+\item For every finite set of marks $1=\rho_0<\rho_1<\dots<\rho_J=2$ there is a nonconstant lapse $n$ such that the proper time elapsed between consecutive marks is the same in $g_n$ and in $g_1$, for the observers at rest and for each of the $N$ particles. The history $g_1$ is vacuum, $g_n$ is not.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Since $c_ir\le\frac12<\pi$ there is no wrapping. Replacing $r$ by $kr$ with $k>1$ multiplies $U$ by $k^{-2s}$, while every distance of a fixed configuration grows at most by the factor $k$, so $m(kr)\ge k^{-s}m(r)$. Hence $\Delta(kr)\le k^{-2s}\Delta(r)-(k^{-s}-k^{-2s})m(r)<\Delta(r)$. The gap is positive because moving one particle in the $x$ direction increases all its distances. (b) The proper time of particle $i$ over an interval is $\int(n^2-c_i^2r^2)^{1/2}\dd r$; put $c_0=0$ for the observers at rest and $f_i(r)=(1-c_i^2r^2)^{-1/2}$, $0\le i\le N$. These functions are linearly independent on every interval: their expansions in powers of $r^2$ have coefficients proportional to $c_i^{2j}$, a Vandermonde system. Choose nonzero nonnegative bumps $\varrho$ and $\beta$ with disjoint supports inside one gap $(\rho_{l-1},\rho_l)$ and set $n=1+\eps\beta+\varrho\sum_jd_jf_j$. The derivative of the $N+1$ proper times with respect to $(d_j)$ at $\eps=0$, $d=0$ is the Gram matrix $(\int\varrho f_if_j\,\dd r)$, which is positive definite. By the implicit function theorem there are $d_j(\eps)\to0$ preserving all $N+1$ proper times over the gap. For small $\eps\ne0$ the lapse is positive, the trajectories are timelike, and $n\ne1$ on the support of $\beta$, so $n$ is not constant.
+\end{proof}
+
+\subsection{A second family: two independent conditions}
+Let $\gamma$ be the unit round metric of $\Sph^2$, $z$ periodic, and
+\[
+ g=-n(r)^2\dd r^2+r^2\gamma+b(r)^2\dd z^2
+\]
+on an interval of $r$ on which $y=rb^2$ satisfies $y'<0$. Write $v=1/n$, $w=-y'>0$ and $\chi=v^2w/b^2$. The ordered spatial record determines $b$ and $w$; choosing $\chi$ is choosing the lapse.
+\begin{proposition}\label{prop:KS}
+For unit vectors $e_0$ and $e_z$ in the time and circle directions,
+\[
+ r^2\,G(e_0,e_0)=1-\chi,\qquad\frac r{v^2}\big(G(e_0,e_0)+G(e_z,e_z)\big)=\frac{w'}w-\frac{\chi'}\chi .
+\]
+The metric satisfies the vacuum equations if and only if $\chi\equiv1$ and $w'\equiv0$; it is then locally the Schwarzschild metric inside the horizon, $y=w(2M-r)$, $v^2=2M/r-1$.
+\end{proposition}
+\begin{proof}
+In proper time, with $H_r=\dot r/r$ and $H_b=\dot b/b$, the Ricci tensor is diagonal with entries $-2\ddot r/r-\ddot b/b$ in time, $1/r^2+\ddot r/r+H_r^2+H_rH_b$ on the sphere and $\ddot b/b+2H_rH_b$ on the circle. Subtracting half the trace,
+\[
+ G(e_0,e_0)=\frac{1+\dot r^2}{r^2}+\frac{2\dot r\dot b}{rb},\qquad G(e_z,e_z)=-\frac{1+\dot r^2+2r\ddot r}{r^2}.
+\]
+With $\dot r=v$, $\dot b=b'v$, $2\ddot r=(v^2)'$ and $y'=b^2(1+2rb'/b)$ we get $r^2G(e_0,e_0)=1+v^2y'/b^2=1-\chi$, and $\frac r{v^2}(G(e_0,e_0)+G(e_z,e_z))=2b'/b-(v^2)'/v^2=w'/w-\chi'/\chi$. If $G=0$, then $\chi=1$ and $w'=0$. Conversely let $\chi=1$ and $w$ be constant. Then $y=w(2M-r)$ for a constant $M$, $v^2=b^2/w=2M/r-1=:f$, and with $t=\sqrt w\,z$ the metric is $-f^{-1}\dd r^2+f\,\dd t^2+r^2\gamma$, the Schwarzschild metric in the region $r<2M$.
+\end{proof}
+The two conditions are independent. For the record $y=w(2M-r)$ every choice of $\chi$ leaves the spatial data unchanged while $G(e_0,e_0)=(1-\chi)/r^2$ takes any prescribed values below $1/r^2$; and for a record with $w'\ne0$ no lapse gives a vacuum solution. The second condition can be expressed without clocks. On a segment of the record put $P(r)=(r-r_0)/(r_1-r_0)$ and $Q(r)=(y_0-y(r))/(y_0-y_1)$, the fractions of the total change of $r$ and of $y$ completed at $r$, with densities $p=P'$ and $q_*=Q'$. Then $w'\equiv0$ if and only if $P\equiv Q$, and the mismatch is measured by the identity
+\begin{equation}\label{eq:hellinger}
+ 1-\frac{1}{\sqrt{(r_1-r_0)(y_0-y_1)}}\int_{r_0}^{r_1}\sqrt{w}\,\dd r=\frac12\int_{r_0}^{r_1}\big(\sqrt p-\sqrt{q_*}\big)^2\,\dd r,
+\end{equation}
+which follows by expanding the square, since $\int p=\int q_*=1$ and $\sqrt{pq_*}=\sqrt{w/((r_1-r_0)(y_0-y_1))}$. The right-hand side is the squared Hellinger distance of the two measures of change; it is invariant under relabelling of the slices.
+\begin{remark}
+In the note \emph{Compatibility of Change} the two observables are introduced as $X=V/\FF_3$ and $Y=\FF_3^3/V$ for the spatial metric $r^2\gamma+b^2\dd z^2$, where $V$ is the volume, using a product formula $\FF_3=C\ell rb$ for the geometric cost of $\Sph^2\times\Sph^1$ taken from an earlier note that was not available for this edition. With that formula $X$ and $Y$ are constant multiples of $r$ and $y$. The formula was not verified here; the statements above are formulated directly in terms of $r$ and $y$ and do not depend on it.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{What stationarity would require}\label{sec:strain}
+By \cref{cor:readings}(b) the scalar curvature is a combination of five responses, so on a relatively compact domain $\Omega$
+\[
+ I[g]=\int_\Omega R_g\,\dd V_g=\int_\Omega\Big(8\,\varkappa_p(e_0)-\sum_\epsilon\varkappa_p(u_\epsilon)\Big)\dd V_g(p),
+\]
+the Einstein--Hilbert action, written in terms of probe readings in a supplied metric. For a compactly supported symmetric tensor field $k$,
+\begin{equation}\label{eq:EHvar}
+ \frac{\dd}{\dd t}I[g+tk]\Big|_{t=0}=-\int_\Omega G^{ab}k_{ab}\,\dd V_g,
+\end{equation}
+because $\delta(\dd V_g)=\frac12g^{ab}k_{ab}\,\dd V_g$ and $\delta R_g=-\Ric^{ab}k_{ab}$ plus a divergence \cite[App.~E]{Wald}. Stationarity under all such $k$ is the vacuum Einstein equation. The next theorem identifies a minimal set of tests of spatial type.
+
+For orthonormal vectors $a,b$ in the rest space $u^\perp$ of an observer $u$ let $S_D$ and $S_M$ be the trace-free symmetric endomorphisms with
+\[
+ S_Da=a,\quad S_Db=-b,\qquad S_Ma=b,\quad S_Mb=a,
+\]
+and zero on the orthogonal complement of $\spn(a,b)$. For a compactly supported function $\phi$ the \emph{strain} $g_t(X,Y)=g(e^{t\phi S}X,e^{t\phi S}Y)$ preserves the volume element, and by \eqref{eq:EHvar}, with $k=2\phi\,g(S\cdot,\cdot)$,
+\begin{equation}\label{eq:strains}
+ \delta I_D=-2\int\phi\,\big(G(a,a)-G(b,b)\big)\dd V_g,\qquad\delta I_M=-4\int\phi\,G(a,b)\,\dd V_g .
+\end{equation}
+\begin{theorem}[Nine strain tests]\label{thm:nine}
+Let $(e_0,e_1,e_2,e_3)$ be a local orthonormal frame, $0<v<1$, $\gamma=(1-v^2)^{-1/2}$, and $u_\pm=\gamma(e_0\pm ve_1)$, $a_\pm=\gamma(e_1\pm ve_0)$, so that $(a_\pm,e_2,e_3)$ is an orthonormal basis of $u_\pm^\perp$. Consider the following nine strains, each with an arbitrary amplitude $\phi$ supported in the domain of the frame:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+in the rest space of $e_0$: & $S_D$ on $(e_1,e_2)$, $(e_1,e_3)$;\quad $S_M$ on $(e_1,e_2)$, $(e_1,e_3)$, $(e_2,e_3)$;\\
+in the rest space of $u_+$: & $S_M$ on $(a_+,e_2)$, $(a_+,e_3)$;\quad $S_D$ on $(a_+,e_2)$;\\
+in the rest space of $u_-$: & $S_D$ on $(a_-,e_2)$.
+\end{tabular}
+\end{center}
+On a connected spacetime covered by such frames, $I$ is stationary under all these strains if and only if $G+\Lambda g=0$ for a constant $\Lambda$. Nine conditions and three rest spaces are the least numbers in the following pointwise sense: no eight linear conditions on a symmetric tensor $G_p$ force it to be a multiple of $g_p$, and neither do the conditions obtained from all strains supported in the rest spaces of two observers.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:strains} stationarity for all $\phi$ means the pointwise vanishing of the corresponding expression. The five tests in the first frame give $G_{ij}=\mathsf p\,\delta_{ij}$ for $1\le i,j\le3$ with a function $\mathsf p$. Then $G(a_+,e_j)=\gamma(G_{1j}+vG_{0j})=\gamma vG_{0j}$ for $j=2,3$, so the two mixed tests in the second frame give $G_{02}=G_{03}=0$. Further
+\[
+ G(a_\pm,a_\pm)-G(e_2,e_2)=\gamma^2\big(\mathsf p\pm2vG_{01}+v^2G_{00}\big)-\mathsf p=\gamma^2\big(v^2(G_{00}+\mathsf p)\pm2vG_{01}\big),
+\]
+so the two remaining tests give $G_{01}=0$ and $G_{00}=-\mathsf p$. Thus $G=\mathsf p\,g$; the contracted Bianchi identity gives $\dd\mathsf p=0$, and $\Lambda=-\mathsf p$. Conversely $G=-\Lambda g$ is annihilated by every trace-free strain. For the last assertion, symmetric tensors at a point form a space of dimension ten and the multiples of $g$ a line, so nine independent linear conditions are needed to single out the line. For two observers $u,u'$ the tensor $u^\flat\otimes u'^\flat+u'^\flat\otimes u^\flat$, with $u^\flat=g(u,\cdot)$, is not a multiple of $g$, because its rank is at most two, and it vanishes on both rest spaces; the conditions from all strains in these two rest spaces are satisfied by it.
+\end{proof}
+One further variation fixes the constant: for the conformal variation $g_t=e^{2t\phi}g$, \eqref{eq:EHvar} gives $\delta I=-2\int\phi\,\tr_gG\,\dd V_g=-8\,\mathsf p\int\phi\,\dd V_g$, so that stationarity with $\int\phi\,\dd V_g\ne0$ forces $\Lambda=0$.
+\begin{remark}[Stationarity is not minimality]
+The action has a saddle at flat space. For $g=e^{2\sigma}\eta$ with the Minkowski metric $\eta$ and $\sigma$ compactly supported, $R_g=-6e^{-2\sigma}(\Box\sigma+\eta^{ab}\partial_a\sigma\partial_b\sigma)$, and an integration by parts gives
+\[
+ I[e^{2\sigma}\eta]=6\int e^{2\sigma}\big(|\nabla_x\sigma|^2-|\partial_t\sigma|^2\big)\,\dd^4x ,
+\]
+which takes both signs arbitrarily close to $\sigma=0$. A principle of minimisation, with either sign, cannot produce the vacuum equations from this functional.
+\end{remark}
+\paragraph{Summary of Part V}
+The six-point probe has two geometric outputs: in the limit of a small radius its minimisers are triads of axes, the orientation variable of Part~I, and its energy gives a scalar response, which in the geodesic rest sheet of an observer $u$ in a supplied spacetime is the component $G(u,u)$ of the Einstein tensor. Agreement of the response among observers, or stationarity of the integrated response under nine strains, is equivalent to the vacuum Einstein equations with a cosmological constant. Neither condition follows from the equilibrium of particles on spatial slices: the families of \cref{thm:torus} and \cref{prop:KS} share all spatial particle data and differ in the field equations. What is missing is identified exactly in \cref{prop:shear}: the calibration of the record of spatial change against proper time.

@@ -1,0 +1,132 @@
+% ---------------------------------------------------------------------
+\section{Consequences and register of this part}\label{sec:p2-register}
+\subsection{Scaling and nearly flat surfaces}
+For $\mu>0$ let $\mu M$ be the surface $M$ with the metric $\mu^2g$. It has the same connection, the same class $\mathcal U$ and the same angles of the jumps as $M$, lengths are multiplied by $\mu$, and $G_\Phi$ is the same function. So
+\begin{equation}\label{eq:p2-scaling}
+ \mathfrak c_{\mu M}(\Phi)=\mu\,\mathfrak c_M(\Phi):
+\end{equation}
+the coefficient is a length. In contact units the excess energy of a ground state is that of an interface of the length $\mathfrak c_M(\Phi)$ with unit tension, although the interfaces that carry it have infinite total length if $M$ is not flat (\cref{thm:p2-curv}(3)).
+\begin{corollary}[Nearly flat tori \stR, given \textup{(GM)}]\label{cor:p2-nearflat}
+Assume \textup{(GM)}, and let $\Phi$ satisfy \eqref{eq:p2-profile} and \eqref{eq:p2-p} with $p>3$. Let $g_0$ be a flat metric on the torus, $u$ a smooth function that is not constant, and $M_\delta$ the torus with the metric $e^{2\delta u}g_0$. There are constants $0<c\le C$ and $\delta_0>0$, depending on $\Phi$, $g_0$ and $u$, such that
+\[
+ c\,\delta\log\frac1\delta\ \le\ \mathfrak c_{M_\delta}(\Phi)\ \le\ C\,\delta\log\frac1\delta\qquad(0<\delta\le\delta_0).
+\]
+\end{corollary}
+\begin{proof}
+By \cref{thm:p2-main} and \cref{thm:p2-cutoff}(5), $\mathfrak c_{M_\delta}(\Phi)$ lies between two positive multiples, which depend on $\Phi$ only, of the infimum over $U\in\mathcal U(M_\delta)$ of $\int_{J_U}\omega_2(\dG(U^-,U^+))\,\dd\HH^1$. The curvature of $M_\delta$ is $K_\delta=-\delta e^{-2\delta u}\Delta_0u$.
+
+\emph{Lower bound.} A harmonic function on a closed surface is constant; so there are a point and a radius $r>0$ such that $\Delta_0u$ has one sign and $|\Delta_0u|\ge2k_0>0$ on the disc of radius $3r$ about it, and we may take $3r$ below the injectivity radii of all $M_\delta$, $\delta\le1$. For small $\delta$ the geodesic disc $D$ of $M_\delta$ with this centre and the radius $r$ satisfies the hypotheses of \cref{prop:p2-locallaw} with $k_-=k_0\delta$ and $k_+=C\delta$. Its constants are absolute, and the infimum is at least $c\,k_0\delta r^3\log(1/(k_0\delta r^2))$.
+
+\emph{Upper bound.} Cut the torus along finitely many straight segments into sets $E_i$, each contained in an open square $Q_i$ in orthonormal coordinates of $g_0$, of a side so small that \cref{lem:dyadic} applies on $Q_i$ for all $\delta\le\delta_0$. The curvature matrix is $O(\delta)$. Start the construction of that lemma on every $Q_i$ with the same class $\mathsf b$, expressed in the frame $e^{-\delta u}\partial_j$. The field obtained on $Q_i$ costs at most $C\sum_k2^k\omega_2(C\delta4^{-k})\le C\omega_2(\delta)$. In this frame the connection form is $O(\delta)$, and the values and traces of the field arise from $\mathsf b$ by parallel transport along paths of bounded length; so they are within $C\delta$ of $\mathsf b$. Glue the restrictions to the sets $E_i$ by \cref{lem:glue}. On the segments the jumps are at most $C\delta$, and they cost at most $C\omega_2(C\delta)$.
+\end{proof}
+\noindent This is \cite[Cor.~10.2]{OKP}, stated there for the inverse powers. The coefficient is not differentiable in the amplitude of the curvature at the flat torus. The same holds for the screened energies of \cref{sec:p2-cube,sec:p2-below}, with the same proof.
+
+\subsection{Defects}
+\begin{proposition}[Few defects are expensive \stR, given \textup{(GM)}]\label{prop:p2-fewdefects}
+Assume \textup{(GM)} and let $\Phi$ be as in \cref{thm:p2-main}. Let $X_N$ be sets of exactly $N$ points with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, and let $V$ be an open set that meets $\{K\ne0\}$. If the number of the defects of $X_N$ in $V$ is $o(\sqrt N)$, then $(E_N(X_N)-NZ^\triangle_\Phi)/\mathsf H\to\infty$.
+\end{proposition}
+\begin{proof}
+If $S(X_N)\le C_0\mathsf H$ along a subsequence, \cref{prop:p2-bothsigns} gives at least $c\mathsf H$ defects in $V$ along it, a contradiction. So $S(X_N)/\mathsf H\to\infty$, and \cref{prop:p2-strain} applies.
+\end{proof}
+\begin{proposition}[Crystals without defects \stR; the second assertion given \textup{(GM)}]\label{prop:p2-nodefects}
+Let $V$ be an open set that meets $\{K\ne0\}$. There are $c>0$ and $N_0$, depending on $M$, $V$, $q$ and $Q$, with the following property. If a set $X$ of exactly $N\ge N_0$ points, with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, has a Delaunay triangulation without defects in $V$, then the strain of this triangulation is at least $cN$. If \textup{(GM)} holds and $\Phi$ is as in \cref{thm:p2-main}, there is $c'>0$, depending also on $\Phi$, with $E_N(X)-NZ^\triangle_\Phi\ge c'N$ for all such sets with large $N$.
+\end{proposition}
+\begin{proof}
+The second assertion follows from the first and \cref{prop:p2-strain}. Suppose that the first is false: there are such sets $X_n$ with $N_n\to\infty$ and $S(X_n)/N_n\to0$. Let $B$ be a small geodesic ball with $\overline B\subset V$ and $K\ne0$ on $\overline B$, with normal coordinates and $E=g^{1/2}$. By \cref{lem:p2-develop}(a) there are developments $\delta_n$ of the triangulations on $B$. Let $\zeta_n=\mathsf a_n\delta_n+\mathrm{const}$, with $\zeta_n=0$ at the centre, and $A_n=D\zeta_n\,E^{-1}$. As the faces are uniformly shape regular, these matrices are bounded; and by the last statement of that lemma, since each edge belongs to two faces of area at most $C\mathsf a_n^2$,
+\[
+ \int_B\dist(A_n,\SO(2))^2\,\dd A\le C\mathsf a_n^2\big(S(X_n)+N_n\mathsf H_n^{-4}\big)\longrightarrow0 .
+\]
+Along a subsequence $\zeta_n\to\zeta$ uniformly, with a Lipschitz map $\zeta$, and $A_n\rightharpoonup\mathsf A=D\zeta\,E^{-1}$ weakly in $L^2(B)$. Now $|A_n|^2\to2$ and $\det A_n\to1$ in $L^1(B)$. By the lower semicontinuity of the norm on every measurable subset of $B$, $|\mathsf A|^2\le2$ almost everywhere. The determinants of $D\zeta_n$ converge to $\det D\zeta$ in the sense of distributions, because $\det D\zeta=\partial_1(\zeta^1\partial_2\zeta^2)-\partial_2(\zeta^1\partial_1\zeta^2)$; so $\det\mathsf A=1$ almost everywhere. Hence
+\[
+ 0\le(\mathsf A_{11}-\mathsf A_{22})^2+(\mathsf A_{12}+\mathsf A_{21})^2=|\mathsf A|^2-2\det\mathsf A\le0 ,
+\]
+and $\mathsf A(y)\in\SO(2)$ for almost every $y$. Let $w$ be a complex isothermal coordinate near the centre, with the orientation of $M$ and $g=e^{2\varphi}|\dd w|^2$. The Lipschitz map $\zeta$ satisfies the Cauchy--Riemann equations almost everywhere; so it is a holomorphic function of $w$, and $|\zeta'(w)|=e^{\varphi}$. Thus $\varphi=\log|\zeta'|$ is harmonic, and $K=-e^{-2\varphi}\Delta\varphi=0$, which contradicts the choice of $B$.
+\end{proof}
+\noindent So on a curved surface a crystal cannot avoid the defects. With fewer than order $\sqrt N$ of them in some curved region it pays more than the order of energy of the ground states, and without defects there it pays an energy of the order $N$. The next statement extends \cref{cor:p2-defects} to all the energies of \cref{thm:p2-chord}. For $2<s<\frac52$ the strain of the minimisers is of order $\mathsf H$ in the metric $\varrho_{\mathsf H}g$ and, in general, not in $g$; but the defects may be counted in the triangulations of either metric.
+\begin{proposition}[Defects seen from a conformal metric \stR]\label{prop:p2-confdefects}
+Let $\varrho_N\in\mathfrak R$ converge to one in $C^k(M)$ for every $k$, and $h_N=\varrho_Ng$. Let $X_N\subset M$ be sets of exactly $N$ points with fixed spacing bounds whose strain in the metric $\mathsf H^2h_N$ is at most $C_0\mathsf H$, and let $T_N$ be Delaunay triangulations of $X_N$ in the metric $g$. In every open set $V$ that meets $\{K\ne0\}$ the number of the vertices of $T_N$ with fewer than six neighbours and the number of those with more than six lie between $c\mathsf H$ and $C\mathsf H$ for large $N$. The same holds for Delaunay triangulations of $X_N$ in the metrics $h_N$.
+\end{proposition}
+\begin{proof}
+Let $T_N'$ be Delaunay triangulations in the metric $\mathsf H^2h_N$, let $\ell'$ be the distance of this metric, $S'\le C_0\mathsf H$ the strain of $T'_N$, and $\hat S=\sum_{e\in T_N}(\ell'_e-1)^2$. By \cref{lem:p2-twotri} $\hat S\le CS'\le C\mathsf H$, and the corresponding local bounds hold.
+
+\emph{Number of the defects.} By \cref{prop:p2-mesh}(c),(d) for the metric $g$ and since $\ell'_e=\varrho_N(x)^{1/2}\ell_e(1+O(\mathsf H^{-1}))$ for an edge $e$ of a face and a point $x$ of this face, the angles of a face of $T_N$ differ from $\frac\pi3$ by at most $C(\sum_{e\subset\partial\mathsf T}|\ell'_e-1|+\mathsf H^{-1})$. So a site all of whose faces have edges with $|\ell_e'-1|\le\frac1{100}$ has six faces, and as in \cref{lem:p2-regular} the number of the defects of $T_N$ in a set $B$ is at most $C$ times the part of $\hat S$ in a neighbourhood of radius $C\mathsf a$ of $B$.
+
+\emph{Orientation and defects.} By the paragraph \emph{Orientations} of the proof of \cref{prop:p2-metrics}, which does not use \textup{(GM)}, along a subsequence the microscopic orientations of $X_N$ for $h_N$ converge in $L^1(M)$ to a field $U\in\mathcal U$. The proof of \cref{prop:p2-straindefect} applies to the triangulations $T_N$ and the metrics $h_N$, as follows. The developments are those of $T_N$ for the metric $g$ (\cref{def:p2-develop}). The charts are normal coordinates of $h_N$ with the coframe $E_N=h_N^{1/2}$. On a face $\mathsf T$ the differential of a development is within
+\[
+ \mathsf d=C_0\Big(\sum_{e\subset\partial\mathsf T}|\ell'_e-1|+\mathsf H^{-1}\Big)
+\]
+of the isometries for the metric $\mathsf H^2h_N$, by \cref{prop:p2-mesh}(d) and the relation between $\ell_e$ and $\ell_e'$. With $\mathsf H^{-1}=\eps r$ the bound \eqref{eq:p2-dint} becomes $\int_{\mathsf q_9}\mathsf d^2\le C(\eps\mathsf m+\eps^2r^2)$, where $\mathsf m$ is formed with $\hat S$; the additional term contributes at most $C\eps r^2/L$ to \eqref{eq:p2-muL}, and nothing else changes. The microscopic orientations computed from $T_N$ and from $T_N'$ have the same limit by \cref{lem:p2-twotri}. So for the weak limits $\hat\sigma$ of $\mathsf a\sum_{e\in T_N}(\ell'_e-1)^2\delta_{\mathsf c_e}$ and $\kappa$ of the defect measures of $T_N$
+\[
+ \int_{J_U\cap V}\dG(U^-,U^+)\,\dd\HH^1\le C\sqrt{\hat\sigma(\overline V)\,\kappa(\overline V)} .
+\]
+
+\emph{Conclusion.} As in the proof of \cref{prop:p2-bothsigns}, with \cref{lem:p2-loop} on a disc $\overline D\subset V$, the number of the defects of $T_N$ in $V$, and in smaller open sets that contain $\overline D$, is at least a multiple of $\mathsf H$ for large $N$. \Cref{lem:p2-charge} holds for $T_N$ and the metric $g$, with the strain $S_N$ of $T_N$ in the metric $\mathsf H^2g$, and
+\[
+ S_N\le2\hat S+CN\sup_M|\varrho_N-1|^2+C,\qquad\text{so that}\qquad\sqrt{S_N+1}=o(\mathsf H).
+\]
+So the weighted sums of the positive and of the negative charges in $V$ differ by $o(\mathsf H)$, and the proof of \cref{prop:p2-bothsigns} ends as before.
+
+\emph{The triangulations $T_N'$.} For these the proofs of \cref{prop:p2-straindefect}, \cref{lem:p2-charge} and \cref{prop:p2-bothsigns} apply with the metrics $h_N$, for which all constants are common (see the paragraph \emph{Quantitative statements} of the proof of \cref{prop:p2-metrics}), and with the limits of the orientations just used; no comparison of two triangulations is needed.
+\end{proof}
+\begin{corollary}[Defects for every exponent above two \stR, given \textup{(GM)}]\label{cor:p2-defectsall}
+Assume \textup{(GM)}. Let $X_N$ be minimisers for $\Phi(t)=t^{-s}$, with the chord distance and $s>2$, or with the intrinsic distance and $s\ge3$. The conclusion of \cref{cor:p2-defects} holds: in every open set that meets $\{K\ne0\}$ each of the two kinds of defects has a number between two positive multiples of $\sqrt N$.
+\end{corollary}
+\begin{proof}
+For $s>3$ this is \cref{cor:p2-defects}. For $s=3$ the minimisers satisfy $S\le C\mathsf H$ by the proof of \cref{thm:p2-cube}; apply \cref{prop:p2-bothsigns}. For $2<s<3$ their strain in the metric $\mathsf H^2\varrho_{\mathsf H}g$ is at most $C\mathsf H$ by the proof of \cref{thm:p2-below}; apply \cref{prop:p2-confdefects} with $\varrho_N=\varrho_{\mathsf H}$.
+\end{proof}
+
+\subsection{What the formula says and what it does not say}
+\emph{Screening.} The functional $\int_{J_U}G_\Phi\,\dd\HH^1$ is local: it contains no elastic term and no interaction between interfaces at a distance. A crystal without defects in a curved region has a strain and an excess of order $N$ (\cref{prop:p2-nodefects}). The interfaces remove this energy to leading order, and what remains is their own energy, of order $\sqrt N$. \emph{Density of the interfaces.} By \cref{thm:p2-curv}(3) the jump set of every field in $\mathcal U$ meets every open set in which $K$ does not vanish identically, has infinite length there, and the length $\ell(t)$ of its part with jumps above $t$ satisfies $\limsup_{t\to0}\sqrt t\,\ell(t)>0$; for the hierarchical field of \cref{lem:dyadic} $\ell(t)\le Ct^{-1/2}$. In particular the limit of the ground states of a sphere is not a finite network of grain boundaries.
+
+\emph{Finite numbers of particles.} In the construction of \cref{sec:p2-recovery} an interface of angle $\theta$ is a row of dislocations at the distance $\mathsf a/\theta$, and squares of side $\mathsf v$ on a surface of curvature $K$ have a misorientation of order $|K|\mathsf v^2$; so a side holds at least one dislocation only if $\mathsf v$ is larger than about $(\mathsf a/|K|)^{1/3}$. The source draws from this the heuristic conclusion that the hierarchy of a ground state stops at grains of this size \cite[Sect.~10.1]{OKP}. This is not proved there or here.
+
+\emph{Not claimed.} The theorems determine the coefficient of the excess by two minimisations, the strip problem and the orientation problem. They give neither of the two values. Nothing is asserted on the limit of $G_\Phi(A,B,\nu)/\omega_2(\dG(A,B))$ for small angles, on the uniqueness or the symmetry of the minimising field, on the size of the error $o(\mathsf H)$, on the inverse square and slower interactions, on the intrinsic distance for $s<3$, and on surfaces with boundary. The numbers that the source quotes for the sphere at $s=3$ from numerical searches of other authors, about $-0.22$ and $-0.2349$ for the coefficient of $N^2$, are compatible with \cref{cor:p2-bulk}(b), which says that the coefficient is larger than $-\frac14$; they enter no proof.
+
+\subsection{Register}\label{sec:p2-table}
+\emph{The external hypothesis.} \textup{(GM)} is used in \cref{lem:p2-periodic}, in \cref{lem:p2-moments,prop:p2-L7,lem:p2-equi} and in \cref{prop:p2-positivity}, and nowhere else directly. Every statement that depends on it says so in its heading, except the last assertion of \cref{lem:p2-tailperiodic}, which contains the hypothesis. Independent of it are the geometry of the triangulations and the orientation theorem (\cref{sec:p2-geometry,sec:p2-orientation}), hence \cref{thm:p2-curv}(2),(3); the strict estimate for steep Gaussians (\cref{prop:p2-L14}); the construction of small-angle joins and the upper bound $G_\Phi\le C\omega_2$ (\cref{lem:p2-join,prop:p2-upperlaw}); the estimates for kernels without a sign, for the filtered density and for the tail (\cref{lem:p2-signed,lem:p2-lowpass,lem:p2-gausstail}), hence part (3) of \cref{thm:p2-cutoff}; and the identity \eqref{eq:p2-identity}.
+
+\emph{What is used from Part~VI.} Besides \textup{(GM)} the part uses textbook theorems, the rigidity theorem of \cite{FJM}, and the following results and arguments of Part~VI: \cref{thm:p3-coframe}, with \cref{prop:p3-localA} for its extension in the proof of \cref{prop:p2-metrics}; \cref{lem:p3-splitting}(b) and Steps~2 and~3 of the proof of \cref{prop:p3-measured}, in the proof of \cref{prop:p2-measured}; the proof of \cref{lem:p3-gridfield}, in the proof of \cref{lem:p2-gridfield}; the proof of \eqref{eq:p3-diffeoI}, for \eqref{eq:p2-diffeoI}; and \cref{lem:p3-rounding}, the inequality \eqref{eq:p3-log-sum}, and Steps~1 and~5 of the proof of \cref{prop:p3-lower}, in \cref{sec:p2-lower}. Two of these statements are given \cref{thm:p3-W}, but the steps that are used here are not: they concern functions of bounded variation, the coarea formula and a gauge with the properties of \cref{prop:p2-G}. So no result of this part depends on the statements \textup{(K1)--(K6)} on sphere packings or on \cref{thm:p3-W}.
+
+\emph{Concordance.} The following table lists the numbered statements of the main text of the planar paper and of its appendices, and their counterparts. The lettered parts of that paper contain the detailed proofs; the table in \cref{sec:p2-plan} says where they are treated, and the last rows below list the results of these parts that have no counterpart in the main text of the paper.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+in \cite{OKP} & here\\\midrule
+Thm.~1, Thm.~2, Thm.~3, Cor.~4, Thm.~5 & \cref{thm:p2-main}, \cref{thm:p2-RS}, \cref{thm:p2-curv}, \cref{cor:p2-defects}, \cref{thm:p2-chord}\\
+Prop.~2.3 & \cref{prop:p2-G}\\
+Lemma~4.1, 4.2; Prop.~4.3, Cor.~4.4 & \cref{lem:p2-periodic}, \cref{lem:p2-novariation}; \cref{prop:p2-strain}, \cref{cor:p2-strain}\\
+Thm.~5.1, Prop.~5.2 & \cref{thm:p2-orientation}, \cref{prop:p2-rigidity}\\
+Lemma~5.3, Prop.~5.4, 5.5 & \cref{lem:p2-loop}, \cref{prop:p2-locallaw}, \cref{prop:p2-scales}\\
+Prop.~6.1, 6.2, Cor.~6.3 & \cref{prop:p2-positivity}, \cref{prop:p2-flattening}, \cref{cor:p2-energymeasure}\\
+Prop.~6.4, Lemma~A.2 & \cref{lem:p2-surgery}, \cref{prop:p2-flat}\\
+Thm.~7.1, Lemma~A.1 & \cref{thm:p2-lower}, Step~1 of its proof\\
+Prop.~7.2; Prop.~7.3, Lemma~7.4, A.4 & \cref{lem:p2-localfields}; Steps~3--5 of the proof of \cref{thm:p2-lower}, with \cref{lem:p3-rounding}\\
+Lemma~7.5 & \cref{lem:p2-stripest}, \cref{prop:p2-steps}\\
+Thm.~8.1, Lemma~8.2, A.5, A.6 & \cref{thm:p2-recovery} with its spacing bounds, \cref{lem:p2-join}, \eqref{eq:p2-labelrow}\\
+Prop.~9.1 & contained in \cref{thm:p2-main} and \cref{thm:p2-cube}\\
+Thm.~9.2, Lemmas~B.1--B.8 & \cref{thm:p2-cutoff} and \cref{sec:p2-kernels,sec:p2-filter,sec:p2-cutstrips,sec:p2-tail}\\
+Lemma~B.9 & not used in the source; contained in \cref{thm:p2-lower} and \cref{cor:p2-strain}\\
+Prop.~9.3, Thm.~9.5, Lemma~C.2 & \cref{prop:p2-unscreened}, \cref{thm:p2-cube}, \cref{lem:p2-centred}\\
+Thm.~9.7, Prop.~9.9, Cor.~9.6, 9.8 & \cref{thm:p2-below}, \cref{cor:p2-bulk}\\
+Lemma~D.1, D.3, D.4 & \cref{lem:p2-finitepart}, \cref{prop:p2-identity}\\
+Prop.~10.1, Cor.~10.2 & \cref{prop:p2-straindefect}, \cref{cor:p2-nearflat}\\
+Sect.~10.2 to~10.4 (in the text) & \eqref{eq:p2-scaling}, \cref{prop:p2-fewdefects}, \cref{prop:p2-nodefects}, \cref{prop:p2-confdefects}, \cref{cor:p2-defectsall}\\
+Thm.~E.1, Lemma~E.2, E.3 & \cref{prop:p2-metrics}, \cref{thm:p2-below}\\
+Sect.~F.5, (F7) & \cref{prop:p2-gamma}, \cref{cor:p2-concentration}\\
+Sect.~G.1: counts, (G1)--(G3) & \cref{prop:p2-bothsigns}, \cref{cor:p2-cells}; \cref{prop:p2-straindefect}, \cref{lem:p2-loop}; \cref{prop:p2-shape}\\
+Sect.~G.8 & \cref{lem:p2-mesh2}, \cref{prop:p2-nobounds}\\
+(M3) & \cref{cor:p2-energymeasure}, \cref{cor:p2-energystrain}\\
+Sect.~O.1, O.8, O.9 & \cref{cor:p2-densities}; \cref{prop:existence}, \cref{prop:p2-locallaw}; \cref{prop:p2-scales}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Where the proofs differ from the source.} The statements are those of the source. Several proofs are not, and we list the changes, because they are the places at which a reader who compares the two texts will find different arguments.
+\begin{itemize}[nosep]
+\item The orientation theorem and the quantitative rigidity are obtained from the theorem in space of Part~VI, applied to fields that do not depend on the third coordinate (\cref{lem:p2-product}). The source has a direct planar proof with holomorphic functions and a matching argument for the rotational cuts.
+\item The weighted positivity is proved on the surface, by the charts of \cref{prop:p2-L7}, and not by comparison with the tangent plane; the comparison with the plane is needed only to first order (\cref{prop:p2-flattening}), on boxes of side $\mathsf a^{2/5}$ instead of $\mathsf a^{3/10}$. The redistribution of the energy on faces (Part~M of the source, Sections~M.4 to~M.7) is not used at all; the count of paths in the proof of \cref{prop:p2-L14} replaces it.
+\item The lower semicontinuity at a step is reduced to the strip problem by a construction in the plane (\cref{lem:p2-stripest}), and not through a diagonal sequence on a torus.
+\item In the recovery the number of the points is determined from the areas of the Voronoi cells and corrected in many leaves; the source uses a flux argument and one disc.
+\item In \cref{sec:p2-long} the comparison of the tail on the surface is made directly for both distances.
+\end{itemize}
+The redistributed measure of Part~M of the source, with its formulas (M2), (M4) and (M12) to~(M18), is a device for the tail of the interaction and for the inequality (M3); it is not introduced here, because both are proved without it. With this exception all results of the planar paper have a counterpart in the table. All 151 pages of the paper were read for this edition, some of them in the extracted text only. How the proofs of this part were checked, and by whom, is said in \cref{sec:audit}.

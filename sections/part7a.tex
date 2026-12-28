@@ -1,0 +1,209 @@
+% =====================================================================
+\clearpage
+\part{The particle argument in two dimensions}\label{part:p2}
+The input \textup{(P2)} of \cref{sec:particles} is the content of the planar paper \cite{OKP}, \emph{The energetic cost of curvature in crystals}, which the source reproduces as a supplement of 151 pages. This part writes out the argument of that paper: its Sections~2 to~12, its Appendices~A to~E and its Parts~L, G, O, Q, M, R, F, V and~W, in the notation of this manuscript and in the logical order of the proof. The marks at the headings are those of \cref{sec:p3-status}. The paper is conditional on one external statement, the existence of sharp Gaussian minorants for the triangular lattice, which is called \textup{(GM)} below; a statement marked \stR{} \emph{given} \textup{(GM)} is proved here from that hypothesis.
+
+% ---------------------------------------------------------------------
+\section{Setting, hypothesis and statements}\label{sec:p2-setting}
+\subsection{Units}\label{sec:p2-units}
+Throughout this part $d=2$, $M$ is a connected oriented smooth closed Riemannian surface of area $A$, and $\dist$ is its geodesic distance or the chord distance $|\iota(x)-\iota(y)|$ of a fixed smooth isometric embedding $\iota$ into a Euclidean space. The planar paper measures lengths in units in which the nearest neighbours of the reference lattice are at distance one. Put
+\[
+ b_\triangle=\frac{\sqrt3}2,\qquad\Lambda=\Z(1,0)+\Z\big(\tfrac12,\tfrac{\sqrt3}2\big)=b_\triangle^{1/2}L_2,\qquad
+ \mathsf a=\Big(\frac A{b_\triangle N}\Big)^{1/2}=h\,b_\triangle^{-1/2},\qquad\mathsf H=\frac1{\mathsf a}.
+\]
+The lattice $\Lambda$ has six shortest vectors, of length one, and cells of area $b_\triangle$; $\mathsf a$ is the \emph{contact length}: a triangular lattice with $N$ sites per area $A$ has nearest neighbours at distance $\mathsf a$. Lengths multiplied by $\mathsf H$ are in \emph{contact units}. The dual lattice is $\Lambda^*$, and the Fourier transform is $\widehat f(\xi)=\int f(x)e^{-2\pi ix\cdot\xi}\,\dd x$. In \cite{OKP} the quantities $b_\triangle$, $\mathsf a$, $\mathsf H$ are called $b$, $a$, $H$; in Part~VI the letters $b$ and $H$ have other meanings, which is why they carry marks here.
+
+\subsection{Interactions and lattice constants}
+A \emph{profile} is a function of the distance in contact units of the form
+\begin{equation}\label{eq:p2-profile}
+ \Phi(t)=\int_{(0,\infty)}e^{-vt^2}\,\dd\mu_\Phi(v),\qquad\mu_\Phi\ge0,\qquad\Phi(0)=+\infty,\qquad\Phi(t)<\infty\ \ (t>0),
+\end{equation}
+with a Borel measure $\mu_\Phi$ such that, for some $p>3$,
+\begin{equation}\label{eq:p2-p}
+ \mu_\Phi\big((0,v]\big)\le C\,v^{p/2}\qquad(0<v\le1).
+\end{equation}
+Then $\Phi(t)=O(t^{-p})$ as $t\to\infty$: integrating by parts, $\int_{(0,1]}e^{-vt^2}\dd\mu_\Phi\le\mu_\Phi((0,1])e^{-t^2}+t^2\int_0^1e^{-vt^2}Cv^{p/2}\dd v\le C't^{-p}$, and the part $v>1$ is at most $e^{-(t^2-1)}\Phi(1)$. The measure $\dd\mu_\Phi=v^{s/2-1}\dd v/\Gamma(s/2)$ gives $\Phi(t)=t^{-s}$, which satisfies \eqref{eq:p2-p} with $p=s$ for every $s>3$. The energy of $N$ points of $M$, in contact units and over ordered pairs, and the two lattice constants are
+\begin{equation}\label{eq:p2-energy}
+\begin{aligned}
+ E_N(x_1,\dots,x_N)&=\sum_{i\ne j}\Phi\big(\mathsf H\dist(x_i,x_j)\big),\\
+ Z^\triangle_\Phi&=\sum_{z\in\Lambda\setminus\{0\}}\Phi(|z|),\qquad
+ P^\triangle_\Phi=-\frac1{2b_\triangle}\sum_{z\in\Lambda\setminus\{0\}}|z|\,\Phi'(|z|)>0,
+\end{aligned}
+\end{equation}
+and $E_{\min}(N)=\min E_N$. For $\Phi(t)=t^{-s}$ they are written $Z^\triangle_s$ and $P^\triangle_s=sZ^\triangle_s/(2b_\triangle)$. In the units of \cref{sec:intro-def},
+\begin{equation}\label{eq:p2-convert}
+ Z_{2,s}=b_\triangle^{s/2}Z^\triangle_s,\qquad h^s\cM_{2,s}(M,N)=b_\triangle^{s/2}E_{\min}(N),\qquad
+ D_{2,s,N}(M)=b_\triangle^{(s+1)/2}\,\frac{E_{\min}(N)-NZ^\triangle_s}{\mathsf H},
+\end{equation}
+because $h=b_\triangle^{1/2}\mathsf a$ and $h\,b_\triangle^{s/2}=b_\triangle^{(s+1)/2}/\mathsf H$.
+\begin{lemma}[First variation of the lattice sum \stR]\label{lem:p2-firstvar}
+For every radial function $g$ for which the sums converge, $\sum_{z\in\Lambda\setminus\{0\}}g(|z|)\,z\otimes z=\frac12\sum_{z\ne0}g(|z|)|z|^2\,I$. Consequently, for every $2\times2$ matrix $C_0$,
+\[
+ \frac{\dd}{\dd t}\Big|_{t=0}\sum_{z\ne0}\Phi\big(|(I+tC_0)z|\big)=\tfrac12\tr C_0\sum_{z\ne0}|z|\,\Phi'(|z|)=-b_\triangle P^\triangle_\Phi\,\tr C_0 ,
+\]
+while the area of a cell of $(I+tC_0)\Lambda$ changes at the rate $b_\triangle\tr C_0$.
+\end{lemma}
+\begin{proof}
+The symmetric matrix on the left commutes with the rotation by $\pi/3$, which has no real eigenvector; so it is a multiple of the identity, and its trace is $\sum g(|z|)|z|^2$. For the derivative apply this with $g(t)=\Phi'(t)/t$: $\frac{\dd}{\dd t}\Phi(|(I+tC_0)z|)=\Phi'(|z|)\,z\cdot C_0z/|z|$ at $t=0$; the series may be differentiated termwise because $|\Phi'(t)|+|\Phi''(t)|\le C(1+t)^{-p-1}$ for $t\ge\frac12$, by \eqref{eq:p2-profile} and \eqref{eq:p2-p} as above. The last statement is $\frac{\dd}{\dd t}\det(I+tC_0)=\tr C_0$.
+\end{proof}
+\noindent This is \cref{lem:pressure} for $d=2$ in contact units: $p_{2,s}=sZ_{2,s}/2=b_\triangle^{s/2+1}P^\triangle_s$.
+
+\subsection{Orientation fields}
+An orientation at $x\in M$ in the sense of \cref{sec:intro-def} is a triangular lattice of unit spacing in $T_xM$ up to translation, that is, a unit tangent vector up to rotation by $\pi/3$; it is recorded by the sixth power $U^6$ of such a vector, a unit vector of the sixth tensor power of the tangent line. The distance $\dG(A,B)\in[0,\frac\pi6]$ is written $d_6(A,B)$ in \cite{OKP}. That paper uses the gauge
+\begin{equation}\label{eq:p2-omega2}
+ \omega_2(t)=t\log\frac et\quad(0<t\le1),\qquad\omega_2(0)=0 .
+\end{equation}
+On $[0,\frac\pi6]$ it is comparable to the gauge $\omega$ of \eqref{eq:omega}: $\omega_2\le\omega\le(1+\log\pi)\,\omega_2$ there, since $\log(e\pi/t)=\log(e/t)+\log\pi$ and $\log(e/t)\ge1$. The class of competitors of \cite[Def.~2.1]{OKP} consists of the fields $U$ such that $U^6$ has bounded variation, its covariant derivative has neither an absolutely continuous nor a Cantor part, and $\int_{J_U}\omega_2(\dG(U^-,U^+))\,\dd\HH^1<\infty$. In the notation of \cref{def:admissible} this is
+\begin{equation}\label{eq:p2-U}
+ \mathcal U=\big\{U\in\cA_2(M):\ J_\omega(U;M)<\infty\big\}.
+\end{equation}
+
+\subsection{Local energy, strip problem, interface energy}
+Let $X=\{x_i\}$ be a set of points in the plane, or in $M$ with distances multiplied by $\mathsf H$, which has separation at least $q$ and covering radius at most $Q$ for some $0<q<Q$. Let $V_i$ be the Voronoi cell of $x_i$; on $M$ it is always formed with the geodesic distance, also if $\dist$ is the chord distance. The \emph{local energy} of the site $i$ is
+\begin{equation}\label{eq:p2-w}
+ w_i=\sum_{j\ne i}\Phi(|x_i-x_j|)-Z^\triangle_\Phi+P^\triangle_\Phi\big(|V_i|-b_\triangle\big).
+\end{equation}
+where on $M$ the number $|x_i-x_j|$ stands for $\mathsf H\dist(x_i,x_j)$. It vanishes on $\Lambda$. On $M$ with exactly $N$ points the cells have total area $\mathsf H^2A=b_\triangle N$, so the pressure terms cancel in the sum:
+\begin{equation}\label{eq:p2-sumw}
+ \sum_{i=1}^Nw_i=E_N-NZ^\triangle_\Phi .
+\end{equation}
+In this part $w_i$ always denotes \eqref{eq:p2-w}; for $\Phi(t)=t^{-s}$ it is $b_\triangle^{-s/2}$ times the planar analogue of the row \eqref{eq:p3-row}.
+
+\emph{The strip problem.} Fix two orientations $A_-$, $A_+$ of the plane and coordinates $(x,y)$. For $L,W>0$ consider the point sets $X$ in the plane with separation at least $q$ and covering radius at most $Q$ that coincide with a translate of the lattice of orientation $A_+$ in $\{y\ge W/2\}$ and with a translate of the lattice of orientation $A_-$ in $\{y\le-W/2\}$; in the band between, $X$ is arbitrary. Put
+\begin{equation}\label{eq:p2-strip}
+\begin{aligned}
+ C(X;L,W)&=\frac1L\sum_{x_i\in[0,L)\times[-W,W)}w_i,\\
+ G_{q,Q}(A_-,A_+)&=\lim_{k\to\infty}\inf\big\{C(X;L,W):\ L,W\ge k,\ W/L\le1/k\big\},
+\end{aligned}
+\end{equation}
+the infimum over all such $X$, $L$, $W$. The local energies include the interactions with the sites outside the rectangle.
+\begin{definition}[Interface energy]\label{def:p2-G}
+$G_\Phi(A_-,A_+)=\inf_{0<q<Q}G_{q,Q}(A_-,A_+)$. For a unit vector $\nu$, $G_\Phi(A_-,A_+,\nu)$ is defined by rotating the frame so that $\nu$ becomes the direction of increasing $y$. For $\Phi(t)=t^{-s}$ we write $G_s$.
+\end{definition}
+Nothing is imposed on the band: no period, no matching of the two lattices, no structure of defects; its width may be anything that is small compared with its length.
+\begin{proposition}[Properties of the interface energy \stR, given \textup{(GM)}]\label{prop:p2-G}
+Assume \textup{(GM)} below and \eqref{eq:p2-p} with $p>4$. There is $C$ depending only on $\Phi$ such that for all orientations and normals
+\[
+ 0\le G_\Phi(A,B,\nu)\le C\,\omega_2\big(\dG(A,B)\big),\qquad G_\Phi(A,A,\nu)=0,
+\]
+$G_\Phi$ changes by at most $C[\omega_2(\dG(A,A'))+\omega_2(\dG(B,B'))]$ when $A,B$ are replaced by $A',B'$, and by at most $C\,\omega_2(\min\{|\beta|,1\})$ when $\nu$ is rotated by the angle $\beta$. Moreover $G_\Phi(A,B,\nu)=G_\Phi(B,A,-\nu)=G_\Phi(B,A,\nu)$. The same holds for $G_{q,Q}$ whenever $q\le q_0$ and $Q\ge Q_0$, with $q_0,Q_0$ depending only on $\Phi$.
+\end{proposition}
+\noindent The first identity is a convention: the two triples describe the same interface. The second is a half turn about a point of the interface, under which a lattice is invariant. The proposition is \cite[Prop.~2.3]{OKP}; its proof is in \cref{sec:p2-strip}. For $3<p\le4$ the statement is part of \cref{thm:p2-cutoff}.
+
+\subsection{The external hypothesis}\label{sec:p2-GM}
+Let $\Theta(v)=\sum_{z\in\Lambda}e^{-v|z|^2}$.
+\begin{description}[leftmargin=3.4em,labelwidth=3em,labelsep=.4em,font=\normalfont]
+\item[\textup{(GM)}] For every $v>0$ there is a real radial Schwartz function $f_v$ on $\R^2$ with
+\[
+ f_v(x)\le e^{-v|x|^2}\ \text{ for all }x,\qquad\widehat{f_v}\ge0,\qquad f_v=e^{-v|\cdot|^2}\ \text{ on }\Lambda\setminus\{0\},\qquad\widehat{f_v}=0\ \text{ on }\Lambda^*\setminus\{0\}.
+\]
+\end{description}
+\begin{lemma}[Equivalent form and change of scale \stR]\label{lem:p2-GM}
+\textup{(a)} Let $f$ be a Schwartz function with $f\le e^{-v|\cdot|^2}$ and $\widehat f\ge0$. Then $\widehat f(0)/b_\triangle-f(0)\le\Theta(v)-1$, with equality if and only if the two contact conditions of \textup{(GM)} hold. So, given the two inequalities, the contact conditions are equivalent to
+\begin{equation}\label{eq:p2-GM-identity}
+ \frac{\widehat{f_v}(0)}{b_\triangle}-f_v(0)=\Theta(v)-1 .
+\end{equation}
+\textup{(b)} If $F$ is a real radial Schwartz function with $F\le e^{-\pi\alpha|\cdot|^2}$, $\widehat F\ge0$, $F=e^{-\pi\alpha|\cdot|^2}$ on $L_2\setminus\{0\}$ and $\widehat F=0$ on $L_2^*\setminus\{0\}$, where $L_2=b_\triangle^{-1/2}\Lambda$ has covolume one, then $f_v(x)=F(b_\triangle^{-1/2}x)$ with $\alpha=b_\triangle v/\pi$ has the four properties of \textup{(GM)}.
+\end{lemma}
+\begin{proof}
+(a) By the Poisson summation formula for the lattice $\Lambda$ of covolume $b_\triangle$,
+\[
+ \frac{\widehat f(0)}{b_\triangle}\le\frac1{b_\triangle}\sum_{\xi\in\Lambda^*}\widehat f(\xi)=\sum_{z\in\Lambda}f(z)\le f(0)+\Theta(v)-1 .
+\]
+The first inequality is an equality exactly when $\widehat f$ vanishes on $\Lambda^*\setminus\{0\}$, the second exactly when $f$ equals the Gaussian on $\Lambda\setminus\{0\}$. (b) For $z\in\Lambda$, $F(b_\triangle^{-1/2}z)=e^{-\pi\alpha|z|^2/b_\triangle}=e^{-v|z|^2}$, and the inequality $f_v\le e^{-v|\cdot|^2}$ follows in the same way. By a change of variables $\widehat{f_v}(\xi)=b_\triangle\widehat F(b_\triangle^{1/2}\xi)$, which is nonnegative, and $b_\triangle^{1/2}\xi\in L_2^*=b_\triangle^{1/2}\Lambda^*$ exactly when $\xi\in\Lambda^*$.
+\end{proof}
+\paragraph{Status of the hypothesis}
+In the terms of Cohn and Kumar \cite{CK}, \textup{(GM)} says that the linear programming bound for the Gaussian energy is sharp for the triangular lattice at every Gaussian; it implies that the triangular lattice minimises the energy of every completely monotone function of the squared distance among periodic configurations of its density. The planar paper takes it from a preprint of September 2026 \cite{OAI}, whose Theorem~1.2 is the statement of \cref{lem:p2-GM}(b), and it reports \cite[Sect.~12.1]{OKP}: that the preprint constructs the minorants explicitly for $\alpha\ge1$ and by a duality for $\alpha<1$; that the public repository of the preprint contains a formalisation in Lean whose target states the four properties for every $\alpha>0$; that an independent group recorded a run of the Lean checker on this target as accepted in October 2026; that its author read the target and the log but did not run the checker nor check the proof; and that no peer-reviewed publication was known in December 2026. For the present edition one page of that repository, the description of the scope of the formalisation, was retrieved (a stored copy dated 4~November 2026, read through an automatic extraction). According to it the formalisation proves the optimality of the triangular lattice of density one for every nonnegative completely monotone function of the squared distance among locally finite planar configurations, and constructs sharp radial Schwartz minorants for every Gaussian; the page does not say that the result has been refereed. Neither the preprint, nor the formal proof, nor the run of the checker was examined for this edition. \textup{(GM)} is therefore an external hypothesis here. It enters the argument at three places: \cref{lem:p2-periodic}, \cref{prop:p2-strain} and \cref{prop:p2-positivity}. By \cref{rem:p3-theta} it has no analogue for the face-centred cubic lattice, and the three-dimensional argument of Part~VI does not use it.
+
+\subsection{The theorems of the planar paper}
+\begin{theorem}[The cost of curvature \stR, given \textup{(GM)}]\label{thm:p2-main}
+Assume \textup{(GM)}, and let $\Phi$ satisfy \eqref{eq:p2-profile} and \eqref{eq:p2-p} with $p>3$. As $N\to\infty$ through all integers,
+\begin{equation}\label{eq:p2-main}
+ \lim_{N\to\infty}\frac{E_{\min}(N)-NZ^\triangle_\Phi}{\mathsf H}=\mathfrak c_M(\Phi):=\inf_{U\in\mathcal U}\int_{J_U}G_\Phi(U^-,U^+,\nu)\,\dd\HH^1 .
+\end{equation}
+The infimum is finite and attained. If $X_N$ are minimisers of $E_N$, then along a subsequence their microscopic orientations \textup{(\cref{sec:p2-geometry})} converge in measure to a field $U\in\mathcal U$ that attains it. The limit is the same for the intrinsic and for the chord distance.
+\end{theorem}
+\noindent For the inverse power this is, in terms of $N$ alone and for the unscaled energy,
+\[
+ \min\sum_{i\ne j}\dist(x_i,x_j)^{-s}=Z^\triangle_s\Big(\frac{b_\triangle}A\Big)^{s/2}N^{1+s/2}+\mathfrak c_M(s)\Big(\frac{b_\triangle}A\Big)^{(s+1)/2}N^{(s+1)/2}+o\big(N^{(s+1)/2}\big).
+\]
+For unordered pairs both sides are divided by two. No arithmetic condition on $N$ is needed. For a profile that is not homogeneous, \eqref{eq:p2-main} describes a family of problems in which the range of the interaction follows the spacing.
+\begin{theorem}[Read--Shockley law \stR, given \textup{(GM)}]\label{thm:p2-RS}
+Assume \textup{(GM)}. For $\Phi(t)=t^{-s}$, $s>3$, there are constants $0<c_s\le C_s$ with
+\[
+ c_s\,\omega_2\big(\dG(A,B)\big)\le G_s(A,B,\nu)\le C_s\,\omega_2\big(\dG(A,B)\big)
+\]
+for all orientations $A,B$ and all normals $\nu$.
+\end{theorem}
+\begin{theorem}[Curvature forces interfaces]\label{thm:p2-curv}
+Let $K$ be the Gaussian curvature of $M$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(\stR, given \textup{(GM)})} Assume \textup{(GM)}. Then $\mathfrak c_M(\Phi)=0$ if $M$ is flat and $\mathfrak c_M(\Phi)>0$ otherwise.
+\item \textup{(\stR)} Let $D$ be a geodesic disc of radius $r$, with $2r$ below the injectivity radius, such that on the concentric disc of radius $2r$ the curvature has one sign and $0<k_-\le|K|\le k_+$, with $k_+r^2$ small. Every $U\in\mathcal U$ satisfies $\int_{J_U\cap D}\omega_2(\dG(U^-,U^+))\,\dd\HH^1\ge c\,k_-r^3\log\frac1{k_-r^2}$, and there is $U\in\mathcal U$ for which this integral is at most $C\,k_+r^3\log\frac1{k_+r^2}$. The constants $c$ and $C$ are absolute.
+\item \textup{(\stR)} Let $U\in\mathcal U$, let $V$ be an open set that meets $\{K\ne0\}$, and let $\ell(t)$ be the length of the part of $J_U\cap V$ on which the jump exceeds $t$. Then $\ell(t)/\log(1/t)\to\infty$ as $t\to0$ and $\limsup_{t\to0}\sqrt t\,\ell(t)>0$. In particular $J_U\cap V$ has infinite length and carries jumps of arbitrarily small size.
+\end{enumerate}
+\end{theorem}
+\noindent Assertions (2) and (3) concern orientation fields only. They are proved in \cref{sec:p2-orientation} (\cref{prop:p2-locallaw,prop:p2-scales}). (2) is a form of \cref{thm:local} for $d=2$ in which the constants depend on the curvature only through its bounds on the disc, and the first part of (3) sharpens \cref{thm:local}(b). Assertion (1) follows from \cref{thm:p2-main}, the lower bound of \cref{thm:p2-RS} in the form valid for all profiles (\cref{thm:p2-cutoff}), \cref{prop:p2-G} and \cref{thm:criterion}: a flat closed oriented surface is a torus with trivial holonomy.
+\begin{corollary}[Defects \stR, given \textup{(GM)}]\label{cor:p2-defects}
+Assume \textup{(GM)}. Let $X_N$ be minimisers and $T_N$ any triangulation that refines the dual of their intrinsic Voronoi diagram. In every open set that meets $\{K\ne0\}$ the number of vertices of $T_N$ with fewer than six neighbours and the number with more than six are each bounded below and above by constant multiples of $\sqrt N$.
+\end{corollary}
+\begin{theorem}[Chord distances, every $s>2$ \stR, given \textup{(GM)}]\label{thm:p2-chord}
+Assume \textup{(GM)}. Let $M$ be embedded in a Euclidean space, let $\dist$ be the chord distance and $s>2$. As $N\to\infty$,
+\[
+ \min_{x_1,\dots,x_N\in M}\sum_{i\ne j}\big(\mathsf H\dist(x_i,x_j)\big)^{-s}=\mathcal B_s(N)+\mathsf H\min_{U\in\mathcal U}\int_{J_U}G^\circ_s(U^-,U^+,\nu)\,\dd\HH^1+o(\mathsf H),
+\]
+with the following bulk terms and interface energies:
+\[
+\begin{array}{lll}
+ s>3: & \mathcal B_s(N)=NZ^\triangle_s, & G^\circ_s=G_s;\\
+ s=3: & \mathcal B_3(N)=NZ^\triangle_3+R_{\mathsf H}, & G^\circ_3=G_{\rm scr};\\
+ 2<s<3: & \mathcal B_s(N)=\mathcal B_{\mathsf H}[\varrho_{\mathsf H}], & G^\circ_s=G_{{\rm scr},s}.
+\end{array}
+\]
+Here $R_{\mathsf H}$ is the finite-part energy of the uniform density, of order $\mathsf H$; $\mathcal B_{\mathsf H}[\varrho_{\mathsf H}]$ is the lattice and continuum energy of an adjusted reference density $\varrho_{\mathsf H}=1+O(\mathsf H^{2-s})$; and the screened energies $G_{\rm scr}$, $G_{{\rm scr},s}$ are limits of the interface energies of cutoffs of $t^{-s}$ \textup{(\cref{sec:p2-long})}. In each case $G^\circ_s$ has the properties of \cref{prop:p2-G} and lies between two positive multiples of $\omega_2(\dG(A,B))$; the minimum is attained, the orientations of minimisers converge along subsequences in measure to fields that attain it, and it is zero if $M$ is flat and positive otherwise. At $s=3$ the statement holds for the intrinsic distance as well, with its own reference term.
+\end{theorem}
+\noindent These are Theorems~1, 2, 3, 5 and Corollary~4 of \cite{OKP}. \Cref{thm:p2-chord} collects \cref{thm:p2-main,thm:p2-RS} for $s>3$, \cref{thm:p2-cube} for $s=3$ and \cref{thm:p2-below} for $2<s<3$. The condition $p>3$ in \cref{thm:p2-main} is sharp for the statement as it stands: for the inverse cube the strip problem of \cref{def:p2-G} is unbounded below (\cref{prop:p2-unscreened}), and the energy has a further term of order $\mathsf H$ that is not an interface energy. The inverse square, the Coulomb and the logarithmic interactions are excluded. The theorems determine a coefficient through two minimisations; they do not evaluate it and do not describe the minimising field.
+
+\subsection{From the planar theorems to \textup{(P2)}}
+\begin{proposition}[The input \textup{(P2)} \stR, given \textup{(GM)}]\label{prop:p2-P2}
+Assume \textup{(GM)}, and let $s>3$ and $\Phi(t)=t^{-s}$. Then \textup{(P2)} holds for $s$ with
+\[
+ \tau_{2,s}=b_\triangle^{(s+1)/2}G_s,\qquad c_{2,s}=\frac{b_\triangle^{(s+1)/2}c_s}{1+\log\pi},\qquad C_{2,s}=b_\triangle^{(s+1)/2}C_s,\qquad\cI_{2,s}(M)=b_\triangle^{(s+1)/2}\,\mathfrak c_M(s).
+\]
+\end{proposition}
+\begin{proof}
+We use \cref{thm:p2-main,thm:p2-RS} and the properties of $G_s$ in \cref{prop:p2-G}, for $3<s\le4$ in \cref{thm:p2-cutoff}. By these properties $G_s$ is finite, nonnegative, continuous in $(A,B,\nu)$, invariant under simultaneous rotations by its definition, and invariant under $(A,B,\nu)\mapsto(B,A,-\nu)$; so $\tau_{2,s}$ is a tension in the sense of \cref{sec:particles}. The bounds \eqref{eq:RS} follow from \cref{thm:p2-RS} and $\omega_2\le\omega\le(1+\log\pi)\omega_2$ on $[0,\frac\pi6]$. By \eqref{eq:p2-convert} and \cref{thm:p2-main}, for either distance, $D_{2,s,N}(M)\to b_\triangle^{(s+1)/2}\mathfrak c_M(s)$, the infimum over $\mathcal U$ of $\int_{J_U}\tau_{2,s}\,\dd\HH^1$, and this infimum is attained. A field $U\in\cA_2(M)\setminus\mathcal U$ has $J_\omega(U;M)=\infty$ by \eqref{eq:p2-U}, hence $\int_{J_U}\tau_{2,s}=\infty$ by the lower bound; so the infimum over $\mathcal U$ equals the minimum over $\cA_2(M)$ in \eqref{eq:Pd}.
+\end{proof}
+
+\subsection{Architecture of the proof and plan of this part}\label{sec:p2-plan}
+The proof of \cref{thm:p2-main} is a chain of six results.
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{A sharp planar bound.} By \textup{(GM)} the lattice is optimal at every density, so the local energies \eqref{eq:p2-w} have nonnegative sums over periodic arrangements (\cref{lem:p2-periodic}).
+\item \emph{Energy controls strain.} Any arrangement pays at least a fixed multiple of its squared bond strain $S$ above the lattice energy (\cref{prop:p2-strain}). Minimisers lie within $C\mathsf H$ of the lattice energy, so their strain is at most $C\mathsf H$: bounded per unit length (\cref{cor:p2-strain}).
+\item \emph{Strain controls orientation.} An arrangement with bounded strain per unit length has an orientation field, and in the limit this field can only jump; each jump is paid for by strain, with a logarithmic gain (\cref{thm:p2-orientation,prop:p2-rigidity}). The connection of the surface enters here and nowhere else.
+\item \emph{The energy is local.} The local energies can be negative, but their sums against smooth masks are almost nonnegative; on a small patch the surface can be replaced by its tangent plane, because the first-order effect of the distortion cancels against the pressure term (\cref{prop:p2-positivity,prop:p2-flattening}).
+\item \emph{A flat interface costs at least $G$.} If a planar arrangement looks like two lattices on the two sides of a line, its energy per unit length along the line is at least the value of the strip problem (\cref{prop:p2-flat}).
+\item \emph{Matching.} The lower bound blows up a minimiser at an intermediate scale and reduces it to step~5 (\cref{thm:p2-lower}); the upper bound builds a crystal for any field in $\mathcal U$ (\cref{thm:p2-recovery}).
+\end{enumerate}
+Steps 1 to 3 hold for every profile with $p>3$. Steps 4 to 6 require $p>4$. A seventh step carries the result to $3<p\le4$ and, with other reference terms, to the inverse cube and below: the profile is cut off in the Gaussian parameter, steps 4 to 6 are applied to the cutoff at a fixed value of the parameter, and the remaining tail is compared with its lattice value by a filter that separates the mean density from the lattice frequencies (\cref{sec:p2-long}).
+
+Three lengths occur: the contact length $\mathsf a$, an intermediate scale and a macroscopic scale that tends to zero last. A box of the intermediate side $r$ must hold many particles, the curvature must be invisible inside it, and the errors of cutting the energy along its sides must be small after summation. In the lower bound (step~6) the surface is replaced in a box by its tangent plane with a first-order comparison of the energies, whose error is small if $r^3/\mathsf a\to0$, and the masks cost $\mathsf a/r^2$; the choice is $r=\mathsf a^{2/5}$. In the construction of a crystal the maps on the leaves of side $\mathsf s$ are accurate to the second order, so that $\mathsf s^4/\mathsf a\to0$ is sufficient; there $\mathsf s$ is comparable to $\mathsf a^{3/10}$, as in \cref{prop:p3-upper}.
+
+The sections of this part follow the order in which the results depend on each other, which is the order of the parts of \cite{OKP} with its main text and appendices inserted where they belong:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+section here & contents & in \cite{OKP}\\\midrule
+\cref{sec:p2-rigidity} & periodic comparison, first variation, strain coercivity & Sect.~4; Part~L; R.2\\
+\cref{sec:p2-geometry} & triangulations, development, defects & Sect.~5.1; Part~G; Sect.~10\\
+\cref{sec:p2-orientation} & orientation theorem, quantitative rigidity, loop laws & Sect.~5; Parts~O, Q\\
+\cref{sec:p2-local} & local energy: positivity, flattening & Sect.~6.1, 6.2; Part~M\\
+\cref{sec:p2-strip} & strip problem, interface energy, angle law & Sect.~6.4, 8.1; F.6; R.1--R.5\\
+\cref{sec:p2-recovery} & recovery & Sect.~8; Part~R\\
+\cref{sec:p2-lower} & surgery, flat comparison, lower bound, the identity & Sect.~6.3, 7; App.~A; Parts~F, V\\
+\cref{sec:p2-long} & general profiles, the inverse cube and below & Sect.~9; Part~W; App.~B--E\\
+\cref{sec:p2-complements} & complements & F.5; G.1, G.7, G.8; M.1; O.1\\
+\cref{sec:p2-register} & consequences, register of this part & Sect.~10--12\\
+\bottomrule
+\end{tabular}
+\end{center}

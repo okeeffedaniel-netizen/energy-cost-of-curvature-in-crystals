@@ -1,0 +1,233 @@
+% =====================================================================
+\clearpage
+\part{Polytopes: compatibility and classification}\label{part:polytopes}
+
+% ---------------------------------------------------------------------
+\section{Polyhedral boundaries}\label{sec:poly}
+Let $n=d+1\in\{3,4\}$ and let $P\subset\R^n$ be a convex polytope with nonempty interior. Its \emph{facets} are its $(n-1)$-faces and its \emph{ridges} its $(n-2)$-faces. For a facet $F$ let $n_F$ be the outer unit normal and $V_F=n_F^\perp$, oriented so that a positive basis of $V_F$ followed by $n_F$ is positive in $\R^n$. Let $S(P)$ be the union of the faces of dimension at most $n-3$ (the vertices if $n=3$, the edges if $n=4$) and
+\[
+ (\partial P)_{\rm reg}=\partial P\setminus S(P).
+\]
+\paragraph{Flat structure and unfolding}
+The interior of each facet is an open subset of an affine copy of $V_F$. If $F$ and $F'$ share a ridge $R$, let $u_{F'F}$ be the rotation of $\R^n$ in the plane $\spn(n_F,n_{F'})$ that takes $n_F$ to $n_{F'}$; it maps $V_F$ to $V_{F'}$ preserving orientations and fixes the direction space of $R$. Rotating $F'$ about $R$ by $u_{FF'}=u_{F'F}^{-1}$ places it in the affine hull of $F$, on the other side of $R$, and the intrinsic length metric of $\partial P$ near the relative interior of $R$ is the Euclidean metric of this \emph{unfolding}. Hence $(\partial P)_{\rm reg}$ is a flat oriented Riemannian $d$-manifold; it is connected, because $\partial P$ is a topological sphere and $S(P)$ has codimension two in it. Parallel transport along a path that crosses ridges is the composition of the corresponding maps $u_{F'F}$.
+
+\begin{definition}\label{def:compatible}
+$P$ is \emph{compatible} if $\PG_{G_d}\big((\partial P)_{\rm reg}\big)$ holds.
+\end{definition}
+\begin{lemma}[Facet classes]\label{lem:facetclasses}
+$P$ is compatible if and only if there are classes $c_F$ of oriented isometries $\R^d\to V_F$ modulo $G_d$, one for each facet, with $u_{F'F}\,c_F=c_{F'}$ whenever $F$ and $F'$ share a ridge.
+\end{lemma}
+\begin{proof}
+If $P$ is compatible, the parallel field constructed in the proof of \cref{thm:criterion} is constant on each facet interior, which is simply connected and flat, and its values on adjacent facets are related by the unfolding. Conversely classes $c_F$ with this property define a parallel field on $(\partial P)_{\rm reg}$, which is preserved by every holonomy.
+\end{proof}
+For $d=3$ we describe classes by axes. A \emph{triad} in an oriented Euclidean three-space $V$ is an unordered triple of mutually orthogonal lines. The class $QG_3$ determines the triad $\{\R\,Qe_j\}$, and every triad arises from exactly one class, because the $48$ orthonormal frames along a triad form two cosets of $G_3$, one of each orientation. Orientation-preserving isometries map classes to classes and triads to triads compatibly. The nonidentity rotations preserving a triad $\{\ell_1,\ell_2,\ell_3\}$ are: the rotations by $\pm\pi/2$ and $\pi$ about the lines $\ell_j$ (\emph{fourfold axes}); the rotations by $\pi$ about the six bisectors of pairs of lines (\emph{twofold axes}); the rotations by $\pm2\pi/3$ about the four lines equally inclined to $\ell_1,\ell_2,\ell_3$ (\emph{threefold axes}). In coordinates adapted to the triad the axes are spanned by the vectors of
+\[
+ \cV=\{-1,0,1\}^3\setminus\{0\},
+\]
+of squared length $1$, $2$ and $3$ respectively. Two distinct fourfold axes are orthogonal; a fourfold and a threefold axis make the angle $\alpha$ or $\pi-\alpha$; two distinct threefold axes make the angle $\gamma$ or $\pi-\gamma$, where
+\begin{equation}\label{eq:alphagamma}
+ \alpha=\arccos\frac1{\sqrt3},\qquad\gamma=\arccos\frac13=\pi-2\alpha .
+\end{equation}
+
+\paragraph{Faces of codimension two in the boundary}
+Let $E$ be a face of dimension $n-3$ (a vertex if $n=3$, an edge if $n=4$) and $x$ a point of its relative interior. The tangent cone of $P$ at $x$ is $\mathrm{lin}(E)\oplus C_E$, where $\mathrm{lin}(E)$ is the direction space of $E$ ($\{0\}$ for a vertex), with $C_E\subset\mathrm{lin}(E)^\perp\cong\R^3$ a pointed polyhedral cone with nonempty interior. The two-faces of $C_E$ correspond to the facets containing $E$. Let $\Theta_E$ be the sum of their angles at the apex; for $n=4$ these are the dihedral angles at $E$ of the facets containing $E$. The \emph{deficit} of $E$ is
+\[
+ \beta_E=2\pi-\Theta_E\in(0,2\pi),
+\]
+positive by the classical fact that the face angles of a convex polyhedral angle sum to less than $2\pi$ \cite{Ale}.
+\begin{lemma}[Meridians]\label{lem:meridian}
+The holonomy of a small loop of $(\partial P)_{\rm reg}$ around the relative interior of $E$, based in a facet $F\supset E$, is the rotation of $V_F$ by the angle $\beta_E$ that fixes $\mathrm{lin}(E)$.
+\end{lemma}
+\begin{proof}
+Unfold the facets $F=F_1,\dots,F_m$ around $E$ successively into the affine hull of $F$. Their tangent cones are wedges about $\mathrm{lin}(E)$ of total angle $\Theta_E$, laid side by side. Closing the loop identifies the last wedge with the first by the rotation by $2\pi-\Theta_E$ about $\mathrm{lin}(E)$, up to orientation of the loop.
+\end{proof}
+\begin{lemma}[Compatibility in $\R^3$]\label{lem:compat2}
+A convex polytope $P\subset\R^3$ is compatible if and only if every vertex deficit is a multiple of $\pi/3$. Such a polytope has at most twelve vertices.
+\end{lemma}
+\begin{proof}
+$(\partial P)_{\rm reg}$ is a sphere with the vertices removed; its fundamental group is generated by conjugates of meridians, and $\SO(2)$ is abelian, so the holonomy group is generated by the rotations by the deficits. The deficits sum to $4\pi$ by Descartes' theorem and each is at least $\pi/3$.
+\end{proof}
+\begin{lemma}[Edges of a compatible polytope in $\R^4$]\label{lem:edges}
+Let $P\subset\R^4$ be compatible with triads $c_F$, and let $E$ be an edge. In every facet $F\supset E$ the direction of $E$ is an axis of $c_F$, of the same kind for all $F\supset E$. If it is fourfold, then $\beta_E\in\{\pi/2,\pi,3\pi/2\}$; if twofold, $\beta_E=\pi$; if threefold, $\beta_E\in\{2\pi/3,4\pi/3\}$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:meridian} the meridian holonomy based in $F$ is a nontrivial rotation about the direction of $E$ by $\beta_E$. It preserves $c_F$, so it is one of the rotations listed above. The unfoldings around $E$ fix the direction of $E$ and carry $c_F$ to $c_{F'}$, hence the kind of axis does not depend on $F$.
+\end{proof}
+We call the squared length $d_E\in\{1,2,3\}$ of the primitive vector of $\cV$ along $E$ the \emph{type} of $E$. Edges with $\beta_E=\pi/2$, $\pi$, $2\pi/3$ will be labelled $\mathsf A$, $\mathsf B$, $\mathsf C$.
+
+\paragraph{Vertex links}
+Let $P\subset\R^4$ be compatible and $v$ a vertex, with edges $E_1,\dots,E_k$ ($k\ge4$), unit edge directions $r_i$ pointing away from $v$ (the \emph{rays}), deficits $\beta_i$ and types $d_i$. The \emph{link} $L_v$ is the intersection of the boundary of the tangent cone at $v$ with the unit sphere $\Sph^3$, with its intrinsic metric. It is a topological two-sphere made of convex spherical polygons $\hat F$, one for each facet $F\ni v$, glued along arcs; it is locally isometric to $\Sph^2$ except at the points $r_i$, where the total angle is $2\pi-\beta_i$. The \emph{vertex figure} is the convex three-polytope cut from the tangent cone by a transverse hyperplane; its vertices, edges and faces correspond to the edges, two-faces and facets of $P$ at $v$. Two rays are \emph{cofacial} if they lie in a common facet.
+
+Let $\mathsf S=\Sph^2/G_3$. It is a sphere carrying a spherical metric of area $4\pi/24=\pi/6$ with three cone points $y_4,y_3,y_2$ of angles $\pi/2,2\pi/3,\pi$, the images of the fourfold, threefold and twofold axis directions. For each facet $F\ni v$ choose an oriented isometry $\phi_F\colon V_F\to\R^3$ whose inverse represents $c_F$; it is unique up to left multiplication by $G_3$.
+\begin{lemma}[Degree of the link]\label{lem:degree}
+The maps $\phi_F|_{\hat F}$ induce a continuous map $q\colon L_v\to\mathsf S$ that is a local isometry away from $q^{-1}\{y_2,y_3,y_4\}$ and sends a ray of type $1,2,3$ to $y_4,y_2,y_3$. It is a branched covering of degree
+\begin{equation}\label{eq:degree}
+ \deg_v=24-\frac6\pi\sum_{i=1}^k\beta_i\ \ge1 .
+\end{equation}
+For $m\in\{2,3,4\}$ and $x\in q^{-1}(y_m)$ the total angle of $L_v$ at $x$ is $k_x\cdot2\pi/m$ with an integer $k_x\ge1$, and $\sum_{x\in q^{-1}(y_m)}k_x=\deg_v$.
+\end{lemma}
+\begin{proof}
+On the arc common to $\hat F$ and $\hat F'$, which lies in the direction space of the ridge, where $u_{F'F}$ is the identity, we have $\phi_{F'}=g\,\phi_F\circ u_{F'F}^{-1}=g\,\phi_F$ for some $g\in G_3$ by \cref{lem:facetclasses}; so $q$ is well defined and continuous. On each polygon $\hat F$, and near a point of $L_v$ that is not a ray, $q$ is the composition of a local isometry into $\Sph^2$ with the quotient map $\Sph^2\to\mathsf S$; in particular it is a local isometry wherever the image is not a cone point. A ray is an axis direction in each incident facet (\cref{lem:edges}), so it is mapped to a cone point. The preimage of the cone points in $\Sph^2$ is the finite set of axis directions; hence every point of $Z=q^{-1}\{y_2,y_3,y_4\}$, ray or not, has a neighbourhood in $L_v$ containing no other point of $Z$, and the closed set $Z$ is finite by compactness. The restriction $q\colon L_v\setminus Z\to\mathsf S\setminus\{y_2,y_3,y_4\}$ is a local isometry of surfaces and is proper, since $L_v$ is compact; its image is open and closed, hence all of the connected target, and a proper local homeomorphism onto a connected surface is a finite covering \cite{For}. The surface $L_v\setminus Z$ is connected, being a sphere without finitely many points. Let $\deg_v$ be its degree. Then $\Area(L_v)=\deg_v\,\pi/6$, and the Gauss--Bonnet theorem for the spherical cone metric on the sphere $L_v$ gives $\Area(L_v)=4\pi-\sum_i\beta_i$; this is \eqref{eq:degree}. Near $x\in q^{-1}(y_m)$ the map is a local isometry from a punctured cone of angle $\Theta_x$ onto a punctured cone of angle $2\pi/m$, hence a covering of some degree $k_x$ with $\Theta_x=2\pi k_x/m$, and a point close to $y_m$ has exactly $\sum_xk_x$ preimages.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{The three families}\label{sec:families}
+Let $T\subset\R^3$ be the tetrahedron
+\begin{equation}\label{eq:T}
+ T=\{(x,y,z):|y|\le x\le\min(z,1-z)\}=\conv\{(0,0,0),(0,0,1),(\tfrac12,\tfrac12,\tfrac12),(\tfrac12,-\tfrac12,\tfrac12)\}.
+\end{equation}
+It is a disphenoid (\cref{fig:T}): two opposite edges have length $1$ and dihedral angle $\pi/2$, the other four have length $\sqrt3/2$ and dihedral angle $\pi/3$; its faces have unit outer normals $(-1,\pm1,0)/\sqrt2$ and $(1,0,\pm1)/\sqrt2$, its volume is $1/12$ and its surface area is $\sqrt2$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.6\linewidth]{figures/disphenoid.pdf}
+\caption{The disphenoid $T$ of \eqref{eq:T}, the base of the third family of compatible polytopes.}
+\label{fig:T}
+\end{figure}
+\begin{proposition}\label{prop:models}
+The following polytopes in $\R^4$ are compatible:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the orthogonal boxes $\prod_{i=1}^4[0,l_i]$, $l_i>0$;
+\item the right simplex $\conv\{0,e_1,e_2,e_3,e_4\}$;
+\item the orthogonal prisms $T\times[0,L]$, $L>0$.
+\end{enumerate}
+Their numbers of vertices, edges, ridges and facets are $(16,32,24,8)$, $(5,10,10,5)$ and $(8,16,14,6)$. All edges of a box are $\mathsf A$-edges. The simplex has four $\mathsf A$-edges at the vertex $0$ and six $\mathsf B$-edges. The prism has four $\mathsf A$-edges (the edges of length $1$ of the two copies of $T$), eight $\mathsf C$-edges (their edges of length $\sqrt3/2$) and four $\mathsf B$-edges (the lateral ones).
+\end{proposition}
+\begin{proof}
+By \cref{lem:facetclasses} it suffices to give a triad on each facet such that the triads of adjacent facets correspond under unfolding.
+
+(1) Take the coordinate lines in each facet. Adjacent facets have normals $\pm e_i,\pm e_j$ with $i\ne j$, and the unfolding is a quarter-turn in the plane $\spn(e_i,e_j)$, which permutes coordinate lines. Around each edge three right angles meet, so $\beta=\pi/2$.
+
+(2) On the facet $\{x_i=0\}$ take the lines $\R e_j$, $j\ne i$; on the facet $\{\sum x_j=1\}$, with normal $m=\frac12(1,1,1,1)$, take the three lines spanned by $e_i+e_j-e_k-e_l$ for the three partitions $\{i,j\}\cup\{k,l\}$ of the indices. The unfolding from $\{x_i=0\}$ to $\{x_j=0\}$ is the quarter-turn taking $-e_i$ to $-e_j$; it maps $e_j$ to $-e_i$ and fixes the other two axes. The rotation taking $-e_i$ to $m$ maps $w\perp e_i$ to $w-2(m\cdot w)(m-e_i)$, hence $e_j$ to $e_j+e_i-m=\frac12(e_i+e_j-e_k-e_l)$. So all triads correspond. The edges $[0,e_i]$ have transverse cone an octant, so $\beta=\pi/2$. At an edge $[e_i,e_j]$ the two coordinate facets contribute the dihedral angle $\alpha$ each and the regular tetrahedron contributes $\gamma$; by \eqref{eq:alphagamma} $\Theta=\pi$ and $\beta=\pi$.
+
+(3) On the two end facets $T\times\{0\}$, $T\times\{L\}$ take the coordinate lines of $\R^3$. A lateral facet has normal $n\in\R^3$, one of the four normals of $T$; let $\iota_n\colon\R^3\to n^\perp\subset\R^4$, $\iota_n(w)=w-(w\cdot n)n+(w\cdot n)e_4$, and take the triad $\{\iota_n(\R e_j)\}$. The unfolding from $T\times\{0\}$, with normal $-e_4$, to the lateral facet is the rotation taking $-e_4$ to $n$, which restricted to $\R^3$ is $\iota_n$. The unfolding from $T\times\{L\}$ is $\iota_n\circ\sigma_n$ with $\sigma_n$ the reflection of $\R^3$ in $n^\perp$; for the four normals $\sigma_n$ exchanges two coordinates up to sign, so it preserves the coordinate triad. For two lateral facets with normals $n,n'$ the unfolding is $\iota_{n'}\circ\varrho\circ\iota_n^{-1}$ with $\varrho\in\SO(3)$ the rotation in $\spn(n,n')$ taking $n$ to $n'$. If $n\cdot n'=0$, $\varrho$ is a quarter-turn about a coordinate axis ($\pm e_3$ or $\pm e_2$). If $n\cdot n'=-\frac12$, $\varrho$ is a rotation by $2\pi/3$ about $n\times n'$, which is a multiple of $(\pm1,\pm1,\pm1)$. In all cases $\varrho$ is a signed permutation matrix and the triads correspond.
+
+At an edge $e\times\{0\}$ or $e\times\{L\}$, $e$ an edge of $T$, the transverse cone is the product of a half-line with a wedge of angle $\delta_e$, the dihedral angle of $T$ at $e$; thus $\Theta=\delta_e+\pi$ and $\beta=\pi-\delta_e$, equal to $\pi/2$ for the two long edges and $2\pi/3$ for the four short ones. At a lateral edge the transverse cone is the tangent cone of $T$ at a vertex, with face angles $\alpha,\alpha,\gamma$, so $\beta=\pi$. The face counts are immediate.
+\end{proof}
+\begin{example}[Every edge can pass while the shape fails]\label{ex:triangles}
+Let $P=\Delta\times\Delta\subset\R^2\times\R^2$ with $\Delta$ an equilateral triangle. Every edge is the product of a vertex with a side; its transverse cone is a half-line times a wedge of angle $\pi/3$, so $\beta=2\pi/3$, the angle of a cubic rotation. But $P$ is not compatible. In the facet $\Delta\times e$, a triangular prism, the six edges $s\times\{\text{endpoint of }e\}$ have $\beta=2\pi/3$, so by \cref{lem:edges} their three directions, the directions of the sides $s$ of $\Delta$, would be threefold axes of one triad. Distinct threefold axes make an angle with cosine $\pm\frac13$, whereas the sides of $\Delta$ make angles with cosine $\pm\frac12$.
+\end{example}
+\begin{remark}[Reflection groups]\label{rem:coxeter}
+The three families consist of fundamental domains of affine reflection groups. An orthogonal box is one for a group of type $\tilde A_1^4$. The four coordinate facets of the right simplex are mutually orthogonal and make the angle $\pi/3$ with the fifth facet, so it is a fundamental domain of type $\tilde D_4$. The four faces of $T$ make the angle $\pi/3$ along a cycle of four edges and are orthogonal along the other two, so $T$ is of type $\tilde A_3$ and $T\times[0,L]$ of type $\tilde A_3\times\tilde A_1$. Being a fundamental domain of a reflection group is not sufficient: those of types $\tilde A_2\times\tilde A_2$ (\cref{ex:triangles}), $\tilde A_2\times\tilde A_1^2$, $\tilde A_4$, $\tilde B_4$ and $\tilde C_4$ are among the control polytopes of \cref{app:comp} and are not compatible. For type $\tilde A_4$ every edge deficit is $\pi$ or $2\pi/3$, as allowed by \cref{lem:edges}; but at every vertex of a compatible polytope some edge has the deficit $\frac\pi2$ (\cref{prop:census,prop:five}).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{Classification}\label{sec:classification}
+\begin{theorem}[Three families]\label{thm:families}
+A convex polytope $P\subset\R^4$ with nonempty interior is compatible if and only if it is similar to a polytope of one of the families \textup{(1)}--\textup{(3)} of \cref{prop:models}.
+\end{theorem}
+Sufficiency is \cref{prop:models}, because compatibility is invariant under similarities: a similarity carries the facets, normals and unfoldings of $P$ to those of its image, and classes to classes, after composition with $-\mathrm{id}$ if it reverses the orientation. The proof of necessity occupies this section. Throughout, $P$ is compatible and the notation of \cref{sec:poly} is in force.
+
+\subsection{Valence}
+\begin{proposition}\label{prop:valence}
+Every vertex of $P$ has four or five edges. A vertex with five edges has two edges of type $1$ with $\beta=\pi/2$ and three of type $3$ with $\beta=2\pi/3$, and $\deg_v=6$.
+\end{proposition}
+\begin{proof}
+Let $b_i=6\beta_i/\pi\in\{3,4,6,8,9\}$, so that $\deg_v=24-\sum b_i$ by \eqref{eq:degree}. A ray with $b_i=3$ has type $1$ and total angle $3\pi/2=3\cdot\pi/2$, so it contributes $3$ to the fibre over $y_4$; a ray with $b_i=4$ has type $3$ and angle $4\pi/3=2\cdot2\pi/3$ and contributes $2$ to the fibre over $y_3$. Let $a$ be the number of rays with $b_i=3$. By \cref{lem:degree}, $3a\le\deg_v$, and
+\[
+ \deg_v\le24-3a-4(k-a)=24-4k+a\le24-4k+\tfrac13\deg_v .
+\]
+Hence $0<\frac23\deg_v\le24-4k$ and $k\le5$. Let $k=5$. Then $\deg_v\le6$, $a\le2$ and $\sum b_i\ge18$. If $a=2$ and the other three rays have $b_i=4$, then $\deg_v=6$ and the fibres over $y_4$ and $y_3$ are exhausted by the rays; this is the stated case. Otherwise: if $a=2$, then $\sum b_i\ge20$ and $\deg_v\le4<3a$; if $a=1$, then $\sum b_i\in\{19,21\}$ (the value $20$ is not a sum of $3$ and four elements of $\{4,6,8,9\}$) with $b=(3,4,4,4,4)$, $\deg_v=5$ or $b=(3,4,4,4,6)$, $\deg_v=3$, and the rays with $b_i=4$ contribute $8$ or $6$ to the fibre over $y_3$, more than $\deg_v$; if $a=0$, then $\sum b_i\in\{20,22\}$ with $b=(4,4,4,4,4)$, $\deg_v=4$ or $b=(4,4,4,4,6)$, $\deg_v=2$, and the fibre over $y_3$ would contain $10$ or $8$. An enumeration of all tuples with five to eight rays confirms that $(3,3,4,4,4)$ is the only one (\cref{app:comp}).
+\end{proof}
+
+\subsection{Vertices with four edges}
+At a vertex with four edges the vertex figure is a tetrahedron: every three rays span the tangent cone of a facet and every two rays are cofacial. Let $\rho_i=\sqrt{d_i}\,r_i$ and let $M=(\rho_i\cdot\rho_j)$ be the Gram matrix of the scaled rays, with diagonal $(d_1,\dots,d_4)$.
+\begin{proposition}[Census of simple vertices]\label{prop:census}
+Up to a permutation of the rays, $M$ is one of
+\[
+ M_{\mathsf a}=I_4,\qquad
+ M_{\mathsf b}=\begin{pmatrix}1&1&1&1\\1&2&1&1\\1&1&2&1\\1&1&1&2\end{pmatrix},\qquad
+ M_{\mathsf c}=\begin{pmatrix}1&0&1&1\\0&2&0&0\\1&0&3&1\\1&0&1&3\end{pmatrix},
+\]
+with deficits $(\frac\pi2,\frac\pi2,\frac\pi2,\frac\pi2)$, $(\frac\pi2,\pi,\pi,\pi)$ and $(\frac\pi2,\pi,\frac{2\pi}3,\frac{2\pi}3)$ respectively.
+\end{proposition}
+\begin{proof}
+We list necessary conditions. Let $\{i,j,k\}$ be three rays and $F$ the facet they span. In the coordinates $\phi_F$ each scaled ray is the vector of $\cV$ along its axis, so
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.2em]
+\item every principal $3\times3$ submatrix of $M$ is the Gram matrix of a linearly independent triple in $\cV$.
+\end{enumerate}
+In particular the entries of $M$ are integers, and since two rays of a pointed cone are neither equal nor opposite, the strict Cauchy--Schwarz inequality gives
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.2em,start=2]
+\item $|M_{ij}|\le\lfloor(d_id_j-1)^{1/2}\rfloor$ for $i\ne j$, and $\det M>0$ because the rays are linearly independent.
+\end{enumerate}
+The dihedral angle at $E_i$ of the facet spanned by the rays $i,j,k$ is the angle between the projections of $\rho_j,\rho_k$ to $\rho_i^\perp$. With $X_{jk}=d_iM_{jk}-M_{ij}M_{ik}$ and $Y_{jk}=(\det M_{\{i,j,k\}})^{1/2}$ it is the argument of $X_{jk}+\sqrt{-d_i}\,Y_{jk}$, by the identity $X_{jj}X_{kk}-X_{jk}^2=d_i\det M_{\{i,j,k\}}$; by (N1), $Y_{jk}$ is a positive integer. The total angle $\Theta_i\in(0,2\pi)$ is the argument of the product of the three such numbers, and by \cref{lem:edges}
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.2em,start=3]
+\item $2\pi-\Theta_i\in\{\frac\pi2,\pi,\frac{3\pi}2\}$ if $d_i=1$, $\ =\pi$ if $d_i=2$, $\ \in\{\frac{2\pi}3,\frac{4\pi}3\}$ if $d_i=3$.
+\end{enumerate}
+All three conditions are statements about integers, and the remainder of the proof is a finite enumeration carried out by computer. There are $240$ Gram matrices of independent ordered triples in $\cV$ and $55\,341$ symmetric integer matrices with nondecreasing diagonal in $\{1,2,3\}$ satisfying the bounds in (N2). Of these, $105$ satisfy (N1) and (N2), and exactly the three displayed matrices satisfy (N3) as well. The enumeration is described in \cref{app:comp}; the log of the program lists the $105$ matrices with the total angles at their four rays, so that (N3) can be checked by inspection.
+\end{proof}
+We name the vertex types $\mathsf a$, $\mathsf b$, $\mathsf c$ after the matrices. Dividing the entries of $M$ by $\sqrt{d_id_j}$ gives the angles between the edges, which are the corner angles of the two-faces at the vertex:
+\begin{equation}\label{eq:corners}
+\begin{array}{lll}
+\text{type }\mathsf a & \text{edges }\mathsf{AAAA} & \mathsf{AA}=\pi/2\\
+\text{type }\mathsf b & \text{edges }\mathsf{ABBB} & \mathsf{AB}=\pi/4,\quad\mathsf{BB}=\pi/3\\
+\text{type }\mathsf c & \text{edges }\mathsf{ABCC} & \mathsf{AB}=\mathsf{BC}=\pi/2,\quad\mathsf{AC}=\alpha,\quad\mathsf{CC}=\gamma .
+\end{array}
+\end{equation}
+The corner of the simplex at $0$ is of type $\mathsf a$ and its other corners of type $\mathsf b$; the corners of the prism are of type $\mathsf c$.
+
+\subsection{Vertices with five edges}
+\begin{proposition}\label{prop:five}
+At a vertex $v$ with five edges the vertex figure is a triangular bipyramid whose apices are the two $\mathsf A$-rays. Cofacial rays make the angles $\mathsf{AC}=\alpha$ and $\mathsf{CC}=\gamma$.
+\end{proposition}
+\begin{proof}
+By \cref{prop:valence} the map $q$ has degree $6$; over $y_4$ lie the two $\mathsf A$-rays, each with local degree $3$; over $y_3$ the three $\mathsf C$-rays, each with local degree $2$; over $y_2$ three regular points of $L_v$ with local degree $2$.
+
+\emph{The link is determined.} Connected coverings of degree $6$ of the thrice-punctured sphere $\mathsf S\setminus\{y_2,y_3,y_4\}$ correspond to triples $(\sigma_2,\sigma_3,\sigma_4)$ of permutations of six sheets, with $\sigma_2\sigma_3\sigma_4=1$ and transitive action, up to simultaneous conjugation; the cycle type of $\sigma_m$ records the local degrees over $y_m$. Here $\sigma_2,\sigma_3$ are fixed-point-free involutions and $\sigma_2\sigma_3$ has cycle type $(3,3)$. The union of two perfect matchings is a disjoint union of even cycles, and their product has two cycles of length $l$ for each cycle of length $2l$ of the union; so the union is a single hexagon, and any two such pairs are conjugate. (Of the $15\cdot15$ ordered pairs of fixed-point-free involutions, $120$ have a product of type $(3,3)$, and they form one conjugacy class; \cref{app:comp}.) The metric of $L_v$ is the pull-back of that of $\mathsf S$, so $L_v$ is determined up to isometry. A model is the bipyramid $B$ obtained by gluing six copies of the spherical triangle with vertices $e_1$, $(1,1,1)/\sqrt3$, $(1,1,-1)/\sqrt3$, which has angles $\frac\pi2,\frac\pi3,\frac\pi3$ and sides $\alpha,\alpha,\gamma$ and is a fundamental domain of $G_3$ on $\Sph^2$: three copies around each of two poles, where the right angles meet, and four around each of three equatorial points. Its total angles are $3\pi/2$ at the poles and $4\pi/3$ at the equatorial points, and it covers $\mathsf S$ with the required branching: adjacent copies are related by the quarter-turn about $e_1$, which takes $(1,1,-1)$ to $(1,1,1)$, or by the half-turn about $(1,1,0)$, which exchanges these two vectors; both belong to $G_3$, so the maps of the six triangles to $\mathsf S$ fit together, and the points over $y_2$ are the midpoints of the three equatorial sides. Hence $L_v$ is isometric to $B$, the $\mathsf A$-rays being the poles and the $\mathsf C$-rays the equatorial points, and
+\[
+ d_{L_v}(\mathsf A,\mathsf C)\le\alpha,\qquad d_{L_v}(\mathsf C,\mathsf C')\le\gamma .
+\]
+\emph{Cofacial rays.} If two rays lie in a facet $F$, the great arc between them lies in the convex polygon $\hat F$, and no path in $L_v\subset\Sph^3$ is shorter than the spherical distance; so their distance in $L_v$ is the angle between them. That angle is the angle between two axes of the triad $c_F$: $\frac\pi2$ for $\mathsf{AA}$, $\alpha$ or $\pi-\alpha$ for $\mathsf{AC}$, $\gamma$ or $\pi-\gamma$ for $\mathsf{CC}$. By the bounds just proved the cofacial angles are $\mathsf{AC}=\alpha$ and $\mathsf{CC}=\gamma$.
+
+\emph{The vertex figure.} A convex three-polytope with five vertices is a pyramid over a quadrilateral, in which all pairs of vertices lie on a common face, or a triangular bipyramid, in which all pairs do except the two apices: a face that is not a triangle has exactly four vertices, and the polytope is the pyramid over it; if all faces are triangles, Euler's formula gives nine edges, the complete graph minus one edge. Suppose the two $\mathsf A$-rays $u_1,u_2$ are cofacial, and let $w_1,w_2$ be two $\mathsf C$-rays such that the four rays are pairwise cofacial. Then $u_1\cdot u_2=0$, $u_i\cdot w_j=1/\sqrt3$, $w_1\cdot w_2=1/3$, so the vectors $u_1+u_2$ and $\frac{\sqrt3}2(w_1+w_2)$ both have squared length $2$ and scalar product $2$; hence
+\[
+ u_1+u_2=\tfrac{\sqrt3}{2}(w_1+w_2).
+\]
+In a pyramid this holds for every pair of $\mathsf C$-rays, which forces two of them to coincide. In a bipyramid with cofacial $\mathsf A$-rays one can choose $w_1,w_2$ so that the four rays are the three equatorial vertices and one apex; these are linearly independent, a contradiction. Therefore the figure is a bipyramid and the $\mathsf A$-rays are its apices.
+\end{proof}
+This vertex cone exists: in $\R^4$ there are unit vectors $w_1,w_2,w_3$ with $w_i\cdot w_j=\frac13$ and $u_1,u_2$ with $u_i\cdot w_j=\frac1{\sqrt3}$ and $u_1\cdot u_2=\frac15$, and the cone generated by the five vectors has the link $B$ and the deficits $\frac\pi2$ at $u_1,u_2$ and $\frac{2\pi}3$ at $w_1,w_2,w_3$. So the exclusion of vertices with five edges, in Step~1 of the proof of \cref{thm:families}, cannot be replaced by a local argument.
+
+\subsection{Two-faces}
+\begin{lemma}\label{lem:twofaces}
+Every two-face of $P$ is a rectangle or a triangle with angles $(\frac\pi4,\frac\pi4,\frac\pi2)$, $(\frac\pi3,\frac\pi3,\frac\pi3)$ or $(\alpha,\alpha,\gamma)$. In a triangle $(\alpha,\alpha,\gamma)$ the corner $\gamma$ is a $\mathsf{CC}$ corner, the side opposite to it is an $\mathsf A$-edge of length $2c/\sqrt3$ and the other two sides are $\mathsf C$-edges of equal length $c$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:corners} and \cref{prop:five} all corner angles lie in $\{\frac\pi2,\frac\pi4,\frac\pi3,\alpha,\gamma\}$ and are at most $\pi/2$. The exterior angles of a convex polygon sum to $2\pi$, so a two-face has at most four corners, and four only if all are right angles. For a triangle, let it have $x$ corners $\alpha$ and $y$ corners $\gamma=\pi-2\alpha$. The number $\alpha/\pi$ is irrational, since otherwise $2\cos2\alpha=-\frac23$ would be an algebraic integer. Hence $x=2y$, which leaves $(\alpha,\alpha,\gamma)$ and the triangles with angles in $\{\frac\pi4,\frac\pi3,\frac\pi2\}$, namely $(\frac\pi4,\frac\pi4,\frac\pi2)$ and $(\frac\pi3,\frac\pi3,\frac\pi3)$. A corner $\gamma$ is a $\mathsf{CC}$ corner and a corner $\alpha$ an $\mathsf{AC}$ corner, which gives the labels of the sides; the lengths follow from $2\sin(\gamma/2)=2/\sqrt3$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:families}}{the classification}}
+The number of two-faces containing an edge equals the degree of the corresponding vertex of the vertex figure at either endpoint. It is $3$ at a vertex with four edges, and at a vertex with five edges it is $3$ for the $\mathsf A$-rays and $4$ for the $\mathsf C$-rays.
+
+\paragraph{Step 1: no vertex has five edges}
+Suppose $v$ has five edges, with $\mathsf A$-neighbours $u,x$ and $\mathsf C$-neighbours $y,z,w$. Each $\mathsf C$-edge at $v$ lies in four two-faces, so $y,z,w$ have five edges as well. Every two $\mathsf C$-rays at $v$ are adjacent in the bipyramid and span a two-face with corner $\gamma$ at $v$; by \cref{lem:twofaces} it is a triangle $(\alpha,\alpha,\gamma)$, so $y,z,w$ are pairwise joined by $\mathsf A$-edges of length $2c/\sqrt3$, where $c$ is the common length of the $\mathsf C$-edges at $v$. An $\mathsf A$-ray and a $\mathsf C$-ray at $v$ span a two-face with corner $\alpha$ at $v$, again a triangle $(\alpha,\alpha,\gamma)$ whose $\mathsf A$-side is the edge from $v$; so $u$ and $x$ are joined to each of $y,z,w$ by $\mathsf C$-edges of length $c$, and $|vu|=|vx|=2c/\sqrt3$. Thus $u$ and $x$ have three $\mathsf C$-edges and therefore five edges. At $y$ the $\mathsf C$-rays point to $v,u,x$, and the $\mathsf{CC}$ corner between the rays to $u$ and $x$ shows that $u,x$ are joined by an $\mathsf A$-edge of length $2c/\sqrt3$.
+
+So $\{v,u,x\}$ and $\{y,z,w\}$ are equilateral triangles of side $2c/\sqrt3$ in $\R^4$ with all nine cross distances equal to $c$. Subtracting the equations $|p-q|^2=c^2$ shows $(p-p')\cdot(q-q')=0$ for $p,p'$ in the first and $q,q'$ in the second triple: the two direction planes are orthogonal complements of each other. Each point of one triple is equidistant from the points of the other, so it projects to its circumcentre; it follows that both circumcentres lie in both affine planes, which meet in one point $o$. Then $c^2=|p-o|^2+|q-o|^2=2\cdot\frac13(2c/\sqrt3)^2=\frac89c^2$, a contradiction.
+
+\paragraph{Step 2: a vertex of type $\mathsf b$ forces the right simplex}
+Let $v$ be of type $\mathsf b$ with $\mathsf B$-neighbours $b_1,b_2,b_3$ and $\mathsf A$-neighbour $a$. The two-face spanned by the rays to $b_i,b_j$ has corner $\pi/3$ at $v$, so it is an equilateral triangle; its corners are $\mathsf{BB}$ corners, which occur only at type $\mathsf b$. Hence $v,b_1,b_2,b_3$ are of type $\mathsf b$ and pairwise joined by $\mathsf B$-edges of one length $\ell$. The two-face spanned by the rays from $v$ to $a$ and to $b_i$ has corner $\pi/4$ at $v$, so it is a triangle $(\frac\pi4,\frac\pi4,\frac\pi2)$ with vertices $v,a,b_i$. Its corner at $b_i$ is not a right angle, as type $\mathsf b$ has no right corners; so it is $\pi/4$, an $\mathsf{AB}$ corner, the side $b_ia$ is the $\mathsf A$-edge of $b_i$, and the right angle is at $a$. The same argument applies at $b_i$, which is of type $\mathsf b$ with $\mathsf B$-neighbours $v,b_j,b_k$, to the rays to $a$ and to $b_j$. Thus the $\mathsf A$-edges of $v,b_1,b_2,b_3$ all end at $a$, have length $\ell/\sqrt2$ and are pairwise orthogonal at $a$; the corners at $a$ are $\mathsf{AA}$ corners, so $a$ is of type $\mathsf a$ and has no further edge. All edges of the five vertices $a,v,b_1,b_2,b_3$ join two of them. The edge graph of a polytope is connected, so $P$ has no other vertex and $P=\conv\{a,v,b_1,b_2,b_3\}$ is similar to the right simplex.
+
+\paragraph{Step 3: a vertex of type $\mathsf c$, in the absence of type $\mathsf b$, forces a prism}
+Let $v$ be of type $\mathsf c$ with $\mathsf A$-neighbour $u$, $\mathsf C$-neighbours $w,x$ and $\mathsf B$-neighbour $t$. As in Step 1, the $\mathsf{CC}$ corner at $v$ gives an $\mathsf A$-edge $wx$ of length $2c/\sqrt3$ with $|vw|=|vx|=c$, and the two $\mathsf{AC}$ corners give $\mathsf C$-edges $uw$, $ux$ of length $c$ with $|vu|=2c/\sqrt3$. The vertices $v,u,w,x$ carry $\mathsf C$-edges and, by Step 1, have four edges; so they are of type $\mathsf c$, and their mutual distances are those of the tetrahedron $\frac{2c}{\sqrt3}T$; they span a nondegenerate tetrahedron $T'$ in a hyperplane with unit normal $\mathbf n$. At each of the four vertices the three edges other than the $\mathsf B$-edge lie in $T'$, and by \eqref{eq:corners} the $\mathsf B$-edge is orthogonal to them, hence parallel to $\mathbf n$. Consider the two-face spanned at $v$ by the $\mathsf B$-ray and the ray to a neighbour $p\in\{u,w,x\}$. Its corner at $v$ is a right angle; it is not a triangle $(\frac\pi4,\frac\pi4,\frac\pi2)$, since corners $\pi/4$ occur only at type $\mathsf b$; so it is a rectangle. Its side at $p$ orthogonal to $pv$ is the $\mathsf B$-edge of $p$, because the only right corners at $p$ involve its $\mathsf B$-edge. The same holds with $v$ replaced by $u$, $w$ or $x$. Hence the $\mathsf B$-edges at $v,u,w,x$ are equal as vectors, say $h\mathbf n$, and their endpoints $v',u',w',x'$ are pairwise joined by the opposite sides of the six rectangles. These endpoints carry $\mathsf B$-edges, so they are of type $\mathsf c$ and have no further edges. All edges of the eight vertices join two of them; by connectedness $P=T'\times[0,h]$, which is similar to $T\times[0,L]$ with $L=\sqrt3h/(2c)$.
+
+\paragraph{Step 4: only type $\mathsf a$}
+Then all corners are right angles and all two-faces are rectangles. Along an edge $vv'$ the three other edge directions at $v$ recur at $v'$, through the three rectangles containing the edge; by connectedness all edges are parallel to four fixed orthogonal lines. Each facet contains three of these directions at each of its vertices, so its normal is the fourth. $P$ is a bounded intersection of half-spaces with normals among $\pm e_1,\dots,\pm e_4$, that is, a box. \qed
+
+\begin{remark}
+In all three families the holonomy group of $(\partial P)_{\rm reg}$ is the full group $G_3$ of order $24$. Indeed some facet $F$ contains two $\mathsf A$-edges with orthogonal directions and with the deficit $\frac\pi2$: any two adjacent edges of a facet of a box, the edges $[0,e_1]$ and $[0,e_2]$ of the facet $\{x_4=0\}$ of the simplex, the two edges of length one of the facet $T\times\{0\}$ of a prism. By \cref{lem:meridian} the small loops around these edges that are based in $F$ have as holonomies quarter-turns of $V_F$ about two orthogonal axes of the triad, and two such quarter-turns generate the rotation group of the cube. The order was also verified numerically for members of the families, together with the incompatibility of a list of control polytopes (\cref{app:comp}). The source edition mentions, as an alternative check of the possible vertex links, the classification of singular vertices of nonnegatively curved integral polyhedral three-manifolds in \cite{Sha}; that paper was not examined for the present edition.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{Volume selection}\label{sec:selection}
+For a convex body $K\subset\R^4$ let $\eta(K)=|K|/\HH^3(\partial K)^{4/3}$, a similarity invariant. A similarity class contains a member of $\cK_{A,v_0}$ exactly when $\eta\ge v_0/A^{4/3}$.
+\begin{proposition}[Volume ratios]\label{prop:ratios}
+On the three families,
+\[
+ \sup_{\rm boxes}\eta=\frac1{16},\qquad
+ \sup_{L>0}\eta\big(T\times[0,L]\big)=\frac{(3/2)^{1/3}}{16\sqrt2}=0.0505\ldots,\qquad
+ \eta(\text{right simplex})=\frac1{24}.
+\]
+The first supremum is attained exactly by the regular four-cubes and the second exactly at $L=1/(2\sqrt2)$. Consequently $\eta(P)\le1/16$ for every compatible polytope, with equality only for the regular four-cube.
+\end{proposition}
+\begin{proof}
+For a box with sides $l_i$ and volume $V$, the inequality of arithmetic and geometric means gives $\HH^3(\partial P)=2V\sum_il_i^{-1}\ge8V^{3/4}$ with equality only for equal sides. The right simplex has four facets of volume $\frac16$ and one of volume $\frac13$, and volume $\frac1{24}$. For the prism, $\eta=R(L)=\frac{L}{12}\big(\frac16+\sqrt2L\big)^{-4/3}$, whose logarithmic derivative $\frac1L-\frac{4\sqrt2}{3}\big(\frac16+\sqrt2L\big)^{-1}$ is positive for $L<1/(2\sqrt2)$ and negative beyond. The last assertion follows from \cref{thm:families}.
+\end{proof}
+Thus for $(3/2)^{1/3}/(16\sqrt2)<v_0/A^{4/3}<1/16$ the compatible members of $\cK_{A,v_0}$ are boxes; for $v_0/A^{4/3}=1/16$ only the regular four-cube of side $(A/8)^{1/3}$ remains; and for $v_0/A^{4/3}>1/16$ there is none. At or below the first threshold prisms are admitted as well, and for $v_0/A^{4/3}\le1/24$ also the right simplex. So compatibility singles out one shape only at the value $1/16$.

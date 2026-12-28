@@ -1,0 +1,130 @@
+% ---------------------------------------------------------------------
+\section{Fixed geometry IV: convergence of the fields, arbitrary configurations}\label{sec:p3-fields}
+This section contains the complements of \cite[Sect.~5.6, 5.7]{OKU}: the lower bound for flat interfaces with a prescribed boundary, the convergence of the energies together with the observed orientation fields, and its extension to configurations without net bounds. They are not needed for Theorem~B.
+
+\subsection{Flat interfaces with prescribed boundary}
+\begin{corollary}[Flat interfaces with prescribed boundary \stR, given \cref{thm:p3-W}]\label{cor:p3-flat-boundary}
+Let $Q'$ be an open cube in $\R^3$ with a pair of faces orthogonal to the unit vector $\nu$, and let $V\in\cA_3(Q')$ be a Euclidean field which agrees near the whole boundary of $Q'$ with the step that is equal to $c^\pm$ on the two sides of the plane through the centre orthogonal to $\nu$. Then
+\[
+ \int_{J_V}\tau_{3,s}(V^-,V^+,\nu_V)\,\dd\HH^2\ \ge\ \tau_{3,s}(c^-,c^+,\nu)\,\ell^2 ,
+\]
+where $\ell$ is the side of the cube; no bound for the area of the jump set is assumed.
+\end{corollary}
+\begin{proof}
+By \cref{rem:p3-steps} we may assume that $Q'=Q=(-\frac12,\frac12)^3$ and $\nu=e_3$. For an integer $j\ge5$ let $V_j$ be the field on $Q$ which is equal to $V(j(x-\mathsf a))$ on the cube $\mathsf a+j^{-1}Q$ for every $\mathsf a\in j^{-1}\Z^2\times\{0\}$ such that this cube lies in $Q$, and to the step elsewhere; if $j$ is odd, these $j^2$ cubes tile the layer $|z|<1/(2j)$ of $Q$ up to a null set. Near the boundary of each of these cubes $V_j$ is the step, so every point of $Q$ has a neighbourhood on which $V_j$ is a scaled copy of $V$ or the step. Hence $V_j\in\cA_3(Q)$, its jump set is the union of the scaled copies of $J_V$, and $I(V_j;Q)=j^2\cdot j^{-2}I(V;Q)$. As $V_j=c^\pm$ for $\pm z>1/(2j)$, \cref{lem:p3-strip} with $\mathsf h=1/(2j)$ gives
+\[
+ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)\le I(V;Q)+\frac C{2j}\qquad\text{for }k=\lfloor j/3\rfloor .
+\]
+Let $j\to\infty$ through the odd integers; the left-hand side tends to $\tau_{3,s}(c^-,c^+,e_3)$ by \cref{prop:p3-tension}(a).
+\end{proof}
+
+\subsection{Convergence with the observed fields}
+Let $U(X)$ be the observed orientation field of a configuration $X$ (\cref{sec:p3-measured}). It depends on choices: the modification $Y$ of \cref{lem:p3-reduction}, the frames of the patches within their tolerances, and the value where the nearest site is not good. We fix one selection $X\mapsto U(X)$, with measurable values; the statements of this subsection hold for every such selection, because the results on which they rest hold for every choice. Measurable fields of classes are considered modulo equality almost everywhere, with the distance $\int_M\dG(U,V)\,\dd\Vol$. Let $I(U)=\int_{J_U}\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2$ for $U\in\cA_3(M)$ and $I=+\infty$ otherwise. In this subsection $M$ and $s\ge s_0$ are as in \cref{sec:p3-lower}.
+\begin{proposition}[Convergence with the observed fields \stR, given \cref{thm:p3-W}]\label{prop:p3-gamma}
+Let $0<q\le\frac12b$ and $Q\ge4b$. The functionals
+\[
+ \mathcal P_N(V)=\inf\big\{h^2\big(h^sE_s(X)-NZ_{3,s}\big):\ \#X=N,\ U(X)=V\big\},
+\]
+the infimum being over the sets $X\subset M$ that are $q$-separated and $Q$-covering in spacing units, $\Gamma$-converge to $I$ as $N\to\infty$, and every sequence $V_N$ with bounded values $\mathcal P_N(V_N)$ has a convergent subsequence.
+\end{proposition}
+\begin{proof}
+The sets $X$ in question are configurations in the sense of \cref{sec:p3-lower}, with $c_0=q/b$ and $R_0=Q/b$, and $h^sE_s(X)-NZ_{3,s}=\sum_iw_i(X)$ by \eqref{eq:p3-sumrows}.
+
+\emph{Compactness and lower inequality.} Let $\mathcal P_N(V_N)\le C$ along a sequence of $N$, and choose configurations $X_N$ with $U(X_N)=V_N$ and $h^2\sum_iw_i(X_N)\le\mathcal P_N(V_N)+1/N$. By \cref{prop:p3-positive} with $f\equiv1$ and by \eqref{eq:p3-E-smooth}, $\lambda_h(M)\le h^2\sum_iw_i(X_N)+Ch$, so the scaled charges are bounded. By \cref{cor:p3-I3}(b) a subsequence of the fields $V_N$ converges to a field $U\in\cA_3(M)$; along a further subsequence $\lambda_h$ converges weakly to a measure $\lambda$, and by \cref{prop:p3-lower}
+\[
+ \liminf\mathcal P_N(V_N)\ge\lim\big(\lambda_h(M)-Ch\big)=\lambda(M)\ge I(U).
+\]
+Applied to subsequences, this shows: if $V_N\to V$, then $\liminf_N\mathcal P_N(V_N)\ge I(V)$, the left-hand side being infinite if $V\notin\cA_3(M)$.
+
+\emph{Upper inequality.} Let $I(U)<\infty$; then $J_\omega(U;M)<\infty$ by \cref{prop:p3-tension}(b). The sets $X_N$ of \cref{prop:p3-upper} are $\frac12b$-separated and $4b$-covering, hence configurations of the class. Their fields $V_N=U(X_N)$ converge to $U$, for the observed orientation defined with the net constants $c_0=q/b$ and $R_0=Q/b$: the convergence rests on \cref{lem:p3-strained}, which holds for all net constants for which the sets are separated and covering. So $\limsup_N\mathcal P_N(V_N)\le\limsup_Nh^2\sum_iw_i(X_N)\le I(U)$.
+\end{proof}
+\begin{corollary}[Lower semicontinuity and the zero set \stR, given \cref{thm:p3-W}]\label{cor:p3-lsc}
+$I$ is lower semicontinuous with respect to the distance above and has compact sublevel sets. Its minimum is zero exactly if the Levi-Civita holonomy at a base point preserves a class of cubic frames.
+\end{corollary}
+\begin{proof}
+\emph{Lower semicontinuity and compactness.} Let $U_j$ be fields with $I(U_j)\le C$. By \cref{prop:p3-upper} there are increasing numbers $N_j$ and configurations $X_j$ of $N_j$ sites, $\frac12b$-separated and $4b$-covering, with $\int_M\dG(U(X_j),U_j)\,\dd\Vol\le1/j$ and with scaled excess at most $I(U_j)+1/j$. By the first part of the proof of \cref{prop:p3-gamma} a subsequence of the fields $U(X_j)$, hence of the fields $U_j$, converges to a field $U\in\cA_3(M)$ with $I(U)\le\liminf_jI(U_j)$. This gives both claims.
+
+\emph{The zero set.} By the two-sided bound of \cref{prop:p3-tension}, $I(U)=0$ if and only if $J_\omega(U;M)=0$, and by \cref{thm:criterion} the infimum of $J_\omega$ vanishes if and only if $M$ has the common frame property $\PG_{G_3}(M)$, in which case it is attained by a smooth parallel field.
+\end{proof}
+The second assertion is Theorem~A(i); the proof in Part~I does not use particles. The lower semicontinuity of the interface energy is obtained here from the particle systems; no direct proof on the level of the fields is given, and none is used.
+\checked{The statements of this subsection are those of \cite[Sect.~5.6]{OKU}. In the source the upper inequality of \cref{prop:p3-gamma} requires a separate discussion of the observed fields of the recovery sets; here this is part of \cref{prop:p3-upper} (\cref{prop:p3-recfields}), and the net bounds are those of the recovery sets. The remarks of the source on the uniformity of its estimates refer to its own form of the lower bound and are not needed for the proofs given in \cref{sec:p3-flatlower,sec:p3-lower}.}
+
+\subsection{Configurations without net bounds}
+The observation of \cref{sec:p3-recognition} presupposes recognised patches. The source defines a rule that applies to every configuration. Let $\rho_1<\rho_2$ be the first two lengths of nonzero vectors of $L_3$, $\rho=\frac12(\rho_1+\rho_2)$, and $v_1,\dots,v_{12}$ the vectors of length $\rho_1$. Fix measurable orthonormal axes on $M$. For a set $X$ of $N$ points and a site $x$, consider the other sites within intrinsic distance $\rho h$. If there are exactly twelve, let $z_j$ be their images under the inverse exponential map at $x$ and choose an oriented isometry $R\colon\R^3\to T_xM$ minimising
+\[
+ \min_\pi\sum_{j=1}^{12}|z_{\pi(j)}-hRv_j|^2
+\]
+over the permutations $\pi$, ties being broken by a fixed rule that depends only on the point $x$ and on the set of the minimising isometries; otherwise use the fixed axes. At a query point, transport the class of the intrinsically nearest site along the minimising geodesic. This is meant for the numbers $N$ for which $\rho h$ is below the injectivity radius of $M$, so that the inverse exponential map is defined on the sites in question; for the finitely many other $N$ use the fixed axes everywhere. This defines a measurable field $\widehat U_h(X)$. The set of the minimising isometries does not depend on the scale: the only term that varies with $R$ and $\pi$ is $-2h\sum_j\langle z_{\pi(j)},Rv_j\rangle$. So the isometry selected at $x$ depends only on $x$ and on the twelve vectors $z_j$. Ties always occur, because with $R$ every $RA$, $A\in G_3$, is minimising; only the class of $R$ is used.
+\begin{corollary}[Field limit without net bounds \stR, given \cref{thm:p3-W}]\label{cor:p3-allarrays}
+Let $M$ and $s\ge s_0$ be as in \cref{sec:p3-lower}, and let $E_s$ be formed with the geodesic distance or with chords. The functionals
+\[
+ \widehat{\mathcal P}_N(V)=\inf\big\{h^2\big(h^sE_s(X)-NZ_{3,s}\big):\ \#X=N,\ \widehat U_h(X)=V\big\},
+\]
+the infimum being over all sets $X\subset M$ of $N$ points, $\Gamma$-converge to $I$ in both cases, and sequences with bounded values are relatively compact. The rule $\widehat U_h$ uses the intrinsic distance in both cases.
+\end{corollary}
+\begin{proof}
+We write $Z=Z_{3,s}$ and $p=p_{3,s}$; the set of the marked sites of \cref{sec:p3-recognition} is called $Z_{\rm m}$ in this proof, and $b=h\,v^{-1/3}$ is the contact length. In Step~1 the notions of \cref{sec:p3-measured}, namely the sites of a ball, separation, covering, the site errors and the charges, refer to the distance of $M$ in question, geodesic or chord; elsewhere distances and balls without further indication are intrinsic. Constants $C$ depend on $M$, on the embedding in the case of chords, on $s$, on the net constants that occur, and on the bounds $C_1$ and $C_2$ that are assumed for the scaled charges in Step~1 and for the scaled excess in Steps~3 to~5. The numbers $q_{\mathsf c}$, $Q_{\mathsf c}$, $c_{\mathsf e}$, $c_{\mathsf u}$, $C_{\mathsf u}$ of Steps~2 and~3 depend on $M$ and $s$ only.
+
+\emph{Step 1: nets.} Let $X$ be a set of $N$ points which is $q$-separated and $Q$-covering in spacing units, with charges satisfying $h^2\sum_iq_i\le C_1$. We claim that for small $h$
+\begin{equation}\label{eq:p3-rulefield}
+ \int_M\dG\big(\widehat U_h(X),U(X)\big)\,\dd\Vol\le C\sqrt h .
+\end{equation}
+We use the notation of \cref{sec:p3-measured}, with the matching radius $\mathsf r=12$. By \cref{prop:p3-recognition}(c), $Z_{\rm m}=\emptyset$ and $\eta_i(D_{\mathsf r})\le Ch^2$. Let $\mathsf S_{\rm c}$ be the cubic star, the set of the twelve vectors of length one of $L$ (\cref{sec:p3-stars}). Let $i$ be a site with $t_i\le\eps_\flat$, where $\eps_\flat\in(0,\min\{\eps_{\rm g},\frac12\eps_{\mathsf r}\}]$ is a constant fixed below; the site is good, and $t_i+\eta_i(D_{\mathsf r})\le\eps_{\mathsf r}$ for small $h$. Let $\mathsf f_i$, $\omega=\omega^{\rm nc}_i$, $U=U^{\rm nc}_i$, $\mathcal S$ and $\mathsf z$ be as in the definition of the observed orientation. We may take $\mathsf f_i$ oriented and $\det U=1$, replacing $(\mathsf z,U)$ by $(-\mathsf z,-U)$ if necessary: this changes neither the points $U\mathsf z(k)$ nor the class of the frame, because $-I\in\mathsf G$. These are the data of \cref{lem:p3-patch} for the window $\omega$, with $i_0=i$ and $n=n_{\mathsf r}=45$, and the lemma applies as in the proof of \cref{prop:p3-recognition}(b): the error $\eta$ of the window $\omega$ is at most $Ch^2$ by \cref{lem:p3-normal}; the sites of $B(i,\rho_{\mathsf r})$ are regular and of cubic type, and the contacts in this ball have strain at most $t_i$, because $t_i<1$; so $E\le t_i+6\eta$, and \eqref{eq:p3-patchsmall} holds for small $h$, since $60\,C_{\mathsf c}n_{\mathsf r}^2(t_i+\eta)\le60\,C_{\mathsf c}n_{\mathsf r}^2\,\eps_{\mathsf r}\le\frac1{100}$. By parts (a) and (c) of the lemma the set $\mathcal S$ contains all sites of $B(i,12)$, $\mathsf z(\mathcal S)\supset L\cap B(0,13)$, and
+\[
+ \big|\omega(k)/(1-\eta)-U\mathsf z(k)\big|\le10\,C_{\mathsf c}n_{\mathsf r}^2\,(t_i+6\eta)\le\min\big\{\tfrac1{100},\,C(t_i+h^2)\big\}\qquad\text{for all }k\in\mathcal S .
+\]
+Hence there is a constant $C_\flat$ with
+\[
+ |\omega(k)-U\mathsf z(k)|\le\tau_i:=C_\flat(t_i+h^2)\qquad\text{for the sites }k\in\mathcal S\text{ with }|\omega(k)|\le3\text{ or }|\mathsf z(k)|\le2 ;
+\]
+in the second case $|\omega(k)|\le2+\frac1{100}\le3$ by the bound before. We fix $\eps_\flat$ so small that $\tau_i\le\frac1{40}$ whenever $t_i\le\eps_\flat$ and $h$ is small.
+
+The norm of $\omega(k)$ is the intrinsic distance of $x_k$ from $x_i$ in contact units, and $\rho h=\frac12(1+\sqrt2)\,b$. A site $k\ne i$ within the distance $\rho h$ of $x_i$ belongs to $\mathcal S$, and $|\mathsf z(k)|\le\frac12(1+\sqrt2)+\frac1{40}<\sqrt2$; so $|\mathsf z(k)|=1$, because $\mathsf z(k)\ne0$ and the nonzero vectors of $L$ other than the spokes have length at least $\sqrt2$. Conversely the twelve sites with $\mathsf z(k)\in\mathsf S_{\rm c}$ have $|\omega(k)|\le1+\frac1{40}$. So exactly twelve sites lie within $\rho h$ of $x_i$, and the rule applies to them. Their images under the inverse exponential map are $z_k=b\,\mathsf f_i\omega(k)$, and $hv_j=b\hat v_j$ with $\hat v_j\in\mathsf S_{\rm c}$. For an oriented isometry $R=\mathsf f_iR'$, $R'\in\SO(3)$, and a permutation $\pi$ the sum of the rule is $b^2\sum_j|\omega(k_{\pi(j)})-R'\hat v_j|^2$. For $R'=U$ and the permutation that assigns to the spoke $\hat v_j$ the site with the label $\hat v_j$ it is at most $12\,b^2\tau_i^2$. So every minimising pair $(R',\pi)$, in particular the one chosen by the rule, satisfies $|\omega(k_{\pi(j)})-R'\hat v_j|\le\sqrt{12}\,\tau_i\le4\tau_i$ for all $j$, and hence
+\[
+ |O\mathsf z-\varsigma(\mathsf z)|\le5\tau_i\le\tfrac18\qquad(\mathsf z\in\mathsf S_{\rm c}),\qquad\text{where }O=R'^{-1}U\in\SO(3)
+\]
+and $\varsigma$ is the bijection of $\mathsf S_{\rm c}$ with $\varsigma(\mathsf z(k_{\pi(j)}))=\hat v_j$. The scalar products of two spokes are multiples of $\frac12$, and $|\varsigma(\mathsf z)\cdot\varsigma(\mathsf z')-\mathsf z\cdot\mathsf z'|=|\varsigma(\mathsf z)\cdot\varsigma(\mathsf z')-O\mathsf z\cdot O\mathsf z'|\le\frac14$. So $\varsigma$ preserves the scalar products; in particular it maps adjacent spokes to adjacent spokes, and by \cref{lem:p3-stargraph} it is the restriction of a matrix $A\in\mathsf G$. From $|(O-A)\mathsf z|\le5\tau_i$ for the twelve spokes and $\sum\mathsf z\otimes\mathsf z=4I$ we get $4|O-A|^2\le12\,(5\tau_i)^2$ for the Frobenius norm, so $|O-A|\le9\tau_i<1$. An orthogonal matrix of determinant $-1$ has the eigenvalue $-1$ and is therefore at distance at least $2$ from the identity; applied to $O^{-1}A$ this gives $\det A=1$, so $A\in G_3$. Now $|R'A-U|=|A-O|\le9\tau_i$. The class chosen by the rule at $x_i$ is the class of $\mathsf f_iR'$, which contains $\mathsf f_iR'A$; the observed orientation at $x_i$ is the class of $\mathsf f_iU$. So their distance $\dG$ is at most $C\tau_i$.
+
+For almost every $\mathsf p\in M$ the site $i$ nearest to $\mathsf p$ for the distance of $M$ and the intrinsically nearest site $i'$ are unique, and so is the shortest geodesic from $x_{i'}$ to $\mathsf p$, as $h$ is small. If $i=i'$ and $t_i\le\eps_\flat$, both fields at $\mathsf p$ are the parallel transports of their values at $x_i$ along the same geodesic, and $\dG(\widehat U_h(X),U(X))\le C\tau_i$ at $\mathsf p$. The points $\mathsf p$ for which $t_i>\eps_\flat$ or $t_{i'}>\eps_\flat$ lie within $2Qh$ of such a site; by \cref{prop:p3-recognition}(a) there are at most $\eps_\flat^{-2}\sum_kt_k^2\le C\sum_kq_k\le Ch^{-2}$ of these sites, so these points form a set of volume at most $Ch$. For the geodesic distance $i=i'$. For chords, if $i\ne i'$, then $|d(\mathsf p,x_i)-d(\mathsf p,x_{i'})|\le Ch^3$ for the intrinsic distance $d$, because chords and intrinsic distances of points at distance at most $Ch$ differ by at most $Ch^3$ (\cref{lem:p3-normal}). More precisely $0\le f(\mathsf p)\le Ch^3$ for $f=d(\cdot,x_i)-d(\cdot,x_{i'})$. The two sites are at distance at least $qh$ from each other and at most $2Qh$ from $\mathsf p$; so both are at distance at least $\frac13qh$ from $\mathsf p$, and the two shortest geodesics from $\mathsf p$ to them, whose lengths differ by at most $Ch^3$, enclose an angle of at least $c>0$ at $\mathsf p$, as one sees in normal coordinates at $\mathsf p$. The gradient of $f$ at $\mathsf p$ is the difference of the unit tangent vectors of these geodesics, of norm at least $c$, and the second derivatives of $f$ near $\mathsf p$ are at most $C/h$, the Hessian of the distance from a point being bounded by a constant divided by the distance. Hence the set of the points $\mathsf p$ in question, for a given pair of sites, is covered by a bounded number of balls of radius $c'h$ in each of which, in normal coordinates at its centre, $f$ increases along a fixed direction at a rate of at least $c/2$. A line in this direction meets the set $\{0\le f\le Ch^3\}$ in the ball in a segment of length at most $Ch^3$. By Fubini's theorem the set has volume at most $Ch^5$ for each of the at most $CN$ pairs of sites that occur, in total at most $Ch^2$. Therefore
+\[
+ \int_M\dG\big(\widehat U_h(X),U(X)\big)\,\dd\Vol\le Ch^3\sum_i\tau_i+Ch\le Ch^3\Big(N\sum_it_i^2\Big)^{1/2}+Ch^3\,Nh^2+Ch\le C\sqrt h ,
+\]
+which is \eqref{eq:p3-rulefield}.
+
+\emph{Step 2: reduction of an arbitrary configuration.} Let $X$ be a set of $N$ points. Let $E_h(\,\cdot\,)$ denote the intrinsic energy in units of $h$, the sum of $(d(x,x')/h)^{-s}$ over the ordered pairs of distinct points; since chords are not longer than intrinsic distances, $h^sE_s(X)\ge E_h(X)$ for either distance. Choose $q_{\mathsf c}>0$ with $q_{\mathsf c}^{-s}>Z+p+1$. All distances in this step are intrinsic. Let $X_0\subset X$ be a maximal subset that is $q_{\mathsf c}h$-separated. Every deleted point $x\in X\setminus X_0$ has a kept point $\kappa(x)\in X_0$ at distance less than $q_{\mathsf c}h$; the ordered pairs $(x,\kappa(x))$ are distinct for distinct deleted points, they do not occur in $E_h(X_0)$, and each of them contributes more than $Z+p+1$. Next let $Y\supset X_0$ be obtained by adding a maximal set of points at distance at least $Q_{\mathsf c}h$ from each other and from $X_0$; then $Y$ is $q_{\mathsf c}h$-separated and $Q_{\mathsf c}h$-covering. An added point interacts with the other points of $Y$, which are at distance at least $Q_{\mathsf c}h$ from it; counting both directions and the points of $Y$ in dyadic shells, these interactions amount to at most $C_s(q_{\mathsf c})\,Q_{\mathsf c}^{3-s}$, and we fix $Q_{\mathsf c}\ge q_{\mathsf c}$ so large that this is less than $\frac12(Z+p)$. Let $\mathsf J_-$ and $\mathsf J_+$ be the numbers of the deleted and of the added points, $\mathsf J=\mathsf J_-+\mathsf J_+$ and $N'=\#Y=N-\mathsf J_-+\mathsf J_+$. Then $E_h(X)\ge E_h(X_0)+(Z+p+1)\mathsf J_-$ and $E_h(Y)\le E_h(X_0)+\frac12(Z+p)\mathsf J_+$, and therefore
+\begin{equation}\label{eq:p3-edit}
+ h^sE_s(X)-NZ\ \ge\ E_h(Y)-N'Z+p\,(N-N')+\mathsf J_-+\tfrac12(Z+p)\,\mathsf J_+\ \ge\ E_h(Y)-N'Z+p\,(N-N')+c_{\mathsf e}\,\mathsf J ,
+\end{equation}
+with $c_{\mathsf e}=\min\{1,\frac12(Z+p)\}>0$; indeed $Z(N'-N)+p(N'-N)=(Z+p)(\mathsf J_+-\mathsf J_-)$.
+
+\emph{Step 3: rescaling.} Let $u=N'/N$ and $h'=(\Vol(M)/N')^{1/3}=hu^{-1/3}$; by packing and covering, $c_{\mathsf u}\le u\le C_{\mathsf u}$. Since $E_h=u^{s/3}E_{h'}$ and $p=sZ/3$,
+\begin{equation}\label{eq:p3-rescale}
+\begin{aligned}
+ E_h(Y)-N'Z+p\,(N-N')&=u^{s/3}\big(E_{h'}(Y)-N'Z\big)\\
+ &\quad+NZ\Big[u^{1+s/3}-1-\Big(1+\frac s3\Big)(u-1)\Big],
+\end{aligned}
+\end{equation}
+and the bracket is nonnegative by convexity. Let $D'(Y)=h'^2(E_{h'}(Y)-N'Z)$, the scaled excess of $Y$ at its own count for the geodesic distance. As $h^2=u^{2/3}h'^2$, \eqref{eq:p3-edit} and \eqref{eq:p3-rescale} give
+\begin{equation}\label{eq:p3-editexcess}
+ h^2\big(h^sE_s(X)-NZ\big)\ \ge\ u^{(s+2)/3}D'(Y)+c_{\mathsf e}\,h^2\mathsf J .
+\end{equation}
+In units of $h'$ the set $Y$ is separated and covering with constants depending only on $q_{\mathsf c}$, $Q_{\mathsf c}$, $c_{\mathsf u}$ and $C_{\mathsf u}$. By \cref{prop:p3-positive} with $f\equiv1$ and \eqref{eq:p3-E-smooth}, as in the proof of \cref{prop:p3-gamma}, $D'(Y)\ge c_sh'^2\sum_iq_i(Y)-Ch'\ge-Ch'$, where $q_i(Y)$ are the charges of $Y$ for the geodesic distance. Hence, if the scaled excess of $X$ is at most $C_2$, then
+\[
+ h^2\mathsf J\le C,\qquad|u-1|\le\frac{\mathsf J}N\le Ch,\qquad D'(Y)\le C,\qquad h'^2\sum_iq_i(Y)\le C .
+\]
+
+\emph{Step 4: the fields.} Let $X$ be as at the end of Step~3, with $h$ small. We compare $\widehat U_h(X)$ with $\widehat U_{h'}(Y)$. Distances are intrinsic. Let $\mathsf p\in M$ be at distance more than $(Q_{\mathsf c}+3)h$ from all deleted and all added points, and such that its nearest points in $X$ and in $Y$ are unique. This holds for almost every such $\mathsf p$: the nearest points lie within $Q_{\mathsf c}h$ of $\mathsf p$, below the injectivity radius, and for two points $x\ne x'$ at such distances from $\mathsf p$ the function $d(\cdot,x)-d(\cdot,x')$ is smooth near $\mathsf p$ and has a nonvanishing gradient where it vanishes, being there the difference of two different unit vectors; so the points with two nearest points among finitely many form a null set. The nearest point of $Y$ is within $Q_{\mathsf c}h$ of $\mathsf p$; it is not an added point, so it belongs to $X_0\subset X$; and the nearest point of $X$ is at most as far, is not a deleted point, and so belongs to $Y$. So $\mathsf p$ has the same nearest site $x$ in $X$ and in $Y$, and $X$ and $Y$ have the same points in $B(x,3h)$, these being within $(Q_{\mathsf c}+3)h$ of $\mathsf p$. Suppose in addition that $x$, as a site of $Y$ at the spacing $h'$, has an error $t_x\le\eps_\flat$. By Step~1 for the configuration $Y$, in contact units of $h'$ the other sites of $Y$ in $B(x,3h)$ are twelve sites at distances between $1-\frac1{40}$ and $1+\frac1{40}$ and sites at distances at least $\sqrt2-\frac1{40}$, while $\rho h'$ and $\rho h$ are $\frac12(1+\sqrt2)$ and $\frac12(1+\sqrt2)u^{1/3}$ in these units, and $u\to1$. So the rules for $(X,h)$ and for $(Y,h')$ use the same twelve points $z_j$ at $x$. The set of the minimising isometries does not depend on the scale, and the rule selects among them in a way that depends only on $x$ and on this set, as remarked before the corollary. Hence $\widehat U_h(X)=\widehat U_{h'}(Y)$ at $x$, and at $\mathsf p$ by the same transport. The points $\mathsf p$ that are excluded lie within $(Q_{\mathsf c}+3)h$ of one of the $\mathsf J$ edited points or within $Q_{\mathsf c}h$ of a site of $Y$ with error above $\eps_\flat$; as in Step~1 they form a set of volume at most $C\mathsf Jh^3+Ch\le Ch$. With Step~1 for $Y$, for the geodesic distance,
+\begin{equation}\label{eq:p3-fieldsXY}
+ \int_M\dG\big(\widehat U_h(X),U(Y)\big)\,\dd\Vol\le C\sqrt h ,
+\end{equation}
+where $U(Y)$ is the observed orientation field of $Y$ for the geodesic distance, at the spacing $h'$.
+
+\emph{Step 5: conclusion.} \emph{Compactness and lower inequality.} Let $X_N$ be sets of $N$ points, for a sequence of $N$, with scaled excess at most $C_2$, and $Y_N$ the sets of Step~2. They are configurations for the geodesic distance with uniform net constants, at the counts $N'\ge c_{\mathsf u}N$, with bounded scaled excess $D'(Y_N)$. The first part of the proof of \cref{prop:p3-gamma} applies to such sequences; it uses only that the spacings tend to zero and that the net constants are uniform. So there are a subsequence and a field $U\in\cA_3(M)$ such that, along this subsequence, $U(Y_N)\to U$ and $\liminf D'(Y_N)\ge I(U)$. By \eqref{eq:p3-fieldsXY} the fields $\widehat U_h(X_N)$ converge to $U$ along the subsequence, and by \eqref{eq:p3-editexcess} and $u\to1$, along the subsequence,
+\[
+ \liminf\,h^2\big(h^sE_s(X_N)-NZ\big)\ \ge\ I(U).
+\]
+This gives the compactness. Applied to subsequences, it shows: if the fields $\widehat U_h(X_N)$ of a sequence with bounded scaled excess converge to a field $V$, then $V\in\cA_3(M)$, and the lower limit of the scaled excess of the whole sequence is at least $I(V)$; indeed a subsequence that realises this lower limit has a further subsequence to which the statement applies, and its field $U$ is $V$. Applied to configurations $X_N$ with $\widehat U_h(X_N)=V_N$ and scaled excess at most $\widehat{\mathcal P}_N(V_N)+1/N$, along a subsequence on which $\widehat{\mathcal P}_N(V_N)$ converges to a finite lower limit, this is the lower inequality: if $V_N\to V$, then $\liminf\widehat{\mathcal P}_N(V_N)\ge I(V)$. If moreover the scaled excess of $X_N$ converges to $I(U)<\infty$, then \eqref{eq:p3-editexcess} shows $h^2\mathsf J\to0$.
+
+\emph{Upper inequality.} Let $I(U)<\infty$; then $J_\omega(U;M)<\infty$ by \cref{prop:p3-tension}(b). Let $X_N$ be the sets of \cref{prop:p3-upper}, for the distance in question. They are separated and covering, their scaled excess is bounded, and so are their scaled charges, by \cref{prop:p3-positive} and \eqref{eq:p3-E-smooth}. Their observed fields converge to $U$; by \eqref{eq:p3-rulefield} so do the fields $V_N=\widehat U_h(X_N)$, and $\limsup\widehat{\mathcal P}_N(V_N)\le\limsup h^2(h^sE_s(X_N)-NZ)\le I(U)$.
+\end{proof}
+\checked{The proof follows \cite[Cor.~5.4]{OKU} in the four steps that precede the conclusion: comparison of the rule with the observed orientation on nets, deletion and insertion, rescaling, comparison of the fields. The comparison of the rule with the observed orientation, which the source states without proof, is carried out in Step~1; the edit inequality \eqref{eq:p3-edit} and the identity \eqref{eq:p3-rescale} were recomputed. The corollary is a complement and is not used elsewhere; Steps~2 and~3 of its proof are used again in the proof of \cref{cor:p3-unconstrained}.}

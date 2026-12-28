@@ -1,0 +1,282 @@
+% ---------------------------------------------------------------------
+\section{The weighted comparison II: recognition, charts and charges}\label{sec:p3-W2}
+This section constructs the charges $q_i$ of \cref{thm:p3-W} and proves the part of the comparison that concerns the neighbourhood of the badly ordered sites. It follows \cite[Sect.~3.3, 3.4]{OKU}. The sites are those of the reduced set $Y$ of \cref{lem:p3-reduction}.
+
+\subsection{Barlow packings and their cells}
+Let $u,v_0$ be unit vectors in a plane at angle $\pi/3$ and $b_0=(u+v_0)/3$. A \emph{Barlow packing} consists of the translates of the triangular lattice $\Z u+\Z v_0$ to the heights $k\sqrt{2/3}$, $k\in\Z$, with horizontal offsets in $\{0,b_0,2b_0\}$ modulo the lattice, the offsets of successive layers being distinct; every image of such a set under an isometry of $\R^3$ is also called a Barlow packing. It is $1$-separated. A point of space is within $\frac12\sqrt{2/3}$ of a layer and its projection is within $1/\sqrt3$ of a lattice point, so the covering radius is at most $(\frac16+\frac13)^{1/2}=1/\sqrt2$. Three successive layers with three distinct offsets give the face-centred cubic star at the points of the middle layer, three layers with offsets of the form $\mathsf{ABA}$ the hexagonal one.
+\begin{lemma}[Cells of a Barlow packing \stR]\label{lem:p3-barlow-cells}
+In the slab between two successive layers, with offsets $0$ and $b_0$, consider the tetrahedron with vertices $0,u,v_0$ and the point over $b_0$, its image under $(z,t)\mapsto(b_0-z,\sqrt{2/3}-t)$, and the octahedron with lower vertices $u,v_0,u+v_0$ and upper vertices over $b_0,b_0+u,b_0+v_0$. They are regular with edge one, and their translates by $\Z u+\Z v_0$ tile the slab face to face. These cells are the Delaunay cells of the packing: the closed ball circumscribed to a cell, of squared radius $\frac38$ for a tetrahedron and $\frac12$ for an octahedron, contains no site other than the vertices of the cell. Each site of the packing belongs to eight tetrahedra and six octahedra, each contact to two tetrahedra and two octahedra. The sites at distance $\sqrt2$ from a site are the six opposite vertices of its octahedra; there are no other distances in $(1,\sqrt2)$ or in $(\sqrt2,\sqrt{8/3})$ between sites, and all squared distances lie in $\frac13\Z$. Four sites at mutual distance one are the vertices of a tetrahedron of the tiling. If $P,P'$ are sites at distance $\sqrt2$, the sites at distance one from both are the four other vertices of the octahedron with the diagonal $PP'$.
+\end{lemma}
+\begin{proof}
+The point over $b_0$ is at squared distance $|b_0|^2+\frac23=\frac13+\frac23=1$ from $0$, and likewise from $u$ and $v_0$; this gives the regular tetrahedra. The six vertices of the third cell are at mutual distances $1$, except the three pairs of a lower vertex and the upper vertex that is not adjacent to it, which are at distance $\sqrt2$; it is a regular octahedron. The circumcentres lie over $b_0$ at a quarter of the height, at the image point, and over $2b_0$ at half the height, with squared circumradii $\frac38$, $\frac38$, $\frac12$. In each of the two layers exactly the listed vertices are at the least distance from the circumcentre, and the other layers are farther by their height. So the closed circumscribed balls contain no site other than the vertices, the three cells are Delaunay cells of the packing, and Delaunay cells meet face to face. Their volumes add up to $2\cdot\frac1{6\sqrt2}+\frac{\sqrt2}3=\frac1{\sqrt2}=\frac{\sqrt3}2\sqrt{\frac23}$, the volume of the slab over a period, so no gap remains. The counts follow by inspection. The basal edge from $0$ to $u$ lies, in this slab, in the first tetrahedron and in the octahedron translated by $-v_0$, and in one tetrahedron and one octahedron of the slab below. The sloping edge from $0$ to the point over $b_0$ lies in the first tetrahedron, in its image, and in the octahedra translated by $-u$ and by $-v_0$. The symmetries of the tiling of one slab, namely the translations, the rotation by $2\pi/3$ about the vertical axis through a site and the point reflection used above, carry every contact of the slab into one of these two, and every slab is congruent to this one by a translation or by a translation and the reflection $z\mapsto-z$ of the plane. The eight tetrahedra and six octahedra at a site are four and three in each of the two adjacent slabs: in the slab above the site $0$ these are the translates of the first tetrahedron by $0,-u,-v_0$, the image tetrahedron, and the translates of the octahedron by $-u,-v_0,-u-v_0$. A site of an adjacent layer has horizontal offset $b_0+au+cv_0$ with integers $a,c$, of squared length $A^2+AC+C^2$ with $A=a+\frac13$, $C=c+\frac13$, that is $\frac13,\frac43,\frac73,\dots$; with the squared height $\frac23$ this gives the squared distances $1,2,3,\dots$, the value $2$ being attained at three sites of each adjacent layer. Within a layer the squared distances are $1,3,4,\dots$; two layers apart the squared height is $\frac83$ and the squared horizontal distance is one of $0,1,3,4,\dots$ if the two offsets agree and one of $\frac13,\frac43,\frac73,\dots$ otherwise, so the squared distances are $\frac83,3,\frac{11}3,4,\dots$ and at least $\frac83$. All of them lie in $\frac13\Z$. The six sites at distance $\sqrt2$ from a site are the opposite vertices of its six octahedra: these are at distance $\sqrt2$, and two octahedra at the site with the same opposite vertex would have the same centre, hence the same circumscribed sphere, and would coincide.
+
+\emph{Four sites at mutual distance one.} Sites at distance one lie in the same layer or in adjacent layers, and a layer contains no four points at mutual distance one. So the four sites lie in two adjacent layers. If three of them lie in one layer, they form a triangle of that layer and the fourth lies over its centre in the adjacent layer; this is a translate of the first tetrahedron or of its image. Two sites at distance one in one layer and two in the adjacent layer cannot be at mutual distance one: in the notation above, the sites of the upper layer at distance one from $0$ lie over $b_0,b_0-u,b_0-v_0$, those at distance one from $u$ over $b_0+u,b_0,b_0+u-v_0$, and only one site is common.
+
+\emph{Common neighbours.} Let $|P-P'|=\sqrt2$; then $P'$ is the vertex opposite to $P$ in an octahedron of the tiling. A site at distance one from $P$ and from $P'$ is at distance $(1-\frac12)^{1/2}=1/\sqrt2$ from the midpoint, which is the centre of that octahedron. The sphere of radius $1/\sqrt2$ about the centre contains no sites but the six vertices.
+\end{proof}
+
+\subsection{From stars to layers}
+\begin{proposition}[Stars determine a Barlow packing \stR]\label{prop:p3-layers}
+Let $\Pi\subset\R^3$ be a nonempty $1$-separated set such that for every $y\in\Pi$ the set $\mathsf S(y)=\{z-y:\ z\in\Pi,\ |z-y|=1\}$ is an ideal star. Then $\Pi$ is a Barlow packing.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: a complete layer gives the packing.} Suppose that $\Pi$ contains a \emph{complete layer} $\mathcal L=y+\Z w_1+\Z w_2$, where $|w_1|=|w_2|=1$ and $w_1\cdot w_2=\frac12$. Let $n$ be a unit normal of its plane, $\mathsf h=\sqrt{2/3}$, and $g_0=\frac13(w_1+w_2)$. The triangles of the layer have their centres in the two classes $\mathcal L+g_0$ and $\mathcal L+2g_0$, and the two triangles with a common side belong to different classes, their centres being at distance $1/\sqrt3$. For $x\in\mathcal L$ the six points $x\pm w_1,x\pm w_2,x\pm(w_1-w_2)$ belong to $\Pi$, so the plane of the layer is a hexagonal plane of $\mathsf S(x)$. By \cref{lem:p3-stars}(b) the three spokes on the side of $n$ are $g+\mathsf hn$, where $x+g$ runs through the centres of the three triangles at $x$ of one class; call this class $\chi(x)$. If $x,x'\in\mathcal L$ are adjacent and $\chi(x)\ne\chi(x')$, then for the two triangles with the common side $[x,x']$, with centres $c,c'$, the points $c+\mathsf hn$ and $c'+\mathsf hn$ both belong to $\Pi$; they are at distance $1/\sqrt3<1$, which is impossible. So $\chi$ is constant on $\mathcal L$, and $\Pi$ contains the complete layer $\mathcal L+g+\mathsf hn$, with $g=g_0$ or $g=2g_0$. In the same way $\Pi$ contains a complete layer $\mathcal L+g'-\mathsf hn$ with $g'\in\{g_0,2g_0\}$. Repeating the argument with these layers gives complete layers $\mathcal L_k\subset\Pi$, $k\in\Z$, in the planes at the heights $k\mathsf h$, with $\mathcal L_0=\mathcal L$ and $\mathcal L_{k+1}=\mathcal L_k+g^{(k)}+\mathsf hn$, $g^{(k)}\in\{g_0,2g_0\}$; here the layer found below $\mathcal L_{k+1}$ is $\mathcal L_k$, because the three points of $\mathcal L_k$ at distance one from a point of $\mathcal L_{k+1}$ are its three spokes on that side. The union $\Pi'$ of the layers $\mathcal L_k$ is a Barlow packing, successive offsets differing by $g_0$ or $2g_0$ modulo $\Z w_1+\Z w_2$. Its covering radius is at most $1/\sqrt2$ (\cref{sec:p3-W2}), so every point of $\R^3$ is at distance less than one from $\Pi'$, and the $1$-separated set $\Pi\supset\Pi'$ equals $\Pi'$.
+
+\emph{Step 2: a star of hexagonal type.} Let $\mathsf S(y)=Q\mathsf S_{\rm h}$ for some $y\in\Pi$; we may assume $y=0$ and $Q=I$. We claim that for every $k$ the star $\mathsf S(e_k)$ is of hexagonal type with the hexagonal plane $e_z^\perp$. Let $k\in\{2m,2m+1\}$ and let $a$ be the other one of the points $e_{2m},e_{2m+1}$. By \cref{lem:p3-stars}(c) the four points $0,a,u_m^+,u_m^-$ of $\Pi$ are at distance one from $e_k$, and $u_m^\pm$ are at distance one from $0$ and from $a$. So $-e_k$ and $a-e_k$ are adjacent spokes of $\mathsf S(e_k)$ with two common adjacent spokes, $u_m^\pm-e_k$. By \cref{lem:p3-stars}(c) this does not occur in a star of cubic type, and in a star of hexagonal type the two spokes lie in its hexagonal plane. As $-e_k$ and $a-e_k$ span $e_z^\perp$, the claim follows. Moreover the hexagonal plane of $\mathsf S(e_k)$ contains exactly six spokes, the vertices of a regular hexagon one of which is $-e_k$; so they are the six unit vectors of the lattice $\Z e_0+\Z e_1$. The same reasoning applies at $e_k$ in place of $0$, and by induction along the lattice every point $x$ of $\mathcal L=\Z e_0+\Z e_1$ belongs to $\Pi$, with $\mathsf S(x)$ of hexagonal type and hexagonal plane $e_z^\perp$. So $\Pi$ contains a complete layer, and Step~1 applies.
+
+\emph{Step 3: all stars of cubic type.} Let $y\in\Pi$ with $\mathsf S(y)=Q\mathsf S_{\rm c}$; we may assume $y=0$ and $Q=I$. Let $w\in\mathsf S_{\rm c}$ and let $w_1,\dots,w_4$ be the spokes adjacent to $w$. The points $0,w_1,\dots,w_4$ of $\Pi$ are at distance one from $w$, so $-w$ and $w_k-w$ belong to $\mathsf S(w)$. These are the spoke $-w$ of $\mathsf S_{\rm c}$ and the four spokes of $\mathsf S_{\rm c}$ adjacent to it, as one checks for $w=(1,1,0)/\sqrt2$. By \cref{lem:p3-stars}(d), $\mathsf S(w)=\mathsf S_{\rm c}$. By induction along the lattice $L$, which is generated by $\mathsf S_{\rm c}$, every point of $L$ belongs to $\Pi$. The lattice $L$ contains the complete layer $\Z a+\Z b$ for two adjacent spokes $a,b$, and Step~1 applies.
+\end{proof}
+
+\subsection{Finite inference}
+\begin{lemma}[Finite inference \stR]\label{lem:p3-inference}
+For every radius $\rho\ge1$ and every tolerance $\eps\in(0,\frac14]$ there are an \emph{inference radius} $R_*\ge\rho$ and $\delta_*\in(0,\frac18]$ with the following property. Let $\Pi\subset\R^3$ be $1$-separated with $0\in\Pi$, and suppose that the star of every point of $\Pi\cap B(0,R_*)$ in $\Pi$ is $\delta_*$-ideal. Then $\Pi$ has a two-way fit through the radius $\rho$ about $0$ with error $\eps$.
+\end{lemma}
+\begin{proof}
+If the statement fails for some $\rho$ and $\eps$, there are $1$-separated sets $\Pi_m\ni0$, $m\ge\max\{8,\rho\}$, without such a fit, such that the star of every point of $\Pi_m\cap B(0,m)$ is $\frac1m$-ideal.
+
+\emph{A limit set.} Let $\mathfrak B$ be the countable family of the open balls with rational centres and radii. By a diagonal argument we may pass to a subsequence along which, for every $U\in\mathfrak B$, either $U\cap\Pi_m\ne\emptyset$ for all large $m$ or $U\cap\Pi_m=\emptyset$ for all large $m$. Let $\Pi_\infty$ be the set of the points $x$ such that every $U\in\mathfrak B$ containing $x$ meets $\Pi_m$ for all large $m$. Then: every $x\in\Pi_\infty$ is the limit of a sequence $x_m\in\Pi_m$; every limit of a sequence of points $x_m\in\Pi_m$, $m$ in a subsequence, belongs to $\Pi_\infty$; $0\in\Pi_\infty$; and $\Pi_\infty$ is $1$-separated, since two distinct points of it are limits of distinct points of $\Pi_m$. As a ball of radius $t$ contains at most $(2t+1)^3$ points of a $1$-separated set, it follows that for every $R$ and every $\eps'\in(0,\frac12)$, for large $m$, every point of $\Pi_\infty\cap B(0,R)$ has exactly one point of $\Pi_m$ within $\eps'$, and every point of $\Pi_m\cap B(0,R)$ has exactly one point of $\Pi_\infty$ within $\eps'$: otherwise points $x_m\in\Pi_m\cap B(0,R)$ at distance at least $\eps'$ from $\Pi_\infty$ would have a limit point, which belongs to $\Pi_\infty$.
+
+\emph{The stars of the limit.} Let $y\in\Pi_\infty$ and $y_m\to y$, $y_m\in\Pi_m$. For large $m$ there are ideal stars $Q_m\mathsf S_m$, $\mathsf S_m\in\{\mathsf S_{\rm c},\mathsf S_{\rm h}\}$, and twelve points of $\Pi_m$ within $\frac1m$ of the points $y_m+Q_mu$, $u\in\mathsf S_m$. Along a subsequence $\mathsf S_m=\mathsf S$ is constant and $Q_m\to Q$, and the twelve points converge to the points $y+Qu$, which therefore belong to $\Pi_\infty$. By \cref{lem:p3-stars}(e), applied in $\Pi_\infty$ with $\eps=0$, a point $z\in\Pi_\infty$ with $|z-y|=1$ is one of the points $y+Qu$. So $\mathsf S(y)=Q\mathsf S$ is an ideal star. By \cref{prop:p3-layers}, $\Pi_\infty$ is a Barlow packing.
+
+\emph{The fit.} Let $m$ be so large that every point of $\Pi_m\cap B(0,\rho)$ has exactly one point of $\Pi_\infty$ within $\eps$, and every point of $\Pi_\infty\cap B(0,\rho)$ has a point of $\Pi_m$ within $\eps$. Let $\iota(x)$ be the point of $\Pi_\infty$ within $\eps$ of $x\in\Pi_m\cap B(0,\rho)$. Then $\iota$ moves points by at most $\eps$; it is injective, because two points with the same image are within $2\eps<1$ of each other; and a point $\pi\in\Pi_\infty\cap B(0,\rho-\eps)$ has a point $x\in\Pi_m$ within $\eps$, which lies in $B(0,\rho)$ and has $\iota(x)=\pi$. So $(\Pi_\infty,\iota)$ is a two-way fit of $\Pi_m$ through the radius $\rho$ with error $\eps$, contrary to the choice of $\Pi_m$.
+\end{proof}
+\begin{remark}[The test by the number of contacts]\label{rem:p3-variant}
+In \cite{OKU} a site is called deficient if it has fewer than twelve contacts, and the lemma is stated with the hypothesis that every point of $\Pi\cap B(0,R_*)$ has twelve points of $\Pi$ within $1+2\delta$. The limit set in the proof then has twelve points at distance one from each of its points, and one needs two further published theorems: that no point has a thirteenth \cite{SvW}, and that in a packing in which every point has twelve points at distance one these twelve form an ideal star at every point \cite[Thm.~1]{HalFT}. The latter was a conjecture of L.~Fejes T\'oth; its hypothesis concerns all points of the packing, as is the case for the limit set, and its proof in \cite{HalFT} relies on computer calculations and on an inequality whose proof is given elsewhere. The source records the present convention as a variant, in which a site is deficient unless its star passes the test of being nearly ideal, and notes that either convention may be used if it is fixed throughout. We use the variant: with it the inference rests on \cref{prop:p3-layers} alone, and the credit for the larger set of deficient sites is \cref{lem:p3-credit}(a).
+\end{remark}
+
+\subsection{Tables of distances}
+\begin{lemma}[From a table to positions \stR]\label{lem:p3-table}
+There are $\delta_{\mathsf T}>0$ and $C_{\mathsf T}\ge1$ with the following property. Let $\{u_1,\dots,u_{12}\}$ be an ideal star and $u_0=0$, and let $p_0,\dots,p_{12}\in\R^3$ satisfy $\big||p_a-p_b|-|u_a-u_b|\big|\le\delta'\le\delta_{\mathsf T}$ for all $0\le a,b\le12$. Then there is $Q\in\mathrm O(3)$ with $|p_a-p_0-Qu_a|\le C_{\mathsf T}\delta'$ for all $a$.
+\end{lemma}
+\begin{proof}
+We may assume $p_0=0$ and that the star is $\mathsf S_{\rm c}$ or $\mathsf S_{\rm h}$. All distances are at most $3$, so $\big||p_a-p_b|^2-|u_a-u_b|^2\big|\le6\delta'$, and by polarisation $|p_a\cdot p_b-u_a\cdot u_b|\le9\delta'$ for $a,b\ge1$. Let $u_1,u_2,u_3$ be three linearly independent spokes, for instance $(1,1,0)/\sqrt2,(1,0,1)/\sqrt2,(0,1,1)/\sqrt2$, respectively $e_0,e_1,u_0^+$, and let $\mathsf U$ and $\mathsf P$ be the matrices with the columns $u_1,u_2,u_3$ and $p_1,p_2,p_3$. Then $\mathsf P^\top\mathsf P=\mathsf U^\top\mathsf U+\mathsf E_1$ with $|\mathsf E_1|\le C\delta'$, so $\tilde Q=\mathsf P\mathsf U^{-1}$ satisfies $\tilde Q^\top\tilde Q=I+\mathsf E_2$ with $|\mathsf E_2|\le C\delta'$. For small $\delta'$ the matrix $\tilde Q$ is invertible, $Q=\tilde Q(\tilde Q^\top\tilde Q)^{-1/2}$ is orthogonal, and $|Q-\tilde Q|\le C\delta'$. For every $a$ the vector $\mathsf P^\top p_a$ differs from $\mathsf U^\top u_a$ by at most $C\delta'$, and $\mathsf P^{-\top}\mathsf U^\top=\tilde Q^{-\top}=\tilde Q(\tilde Q^\top\tilde Q)^{-1}$. Hence $p_a=\tilde Q^{-\top}u_a+O(\delta')=Qu_a+O(\delta')$.
+\end{proof}
+
+\subsection{Reconstruction of distorted cells}\label{sec:p3-distorted}
+A \emph{core} is a finite set $\mathcal K$ of cells of a Barlow packing $\Pi$, in the tiling of \cref{lem:p3-barlow-cells}, any two of which are joined by a chain of cells of $\mathcal K$ in which consecutive cells have a common two-dimensional face. Its union is $|\mathcal K|$. The \emph{edges} of a cell are the pairs of its vertices at distance one, six for a tetrahedron and twelve for an octahedron. For a map $p$ from the vertices of $\mathcal K$ into $\R^3$ let $\Phi_p\colon|\mathcal K|\to\R^3$ be the map which is affine on every tetrahedron of $\mathcal K$ with the values $p$ at the vertices and which, on an octahedron with centre $\mathsf m$, takes at $\mathsf m$ the mean of the values of $p$ at the six vertices and is affine on each of the eight simplices spanned by $\mathsf m$ and a face. All cells that meet an open ball form a core: two such cells have interior points in the ball, which can be chosen so that the segment between them avoids the edges of the tiling, and the consecutive cells along this segment have common faces.
+\begin{lemma}[Distorted cells \stR]\label{lem:p3-distorted}
+For every $\mathsf N$ there are $\eps_{\mathsf c}>0$, $C_{\mathsf c}<\infty$ and $\kappa_{\mathsf c}>0$ with the following property. Let $\mathcal K$ be a core of at most $\mathsf N$ cells of a Barlow packing $\Pi$, let $\Pi'$ be the set of the points of $\Pi$ within distance $2$ of $|\mathcal K|$, and let $p\colon\Pi'\to\R^3$ satisfy $|p_x-x|\le\eps_{\mathsf c}$ for all $x\in\Pi'$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\mathsf E$ be the maximum of $\big||p_x-p_{x'}|-1\big|$ over the edges $\{x,x'\}$ of the cells of $\mathcal K$. There is a proper rigid motion $\mathsf g$ with $|p_x-\mathsf gx|\le C_{\mathsf c}\mathsf E$ for all vertices $x$ of $\mathcal K$.
+\item The map $\Phi_p$ is continuous, $|\Phi_p-\mathrm{id}|\le\eps_{\mathsf c}$, and $\big|\Phi_p(x)-\Phi_p(y)-(x-y)\big|\le\frac12|x-y|$ whenever the segment $[x,y]$ lies in $|\mathcal K|$. If a ball $B(x_0,\rho)$ lies in $|\mathcal K|$, then $\Phi_p$ is injective on it and $\Phi_p(B(x_0,\rho))\supset B(x_0,\frac12\rho-\eps_{\mathsf c})$.
+\item For every cell $\mathsf C$ of $\mathcal K$, every $x\in\Phi_p(\mathsf C)$ and every $y'\in\Pi'$ that is not a vertex of $\mathsf C$,
+\[
+ |x-p_{y'}|^2\ \ge\ \min_{y}|x-p_y|^2+\kappa_{\mathsf c},
+\]
+the minimum being over the vertices $y$ of $\mathsf C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) \emph{One cell.} Let $\mathsf C$ be a cell with $\mathsf n\in\{4,6\}$ vertices, $x_{\mathsf C}\in(\R^3)^{\mathsf n}$ the tuple of its vertices, and $\mathsf F$ the map which assigns to a tuple the lengths of the $3\mathsf n-6$ edges. It is invariant under rigid motions. By \cref{lem:p3-isostatic} the kernel of its differential at $x_{\mathsf C}$ is the six-dimensional space $\mathsf T$ of the infinitesimal rigid motions, the tangent space of the orbit of $x_{\mathsf C}$ under the proper motions. Let $\mathsf N=\mathsf T^\perp$. The restriction of $\mathsf F$ to $x_{\mathsf C}+\mathsf N$ has an invertible differential at $x_{\mathsf C}$, and so has the map $(\mathsf g,q)\mapsto\mathsf gq$ from the product of the group of proper motions and $x_{\mathsf C}+\mathsf N$ at $(\mathrm{id},x_{\mathsf C})$. By the inverse function theorem there are a neighbourhood of $x_{\mathsf C}$ and a constant $C_1$ such that every tuple $p$ in it is $\mathsf gq$ with $q\in x_{\mathsf C}+\mathsf N$ and $|q-x_{\mathsf C}|\le C_1|\mathsf F(q)-\mathsf F(x_{\mathsf C})|$; as $\mathsf F(q)=\mathsf F(p)$, the proper motion $\mathsf g=\mathsf g_{\mathsf C}$ satisfies $|p_x-\mathsf g_{\mathsf C}x|\le C_1\mathsf E$ at the vertices of $\mathsf C$. All tetrahedra, and all octahedra, of the tilings are congruent, so the neighbourhood and $C_1$ are absolute.
+
+\emph{Two cells.} A proper motion $\mathsf h$ which moves the vertices $x_1,x_2,x_3$ of an equilateral triangle of side one by at most $t$ moves every point $x$ by at most $C(1+|x-x_1|)t$: its linear part $\mathsf R$ changes $a=x_2-x_1$ and $b=x_3-x_1$ by at most $2t$, and $a\times b$ by at most $4t$, because $\mathsf R(a\times b)=\mathsf Ra\times\mathsf Rb$. If $\mathsf C,\mathsf C'$ have a common face, then $\mathsf h=\mathsf g_{\mathsf C'}^{-1}\mathsf g_{\mathsf C}$ moves its three vertices by at most $2C_1\mathsf E$. Along a chain of at most $\mathsf N$ cells from a fixed cell $\mathsf C_0$, the motions $\mathsf g_{\mathsf C}$ and $\mathsf g=\mathsf g_{\mathsf C_0}$ therefore differ by at most $C_{\mathsf N}\mathsf E$ at the vertices of $\mathcal K$, whose diameter is at most $2\mathsf N$.
+
+(b) Two cells meet in a common face, edge or vertex, and on a common triangular face both definitions interpolate the three values affinely; so $\Phi_p$ is continuous. On each simplex of the definition $\Phi_p-\mathrm{id}$ is affine with values of norm at most $\eps_{\mathsf c}$ at the four vertices; these simplices are congruent to finitely many, so the gradient of $\Phi_p-\mathrm{id}$ is at most $C\eps_{\mathsf c}\le\frac12$. Along a segment in $|\mathcal K|$ the map $\Phi_p-\mathrm{id}$ is continuous and piecewise affine, which gives the Lipschitz bound and the injectivity on balls. Let $w=\Phi_p-\mathrm{id}$ on $\overline B(x_0,\rho)$ and $|y-x_0|\le\frac12\rho-\eps_{\mathsf c}$. The map $x\mapsto y-w(x)$ is a contraction of $\overline B(x_0,\rho)$ into itself, since $|y-w(x)-x_0|\le|y-x_0|+|w(x_0)|+\frac12|x-x_0|\le\rho$; its fixed point satisfies $\Phi_p(x)=y$.
+
+(c) \emph{Ideal positions.} Let $x=\sum_j\gamma_jy_j$ be a point of a cell $\mathsf C$ with vertices $y_j$, circumcentre $\mathsf c$ and circumradius $\mathsf R$, with weights $\gamma_j\ge0$, $\sum_j\gamma_j=1$, and let $m=\sum_j\gamma_j|y_j-x|^2=\mathsf R^2-|x-\mathsf c|^2$. Then $\min_j|y_j-x|^2\le m\le\mathsf R^2\le\frac12$ by \cref{lem:p3-barlow-cells}. For a point $y'$ of $\Pi$ that is not a vertex of $\mathsf C$, $\sum_j\gamma_j|y_j-y'|^2=|x-y'|^2+m$ and $|y_j-y'|\ge1$; hence
+\[
+ |x-y'|^2-\min_j|y_j-x|^2\ \ge\ 1-2m\ \ge\ 0 .
+\]
+Equality requires $m=\frac12$, that is, $\mathsf C$ is an octahedron and $x$ its centre, and $|x-y'|^2=\frac12$; but the sphere of radius $1/\sqrt2$ about the centre of an octahedron contains no sites except its vertices. So the left-hand side is positive on $\mathsf C$. Up to congruence there are finitely many configurations of a cell and of the points of a Barlow packing within distance $2$ of it, since they are determined by the offsets of boundedly many layers; for the points $y'$ farther than $2$ from $\mathsf C$ the left-hand side is at least $4-\frac12$. By compactness it is at least an absolute constant $\kappa_0>0$.
+
+\emph{Distorted positions.} A point $x\in\Phi_p(\mathsf C)$ is within $\eps_{\mathsf c}$ of a point $\tilde x\in\mathsf C$. If $|\tilde x-y'|\ge2$ the assertion is clear, since $\min_y|x-p_y|\le1/\sqrt2+2\eps_{\mathsf c}$. Otherwise all distances involved are at most $3$, and the inequality holds for $x$ and the points $p_y$ with $\kappa_0-C\eps_{\mathsf c}\ge\frac12\kappa_0=:\kappa_{\mathsf c}$.
+\end{proof}
+
+\subsection{Constants, contacts, regular sites and marks}\label{sec:p3-marks}
+The sites are those of $Y$, a $(1+\zeta)^{-1}$-separated and $2$-covering set in the space $(\mathsf M,d,\mu)$. We write $\hat\ell=(1+\zeta)\ell$ for the \emph{dilated} distances; between distinct sites they are at least one.
+
+\paragraph{Contacts and regular sites} Let $\delta>0$. A pair $e=\{i,j\}$ of sites is a \emph{contact} if $\hat\ell_e\le1+\delta$. For a contact put
+\[
+ t_e=\hat\ell_e-1\in[0,\delta],\qquad d_e=\ell_e-1\in[-\zeta,\delta];\qquad t_e=d_e+\zeta(1+d_e),\quad|t_e-d_e|\le2\zeta .
+\]
+A site $i$ is \emph{regular} if it has exactly twelve contacts $\{i,j_a\}$, $1\le a\le12$, and there is an ideal star $\{u_a\}$ such that, with $j_0=i$ and $u_0=0$,
+\begin{equation}\label{eq:p3-regular}
+ \big|\hat\ell_{j_aj_b}-|u_a-u_b|\big|\le\delta\qquad\text{for all }0\le a,b\le12 .
+\end{equation}
+Otherwise $i$ is \emph{deficient}. The \emph{type} of a regular site, cubic or hexagonal, is that of the star; for $\delta\le\frac1{40}$ it is well defined, because the table of a star of hexagonal type contains the distance $\sqrt{8/3}$, which differs by more than $\frac1{20}$ from the distances $1,\sqrt2,\sqrt3,2$ that occur in a star of cubic type (proof of \cref{lem:p3-stars}(a)). This is the test of \cref{rem:p3-variant}.
+
+\paragraph{Developments} Let $\omega$ be a window at a dyadic scale $D$ with error $\eta\le\frac18$, defined on a ball $B(i_0,\varkappa D)$ (\cref{sec:p3-W}). In this section $D=1$; larger scales are used in \cref{sec:p3-W3}. Put
+\begin{equation}\label{eq:p3-dev}
+ \eta'=\frac{2\eta}{1-\eta},\qquad\Psi=\frac{1+\zeta}{1-\eta}\,\omega,\qquad\text{so that}\qquad\hat\ell(x,y)\le|\Psi(x)-\Psi(y)|\le(1+\eta')\,\hat\ell(x,y).
+\end{equation}
+We call $\Psi$ the \emph{dilated development}. The developed sites $\Psi(j)$ form a $1$-separated set $\mathcal Y_\Psi$, and the image of $\Psi$ contains the ball of radius $\varkappa D/2$ about $\Psi(i_0)$.
+\begin{lemma}[Regular sites in a development \stR]\label{lem:p3-regdev}
+Let $\delta\le\delta_{\mathsf T}/2$, $2C_{\mathsf T}\delta\le\frac1{20}$ and $\eta'\le\delta/12$, and let $i$ be a site with $B(i,4)\subset B(i_0,\varkappa D)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $i$ is regular, then the star of $\Psi(i)$ in $\mathcal Y_\Psi$ is $2C_{\mathsf T}\delta$-ideal, with an ideal star of the type of $i$; its twelve points are the images of the twelve sites in contact with $i$, and no other point of $\mathcal Y_\Psi\setminus\{\Psi(i)\}$ lies within $1.255$ of $\Psi(i)$.
+\item If the star of $\Psi(i)$ in $\mathcal Y_\Psi$ is $\frac\delta4$-ideal, then $i$ is regular.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All sites $j$ with $\hat\ell_{ij}\le3$ lie in the domain of $\Psi$.
+
+(i) By \eqref{eq:p3-regular} and \eqref{eq:p3-dev} the thirteen points $\Psi(j_a)$ have mutual distances within $\delta+3\eta'\le\frac54\delta$ of the numbers $|u_a-u_b|$. By \cref{lem:p3-table} there is an orthogonal $Q$ with $|\Psi(j_a)-\Psi(i)-Qu_a|\le\frac54C_{\mathsf T}\delta$. Here $u_a$ are the vectors of the ideal star in the table of $i$, which is of the type of $i$, and $\frac54C_{\mathsf T}\delta\le\frac1{20}$. By \cref{lem:p3-stars}(e) no other point of $\mathcal Y_\Psi$ lies within $1.255$ of $\Psi(i)$. So the star is $2C_{\mathsf T}\delta$-ideal.
+
+(ii) Let $\Psi(j_a)$ be the twelve points of the star and $\{u_a\}$ the ideal star, with $|\Psi(j_a)-\Psi(i)-u_a|\le\delta/4$. The mutual distances of the thirteen developed points are within $\delta/2$ of the numbers $|u_a-u_b|$, and by \eqref{eq:p3-dev} the dilated distances $\hat\ell_{j_aj_b}$ are within $\delta/2+3\eta'\le\frac34\delta$ of them; this is \eqref{eq:p3-regular}. The pairs $\{i,j_a\}$ are contacts, since $\hat\ell_{ij_a}\le|\Psi(j_a)-\Psi(i)|\le1+\delta/4$. Another site $j$ with $\hat\ell_{ij}\le1+\delta$ would have $|\Psi(j)-\Psi(i)|\le(1+\delta)(1+\eta')\le1.255$, which contradicts \cref{lem:p3-stars}(e). So $i$ has exactly twelve contacts.
+\end{proof}
+
+\paragraph{The order of the constants} The constants of this section and the next are chosen in the following order. All of them are fixed before the exponent $s$, and none depends on the configuration.
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item \emph{Absolute constants:} $\eps_0$, $\xi_0$ and $C$ from \cref{lem:p3-credit}; $\delta_{\mathsf T}$, $C_{\mathsf T}$ from \cref{lem:p3-table}; and $\eps_{\mathsf c}$, $C_{\mathsf c}$, $\kappa_{\mathsf c}$ from \cref{lem:p3-distorted} for the cores of all cells meeting a ball of radius $20$, whose number is bounded by an absolute constant; we may and do assume $\eps_{\mathsf c}\le\frac1{20}$ and $C_{\mathsf c}\ge1$. Further, the constants $\eps_\natural$, $\delta_\natural$ of the model cells (\cref{lem:p3-model}) and the number $\delta_\sharp$ of \eqref{eq:p3-deltasharp}; they are absolute as well and are defined in \cref{sec:p3-W3} without reference to the constants that follow.
+\item \emph{The tolerance and the inference radius:} $\eps_{\rm fit}=\min\{\frac12\eps_0,\frac12\xi_0,\frac14\eps_{\mathsf c},\eps_\natural,10^{-2}\}$, and $R_*$, $\delta_*$ from \cref{lem:p3-inference} for the radius $\rho=14$ and the tolerance $\eps_{\rm fit}$.
+\item \emph{The contact parameter} $\delta>0$, with $2C_{\mathsf T}\delta\le\min\{\delta_*,\eps_0,\frac1{20}\}$, $\delta\le\frac12\delta_{\mathsf T}$, $4C_{\mathsf c}\delta\le\xi_0$, $12\delta\le1$ and $\delta\le\delta_\sharp$. The last condition is used only in \cref{sec:p3-W3}.
+\item \emph{The accuracy cut-off} $\eta_*=\delta/30$, so that $\eta'\le\delta/12$ for windows with error at most $\eta_*$.
+\item \emph{The pruning parameter} $\zeta$ of \cref{lem:p3-reduction}, with $0<\zeta\le\min\{\frac14\delta,\frac1{28}\eps_{\mathsf c},\frac14\eps_\natural\}$; it is decreased in the conclusion of the proof.
+\item \emph{Radii:} $R_0'=R_*+16$ and $r_0=R_*+60$.
+\item \emph{The scale of the partition} $L_0\ge100$, chosen in the conclusion of the proof, and the padding $\varkappa=\varkappa_0\ge8L_0+2R_*+400$ of the windows, whose value is fixed in \eqref{eq:p3-bandconst}.
+\end{enumerate}
+The numbering is not in every case the order of the choices: in \cref{sec:p3-conclusion} the scale $L_0$ is fixed before $\zeta$. This is consistent, because the conditions on $L_0$ do not involve $\zeta$, and those on $\zeta$ involve only $\delta$, $\eps_{\mathsf c}$, $\eps_\natural$ and $K$.
+
+\paragraph{Partition} Choose a maximal $L_0/2$-separated subfamily $\{i_\alpha\}$ of $Y$, let $\varphi_\alpha=(1-d(\cdot,i_\alpha)/L_0)_+$ and $\pi^\alpha=\varphi_\alpha/\sum_\beta\varphi_\beta$ on the sites. Every site is within $L_0/2$ of some $i_\alpha$, so $\sum_\beta\varphi_\beta\ge\frac12$. By \eqref{eq:p3-G2D} with $D=1$, $c=L_0/2$ and $t=2L_0\le\rho_0$, at most $64\,\mathsf K_\circ$ of the points $i_\alpha$ lie within $2L_0$ of a given site; this number does not depend on $L_0$. Hence $(\pi^\alpha)$ is a partition of unity on the sites with $\pi^\alpha=0$ outside $B(i_\alpha,L_0)$, bounded multiplicity, and $|\pi^\alpha_i-\pi^\alpha_j|\le C\,d(i,j)/L_0$. The index $\alpha$ is called a \emph{chart}.
+
+\paragraph{Marks} A chart $\alpha$ is \emph{accurate} if $\eta_\alpha:=\eta_{i_\alpha}(1)\le\eta_*$. A site is \emph{marked} if $\eta_i(1)>\eta_*$, or if it lies within $2L_0$ of the centre $i_\alpha$ of a chart that is not accurate. The set of the marked sites is $Z$. Each site with $\eta_i(1)>\eta_*$, and each centre of a chart that is not accurate, contributes at least $\eta_*$ to $\cE$, in the term $D=1$, and a chart marks at most $CL_0^3$ sites, by \eqref{eq:p3-G2D}; hence
+\begin{equation}\label{eq:p3-marks}
+ \#Z\le C_{L_0}\,\cE .
+\end{equation}
+All charts whose support contains a site outside $Z$ are accurate.
+
+\paragraph{Deficiencies} Let $\mathfrak D$ be the set of the deficient sites outside $Z$, and
+\[
+ \varrho_i=\dist(i,\mathfrak D\cup Z)\in[0,\infty],
+\]
+infinite if $\mathfrak D\cup Z$ is empty; $\varrho$ is $1$-Lipschitz. (The source writes $r_i$ for $\varrho_i$.) Let
+\begin{equation}\label{eq:p3-z}
+ z_i=\begin{cases}1&i\in\mathfrak D,\\0&i\in Z,\\\sum_{e\ni i}t_e&\text{otherwise, that is, for regular sites outside }Z;\end{cases}
+\end{equation}
+then $0\le z_i\le1$, because $12\delta\le1$.
+
+\subsection{Local credit in the charts}\label{sec:p3-chart}
+\begin{lemma}[Credit and current in a chart \stR, given \textup{(K1)--(K6)}]\label{lem:p3-chart}
+There are constants $\beta\in(0,1]$, depending on $\delta$, and $C$, both independent of $\zeta$, $L_0$ and $\varkappa$, with the following property. For every accurate chart $\alpha$ there are numbers $c^\alpha_i\ge0$ and $\theta^\alpha_i$ for the sites $i\in B(i_\alpha,2L_0)$, and numbers $B^\alpha_{ij}=-B^\alpha_{ji}$ for the sites $i,j\in B(i_\alpha,2L_0+11)$, which vanish unless $d(i,j)\le11$, such that for all sites $i\in B(i_\alpha,2L_0)$
+\begin{equation}\label{eq:p3-oldchart}
+\begin{aligned}
+ (1+\zeta)^3u_i-v&=c^\alpha_i-\sum_jB^\alpha_{ij}+\theta^\alpha_i,\qquad c^\alpha_i\ge\beta z_i,\qquad|\theta^\alpha_i|\le C\eta_\alpha,\\
+ \sum_j|B^\alpha_{ij}|&\le C\sum_{k:\,d(i,k)\le R_0'}\big(z_k+\ind_Z(k)\big)+C\eta_\alpha .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a Euclidean set.} The infimum in the definition of $\eta_\alpha$ is attained if it is smaller than $\frac12$. Indeed, let $\omega_n$ be windows with errors $\eta_n\downarrow\eta_\alpha$ and $\omega_n(i_\alpha)=0$. They are uniformly Lipschitz on the ball $B(i_\alpha,\varkappa)$, which is compact, so a subsequence converges uniformly, by the Arzel\`a--Ascoli theorem, to a map $\omega$ which satisfies the two-sided bounds with $\eta_\alpha$. A point $y$ with $|y|\le\varkappa/2$ is $\omega_n(p_n)$ with $d(p_n,i_\alpha)\le|y|/(1-\eta_n)$; a limit point $p$ of the sequence $(p_n)$ has $\omega(p)=y$ and $d(p,i_\alpha)\le|y|/(1-\eta_\alpha)<\varkappa$. So the image of $\omega$ contains the ball of radius $\varkappa/2$, and $\omega$ is a window with the error $\eta_\alpha$. Let $\omega$ be a window on $B(i_\alpha,\varkappa)$ with error $\eta=\eta_\alpha\le\eta_*$, $\Psi$ its dilated development, $\mathsf c=\Psi(i_\alpha)$ and $\mathcal Y=\mathcal Y_\Psi$. Let $\rho_1=\varkappa/2-4$ and $\rho_2=\rho_1-3$, let $\mathsf F_0$ be a maximal set of points of $\R^3\setminus B(\mathsf c,\rho_2)$ at distance at least $1$ from each other and from $\mathcal Y\cap B(\mathsf c,\rho_1)$, and
+\[
+ Y_0=\big(\mathcal Y\cap B(\mathsf c,\rho_1)\big)\cup\mathsf F_0 .
+\]
+This set is $1$-separated, and $Y_0\cap B(\mathsf c,\rho_2)=\mathcal Y\cap B(\mathsf c,\rho_2)$. It is $3$-covering. Indeed, a point $x\notin B(\mathsf c,\rho_2)$ is within $1$ of $Y_0$ by the maximality of $\mathsf F_0$. A point $x\in B(\mathsf c,\rho_2)$ is $\Psi(p)$ for some $p\in B(i_\alpha,\varkappa/2)$; there is a site $j$ with $d(p,j)\le2$, and $|\Psi(j)-x|\le2(1+\zeta)(1+\eta')<3$ by \eqref{eq:p3-dev}, so $\Psi(j)\in B(\mathsf c,\rho_1)$. We apply \cref{lem:p3-credit} to $Y_0$, with $\delta/4$ in place of $\delta$, and obtain numbers $c_y\ge0$ and $B_{yy'}$. For sites $i,j\in B(i_\alpha,2L_0+11)$ put $c^\alpha_i=c_{\Psi(i)}$ and $B^\alpha_{ij}=B_{\Psi(i)\Psi(j)}$. The images of these sites lie in $B(\mathsf c,3L_0)$, and $\rho_2\ge4L_0+R_*+100$; so all points of $Y_0$ within $R_*+20$ of such an image are developed sites. In particular, for $i\in B(i_\alpha,2L_0)$ the nonzero entries $B_{\Psi(i)y}$ have $y=\Psi(j)$ with $d(i,j)\le|\Psi(i)-\Psi(j)|\le11$.
+
+\emph{Step 2: volumes.} Let $i\in B(i_\alpha,2L_0)$, let $A_i$ be the Voronoi cell of $\Psi(i)$ in $Y_0$, and put $\theta^\alpha_i=(1+\zeta)^3u_i-|A_i|$; the first relation in \eqref{eq:p3-oldchart} is then \eqref{eq:p3-credit}. Let $V_i\subset B(i,2)$ be the Voronoi cell of $i$ in $Y$, and
+\begin{align*}
+ V_i^-&=\{p\in B(i,3):\ (1+\eta')\,d(p,i)<d(p,j)\text{ for all sites }j\ne i\},\\
+ V_i^+&=\{p\in B(i,3):\ d(p,i)\le(1+\eta')\,d(p,j)\text{ for all sites }j\},
+\end{align*}
+so that $V_i^-\subset V_i\subset V_i^+$, whatever the order used for the ties. We claim
+\[
+ \Psi(V_i^-)\subset A_i\subset\Psi(V_i^+).
+\]
+If $p\in V_i^-$ and $x=\Psi(p)$, then by \eqref{eq:p3-dev} $|x-\Psi(i)|\le(1+\eta')(1+\zeta)d(p,i)<(1+\zeta)d(p,j)\le|x-\Psi(j)|$ for every site $j\ne i$ in the window, and the points of $\mathsf F_0$ are farther from $x$ than $\Psi(i)$; so $x\in A_i$. If $x\in A_i$, then $|x-\Psi(i)|\le3$, so $x=\Psi(p)$ with $d(p,i)\le3$; for a site $j$ with $\Psi(j)\in Y_0$ we get $(1+\zeta)d(p,i)\le|x-\Psi(i)|\le|x-\Psi(j)|\le(1+\zeta)(1+\eta')d(p,j)$, and the other sites are at distance more than $6$ from $p$; so $p\in V_i^+$.
+
+By \cref{lem:p3-hausdorff} and \eqref{eq:p3-dev}, for Borel sets $\mathsf G\subset B(i_\alpha,\varkappa)$, with volumes in contact units,
+\[
+ (1+\zeta)^3\mu(\mathsf G)\le\LL^3(\Psi(\mathsf G))\le(1+\zeta)^3(1+\eta')^3\mu(\mathsf G).
+\]
+A point of $V_i^+\setminus V_i^-$ lies, for some site $j$ with $d(i,j)\le7$, in the set $\mathsf S_j$ of the points $p\in B(i,3)$ with $d(p,j)\le(1+\eta')d(p,i)$ and $d(p,i)\le(1+\eta')d(p,j)$. For $p\in\mathsf S_j$, $x=\Psi(p)$, $a=\Psi(i)$ and $b=\Psi(j)$, \eqref{eq:p3-dev} gives $|x-a|\le(1+\eta')^2|x-b|$ and $|x-b|\le(1+\eta')^2|x-a|$, hence $\big||x-a|-|x-b|\big|\le15\eta'$, while $|x-a|\le4$ and $|a-b|\ge1$. On this set the function $\mathsf G_{ab}(x)=|x-a|-|x-b|$ has a gradient of norm at least $\frac16$: its square is $2(1-\cos\gamma)$, with $\gamma$ the angle of the triangle $a,b,x$ at $x$, and $2|x-a||x-b|(1-\cos\gamma)=|a-b|^2-(|x-a|-|x-b|)^2\ge\frac34$, while $|x-a||x-b|\le20$. Its level sets are sheets of hyperboloids of revolution or a plane, boundaries of convex sets, and meet $B(a,4)$ in area at most $64\pi$. By the coarea formula $\LL^3(\Psi(\mathsf S_j))\le C\eta'$. There are boundedly many sites $j$, by \eqref{eq:p3-G2D}, so $\mu(V_i^+\setminus V_i^-)\le C\eta'$. Therefore
+\[
+ (1+\zeta)^3\mu(V_i^-)\le|A_i|\le(1+\zeta)^3(1+\eta')^3\mu(V_i^+),\qquad\mu(V_i^-)\le u_i\le\mu(V_i^+)\le\mu(V_i^-)+C\eta',
+\]
+and, as $u_i\le\mu(B(i,2))\le8\,\mathsf U_\circ$ by \textup{(G1)}, the sites being $2$-covering, we obtain $|\theta^\alpha_i|\le C\eta'\le C\eta_\alpha$.
+
+\emph{Step 3: the credit.} Let $i\in B(i_\alpha,2L_0)$. The points of $Y_0$ within $2$ of $\Psi(i)$ are developed sites, so the star of $\Psi(i)$ is the same in $Y_0$ and in $\mathcal Y$; by Step~1 the same holds for every developed point within $R_*+18$ of the images of $B(i_\alpha,2L_0)$, since $Y_0$ and $\mathcal Y$ coincide in $B(\mathsf c,\rho_2)$. If $i\in\mathfrak D$, this star is not $\frac\delta4$-ideal by \cref{lem:p3-regdev}(ii), and $c^\alpha_i\ge\beta_1$, the constant of \cref{lem:p3-credit}(a) for $\delta/4$. If $i$ is regular, then by \cref{lem:p3-regdev}(i) the images $\Psi(j_a)$ of the twelve sites in contact with $i$ are within $2C_{\mathsf T}\delta\le\eps_0$ of the points of an ideal star about $\Psi(i)$, and by \cref{lem:p3-credit}(b) and \eqref{eq:p3-dev}
+\[
+ c^\alpha_i\ \ge\ \frac{\sqrt2}{192}\sum_a\big(|\Psi(j_a)-\Psi(i)|-1\big)\ \ge\ \frac{\sqrt2}{192}\sum_{e\ni i}t_e .
+\]
+So $c^\alpha_i\ge\beta z_i$ with $\beta=\min\{\beta_1,\sqrt2/192\}$.
+
+\emph{Step 4: the current.} By \cref{lem:p3-credit} the absolute row sums are bounded by an absolute constant. If $\varrho_i\le R_0'$, the ball $B(i,R_0')$ contains a point $k$ of $\mathfrak D\cup Z$, for which $z_k+\ind_Z(k)\ge1$, and the second line of \eqref{eq:p3-oldchart} holds. Let $\varrho_i>R_0'=R_*+16$, and $y=\Psi(i)$. Every site within $R_*+16$ of $i$ is regular and not marked.
+
+\emph{A fit.} The points of $Y_0$ within $R_*$ of $y$ are images of sites $j$ with $d(i,j)\le R_*$. Their stars in $Y_0$ are $2C_{\mathsf T}\delta$-ideal by \cref{lem:p3-regdev}(i), hence $\delta_*$-ideal by \cref{lem:p3-stars}(e). By \cref{lem:p3-inference}, applied to $Y_0-y$, there are a Barlow packing $\Pi$ and an injective map $\iota\colon Y_0\cap B(y,14)\to\Pi$ which moves points by at most $\eps_{\rm fit}$ and whose image contains $\Pi\cap B(y,14-\eps_{\rm fit})$.
+
+\emph{Its improvement.} Let $\mathcal K$ be the core of the cells of $\Pi$ that meet the open ball $B(\iota(y),9.5)$, and $\Pi'$ the set of the points of $\Pi$ within $2$ of $|\mathcal K|$. They lie within $13$ of $\iota(y)$, so each $x\in\Pi'$ is $\iota(p_x)$ for a unique $p_x\in Y_0$, and $|p_x-x|\le\eps_{\rm fit}\le\eps_{\mathsf c}$. By \cref{lem:p3-distorted}(a) there is a proper motion $\mathsf g$ with $|p_x-\mathsf gx|\le C_{\mathsf c}\mathsf E$ at the vertices of $\mathcal K$. Let $\{x,x'\}$ be an edge of a cell of $\mathcal K$. Then $p_x=\Psi(k)$ and $p_{x'}=\Psi(k')$ for sites with $d(i,k)\le12$, and $|p_x-p_{x'}|\le1+2\eps_{\rm fit}\le1.255$. As $k$ is regular, the only points of $\mathcal Y\setminus\{\Psi(k)\}$ within $1.255$ of $\Psi(k)$ are the images of the sites in contact with $k$ (\cref{lem:p3-regdev}(i)); so $e=\{k,k'\}$ is a contact, and by \eqref{eq:p3-dev}
+\[
+ 1+t_e\le|p_x-p_{x'}|\le(1+\eta')(1+t_e)\le1+t_e+2\eta' .
+\]
+Hence $\xi:=C_{\mathsf c}\mathsf E\le C_{\mathsf c}\big(\sum_{k:\,d(i,k)\le12}z_k+2\eta'\big)$, and $\xi\le2C_{\mathsf c}\delta\le\xi_0$. Now $\mathsf g\Pi$ is a Barlow packing, and $\iota'=\mathsf g\circ\iota$, restricted to $Y_0\cap B(y,8)$, is a two-way fit through the radius $8$ about $y$ with error $\xi$. Indeed, for $p\in Y_0\cap B(y,8)$ the point $\iota(p)$ lies in $B(\iota(y),9.5)$, so it is a vertex of $\mathcal K$ and $|p-\mathsf g\iota(p)|\le\xi$. And if $\pi\in\Pi$ with $|\mathsf g\pi-y|\le8-\xi$, then $|\pi-\iota(y)|=|\mathsf g\pi-\mathsf g\iota(y)|\le8$, so $\pi$ is a vertex of $\mathcal K$, $\pi=\iota(p)$ with $|p-\mathsf g\pi|\le\xi$, and $p\in B(y,8)$. By \cref{lem:p3-credit}(c),
+\[
+ \sum_j|B^\alpha_{ij}|\le C\xi\le C\sum_{k:\,d(i,k)\le12}z_k+C\eta_\alpha .\qedhere
+\]
+\end{proof}
+
+\subsection{The cut-off near the bad set and the charges}
+For a small $\tau\in(0,1/(2R_0'+40)]$ and $J$ with $\tau J\ge2$ put
+\begin{equation}\label{eq:p3-lambda}
+ \lambda_i=\frac{\big(e^{-\tau(\varrho_i-r_0)_+}-e^{-\tau J}\big)_+}{1-e^{-\tau J}},\qquad g_i=f_i(1-\lambda_i),\qquad K=1+r_0+J,\qquad M=\sum_if_i\lambda_iz_i,
+\end{equation}
+and $\lambda\equiv0$ if $\mathfrak D\cup Z=\emptyset$. Thus $\lambda_i=1$ within $r_0$ of the bad set $\mathfrak D\cup Z$ and $\lambda_i=0$ beyond $r_0+J$. Let $R_2=2$, a margin which is used in \cref{sec:p3-W3}, and $Y_*=\{i\in Y:\ \varrho_i>r_0+J+R_2\}$.
+
+\emph{The charges} on $X\cup Y$ are
+\begin{equation}\label{eq:p3-charges}
+ q_i=\ind_{X\triangle Y}(i)+\ind_{\mathfrak D}(i)+\ind_{Y_*}(i)\Big(\ind_{\rm HCP}(i)+\sum_{e\ni i}d_e^2\Big),
+\end{equation}
+where $\ind_{\rm HCP}(i)=1$ if the regular site $i$ is of hexagonal type. They do not depend on $f$, and they are bounded by $2+12\delta^2$. Write
+\[
+ B=\sum_if_i\ind_{\mathfrak D}(i),\qquad H=\sum_{i\in Y_*}f_i\ind_{\rm HCP}(i),\qquad Q=\sum_{i\in Y_*}f_i\sum_{e\ni i}d_e^2,\qquad\mathcal R=\flux(f)+\cE .
+\]
+For a contact $e$, $g_e$ denotes the mean of $g$ over its two endpoints. In $\flux(f)$ the oscillations are taken over the balls $B(i,C_\flux D)$; the constant $C_\flux$ is fixed at the end of the proof, after $K$, and is at least $K+2R_0'+40$.
+
+\subsection{The pairing estimate near the bad set}
+\begin{proposition}[Pressure near the bad set \stR, given \textup{(K1)--(K6)}]\label{prop:p3-P}
+With the notation above, there is a constant $C$ independent of $\tau$, $J$, $L_0$, $\zeta$ and $s$ such that
+\begin{equation}\label{eq:p3-P}
+ \sum_if_i\lambda_i(u_i-v)\ \ge\ \beta M-C\Big\{(\tau+L_0^{-1})M+K^3\big(e^{-\tau J}+\zeta\big)B\Big\}-C_{K,L_0}\mathcal R .
+\end{equation}
+Moreover $M\ge B$, and for $s\ge19$
+\begin{equation}\label{eq:p3-lambda-part}
+ -CK^3B-C_{s,K,L_0}\mathcal R+P_s\sum_if_i\lambda_i(u_i-v)\ \le\ \sum_if_i\lambda_ir_i\ \le\ C_{s,K,L_0}(B+\mathcal R).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: sums over neighbourhoods of the bad set.} Let $K',R\ge0$ with $K'+R\le K+2R_0'+40$. Then
+\begin{equation}\label{eq:p3-collar}
+ \sum_{i:\,\varrho_i\le K'}f_i\le CK^3B+C_{K,L_0}\mathcal R,\qquad\sum_{i:\,\varrho_i\le K'}\osc_{B(i,R)}f\le C_{K,L_0}\mathcal R .
+\end{equation}
+Assign each such $i$ to a nearest point $\mathsf b(i)$ of $\mathfrak D\cup Z$; a point receives at most $CK^3$ sites, by \eqref{eq:p3-G2D} with $D=1$ and $t=K'\le3K\le\rho_0$; here $C$ does not depend on $J$, because $K'\le K+2R_0'+40=K+2R_*+72\le3K$ on account of $K\ge r_0=R_*+60$. If $\mathsf b=\mathsf b(i)\in\mathfrak D$, then $f_i\le f_{\mathsf b}+\osc_{B(\mathsf b,K')}f$ and $\osc_{B(i,R)}f\le\osc_{B(\mathsf b,K'+R)}f$, and the latter oscillation is at most the term $D=1$ of $\flux(f)$ at $\mathsf b$, because $q_{\mathsf b}\ge1$ and $C_\flux\ge K'+R$. If $\mathsf b\in Z$, use $f_i\le1$, $\osc f\le1$ and \eqref{eq:p3-marks}.
+
+\emph{Step 2: the cut-off is slowly varying.} Let $i,k$ be sites with $d(i,k)\le R_0'+20$. Then
+\[
+ \lambda_i\le C(\lambda_k+e^{-\tau J}),\qquad|\lambda_i-\lambda_k|\le C\tau(\lambda_k+e^{-\tau J}).
+\]
+Indeed, let $\Lambda(\varrho)=e^{-\tau(\varrho-r_0)_+}$. As $\varrho$ is $1$-Lipschitz and $\tau(R_0'+20)\le1$, $\Lambda(\varrho_i)\le e\,\Lambda(\varrho_k)$, and $\Lambda(\varrho_k)\le\lambda_k+e^{-\tau J}$; this gives the first bound, since $1-e^{-\tau J}\ge\frac12$. The function $\varrho\mapsto(\Lambda(\varrho)-e^{-\tau J})_+$ has the Lipschitz constant $\tau\Lambda$ on every interval, so $|\lambda_i-\lambda_k|\le2\tau(R_0'+20)\,e\,\Lambda(\varrho_k)$.
+
+\emph{Step 3: pairing in one chart.} Let $\alpha$ be an accurate chart and $h_i=\pi^\alpha_if_i\lambda_i$, which vanishes outside $B(i_\alpha,L_0)$. Multiply the first relation in \eqref{eq:p3-oldchart} by $h_i$ and sum over the sites:
+\[
+ \sum_ih_i\big((1+\zeta)^3u_i-v\big)\ \ge\ \beta\sum_ih_iz_i-\sum_{i,j}h_iB^\alpha_{ij}-C\eta_\alpha\sum_ih_i .
+\]
+By antisymmetry, $\sum_{i,j}h_iB^\alpha_{ij}=\frac12\sum_{i,j}(h_i-h_j)B^\alpha_{ij}$, the sums being over the sites of $B(i_\alpha,L_0+11)$. Let $d(i,j)\le11$. Then
+\[
+ |h_i-h_j|\le|\pi^\alpha_i-\pi^\alpha_j|\,f_i\lambda_i+\pi^\alpha_j\big(\lambda_i|f_i-f_j|+f_j|\lambda_i-\lambda_j|\big),
+\]
+and the difference vanishes unless $\lambda_i+\lambda_j>0$, which implies $\varrho_i\le K+11$. By Step~2 and the Lipschitz bound of the partition,
+\[
+ |h_i-h_j|\le C\,\Theta_i,\qquad\Theta_i=\begin{cases}(\tau+L_0^{-1})f_i(\lambda_i+e^{-\tau J})+\osc_{B(i,11)}f&\text{if }\varrho_i\le K+11,\\0&\text{otherwise.}\end{cases}
+\]
+With the second line of \eqref{eq:p3-oldchart}, and writing $\mathsf S_i=\sum_{k:\,d(i,k)\le R_0'}(z_k+\ind_Z(k))$,
+\[
+ \Big|\sum_{i,j}h_iB^\alpha_{ij}\Big|\le C\sum_{i\in B(i_\alpha,L_0+11)}\Theta_i\,(\mathsf S_i+\eta_\alpha).
+\]
+\emph{Step 4: summation over the charts.} A site lies in $B(i_\alpha,L_0+11)$ for boundedly many $\alpha$. A chart that is not accurate has its support in $Z$, where $z=0$ and $(1+\zeta)^3u_i-v\ge-v$. Since $\sum_\alpha\pi^\alpha=1$,
+\[
+ \sum_if_i\lambda_i\big((1+\zeta)^3u_i-v\big)\ \ge\ \beta M-C\sum_i\Theta_i\mathsf S_i-C\sum_{\alpha\ \mathrm{accurate}}\eta_\alpha\,\#\big(Y\cap B(i_\alpha,L_0+11)\big)-v\,\#Z .
+\]
+The last two terms are at most $C_{L_0}\cE$, by the definition of $\cE$ and \eqref{eq:p3-marks}. In the remaining sum exchange the order:
+\[
+ \sum_i\Theta_i\mathsf S_i=\sum_k\big(z_k+\ind_Z(k)\big)\sum_{i:\,d(i,k)\le R_0'}\Theta_i .
+\]
+Only the $k$ with $\varrho_k\le K+R_0'+11$ contribute. For $d(i,k)\le R_0'$ we have $f_i\le f_k+\osc_{B(k,R_0')}f$, $\lambda_i\le C(\lambda_k+e^{-\tau J})$ by Step~2, and $\osc_{B(i,11)}f\le\osc_{B(k,R_0'+11)}f$; and there are boundedly many such $i$. Hence, with $z_k+\ind_Z(k)\le1$,
+\[
+ \sum_i\Theta_i\mathsf S_i\le C(\tau+L_0^{-1})\Big(M+e^{-\tau J}\!\!\!\sum_{k:\,\varrho_k\le K+R_0'+11}\!\!\!f_k\Big)+C\!\!\!\sum_{k:\,\varrho_k\le K+R_0'+11}\!\!\!\osc_{B(k,R_0'+11)}f+C\,\#Z .
+\]
+By \eqref{eq:p3-collar} with $K'=K+R_0'+11$ and $R=R_0'+11$, and by \eqref{eq:p3-marks},
+\[
+ \sum_if_i\lambda_i\big((1+\zeta)^3u_i-v\big)\ \ge\ \beta M-C(\tau+L_0^{-1})\big(M+K^3e^{-\tau J}B\big)-C_{K,L_0}\mathcal R .
+\]
+Finally $0\le((1+\zeta)^3-1)u_i\le C\zeta$, because $u_i\le8\,\mathsf U_\circ$, and $\sum_if_i\lambda_i\le CK^3B+C_{K,L_0}\mathcal R$ by \eqref{eq:p3-collar}, $\lambda$ being supported in $\{\varrho<r_0+J\}$. This proves \eqref{eq:p3-P}.
+
+\emph{Step 5.} $M\ge B$ because $\lambda=z=1$ on $\mathfrak D$. In $\sum_if_i\lambda_ir_i$ the pair terms are nonnegative, the constants contribute $-e_s\sum_if_i\lambda_i\ge-CK^3B-C_{K,L_0}\mathcal R$ by \eqref{eq:p3-collar} and $e_s\le e_{19}$, and the pressure terms are $P_s\sum_if_i\lambda_i(u_i-v)$; this is the lower bound in \eqref{eq:p3-lambda-part}. For the upper bound, $|r_i|\le C_s$: the pair sum is bounded by the counts \eqref{eq:p3-G2D} of the sites in the balls of radius $2D$ at the dyadic scales $D$, which give at most $CD^{7/2}$ sites at distances between $D$ and $2D$, and $u_i\le8\,\mathsf U_\circ$; and \eqref{eq:p3-collar} applies.
+\end{proof}

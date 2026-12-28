@@ -1,0 +1,227 @@
+% ---------------------------------------------------------------------
+\section{Tests of the argument and benchmarks}\label{sec:p3-tests}
+The source closes its three-dimensional part with tests designed to separate a failure of one estimate from a failure of the mechanism, with two benchmark geometries, and with a section of finite computations and experiments \cite[Sect.~13, 14]{OKU}. They are written out in this section and the next. Statements proved here carry marks as before; numbers taken from the source are identified as such.
+
+\subsection{Where an error would show}
+The source lists the points at which each of the three groups of estimates is exposed.
+\begin{enumerate}[label=\textup{\arabic*.},nosep]
+\item \emph{Comparison.} The tolerances, the lengths of the collars, the radius of the partition and the pruning parameter are fixed before the exponent, and the exponent before $N\to\infty$ (\cref{sec:p3-marks,thm:p3-effective}). A bound for the total energy of periodic configurations cannot replace the control of the currents in \cref{lem:p3-credit}: neighbouring windows may have different saturations, and their common lower credit is in the contact excesses and deficiencies; the deficiencies are nominated chart by chart (\cref{sec:p3-marks}). Every cubic star beyond the collar contributes its squared strains even if no hexagonal star occurs. For a dilation without defects the test is $6(k+\sum_D\bar\alpha_D)=0$ (\cref{lem:p3-cancel}); it fails if the pressure is taken from the first two shells only (\cref{ex:p3-truncation}).
+\item \emph{Zero excess.} The vanishing of the signed total is used only after comparison with two nonnegative terms \eqref{eq:p3-null}. The flat charts preserve the length distance in both directions. The meridians are tested on the tangent cones obtained from the configurations (\cref{prop:p3-atlas}). The balance identity counts the transverse angle with multiplicity one: on a round shell of radius $R$ one has $B=R^{-2}\Pi$ in \cref{lem:p3-balance}, and $Y(x)=x$ gives $3R^{-2}$ per unit area on both sides. The parameter $u$ of \cref{lem:p3-noturn} tests also a continuous singular turning of the tangent, which an argument by differentiation in the arc length would miss.
+\item \emph{Positive cost.} The splitting has separate bounds (\cref{lem:p3-splitting}); the annular test is applied to complete trees of discs in one system of labels (\cref{prop:p3-disc}); the plate problem keeps the net bounds fixed in the limit of large plates, and both the cuts of the lower bound and the templates of the recovery are compared with the same relaxed infimum \eqref{eq:p3-plate-inf}. The values of a field whose jump set may have infinite area are rounded to finitely many classes before its metric and normals are changed (Step~3 of the proof of \cref{prop:p3-lower}).
+\end{enumerate}
+
+\subsection{Signed cancellation on a flat torus}
+\begin{example}[Small excess with large unsigned variation \stR]\label{ex:p3-torus-cancel}
+Let $c=2^{-1/3}$ and let $\mathbb T$ be the flat torus with periods $2ce_j$, of volume $A=4$. For an integer $n$ and $a=1/n$ the points $cak$, $k\in D_3$, form $N=4n^3$ sites on $\mathbb T$, a copy of $hL_3$ with $h=a$. Let $\frac12<\gamma<1$ and move the site $cak$ to
+\[
+ x_k=cak+c\,a^{1+\gamma}(-1)^{k_1}e_2 .
+\]
+\emph{The excess is small.} For a fixed difference $m=k-k'$ the first-order change of the energy is the scalar product of a fixed vector with $\sum_k(\delta_k-\delta_{k-m})$, where $\delta_k$ is the displacement; this sum is $(1-(-1)^{m_1})\,c\,a^{1+\gamma}e_2\sum_k(-1)^{k_1}=0$, because $k_1$ takes even and odd values equally often on a period. The second-order terms are bounded by $C_sNa^{2\gamma}$ in spacing units, the relative displacements being at most $2ca^\gamma$ and the tail of the lattice sum being summable; and the difference between the sums over all periodic images and over the nearest images is $O_s(N^2a^s)$. Hence
+\[
+ h^2\,\big|h^sE_s-NZ_{3,s}\big|\le C_s\big(a^{2\gamma-1}+a^{s-4}\big)\longrightarrow0\qquad(s>4).
+\]
+\emph{The interpolated rotation is not of bounded variation uniformly.} Interpolate the displacements affinely on the mesh of \cref{sec:p3-contact}, the centre of an octahedron receiving the mean of its six vertices. Let $k$ be an octahedral centre, a point of $\Z^3$ with odd coordinate sum, and $\tau=(-1)^{k_1}$. In units of $ca^{1+\gamma}$ the four vertices $k\pm e_2,k\pm e_3$ are displaced by $\tau$ along $e_2$ and the two vertices $k\pm e_1$ by $-\tau$, so the centre is displaced by $\tau/3$. On the simplex spanned by $k$ and $k+\sigma_je_j$, $j=1,2,3$, $\sigma_j=\pm1$, the gradient of the displacement is therefore
+\[
+ \frac{\tau a^\gamma}3\ e_2\otimes(-4\sigma_1,\,2\sigma_2,\,2\sigma_3).
+\]
+Its skew part changes by a fixed multiple of $a^\gamma$ when $\sigma_3$ changes sign, and so does, to first order, the rotation of the polar decomposition. The quartic tensor detects this, its stabiliser being finite. There are of the order of $a^{-3}$ such common faces, each of area of the order of $a^2$; the variation of the tensor of the interpolated rotation is of the order of $a^{\gamma-1}\to\infty$, although the tensor converges uniformly to a constant.
+
+\emph{The observed class is constant.} For the rule of \cref{sec:p3-fields}, opposite spokes $\pm v$ of a site have equal increments of displacement, namely $c\,a^{1+\gamma}\tau((-1)^{v_1}-1)e_2$, so the perturbation of $\sum_jz_j\otimes v_j$ cancels in pairs; the unperturbed matrix is a positive multiple of the identity, because $\sum_jv_j\otimes v_j$ commutes with $G_3$. For the matching of the spokes with their unperturbed vectors the sum $\sum_j\langle z_j,Rv_j\rangle=\tr\big(R^\top\sum_jz_j\otimes v_j\big)$ is therefore maximal exactly for $R=I$. A matching that differs from this one by a proper symmetry of the star gives a rotation in the same class; every other matching has a fixed positive mismatch for all rotations and is not minimal once $a^\gamma$ is small. So the observed class is that of the identity at every site, and at every point, for all large $n$.
+\end{example}
+\noindent The example shows why the proof of \cref{thm:p3-coframe} splits the measured field before it estimates variations, and why the observation rule uses a least squares fit. A numerical evaluation of the excess for $s=6$, $\gamma=\frac34$ and the amplitude reduced by the factor $\frac1{10}$ is reported in \cref{app:comp}.
+
+\begin{remark}[The scales of the recovery and of the lower bound \stR]\label{rem:p3-powers}
+Let $H=1/h$. In \cref{prop:p3-upper} the leaves have the side $\ell\asymp h^\alpha$, and in \cref{sec:p3-lower} the boxes have the side $r=h^\beta$, with $\eps=h/r$. The error terms that restrict the two exponents are the following powers of $h$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+term & where & exponent & at the value used\\\midrule
+$H\ell^4$,\quad$h/\ell^3$ & strain of the leaf maps; collars of the fine faces & $4\alpha-1$,\quad$1-3\alpha$ & $\frac15$,\quad$\frac1{10}$\quad($\alpha=\frac3{10}$)\\
+$r^3/h$ & rows of a box and of its flattening (\cref{lem:p3-flatten}) & $3\beta-1$ & $\frac15$\quad($\beta=\frac25$)\\
+$h/r^2$ & the window error $\eps^2\cE$ of one box & $1-2\beta$ & $\frac15$\quad($\beta=\frac25$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+They are positive exactly for $\frac14<\alpha<\frac13$ and for $\frac13<\beta<\frac12$. For the adjustment of the count in \cref{sec:p3-count}, $H^\vartheta$ reserved cubes of side $H\ell$ have volume $V\asymp H^{\vartheta+3-3\alpha}$ and surface $S\asymp H^{\vartheta+2-2\alpha}$ in spacing units, and the count error is $O(H^2/\ell)=O(H^{2+\alpha})$; the two costs $S$ and $(H^{2+\alpha})^2/V$ are $o(H^2)$ if and only if $5\alpha-1<\vartheta<2\alpha$. For $\alpha=\frac3{10}$, $\vartheta=\frac{11}{20}$, the values used there, both are $H^{39/20}$. The source uses boxes of the side $h^{3/10}$ in the lower bound as well, which requires a finer comparison of the rows than \cref{lem:p3-flatten}.
+\end{remark}
+
+\subsection{Two benchmarks}
+\begin{proposition}[A flat torus at every count \stR; the lower bound given \cref{thm:p3-W}]\label{prop:p3-torus}
+Let $\mathbb T=\R^3/\mathsf B\Z^3$ be a flat torus of volume $A$, with its intrinsic distance, and $s>4$. There is $C$ such that for all large $N$
+\[
+ h^2\big(h^s\cM_{3,s}(\mathbb T,N)-NZ_{3,s}\big)\le C\,h^{2/5}.
+\]
+If moreover $s\ge s_0$, the threshold of \cref{thm:p3-W}, the left-hand side is at least $-Ch^{s-4}$, and it tends to zero.
+\end{proposition}
+\begin{proof}
+\emph{Upper bound.} Let $L_3=\mathsf C\Z^3$, $\det\mathsf C=1$, and round the entries of $h^{-1}\mathsf C^{-1}\mathsf B$ to integers; the resulting matrix $\mathsf P$ has $\det\mathsf P=N'=N+O(h^{-2})$. The lattice $\mathsf F L_3$, $\mathsf F=\mathsf B\mathsf P^{-1}\mathsf C^{-1}$, contains the periods, has $N'$ points on $\mathbb T$, and $\mathsf F=h(I+O(h))$. The normalised matrix $(N'/A)^{1/3}\mathsf F$ has determinant one and equals $I+\mathsf E$ with $\mathsf E=O(h)$, hence $\tr\mathsf E=O(h^2)$, and by \cref{lem:pressure} the rows of this lattice, in its own spacing units, are $Z_{3,s}+O(h^2)$.
+
+To reach the count $N$, keep the sites outside a cube of side $\ell=h^{1/5}$ and volume $V$; their number is $N_o=\rho_o(A-V)+\epsilon$ with $\rho_o=N'/A$ and $|\epsilon|\le C(\ell/h)^2$. In the concentric cube of volume $V_i=V-O(h\ell^2)$, inset by $h$, place a translate of the lattice $\rho_i^{-1/3}L_3$ of density $\rho_i=(N-N_o)/V_i$; a suitable translate has at least $N-N_o$ points in the cube, of which exactly $N-N_o$ are kept. With $\rho=N/A$ and $u_o=\rho_o/\rho-1$, $u_i=\rho_i/\rho-1$ we have $u_o=O(h)$ and $u_i=O(h/\ell^3)$. The interactions inside each of the two regions are bounded by the complete rows of the respective lattices, which in units of $h$ are $(1+u_o)^{s/3}(Z_{3,s}+O(h^2))$ and $(1+u_i)^{s/3}Z_{3,s}$. The interactions between the regions are $O((\ell/h)^2)$: at depth $jh$ from the wall there are $O((\ell/h)^2)$ sites, each with a row of the other region of size $C(1+j)^{3-s}$, and $s>4$. With $V_o=A-V$ and $\mathsf K=N-N_o$, the definitions give $\rho(u_oV_o+u_iV_i)=\rho(V-V_i)-\epsilon$ and hence
+\[
+ N_ou_o+\mathsf Ku_i=\rho(V-V_i)-\epsilon+\rho\big(V_ou_o^2+V_iu_i^2\big)+\epsilon u_o .
+\]
+Expanding $(1+u)^{s/3}$ to second order and multiplying by $h^2$, the terms are $h^2\rho(V-V_i)=O(\ell^2)$, $h^2\epsilon=O(\ell^2)$, $h^2\rho V_ou_o^2=O(h)$, $h^2\rho V_iu_i^2=O(h/\ell^3)$, the strain term $h^2N\,O(h^2)=O(h)$ and the cross term $O(\ell^2)$. With $\ell=h^{1/5}$ the sum is $O(h^{2/5})$.
+
+\emph{Lower bound.} Lift a configuration on $\mathbb T$ to a periodic configuration of density one in spacing units. A pair of images that the nearest-image distance omits is at distance at least half the systole, since two images closer than that would differ by a nonzero period shorter than the systole; the same holds for the images of a point itself. As $s>3$, the omitted terms are at most $Ch^s$ per ordered pair in spacing units, in total $CN^2h^s$. By \cref{cor:p3-periodic} the energy per point of the lift is at least $Z_{3,s}$, and the energy of the lift exceeds the energy on $\mathbb T$ by the omitted terms. Hence $h^s\cM_{3,s}(\mathbb T,N)-NZ_{3,s}\ge-CN^2h^s$, which is $-CA^2h^{s-6}$.
+\end{proof}
+\noindent For the chords of a smooth isometric embedding of $\mathbb T$ the same trial costs in addition $O(h)$ if $s>5$, $O(h\log(1/h))$ if $s=5$ and $O(h^{s-4})$ if $4<s<5$: the relative difference of chord and intrinsic distance at distance $hD$ is $O((hD)^2)$, which gives $h^2\cdot N\cdot h^2\sum_{D\lesssim1/h}D^{5-s}$ over the dyadic $D$.
+
+\begin{proposition}[The round three-sphere \stR]\label{prop:p3-sphere}
+For the round sphere of radius $R$,
+\[
+ \FF_3(\Sph^3_R)\ \ge\ \frac{4\pi^2}{\sqrt{15}}\,\log(4e)\,R^2=24.324\ldots R^2 .
+\]
+Consequently, under \textup{(P3)}, $\cI_{3,s}(\Sph^3_R)\ge24.32\,c_{3,s}R^2$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:scaling} let $R=1$. Let $U\in\cA_3(\Sph^3)$ and $\eta\in(0,\frac1{16})$. In the sweep of \cref{ex:sphere} consider only the circles $\mathcal C_p$, $p=(a,b)$, with $|\varrho-\frac78|<\eta$, $\varrho=(a^2+b^2)^{1/2}$; these parameters form an annulus $P_\eta$. The circle $\mathcal C_p$ has the length $\mathsf l_p=2\pi(1-\varrho^2)^{1/2}$ and its holonomy is a rotation by $2\pi(1-\varrho)\in(\frac\pi4-2\pi\eta,\frac\pi4+2\pi\eta)$, at distance at least $\delta_\eta=\frac\pi4-2\pi\eta$ from every conjugate of $G_3$, the rotation angles of $G_3$ in $[0,\pi]$ being $0,\frac\pi2,\frac{2\pi}3,\pi$. For every $g\in\SO(4)$ the circles $g\,\mathcal C_p$, $p\in P_\eta$, are the loops of a sweep with $\Lambda=1$, and their holonomies are conjugate to those of the $\mathcal C_p$. By \cref{thm:loop}(b) the jump angles on almost every such loop have sum at least $\delta_\eta$. If one of them is at least $\delta_\eta$, then its value of $\omega$ is at least $\omega(\delta_\eta)$, because $\omega$ increases on $(0,\pi]$; otherwise $\omega(\theta)\ge\theta\log(e\pi/\delta_\eta)$ for every jump, and the sum is again at least $\omega(\delta_\eta)$. So for almost every $p\in P_\eta$
+\[
+ \mathsf N(g,p):=\sum_{x\in g\mathcal C_p\cap J_U}\omega(\theta_U(x))\ \ge\ \omega(\delta_\eta).
+\]
+Integrate over $P_\eta$ and over $\SO(4)$ with its invariant probability measure, and exchange the integrals. This is permitted because $\mathsf N$ is measurable on $\SO(4)\times P_\eta$: for $t>0$ the set $S_t=\{x\in J_U:\omega(\theta_U(x))>t\}$ is a Borel set, and the number $\mathsf n_t(g,p)$ of points of $g\,\mathcal C_p\cap S_t$ is the multiplicity at $(g,p)$ of the Lipschitz map $(g,x)\mapsto\big(g,(g^{-1}x)_3,(g^{-1}x)_4\big)$ restricted to the Borel set $\SO(4)\times S_t$, hence measurable \cite[2.10.10]{Fed}; it does not increase with $t$, and $\mathsf N=\int_0^\infty\mathsf n_t\,\dd t$ is the increasing limit of the sums $2^{-m}\sum_{k\ge1}\mathsf n_{k2^{-m}}$. For fixed $p$ the Poincar\'e formula for the sphere \cite[3.2.48]{Fed}, applied to the circle $\mathcal C_p$ and to the sets $\{\omega(\theta_U)>t\}\subset J_U$ and integrated in $t$, gives
+\[
+ \int_{\SO(4)}\mathsf N(g,p)\,\dd g=\frac{\mathsf l_p}{2\,\HH^3(\Sph^3)}\int_{J_U}\omega(\theta_U)\,\dd\HH^2=\frac{\mathsf l_p}{4\pi^2}\,J_\omega(U;\Sph^3):
+\]
+a moving circle crosses a surface element with a probability proportional to the length times the mean of $|\cos|$ of the angle between a uniformly distributed direction and the normal, which is $\frac12$; the normalisation is fixed by a great circle and a great two-sphere, which meet in two points. (The formula is stated for the orthogonal group; every circle $\mathcal C_p$ is invariant under a reflection, so the mean over $\SO(4)$ is the same. The sets $\{\omega(\theta_U)>t\}$, $t>0$, are Borel sets, countably rectifiable and of finite area because $J_\omega(U;\Sph^3)<\infty$; the circle is the Lipschitz image of an interval.) Hence $J_\omega(U;\Sph^3)\ge4\pi^2\omega(\delta_\eta)/\max_{P_\eta}\mathsf l_p$. As $\eta\to0$ the right-hand side tends to $4\pi^2\cdot\frac\pi4\log(4e)\cdot\frac4{\pi\sqrt{15}}$.
+\end{proof}
+\noindent This is the constant stated in \cite[Sect.~13]{OKU}; it improves the constant $2.9559$ of \cref{ex:sphere}, which was obtained from one sweep. The circle with $\cos\phi=\frac78$ is the one whose holonomy angle $\frac\pi4$ is farthest from the cubic angles. Neither the value of $\FF_3(\Sph^3)$ nor an optimal field is known.
+
+\subsection{Measuring the energy gained by changing the shape}
+Matching area and count removes the leading term from a comparison of two shells.
+\begin{corollary}[Sphere against rounded cube \stR, given \textup{(P3)} and \textup{(P3$'$)}]\label{cor:p3-gain}
+Let $s\ge s_0$, $s>4$, let $S$ be the round three-sphere of area $A$ in $\R^4$, $v_0\le A^{4/3}/16$, and let $K_N\in\cK_{A,v_0}$ be the shells of \cref{prop:p3-recovery} for the four-cube. With chords on both shells,
+\[
+ \Delta_N:=h^2\big(h^s\cM_{3,s}(S,N)-h^s\cM_{3,s}(\partial K_N,N)\big)\longrightarrow\cI_{3,s}(S)\ \ge\ c_{3,s}\,\FF_3(S)>0 .
+\]
+\end{corollary}
+\begin{proof}
+$D_N(S)\to\cI_{3,s}(S)$ by \textup{(P3)}, which includes the chord distance. The recovery gives $\limsup_ND_N(K_N)\le0$ and \textup{(P3$'$)(i)} gives $\liminf_ND_N(K_N)\ge0$ along the same sequence (\cref{cor:p3-recovery}). The difference of the two scaled excesses is $\Delta_N$, the terms $NZ_{3,s}$ cancelling. The inequality is \eqref{eq:compareinf}, and $\FF_3(S)>0$ by \cref{prop:p3-sphere}.
+\end{proof}
+\noindent So for large $N$ the cube-like shells have strictly smaller minimal energy than the sphere of the same area, by an amount of order $h^{-s-2}$; the statement predicts no count at which this sets in. In physical units, for an unordered pair potential $\varepsilon_0(\ell_0/r)^s$ and minimal energies $\mathcal E_S$, $\mathcal E_K$, one has $\Delta_N=2h^{s+2}(\mathcal E_S-\mathcal E_K)/(\varepsilon_0\ell_0^s)$, an area; a common dilation by a factor $\lambda$ at fixed $N$ multiplies it by $\lambda^2$. A relative mismatch $\delta$ of the two areas leaves a bulk contribution $h^2NZ_{3,s}(1-(1+\delta)^{-s/3})$, of order $N^{1/3}|\delta|$; it is negligible only if $\delta=o(N^{-1/3})$. If trial energies with errors $e_S,e_K\ge0$ above the minima, in spacing units, are used, the trial difference $\widehat\Delta_N$ satisfies $\widehat\Delta_N-\Delta_N=h^2(e_S-e_K)$, so bounds $e_S\le b_S$, $e_K\le b_K$ would place $\Delta_N$ between $\widehat\Delta_N-h^2b_S$ and $\widehat\Delta_N+h^2b_K$; a small projected gradient supplies neither bound.
+
+\paragraph{The joint formula}
+The source states the results for $d=2$ and $d=3$ in one theorem \cite[Thm.~13.1]{OKU}: the expansion $\cM_{d,s}=NZ_{d,s}h^{-s}+h^{-(s+d-1)}(\cI_{d,s}(M)+o(1))$ with $\cI_{d,s}$ the minimum of the interface integral; the vanishing of $\cI_{d,s}$ exactly under the common frame property, the infinite interface area and the local size $\kappa r^{d+1}\log(e\pi/(\kappa r^2))$ near a point of nonzero curvature; and the zero sets on convex shells. In this manuscript these are \textup{(B1)--(B3)} of Theorem~B together with Theorem~A, with the hypotheses separated. For $d=2$ the tension in the units of \eqref{eq:D} is $\tau_{2,s}=b_\triangle^{(s+1)/2}G_s$, where $G_s$ is the line tension of the planar paper and $b_\triangle=\frac{\sqrt3}2$; this conversion is carried out in Part~VII.
+
+\paragraph{What the change of dimension preserves}
+At fixed volume of $M$ the two cases compare as follows; the last column is the size of the correction in the energy itself, before multiplication by $h^s$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$d$ & transport & interfaces & correction\\\midrule
+$2$ & a signed angle modulo $\pi/3$ & curves & $N^{(s+1)/2}$\\
+$3$ & ordered rotations modulo $G_3$ & surfaces & $N^{(s+2)/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On a smooth manifold the curvature is tested by shrinking loops (\cref{thm:local}); on a polytope what remains is the transport around whole loops in the regular part of the boundary (\cref{def:compatible}). The intrinsic curvature of a polytope is concentrated on a set of dimension $d-2$, of vanishing $(d-1)$-dimensional measure, which nevertheless decides whether a field without interfaces exists.
+
+\paragraph{A distinction that can be tested}
+A cylindrical bend of a hypersurface can be unfolded isometrically, whereas a piece with two nonzero principal curvatures has nonzero intrinsic curvature by the Gauss equation. In the second case no reduction of the visible misorientations below a threshold removes the constraint: by \cref{thm:local}(b) the interfaces in a small ball have infinite area, and so have those with jump angle below any given threshold. For an experimental test the measured axes must be transported to one base point before rotations are compared, since a list of rotation angles at separate points loses the constraints between the axes; the common residual of the loop law \eqref{eq:looplaw} is then a lower bound for the total jump angle met by the loop, and a value above the uncertainty of the transported rotations excludes a common frame for the connection used. Such a test needs a measured connection and an identified symmetry class. Nothing here asserts that a bulk specimen in three-dimensional space has the kinematics of the boundary of a four-dimensional body, and neither colloidal crystals on curved surfaces nor small particle systems on a three-sphere are in the regime $N\to\infty$ of the theorems.
+
+% ---------------------------------------------------------------------
+\section{Finite calculations and experiments of the source}\label{sec:p3-finite}
+\subsection{Exact checks and lattice sums}
+The rigidity matrices of the regular tetrahedron and octahedron have ranks $6$ and $12$, with $12$ and $18$ unknowns, which leaves the six rigid motions in each case; this is \cref{lem:p3-isostatic}. The source also reports an exact rational test of the bookkeeping of \cref{lem:p3-credit} (column sums, the antisymmetric correction and the weighted current identity) on synthetic data with three old sites, one filler and two nominees; it tests the algebra and gives no bound for a packing. For the holonomy of a model polytope it merges coplanar simplices of the hull, unfolds along a spanning tree and decides whether the remaining rotations are simultaneously conjugate into $G_3$ by matching two nonparallel axes with their possible cubic images; the program of this edition generates the group instead (\cref{app:comp}). For the lattice row the source gives a rigorous enclosure for even $s$: with $m_j$ the number of points of $D_3$ of squared norm $j$ in the cube $\|k\|_\infty\le M$,
+\[
+ 0<2^{-s/3}Z_{3,s}-\sum_{j\ge1}m_jj^{-s/2}\le\sum_{m>M}(24m^2+2)\,m^{-s}\le\frac{26\,M^{3-s}}{s-3},
+\]
+because $(2m+1)^3-(2m-1)^3=24m^2+2$ integer points have $\|k\|_\infty=m$, and their norm is at least $m$. All terms of the finite sum are rational. For $s=20$, $M=10$ this gives
+\[
+ 1.191173847989139587\le Z_{3,20}\le1.191173847989141142 ,
+\]
+which was recomputed for this edition with exact rational arithmetic (\cref{app:comp}). At $s=20$ the row of the hexagonal close packing exceeds that of the cubic one, at unit density and with both sums cut at radius six, by $2.889\cdot10^{-6}$ (recomputed; the source reports $2.89\cdot10^{-6}$). These numbers concern two lattices; they say nothing about arbitrary configurations.
+
+\subsection{The balance at a vertex}
+\begin{corollary}[Vertex balance \stR]\label{cor:p3-vertex}
+Let $P\subset\R^4$ be a convex polytope with nonempty interior, $x$ a vertex and $\Omega_x$ its region of unit normals. Then
+\begin{equation}\label{eq:p3-vertex}
+ \sum_{y\sim x}\beta_{xy}\,\frac{x-y}{|x-y|}=3\int_{\Omega_x}n\,\dd\HH^3(n),
+\end{equation}
+the sum over the vertices $y$ joined to $x$ by an edge, $\beta_{xy}$ being the area of the normal region of that edge.
+\end{corollary}
+\begin{proof}
+\emph{First proof.} On $S^3$ the coordinate functions satisfy $\Delta n_j=-3n_j$ and $\nabla n_j=e_j-n_jn$. By the divergence theorem on the spherical polytope $\Omega_x$, $3\int_{\Omega_x}n=-\int_{\partial\Omega_x}\nu\,\dd\HH^2$ with the outer conormal $\nu$. The boundary of $\Omega_x$ consists of the normal regions of the edges at $x$; on the one of the edge $xy$ the cone $N_xP$ lies in the half-space $\{n\cdot(y-x)\le0\}$, so $\nu=(y-x)/|y-x|$ there.
+
+\emph{Second proof.} For a polytope, $\sigma_P=\sum_e\beta_e\HH^1\res e$: near a relatively interior point of an edge $P$ agrees with a product $\ell\times\mathsf C'$, so \textup{($\sigma$2)} and \cref{lem:p3-density}(ii) apply; near a relatively interior point of a facet or of a two-dimensional face $P$ agrees with a half-space or with a wedge, whose parallel sets have volumes of degree at most two in $\rho$ by the same product argument; and the vertices carry no mass by \cref{lem:p3-density}(i). Of \textup{(S1)} and \textup{(S2)} the proof of \cref{cor:p3-straightness} uses only this formula and the convergence of \cref{lem:p3-density}(iii), which is evident here. So \eqref{eq:p3-straightness} holds for $P$ with $S_3$ the union of the open edges. On an edge from $x$ to $y$ the integrand is the derivative of $Y\cdot\mathsf t$ along the edge, and $\vec\Gamma_P=\sum_x\delta_x\int_{\Omega_x}n$. Comparing the coefficients of $Y(x)$ gives \eqref{eq:p3-vertex}.
+\end{proof}
+\noindent The agreement of the two proofs confirms the constant $3$ and the sign in the balance identity \eqref{eq:p3-balance}, independently of the smooth approximation. \emph{Example.} At the vertex $(1,1,1,1)$ of the cube $[-1,1]^4$ the edges have the directions $e_i$ and $\beta=\frac\pi2$, so the left-hand side is $\frac\pi2(1,1,1,1)$; $\Omega_x$ is the positive orthant of $S^3$, and $\int_{\Omega_x}n_1=\frac1{16}\HH^3(S^3)\,\mathbb E|n_1|=\frac1{16}\cdot2\pi^2\cdot\frac4{3\pi}=\frac\pi6$. The identity holds for every polytope, compatible or not: it does not distinguish the compatible ones; the common frame does. The source reports residuals of \eqref{eq:p3-vertex} between $10^{-16}$ and $10^{-10}$ for the four-cube, the right simplex, the prism of largest volume ratio, the product of two triangles and a sheared box, the right-hand side being evaluated by quadrature on spherical tetrahedra. For this edition the two sides were evaluated at a vertex of the cube, of the right simplex and of the product of two triangles, with agreement to $10^{-11}$ (\cref{app:comp}). The source adds that fitting the coefficient in place of $3$ changes it by less than $2.3\cdot10^{-11}$ in its examples.
+
+\begin{remark}[Two links \stR]\label{rem:p3-link-examples}
+The formula of \cref{lem:p3-link}(c) can be read off in two cases. At a vertex of the four-cube there are four edges with $\beta=\frac\pi2$, so $d=12$; the link consists of four spherical triangles with three right angles, of total area $2\pi=12\cdot\frac\pi6$. At the vertex $e_1$ of the right simplex $\conv\{0,e_1,\dots,e_4\}$ the four edges have $\beta=\frac\pi2,\pi,\pi,\pi$, so $d=3$; the link consists of an equilateral triangle of side $\frac\pi3$ and three isosceles triangles with sides $\frac\pi4,\frac\pi4,\frac\pi3$, of total area $\frac\pi2=3\cdot\frac\pi6$.
+\end{remark}
+
+\subsection{Finite versions of the analytic calculations}
+\emph{The flux identity.} For $F^-=I$ and $F^+=I+\mathsf h\,\mathsf b\otimes n$ with $\mathsf b=(0.3,-0.4,0.7)$, $n=(1,2,-1)/\sqrt6$, let $R^+$ be the rotation of the polar decomposition of $F^+$. The jump relation $[T]=L_{R^-}(\operatorname{skew}(v\otimes n))+O(t^2)$ in Step~2 of the proof of \cref{prop:p3-measured} asserts here that $P(R^+)-P(I)-L_I(\operatorname{skew}(\mathsf h\,\mathsf b\otimes n))$ is of second order in $\mathsf h$. For $\mathsf h=0.1,0.05,0.025,0.0125$ the largest coefficient of this quartic form, divided by $\mathsf h^2$, is $0.5244$, $0.5122$, $0.5061$, $0.5031$ (computed for this edition). The source reports $0.4544$, $0.4437$, $0.4383$, $0.4357$; these are our values multiplied by $\frac{\sqrt3}2$ to the digits given, so the two computations agree up to a normalisation of the tensor which the source does not state.
+
+\emph{The period of a section.} For the field $I+\mathsf b\otimes\dd\arg/(2\pi)$ in a plane, with $\mathsf b\in\eps L_3$, the period on every positively oriented circle about the origin is $\mathsf b$, and the squared distance from $I$ integrated over the annulus $\eps<\rho<R$ is $\int_\eps^R|\mathsf b|^2(2\pi\rho)^{-2}\,2\pi\rho\,\dd\rho=|\mathsf b|^2\log(R/\eps)/(2\pi)$; The source compares a midpoint rule on $512$ sides and a radial integration with these two formulas. The example shows that the bound of \cref{prop:p3-disc} has the right order. Replace the field by $I$ inside the disc of radius $\eps$; then $\nu$ is carried by the circle of radius $\eps$ and has total mass $|\mathsf b|$. With $B_\eps=I$, $\delta=\eps$ and $|\mathsf b|$ of order $\eps$ the mass on a disc of radius $\mathsf b_0$ is $m\asymp\eps\log(e\mathsf b_0/\eps)$, while $|\nu(D_t)|=|\mathsf b|\asymp m/\log(e\mathsf b_0/m)$ for $\eps<t<\mathsf b_0$. On $\Sph^3$ the ordered product of the transport along a polygon with $1024$ sides inscribed in the circle of \cref{prop:p3-sphere} differs from the rotation by $\frac\pi4$ by less than $4.1\cdot10^{-6}$ according to the source.
+
+\emph{The splitting.} The source reports a test of the decomposition of \cref{lem:p3-splitting} on a periodic grid with $28^3$ points, with recombination error below $10^{-14}$. This is an identity of the discrete scheme and gives no bound uniform in the grid.
+
+\subsection{The area of a rounded polytope}
+\begin{lemma}[Steiner polynomial \stR]\label{lem:p3-steiner}
+For a convex polytope $P\subset\R^4$ and $\rho\ge0$,
+\[
+ \HH^3\big(\partial(P+\rho B^4)\big)=\HH^3(\partial P)+\rho\sum_F\HH^2(F)\,\vartheta_F+\rho^2\sum_e\HH^1(e)\,\beta_e+2\pi^2\rho^3,
+\]
+the sums over the two-dimensional faces $F$ with exterior dihedral angles $\vartheta_F$ and over the edges.
+\end{lemma}
+\begin{proof}
+The set of points at distance at most $\rho$ outside $P$ is the disjoint union, up to null sets, of the sets of points whose nearest point lies in the relative interior of a given face. For a facet this is a prism of height $\rho$; for a two-dimensional face the product of the face with a circular sector of radius $\rho$ and angle $\vartheta_F$; for an edge the product with a three-dimensional sector of radius $\rho$ and solid angle $\beta_e$; for a vertex $x$ a four-dimensional sector with solid angle $\HH^3(\Omega_x)$, and these solid angles add up to $2\pi^2$. So the volume of $P+\rho B^4$ is $|P|+\rho\HH^3(\partial P)+\frac{\rho^2}2\sum_F\HH^2(F)\vartheta_F+\frac{\rho^3}3\sum_e\HH^1(e)\beta_e+\frac{\pi^2}2\rho^4$, and its derivative in $\rho$ is the area.
+\end{proof}
+\noindent For the unit four-cube this is $8+12\pi\rho+16\pi\rho^2+2\pi^2\rho^3$. The source uses this polynomial for the parallel bodies of its recovery construction; the proof of \cref{prop:p3-recovery} given here rounds the polytope by mollification and does not need it. The source reports trial runs of that construction with $N=512$, $s=20$ and $\rho=0.4h^{2/3}$ on the cube, the simplex and the prism, with $24$, $10$ and $14$ strips, initial counts $371$, $393$, $353$ and many edits before the count $512$ is reached; the least distances are $0.796h$, $0.811h$, $0.781h$ and the scaled excesses $207.84$, $166.30$, $279.26$ of these trials are large. A separate program for boxes with a flat reservoir reaches the count $N=4096$ from $3729$ initial sites by removing $171$, inserting $450$ and adding $88$ at the end, with least distance about $0.537h$. These runs test the arithmetic of the labels and of the count for the parallel bodies, not the asymptotic statement; their many final edits show why the proof corrects the count by a dilation of the lattice in a cube, as in \eqref{eq:p3-rec-count}, and not by single edits.
+
+\subsection{The particle experiments of the source}
+The following numbers are reported in \cite[Sect.~14]{OKU} from a research archive that was not among the files supplied for this edition; they were not recomputed. The runs minimise $\log(E)/s$ on a shell of unit area by a projected nonlinear conjugate gradient method with line search, from one initial state each, until $Nh\max_i|\nabla_i^{\rm tan}\log(E)/s|\le10^{-6}$ or $3000$ accepted steps; $s=20$ and $N=96$ unless stated. On a rounded box each site follows the shell by the nearest-point projection onto the box followed by the normal offset $\rho$; boxes with one side longer by the factor $1$ or $1.6$ are used, the factor $10$ being excluded by the volume constraint $v_0=\frac1{16}$. The source names Python~3.12.16, \textsf{numpy}~2.3.5 and \textsf{scipy}~1.17.0 as the environment of its program.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+trial on a three-dimensional shell & energy $h^sE$ & scaled excess $D$ & least distance$/h$\\\midrule
+sphere, chord & $162.387$ & $2.2911$ & $1.0305$\\
+sphere, arc & $110.443$ & $-0.1865$ & $1.0531$\\
+rounded cube, $\rho=0.25h^{2/3}$ & $215.694$ & $4.8336$ & $1.0133$\\
+rounded cube, $\rho=0.42h^{2/3}$ & $242.894$ & $6.1309$ & $1.0044$\\
+rounded box $1.6$, $\rho=0.25h^{2/3}$ & $208.390$ & $4.4852$ & $1.0120$\\
+rounded box $1.6$, $\rho=0.42h^{2/3}$ & $224.881$ & $5.2718$ & $1.0048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the chord trial on the sphere the intrinsic energy of the same sites is $113.559$ and the scaled chord surplus $2.329$. A fit of the twelve projected bonds of each site to a cubic star has median relative root mean square discrepancy $0.240$, and none of the $96$ stars passes a test requiring every bond to be within ten per cent: at this count there is no resolved lattice. In a scan over $N=48,96,144$ the scaled excess of the chord sphere is $3.594$, $2.291$, $1.659$ for $s=20$ and $3.571$, $1.987$, $1.170$ for $s=24$, and the trial difference between the sphere and the rounded cube with $\rho=0.25h^{2/3}$ is
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $N=48$ & $N=96$ & $N=144$\\\midrule
+$s=20$ & $2.4430$ & $-2.5426$ & $-0.4441$\\
+$s=24$ & $3.0700$ & $-3.2206$ & $-0.8122$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sign changes in both rows. These are trials, not minima, at counts far from the asymptotic regime and at exponents that may lie below $s_0$; they neither support nor contradict \cref{cor:p3-gain}. For the two-sphere with $N=96$ the source reports a relaxed chord configuration with energy $905.708$ in the units of the planar paper; the arc energy of the same sites is $803.934$, and an independent relaxation for the arc distance gives $803.926$. The triangulation by the convex hull has $96$ vertices, $282$ edges and $188$ faces, and twelve vertices of degree five, in accordance with $\sum_i(6-d_i)=12$. For the plate problem of \cref{sec:p3-plate} it reports the smallest sampled scores $0.7954$, $1.1768$, $1.3312$, $1.2665$ for twists of $5^\circ$, $10^\circ$, $22.5^\circ$, $45^\circ$ about the normal, from finite plates with a truncation of the rows at radius four; the truncation is controlled by the count $(1+4R/q)^3$ of $q$-separated sites in a shell $[R,2R)$, which bounds the omitted part of a row by $(1+4D/q)^3D^{-s}/(1-2^{3-s})$. For the aligned reference plate the reported cost $-3.91\cdot10^{-10}$ lies within the truncation allowance $5.07\cdot10^{-8}$ of zero. No limit of large plates was taken, and the transition structures were not optimised.
+
+\subsection{A separate test: fivefold twins}
+Five crystalline wedges about a common axis are a three-dimensional analogue of an incompatible vertex; only the comparison of crystallographic axes is shared with the shell problem. Two unit normals of type $\{111\}$ of a cubic crystal have the scalar product $\frac13$, so a wedge has the opening $\alpha_0=\arccos\frac13$, and five wedges leave the gap
+\[
+ 2\pi-5\arccos\tfrac13=7.3561^\circ .
+\]
+If a wedge is stretched by $\lambda_r$ radially and $\lambda_t$ tangentially, its opening $\alpha$ satisfies $\tan(\alpha/2)=(\lambda_t/\lambda_r)\tan(\alpha_0/2)$. With $(\mathsf Cz)_j=z_j-\frac15\sum_iz_i$, the source predicts the contrast between the five sectors from their measured openings $\alpha_i$ by
+\[
+ p_j=\Big(\mathsf C\Big[100\log\frac{\tan(\alpha_i/2)}{\tan(\alpha_0/2)}\Big]_{i=1}^5\Big)_j ,
+\]
+the centring removing an accommodation that is common to the sectors; note $\frac{\dd}{\dd\alpha}\log\tan\frac\alpha2=1/\sin\alpha$. The prediction depends on the diagonal model. A common small symmetric strain $E$ produces the same pattern to first order: with $r=(\cos\varphi,\sin\varphi)$ and $t=r'$ the direction of a ray turns by $g(\varphi)=t^\top Er+O(|E|^2)$, and
+\[
+ \frac{g(\varphi+\frac\pi5)-g(\varphi-\frac\pi5)}{\sin\frac{2\pi}5}=t^\top Et-r^\top Er ,
+\]
+because $g(\varphi)=\frac12(E_{22}-E_{11})\sin2\varphi+E_{12}\cos2\varphi$ and $t^\top Et-r^\top Er=(E_{22}-E_{11})\cos2\varphi-2E_{12}\sin2\varphi$. Both sides belong to the second angular harmonic, so a distortion of the image that is common to the sectors can reproduce a correlation with the strain. The following algebraic statement removes an unknown fixed linear distortion of the instrument when two views differing by a quarter turn are available.
+\begin{proposition}[Eliminating a fixed gain \stR]\label{prop:p3-twin}
+Let $F$, $\mathsf M$ be real $2\times2$ matrices, $R$ a rotation of the plane and $\mathsf J$ the rotation by $\frac\pi2$. For the two views $A_0=\mathsf MRF$ and $A_1=\mathsf M\mathsf JRF$,
+\[
+ \tfrac12\big(A_0^\top A_0+A_1^\top A_1\big)=\tfrac12\tr(\mathsf M^\top\mathsf M)\,F^\top F .
+\]
+If the second view is rotated by $\frac\pi2+\delta$ instead, the matrix $\frac12(\mathsf M^\top\mathsf M+\mathsf J_\delta^\top\mathsf M^\top\mathsf M\mathsf J_\delta)$ differs from $\frac12\tr(\mathsf M^\top\mathsf M)I$ by a traceless symmetric matrix of norm $\|\mathsf D\|\,|\sin\delta|$, where $\mathsf D$ is the traceless part of $\mathsf M^\top\mathsf M$ and the norm is the operator norm.
+\end{proposition}
+\begin{proof}
+For a symmetric $2\times2$ matrix $\mathsf S$ one has $\mathsf S+\mathsf J^\top\mathsf S\mathsf J=(\tr\mathsf S)I$; apply this to $\mathsf S=\mathsf M^\top\mathsf M$ and conjugate with $RF$. A traceless symmetric matrix with first row $(x,y)$ has norm $(x^2+y^2)^{1/2}$, and conjugation by a rotation through $\psi$ rotates $(x,y)$ through $2\psi$. So $\mathsf D+\mathsf J_\delta^\top\mathsf D\mathsf J_\delta$ is the sum of the vector $(x,y)$ and of its image under the rotation through $\pi+2\delta$, of length $2|\sin\delta|\,|(x,y)|$.
+\end{proof}
+\noindent From $B=\frac12(A_0^\top A_0+A_1^\top A_1)$ the opening of two wall vectors is $\operatorname{atan2}(\sqrt{\det B},B_{12})$, and $B^{1/2}=(B+\sqrt{\det B}\,I)/(\tr B+2\sqrt{\det B})^{1/2}$, by the Cayley--Hamilton theorem. The source reports, from its project archive, correlations $0.979$ and $0.933$ between prediction and observation across the five grains of two palladium--platinum particles, and for a single scan of a gold particle a root mean square error of $3.198$ for the full prediction against $1.217$ for equal stretch, a fitted amplitude $0.256$, and a correlation that drops from $0.889$ to $0.123$ when a common directional component is removed. No second view of the gold particle exists, and the source concludes that the observation cannot separate a property of the specimen from a distortion of the instrument. It adds a remark on replication: for centred vectors $p$ (prediction) and $y$ (observation) the gain in mean squared error over zero contrast is $\frac15(|y|^2-|y-p|^2)=\frac15(2p\cdot y-p\cdot p)$, and for two independent acquisitions $A$, $B$ with errors of mean zero the quantity $\frac15(p_A\cdot y_B+p_B\cdot y_A-p_A\cdot p_B)$ has the same expectation, whatever the correlation of the errors within one acquisition. These data were not available to us.
+
+\subsection{Scope as stated by the source}
+The source distinguishes three objects in the shell problem: a grain boundary, which is a jump of the orientation on a surface; an edge of the polytope, which carries intrinsic curvature along a line; and the turn between two flat facets across a two-dimensional face, which carries no intrinsic curvature. The recovery replaces the turn by a thin cylinder and spreads the mismatch of the translations over it; the balance identity answers the different question why vanishing excess allows only finitely many straight edges. It states that its results do not evaluate the tension, do not select a member of a family below the endpoint $v_0=A^{4/3}/16$, do not treat the next order when the coefficient vanishes, and give no formula for the cost on nonsmooth moving shells; and that finite temperature, bending stiffness and external loads are outside the model. It records that the planar hypothesis, the local theorems of Hales and the claim of Lebedeva and Petrunin are imported, that the exponent of \cref{thm:p3-effective} has not been computed, that no optimisation run is used as a lower bound, that no formal proof is claimed, and that the work has not been refereed. Where its earlier texts differ from the Unified edition the latter takes precedence; in particular the full pressure is matched against all shells of interaction, the centre of an octahedron receives the mean of the vertices, the test on cut cells keeps signed rows, and failures of windows are counted separately from charged sites. Parts~VI and~VII follow the Unified edition in these points. The audit of this edition agrees with this description and adds the statuses of \cref{sec:p3-status}.

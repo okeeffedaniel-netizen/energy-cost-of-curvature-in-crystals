@@ -1,0 +1,461 @@
+% =====================================================================
+\clearpage
+\part{Faceting}\label{part:faceting}
+In this part the surface is allowed to change. We determine when smooth convex surfaces of fixed area, with volume bounded below, can shed the geometric cost in a Hausdorff limit, that is, when $\Fbar_d(K)=0$ in the sense of \eqref{eq:Fbar}. The answer is complete: for convex bodies in $\R^3$ it is \cref{thm:facet2}, for polytopes in $\R^4$ it is \cref{thm:facet3}, and for arbitrary convex bodies in $\R^4$ it is \cref{thm:closure}, which contains the preceding theorem but needs a longer argument. No particles are involved.
+
+% ---------------------------------------------------------------------
+\section{Rounding a compatible polytope}\label{sec:smoothing}
+Let $n=d+1\in\{3,4\}$ and let $P\subset\R^n$ be a convex polytope with nonempty interior, with facets $F_1,\dots,F_m$ and outer unit normals $n_1,\dots,n_m$. Write
+\[
+ \ell_k(x)=n_k\cdot x-h_k,\qquad P=\{x:\ell_k(x)\le0\ \text{for all }k\},\qquad f=\max_k\ell_k .
+\]
+The function $f$ is convex and $1$-Lipschitz, and $P=\{f\le0\}$. Fix a point $x_{\rm in}$ and a number $r_{\rm in}>0$ with $\ell_k(x_{\rm in})\le-r_{\rm in}$ for all $k$, and let $D_P=\diam P$. Let $\Sigma_i$ be the union of the faces of $P$ of dimension at most $i$. Fix a radial function $\chi\in C_c^\infty(\R^n)$, $\chi\ge0$, positive exactly on the open unit ball, with $\int\chi=1$, and put $\chi_\rho(y)=\rho^{-n}\chi(y/\rho)$,
+\[
+ f_\rho=f*\chi_\rho,\qquad P_\rho=\{f_\rho\le0\},\qquad M_\rho=\{f_\rho=0\}.
+\]
+For $x\in\R^n$ let $I_\rho(x)$ be the set of indices $k$ such that $\ell_k(y)=f(y)$ for some $y$ in the closed ball $\overline B_\rho(x)$. The sets $\{x:k\in I_\rho(x)\}$ are closed, so $I_\rho(x')\subset I_\rho(x)$ for $x'$ near $x$. Finally let
+\[
+ \Psi(t)=\int_{\R^n}|t-y_1|\,\chi(y)\,\dd y .
+\]
+This function is smooth, even and convex, with $\Psi''=2\bar\chi$ for the marginal $\bar\chi$ of $\chi$; it satisfies $\Psi(t)=|t|$ for $|t|\ge1$, $|\Psi'|<1$ on $(-1,1)$ and $\Psi\ge\Psi(0)=:m_1>0$.
+For unit vectors $a\ne-b$ let $R(a\to b)\in\SO(n)$ be the rotation that is the identity on $\{a,b\}^\perp$ and takes $a$ to $b$. If $a,b,c$ lie on an open half of a great circle, in any order, then $R(b\to c)R(a\to b)=R(a\to c)$, because the three rotations turn the plane of the circle by the oriented angles between the points and fix its orthogonal complement. In this notation the unfolding of \cref{sec:poly} is $u_{F'F}=R(n_F\to n_{F'})$.
+
+\begin{lemma}[The mollified polytope]\label{lem:mollify}
+Let $0<\rho\le r_{\rm in}/2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $f_\rho$ is smooth and convex, $f\le f_\rho\le f+\rho$, and $\nabla f_\rho(x)=\sum_kw_k(x)n_k$ with $w_k\ge0$, $\sum_kw_k=1$ and $w_k(x)=0$ for $k\notin I_\rho(x)$. For $j\ge2$, $|D^jf_\rho|\le C_j\rho^{1-j}$ with $C_j$ depending only on $\chi$.
+\item $P_\rho$ is a convex body with $\{f\le-\rho\}\subset P_\rho\subset P$, and $|\nabla f_\rho|\ge c_P:=r_{\rm in}/(2D_P)$ on $M_\rho$. Hence $M_\rho=\partial P_\rho$ is a smooth compact hypersurface with outer unit normal $\nu=\nabla f_\rho/|\nabla f_\rho|$.
+\item If $I_\rho(x)=\{i\}$, then $f_\rho=\ell_i$ near $x$. If $I_\rho(x)=\{i,j\}$ with $i\ne j$, then near $x$, with $a=|n_i-n_j|$,
+\begin{equation}\label{eq:twoplanes}
+ f_\rho=\tfrac12(\ell_i+\ell_j)+\frac{a\rho}{2}\,\Psi\Big(\frac{\ell_i-\ell_j}{a\rho}\Big).
+\end{equation}
+The right-hand side equals $\max(\ell_i,\ell_j)*\chi_\rho$ on all of $\R^n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $f_\rho$ is an average of translates of $f$, hence convex. As $\chi_\rho$ is even with unit mass, Jensen's inequality gives $f_\rho\ge f$, and the Lipschitz bound gives $f_\rho\le f+\rho$. The open sets $\Omega_k=\{\ell_k>\ell_l\text{ for all }l\ne k\}$ are disjoint and cover $\R^n$ up to finitely many hyperplanes, because distinct facets have distinct normals; and $\nabla f=n_k$ on $\Omega_k$. Thus $\nabla f_\rho=(\nabla f)*\chi_\rho=\sum_kw_kn_k$ with $w_k(x)=\int_{x-\Omega_k}\chi_\rho$, and $w_k(x)>0$ only if $\Omega_k$ meets $B_\rho(x)$. Finally $D^jf_\rho=(\nabla f)*D^{j-1}\chi_\rho$ and $\|D^{j-1}\chi_\rho\|_{L^1}=\rho^{1-j}\|D^{j-1}\chi\|_{L^1}$.
+
+(b) The inclusions follow from (a), and $f_\rho(x_{\rm in})\le-r_{\rm in}+\rho<0$. For $x\in M_\rho$ convexity gives $f_\rho(x_{\rm in})\ge\nabla f_\rho(x)\cdot(x_{\rm in}-x)$, so $\nabla f_\rho(x)\cdot(x-x_{\rm in})\ge r_{\rm in}/2$ while $|x-x_{\rm in}|\le D_P$.
+
+(c) Let $x'$ be near $x$. If $I_\rho(x)=\{i\}$, then $f=\ell_i$ on $\overline B_\rho(x')$ and $f_\rho(x')=\ell_i(x')$ since $\int y\chi_\rho=0$. If $I_\rho(x)=\{i,j\}$, then $f=\max(\ell_i,\ell_j)=\frac12(\ell_i+\ell_j)+\frac12|\ell_i-\ell_j|$ on $\overline B_\rho(x')$, and with $\hat e=(n_i-n_j)/a$
+\[
+ \int|(\ell_i-\ell_j)(x'-y)|\chi_\rho(y)\,\dd y=a\rho\int\Big|\frac{(\ell_i-\ell_j)(x')}{a\rho}-z\cdot\hat e\Big|\chi(z)\,\dd z=a\rho\,\Psi\Big(\frac{(\ell_i-\ell_j)(x')}{a\rho}\Big).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Locality]\label{lem:locality}
+There are $C_0\ge1$ and $\rho_0\in(0,r_{\rm in}/2]$, depending only on $P$, such that for $0<\rho\le\rho_0$ and every $x\in P$ with $f_\rho(x)\ge0$ the face $F_{[x]}=\bigcap_{k\in I_\rho(x)}F_k$ is nonempty and $\dist(x,F_{[x]})\le C_0\rho$. In particular:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $I_\rho(x)$ has at least two elements, then $\dist(x,\Sigma_{n-2})\le C_0\rho$;
+\item if $\dist(x,\Sigma_{n-3})>C_0\rho$, then either $I_\rho(x)=\{i\}$, or $I_\rho(x)=\{i,j\}$ and $F_i\cap F_j$ is a ridge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a nonempty set $I$ of indices the affine function $s_I=-\sum_{k\in I}\ell_k$ is nonnegative on $P$ and vanishes there exactly on $F_I=\bigcap_{k\in I}F_k$. Let $m_I>0$ be its minimum over the vertices of $P$ outside $F_I$. Write $x\in P$ as a convex combination $\sum_v\lambda_vv$ of vertices and let $\lambda^c$ be the total weight of the vertices outside $F_I$. Then $s_I(x)\ge m_I\lambda^c$. If $F_I=\emptyset$ this says $s_I\ge m_I$ on $P$. Otherwise, moving the weight $\lambda^c$ to one vertex of $F_I$ produces a point of $F_I$ at distance at most $\lambda^cD_P\le D_Ps_I(x)/m_I$ from $x$.
+
+Now let $x\in P$, $f_\rho(x)\ge0$ and $k\in I_\rho(x)$. There is $y\in\overline B_\rho(x)$ with $\ell_k(y)=f(y)\ge f(x)-\rho\ge f_\rho(x)-2\rho\ge-2\rho$, hence $\ell_k(x)\ge-3\rho$ and $s_{I_\rho(x)}(x)\le3m\rho$. The first assertion follows with $3m\rho_0<\min_Im_I$ and $C_0=\max\{1,3mD_P/\min_Im_I\}$. Two distinct facets meet in a face of dimension at most $n-2$, and three distinct facets in a face of dimension at most $n-3$, because a ridge lies in exactly two facets. This gives (a) and (b); note that $I_\rho(x)\ne\emptyset$.
+\end{proof}
+
+\begin{lemma}[The flat part]\label{lem:cylinder}
+Let $0<\rho\le\rho_0$ and $O_\rho=\{x\in M_\rho:\dist(x,\Sigma_{n-3})>C_0\rho\}$, an open subset of $M_\rho$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Near a point $x\in O_\rho$ with $I_\rho(x)=\{i\}$, $M_\rho$ is a piece of the hyperplane of $F_i$. Near a point with $I_\rho(x)=\{i,j\}$, $M_\rho$ is a piece of a cylinder $\Gamma\times L_{ij}$, where $L_{ij}=\{n_i,n_j\}^\perp$ and $\Gamma$ is a smooth convex curve in a plane parallel to $\spn(n_i,n_j)$; there $\nu$ takes values in the shorter great arc from $n_i$ to $n_j$, and the Levi-Civita parallel transport of $M_\rho$ along a curve in this piece from $x'$ to $x''$ is the restriction of $R(\nu(x')\to\nu(x''))$. In particular the metric of $M_\rho$ is flat on $O_\rho$.
+\item If $P$ is compatible with facet classes $(c_F)$ as in \cref{lem:facetclasses}, then
+\[
+ U^0_\rho(x)=R(n_k\to\nu(x))\,c_{F_k},\qquad k\in I_\rho(x),
+\]
+is a well-defined smooth parallel orientation field on $O_\rho$. Thus $U^0_\rho\in\cA_d(O_\rho)$ and $J_{U^0_\rho}=\emptyset$.
+\end{enumerate}
+\end{lemma}
+Here $T_xM_\rho=\nu(x)^\perp$ is oriented like the spaces $V_F$: a positive basis followed by the outer normal is positive in $\R^n$. The rotation $R(n_k\to\nu(x))$ maps $V_{F_k}$ onto $T_xM_\rho$ and preserves these orientations.
+\begin{proof}
+(a) By \cref{lem:locality}(b) and \cref{lem:mollify}(c) only the two cases occur, and in the second $f_\rho$ is given near $x$ by \eqref{eq:twoplanes}. It depends only on $\ell_i,\ell_j$, so $M_\rho$ is invariant near $x$ under translations in $L_{ij}$, and $\nabla f_\rho=\frac12(1+\Psi')n_i+\frac12(1-\Psi')n_j$ is a convex combination of $n_i$ and $n_j$. Let $\gamma$ be a curve in the piece starting at $x'$ and $w_0\in T_{x'}M_\rho$. Write $w_0=l+a\tau_0$ with $l\in L_{ij}$ and $\tau_0$ the unit vector of $\spn(n_i,n_j)$ orthogonal to $\nu(x')$. Then $w(t)=R(\nu(x')\to\nu(\gamma(t)))w_0=l+a\tau(t)$, where $\tau(t)$ is a unit vector of $\spn(n_i,n_j)$ orthogonal to $\nu(\gamma(t))$. Its derivative is orthogonal to $\tau(t)$ in that plane, hence parallel to $\nu(\gamma(t))$. So $w'$ is normal to $M_\rho$, which means that $w$ is parallel.
+
+(b) If $I_\rho(x)=\{i,j\}$, then $F_i\cap F_j$ is a ridge, $\nu(x)$ lies on the arc from $n_i$ to $n_j$, and
+\[
+ R(n_i\to\nu(x))\,c_{F_i}=R(n_j\to\nu(x))R(n_i\to n_j)\,c_{F_i}=R(n_j\to\nu(x))\,u_{F_jF_i}c_{F_i}=R(n_j\to\nu(x))\,c_{F_j}.
+\]
+So the definition does not depend on $k$. For $x'$ near $x$ we have $I_\rho(x')\subset I_\rho(x)$, hence $U^0_\rho(x')=R(n_i\to\nu(x'))c_{F_i}$ with a fixed $i$, which is smooth in $x'$. By (a) parallel transport from $x'$ to $x''$ in the piece takes $U^0_\rho(x')$ to $R(\nu(x')\to\nu(x''))R(n_i\to\nu(x'))c_{F_i}=U^0_\rho(x'')$; where $I_\rho=\{i\}$ the field is the constant $c_{F_i}$ on a flat piece. A smooth field that is invariant under parallel transport has $\nabla T_d(U^0_\rho)=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.86\linewidth]{figures/rounding.pdf}
+\caption{Section of the rounded polytope $P_\rho$ transverse to a ridge. Away from the faces of dimension at most $n-3$ the surface $M_\rho$ consists of flat pieces and of developable strips, which have the width $2\rho$ in the direction of $n_i-n_j$, and the facet classes of a compatible polytope extend across the strips as a parallel field (\cref{lem:cylinder}).}
+\label{fig:rounding}
+\end{figure}
+\begin{lemma}[Uniform geometry at scale $\rho$]\label{lem:scale}
+There are $l_0\in(0,1]$ and $C_1$, depending only on $P$ and $\chi$, with the following property. For $0<\rho\le\rho_0$ and $x_0\in M_\rho$ there are an open set $Q(x_0)\subset M_\rho$ and a closed set $\hat Q(x_0)\subset Q(x_0)$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M_\rho\cap B(x_0,l_0\rho/4)$ lies in the interior of $\hat Q(x_0)$ relative to $M_\rho$, and $\HH^{d-1}(\partial\hat Q(x_0))\le C_1\rho^{d-1}$;
+\item there is $U\in\cA_d(Q(x_0))$ with $J_\omega(U;Q(x_0))\le C_1\rho^{d-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\phi(y)=\rho^{-1}f_\rho(x_0+\rho y)$. By \cref{lem:mollify}, $|\nabla \phi(0)|\ge c_P$, $|\nabla \phi|\le1$ and $|D^j\phi|\le C_j$ for $j=2,3$. Use coordinates $y=(z,t)\in\R^d\times\R$ with $\nabla \phi(0)=|\nabla \phi(0)|\partial_t$ and put $r_2=c_P/(4C_2)$, $r_1=r_2/2$. On $B(0,r_2)$, $\partial_t\phi\ge\frac34c_P$ and $|\partial_z\phi|\le\frac14c_P$. For $|z|<r_1$ the function $t\mapsto \phi(z,t)$ is therefore increasing on $(-r_1,r_1)$, with $|\phi(z,0)|<\frac14c_Pr_1$ and $|\phi(z,\pm r_1/2)-\phi(z,0)|\ge\frac38c_Pr_1$. Hence $\{\phi=0\}\cap\{|z|<r_1,|t|<r_1\}$ is the graph of a function $u$ with $|u|<r_1/2$; by the implicit function theorem $u$ is smooth, $|\nabla u|=|\partial_z\phi|/\partial_t\phi\le\frac13$, and $D^2u$, $D^3u$ are bounded in terms of $c_P,C_2,C_3$. In the coordinates $z$ the metric of the rescaled surface is $\delta_{ab}+\partial_au\,\partial_bu$, between $\delta$ and $\frac{10}9\delta$. The Gram--Schmidt frame of $\partial_1,\dots,\partial_d$ has connection form and curvature bounded by a constant $K_1=K_1(c_P,C_2,C_3)$. Let $l_0=\min\{1,r_1/\sqrt d,(dK_1)^{-1/2}\}$. The cube $\{|z|_\infty<l_0/2\}$ satisfies the hypotheses of \cref{lem:dyadic}, which gives an admissible field on its graph with $J_\omega\le Cl_0^{d-1}\sum_k2^k\omega(\min\{\pi,CK_14^{-k}\})<\infty$. Let $Q(x_0)$ and $\hat Q(x_0)$ be the images in $M_\rho$ of the graphs over $\{|z|_\infty<l_0/2\}$ and $\{|z|_\infty\le l_0/4\}$. Scaling back by \eqref{eq:scaling} gives (ii) and the bound in (i). A point of the rescaled surface with $|y|<l_0/4$ lies in the cylinder, hence on the graph, over a point with $|z|_\infty<l_0/4$; this is the first part of (i).
+\end{proof}
+
+\begin{lemma}[Area and volume]\label{lem:areavol}
+There are $c_P'>0$, $C_P'$ and $\rho_1\in(0,\rho_0]$ such that for $0<\rho\le\rho_1$
+\[
+ |P|-C_P'\rho^2\le|P_\rho|\le|P|,\qquad
+ \Big(1-\frac{\rho}{r_{\rm in}}\Big)^{d}\HH^d(\partial P)\le\HH^d(M_\rho)\le\HH^d(\partial P)-c_P'\rho .
+\]
+\end{lemma}
+\begin{proof}
+We use that surface area is monotone on nested convex bodies: if $K'\subset K$, the nearest point map onto $K'$ is $1$-Lipschitz and maps $\partial K$ onto $\partial K'$, so $\HH^{n-1}(\partial K')\le\HH^{n-1}(\partial K)$.
+
+\emph{Lower bounds.} $P_\rho$ contains $\{f\le-\rho\}$, which contains $x_{\rm in}+(1-\rho/r_{\rm in})(P-x_{\rm in})$; this gives the lower area bound. If $x\in P\setminus P_\rho$, then $f(x)\le0<f_\rho(x)$, so $I_\rho(x)$ has at least two elements by \cref{lem:mollify}(c), and $\dist(x,\Sigma_{n-2})\le C_0\rho$ by \cref{lem:locality}. The $C_0\rho$-neighbourhood of the $(n-2)$-dimensional polyhedral set $\Sigma_{n-2}$ has volume at most $C\rho^2$.
+
+\emph{Upper area bound.} Fix a ridge $F_i\cap F_j$, let $a=|n_i-n_j|$, $e=(n_i+n_j)/|n_i+n_j|$ and $\cos(\vartheta/2)=n_i\cdot e\in(0,1)$. Since $f\ge\max(\ell_i,\ell_j)$ and $\Psi\ge m_1$, \cref{lem:mollify}(c) gives $f_\rho\ge\frac12(\ell_i+\ell_j)+\frac12am_1\rho$ everywhere. Hence $P_\rho\subset P'=P\cap H$ with the half-space $H=\{\ell_i+\ell_j\le-am_1\rho\}$, whose outer normal is $e$, and $\HH^d(M_\rho)\le\HH^d(\partial P')$. Now $\partial P'\subset(\partial P\cap\interior H)\cup(P\cap\partial H)$. Every $y\in P\cap\partial H$ is the orthogonal projection to $\partial H$ of the point where the ray $y+te$, $t\ge0$, leaves $P$, which lies in $\partial P\setminus\interior H$. The projection multiplies the $d$-measure of a piece of $F_k$ by $|n_k\cdot e|\le1$, and by $\cos(\vartheta/2)$ for $k=i$. Therefore
+\[
+ \HH^d(\partial P')\le\HH^d(\partial P)-\big(1-\cos(\vartheta/2)\big)\,\HH^d(F_i\setminus\interior H).
+\]
+Finally $F_i\setminus\interior H=\{x\in F_i:\ell_j(x)\ge-am_1\rho\}$. If $w\in V_{F_i}$ is the unit vector orthogonal to the ridge pointing into $F_i$ and $B$ is a small $(d-1)$-ball in the relative interior of the ridge, then $B+[0,t_0]w\subset F_i$ for some $t_0>0$ and $\ell_j(x+tw)=t\,n_j\cdot w\ge-t$. So $F_i\setminus\interior H\supset B+[0,am_1\rho]w$ for small $\rho$, a set of measure $am_1\rho\,\HH^{d-1}(B)$.
+\end{proof}
+
+\begin{proposition}[Recovery]\label{prop:recovery}
+Let $d\in\{2,3\}$ and let $P\in\cK_{A,v_0}$ be a compatible polytope in $\R^{d+1}$. There are $\rho_2>0$ and $C_P$ such that for $0<\rho\le\rho_2$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\FF_d(M_\rho)\le C_P\rho$;
+\item with $\lambda_\rho=(A/\HH^d(M_\rho))^{1/d}$ the body $K_\rho=x_{\rm in}+\lambda_\rho(P_\rho-x_{\rm in})$ belongs to $\cK^\infty_{A,v_0}$, $K_\rho\to P$ in the Hausdorff distance as $\rho\to0$, and $\FF_d(\partial K_\rho)\le C_P\rho$.
+\end{enumerate}
+Consequently $\Fbar_d(P)=0$.
+\end{proposition}
+\begin{proof}
+(a) The set $Z_\rho=M_\rho\setminus O_\rho$ is compact. Choose a maximal family $x_1,\dots,x_N\in Z_\rho$ with mutual distances at least $l_0\rho/4$. The balls $B(x_i,l_0\rho/4)$ cover $Z_\rho$, and the balls $B(x_i,l_0\rho/8)$ are disjoint and lie in the $(C_0+1)\rho$-neighbourhood of $\Sigma_{n-3}$, whose volume is at most $C\rho^3$. Hence $N\le C\rho^{3-n}=C\rho^{2-d}$. Let $Q_i=Q(x_i)$, $\hat Q_i=\hat Q(x_i)$ and $U_i$ be given by \cref{lem:scale}, and let $U_0=U^0_\rho$ on $O_0=O_\rho$ (\cref{lem:cylinder}). Apply \cref{lem:glue} on $M_\rho$ with
+\[
+ E_i=\hat Q_i\setminus\bigcup_{i'<i}\hat Q_{i'}\quad(1\le i\le N),\qquad E_0=M_\rho\setminus\bigcup_{i\ge1}\hat Q_i .
+\]
+The closure of $E_i$ lies in $\hat Q_i\subset Q_i$. The closure of $E_0$ avoids the interiors of the $\hat Q_i$, which cover $Z_\rho$ by \cref{lem:scale}(i); so it lies in $O_\rho$. All boundaries lie in $\bigcup_i\partial\hat Q_i$, of measure at most $NC_1\rho^{d-1}$. Therefore the glued field $U_\rho\in\cA_d(M_\rho)$ satisfies
+\[
+ J_\omega(U_\rho;M_\rho)\le0+NC_1\rho^{d-1}+\pi NC_1\rho^{d-1}\le C_P\rho .
+\]
+(b) By \cref{lem:areavol}, $1+c\rho\le\lambda_\rho^d\le(1-\rho/r_{\rm in})^{-d}$, so $\lambda_\rho\to1$ and $K_\rho\to P$. The boundary of $K_\rho$ is smooth and has area $\lambda_\rho^d\HH^d(M_\rho)=A$. Its volume is
+\[
+ \lambda_\rho^{d+1}|P_\rho|\ge\Big(1+\frac{c_P'\rho}{A}\Big)^{\frac{d+1}{d}}\big(|P|-C_P'\rho^2\big)\ge|P|\ge v_0
+\]
+for small $\rho$; this holds also when $|P|=v_0$. Finally $\FF_d(\partial K_\rho)=\lambda_\rho^{d-1}\FF_d(M_\rho)$ by \eqref{eq:scaling}.
+\end{proof}
+The rounding removes volume of order $\rho^2$ near the ridges and shortens the surface by an amount of order $\rho$. The gain in area is what allows the similarity that restores the area to respect the volume floor, even when the floor is attained. The cost of the rounded surface is carried entirely by the neighbourhood of the faces of codimension two of the boundary: by \cref{lem:cylinder} the rounded ridges are developable and carry a parallel field.
+
+% ---------------------------------------------------------------------
+\section{Converging convex hypersurfaces}\label{sec:converging}
+For a convex body $K\subset\R^n$ and $x\in\partial K$ let $N(K,x)$ be the cone of outer normals at $x$. For a unit vector $e$ let $\pi_e$ be the orthogonal projection onto $e^\perp$ and, for $z\in\pi_e(K)$,
+\[
+ g_K(z)=\max\{t:z+te\in K\},\qquad\psi_K(z)=z+g_K(z)e\in\partial K .
+\]
+The function $g_K$ is concave. Hausdorff convergence is denoted by $K_j\to K$; we use that a compact subset of the interior of $K$ lies in $K_j$ for large $j$ \cite[Sect.~1.8]{Sch}.
+\begin{lemma}[Normals]\label{lem:normals}
+Let $K_j\to K$ be convex bodies, $x_j\in\partial K_j$ with $x_j\to x$, and $n_j\in N(K_j,x_j)$ unit vectors with $n_j\to n$. Then $x\in\partial K$ and $n\in N(K,x)$.
+\end{lemma}
+\begin{proof}
+$x\in K$ because $\dist(x_j,K)\to0$. Every $y\in K$ is a limit of points $y_j\in K_j$, and $n_j\cdot(y_j-x_j)\le0$; hence $n\cdot(y-x)\le0$ for all $y\in K$.
+\end{proof}
+\begin{lemma}[Graph charts]\label{lem:charts}
+Let $K_j\to K$ be convex bodies in $\R^n$, the $K_j$ with $C^\infty$ boundary and outer unit normal $\nu_j$. Let $e$ be a unit vector, $\overline D_1\subset e^\perp$ a closed ball in the interior of $\pi_e(K)$ and $D$ the concentric open ball of half the radius. Then
+\[
+ \kappa_0:=\min\{n\cdot e:\ n\in N(K,\psi_K(z)),\ |n|=1,\ z\in\overline D_1\}>0 .
+\]
+Write $g_j=g_{K_j}$, $\psi_j=\psi_{K_j}$. Then for all large $j$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g_j$ is defined, concave and smooth on the interior of $\overline D_1$, $|\nabla g_j|\le2/\kappa_0$ there, and $g_j\to g_K$ uniformly on $\overline D_1$;
+\item $\psi_j$ maps $D$ diffeomorphically onto an open subset of $\partial K_j$, and the Hessians satisfy $\int_D|D^2g_j|\,\dd z\le(2/\kappa_0)\,\HH^{n-2}(\partial D)$;
+\item for every closed set $D'\subset\overline D$, $\ \sup_{z\in D'}\dist\big(\nu_j(\psi_j(z)),N_{D'}\big)\to0$, where $N_{D'}$ is the set of unit vectors in $\bigcup_{z\in D'}N(K,\psi_K(z))$;
+\item for every compact $Z\subset\psi_K(D)$ there is $\delta>0$ with $\partial K_j\cap B_\delta(Z)\subset\psi_j(D)$ for large $j$; and $\liminf_j\HH^{n-1}(\partial K_j\cap W)>0$ for every open $W\subset\R^n$ meeting $\psi_K(D)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $g^-_K(z)=\min\{t:z+te\in K\}$. On the interior of $\pi_e(K)$ the concave function $g_K-g_K^-$ is positive, since $K$ has interior points, and the points $z+te$ with $g_K^-(z)<t<g_K(z)$ are interior to $K$. So a unit normal $n$ of $K$ at $\psi_K(z)$, $z\in\overline D_1$, has $n\cdot e>0$; as the set of these pairs $(z,n)$ is compact, by \cref{lem:normals} and the continuity of $g_K$, $\kappa_0$ is positive. For small $\eps>0$ the compact set $\{z+(g_K(z)-\eps)e:z\in\overline D_1\}$ is interior to $K$, hence contained in $K_j$ for large $j$; so $g_j\ge g_K-\eps$ on $\overline D_1$. If $g_j(z_j)\ge g_K(z_j)+\eps$ along a subsequence with $z_j\to z$, the points $\psi_j(z_j)$ accumulate at a point $z+te\in K$ with $t\ge g_K(z)+\eps$, which is impossible. Thus $g_j\to g_K$ uniformly on $\overline D_1$, and similarly $g_j^-\to g_K^-$.
+
+(c) holds for closed $D'\subset\overline D_1$: if $z_j\in D'$ and $\dist(\nu_j(\psi_j(z_j)),N_{D'})\ge\eps$ along a subsequence, pass to limits $z_j\to z\in D'$, $\psi_j(z_j)\to\psi_K(z)$, $\nu_j\to n$; by \cref{lem:normals}, $n\in N_{D'}$, a contradiction. In particular $\nu_j\cdot e\ge\kappa_0/2$ on $\psi_j(\overline D_1)$ for large $j$. By the implicit function theorem $\partial K_j$ is, near each point $\psi_j(z)$ with $z$ interior to $\overline D_1$, the graph over $e^\perp$ of a smooth function, which coincides with $g_j$. From $\nu_j=(-\nabla g_j,1)/(1+|\nabla g_j|^2)^{1/2}$ in the splitting $e^\perp\oplus\R e$ we get $|\nabla g_j|\le1/(\nu_j\cdot e)$. This proves (a), and the first part of (b). Since $D^2g_j$ is negative semidefinite, $|D^2g_j|\le-\Delta g_j$ for the Hilbert--Schmidt norm, and $\int_D(-\Delta g_j)=-\int_{\partial D}\partial_ng_j\le(2/\kappa_0)\HH^{n-2}(\partial D)$.
+
+(d) Suppose $x_j\in\partial K_j\setminus\psi_j(D)$ and $\dist(x_j,Z)\to0$. Along a subsequence $x_j\to\psi_K(z)$ with $z\in D$, so $z_j=\pi_e(x_j)\in D$ for large $j$. A boundary point of $K_j$ over $z_j$ other than $\psi_j(z_j)$ is $z_j+g_j^-(z_j)e$. But $g_j^-(z_j)\to g_K^-(z)<g_K(z)$, a contradiction. For the last assertion choose a small ball $D''\subset D$ with $\psi_K(\overline{D''})\subset W$; then $\psi_j(D'')\subset W$ for large $j$ and $\HH^{n-1}(\psi_j(D''))\ge\LL^{n-1}(D'')$.
+\end{proof}
+\begin{lemma}[Gauss frames]\label{lem:gaussframe}
+Let $C\subset\Sph^{n-1}$ be an oriented great circle, $n_0\in C$, and $\mathcal N_C=\{n\in\Sph^{n-1}:\dist(n,C)<\pi/2\}$. For $n\in\mathcal N_C$ let $p(n)\in C$ be the nearest point of $C$ and
+\[
+ \Gamma_C(n)=R\big(p(n)\to n\big)\,R_C\big(n_0\to p(n)\big)\in\SO(n),
+\]
+where $R_C(n_0\to p)$ is the rotation in the plane of $C$, by the oriented angle from $n_0$ to $p$, which fixes the orthogonal complement of that plane.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Gamma_C$ is smooth, $\Gamma_C(n)n_0=n$, and $\Gamma_C(n)=R_C(n_0\to n)$ for $n\in C$; in particular $\Gamma_C(n_0)=I$.
+\item For $n\in C$ and $w\in T_n\Sph^{n-1}$, $\ D\Gamma_C(n)[w]\,\Gamma_C(n)^{-1}=w\,n^{\top}-n\,w^{\top}$.
+\item Let $M\subset\R^n$ be a smooth oriented hypersurface with Gauss map $\nu\colon M\to\mathcal N_C$ and $\mathsf b=(\mathsf b_1,\dots,\mathsf b_{n-1})$ a positive orthonormal basis of $n_0^\perp$. Then $e_a=\Gamma_C(\nu)\mathsf b_a$ is a smooth positive orthonormal frame of $TM$, and its connection form is $A(w)=\mathfrak a_{\nu}(D\nu\,w)$, where $\mathfrak a_n(v)$ is the compression of $\Gamma_C(n)^{-1}D\Gamma_C(n)[v]$ to $n_0^\perp$. Moreover $\mathfrak a_n=0$ for $n\in C$, so that on every compact subset of $\mathcal N_C$
+\[
+ |A(w)|\le C_\Gamma\,\dist(\nu,C)\,|D\nu\,w| .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear from the definitions; $p$ and $R(p\to n)$ are smooth on $\mathcal N_C$. (b) Let $n\in C$ and $n_s=n+sw+O(s^2)$ on the sphere. Split $w=w_\parallel+w_\perp$ into the parts tangent and orthogonal to the plane of $C$. Then $p(n_s)=n+sw_\parallel+O(s^2)$, so $n_s-p(n_s)=sw_\perp+O(s^2)$. From $R(a\to b)=I+(ba^{\top}-ab^{\top})+O(|b-a|^2)$ we get $\frac{\dd}{\dd s}R(p(n_s)\to n_s)|_{s=0}=w_\perp n^{\top}-nw_\perp^{\top}$, and $\frac{\dd}{\dd s}R_C(n_0\to p(n_s))|_{s=0}=(w_\parallel n^{\top}-nw_\parallel^{\top})R_C(n_0\to n)$. Adding the two contributions gives (b). (c) The frame is orthonormal and positive because $\Gamma_C(\nu)\in\SO(n)$ maps $n_0$ to $\nu$. The Levi-Civita derivative is the tangential part of the ambient one, so
+\[
+ A^b{}_a(w)=\langle e_b,D_w(\Gamma_C(\nu)\mathsf b_a)\rangle=\big\langle\mathsf b_b,\Gamma_C(\nu)^{-1}D\Gamma_C(\nu)[D\nu\,w]\,\mathsf b_a\big\rangle .
+\]
+For $n\in C$, (b) gives $\langle\Gamma\mathsf b_b,(vn^{\top}-nv^{\top})\Gamma\mathsf b_a\rangle=0$, since $\Gamma\mathsf b_a$ and $\Gamma\mathsf b_b$ are orthogonal to $n$. The estimate follows because $n\mapsto\mathfrak a_n$ is smooth and vanishes on $C$.
+\end{proof}
+On a surface whose normals stay close to a great circle, the frame $\Gamma_C(\nu)\mathsf b$ is therefore almost parallel, however sharply the surface bends along the circle. This is what allows a frame class to be followed across a rounded ridge.
+
+% ---------------------------------------------------------------------
+\section{Faceting in \texorpdfstring{$\R^3$}{R3}}\label{sec:facet2}
+For a convex body $K\subset\R^3$ and a Borel set $\beta\subset\partial K$ let $\gamma_K(\beta)$ be the $\HH^2$-measure of the set of unit vectors that are outer normals at some point of $\beta$. We use the following facts \cite[Sect.~4.2 and Thm.~2.2.11]{Sch}: $\gamma_K$ is a Borel measure on $\partial K$ of total mass $4\pi$, the curvature measure $C_0(K,\cdot)$; if $K_j\to K$, then $\gamma_{K_j}\to\gamma_K$ weakly as measures on $\R^3$; and if $\partial K$ is smooth, $\gamma_K$ is the Gauss curvature times $\HH^2$, by the area formula for the Gauss map together with the fact that almost every direction is normal at exactly one point. We also use that on an oriented Riemannian surface the holonomy of the positively oriented boundary of an embedded closed disc $\Omega$ is the rotation by $\int_\Omega K\,\dd\HH^2$: in an orthonormal frame on $\Omega$ the connection form $a$ satisfies $\dd a=-K\,\dd\HH^2$, and Stokes' theorem applies.
+
+\begin{theorem}[Faceting of convex surfaces]\label{thm:facet2}
+Let $K\in\cK_{A,v_0}$ be a convex body in $\R^3$. Then $\Fbar_2(K)=0$ if and only if $K$ is a polytope all of whose vertex deficits are integer multiples of $\pi/3$. Such a polytope has at most twelve vertices, and for it there are $K_\rho\in\cK^\infty_{A,v_0}$ with $K_\rho\to K$ and $\FF_2(\partial K_\rho)\le C_K\rho$.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency} and the rate follow from \cref{lem:compat2} and \cref{prop:recovery}.
+
+\emph{Necessity.} Let $\Fbar_2(K)=0$. By a diagonal choice there are $K_j\in\cK^\infty_{A,v_0}$ with $K_j\to K$ and $U_j\in\cA_2(\partial K_j)$ with $J_\omega(U_j;\partial K_j)\to0$. Translate so that $\overline B(0,2r)$ is interior to $K$. For large $j$, $\overline B(0,r)\subset K_j\subset B(0,R)$. Then $x\cdot\nu_j(x)\ge r$ on $M_j=\partial K_j$, and the radial projection $\varpi(x)=x/|x|$ restricts to a diffeomorphism of $M_j$ onto $\Sph^2$. Its differential has norm $1/|x|\le1/r$ on $M_j$, so $\varpi$ is $(1/r)$-Lipschitz from $M_j$ with its Riemannian distance to $\Sph^2$ with the spherical distance.
+
+\emph{Step 1: quantisation on caps.} Fix $q\in\Sph^2$ and let $B_t(q)$ be the open spherical cap of radius $t$. The map $\Phi_j(\psi,t)$ which sends $(\psi,t)\in(\R/2\pi\Z)\times(0,\pi)$ to the point of $M_j$ over the point of $\Sph^2$ with polar coordinates $(t,\psi)$ about $q$ is a sweep of $M_j$ in the sense of \cref{def:sweep}, onto the complement of the two points over $\pm q$, with $\Lambda_{\Phi_j}\le1/r$, because the spherical distance from $q$ is a $1$-Lipschitz function on $\Sph^2$. Its loop $\gamma_t$ bounds the disc $\varpi^{-1}(B_t(q))\cap M_j$, so its holonomy is the rotation by
+\[
+ \mu_j(B_t(q)),\qquad\mu_j:=\varpi_\#\gamma_{K_j}.
+\]
+In $\SO(2)$ every conjugate of $G_2$ is $G_2$, and the distance of the rotation by $\alpha$ to $G_2$ is $\dist(\alpha,\frac\pi3\Z)$. By \cref{thm:loop} and \eqref{eq:coarea},
+\[
+ \int_0^\pi\dist\big(\mu_j(B_t(q)),\tfrac\pi3\Z\big)\,\dd t\le\frac1r\int_{J_{U_j}}\theta_{U_j}\,\dd\HH^1\le\frac1rJ_\omega(U_j;M_j)\longrightarrow0 .
+\]
+\emph{Step 2: the limit measure.} The measures $\mu_j$ converge weakly on $\Sph^2$ to $\mu=\varpi_\#\gamma_K$, of mass $4\pi$. For fixed $q$ the function $m(t)=\mu(B_t(q))$ is nondecreasing and left-continuous, and $\mu_j(B_t(q))\to m(t)$ for all but countably many $t$. By dominated convergence $\int_0^\pi\dist(m(t),\frac\pi3\Z)\,\dd t=0$. Hence $m(t)\in\frac\pi3\Z$ for almost every $t$, and for every $t$ by left-continuity. As $t\downarrow0$, $m(t)$ decreases to $\mu(\{q\})$ through values in a discrete set; so there is $t_q>0$ with
+\[
+ \mu\big(B_{t_q}(q)\setminus\{q\}\big)=0,\qquad\mu(\{q\})\in\tfrac\pi3\Z .
+\]
+Finitely many caps $B_{t_q}(q)$ cover $\Sph^2$. Therefore $\mu$ is a finite sum of atoms with weights in $\frac\pi3\N$, at most twelve in number.
+
+\emph{Step 3: the body is a polytope.} Let $x_1,\dots,x_m\in\partial K$ be the points over the atoms. Then $\gamma_K(\partial K\setminus\{x_1,\dots,x_m\})=0$: almost every unit vector $n$ is normal only at points $x_i$, so the support function satisfies $h_K(n)=\max_in\cdot x_i$ for almost every $n$, and by continuity for all $n$. Thus $K=\conv\{x_1,\dots,x_m\}$. At a vertex $v$ of a polytope the unit normals form a spherical polygon whose angles are the supplements of the face angles $\alpha_1,\dots,\alpha_k$ at $v$; its area is $\sum(\pi-\alpha_i)-(k-2)\pi=2\pi-\sum\alpha_i$, the deficit. At a point that is not a vertex the unit normals form a point or an arc. Hence the $x_i$ are exactly the vertices of $K$, and each deficit is $\mu$ of the corresponding atom.
+\end{proof}
+\begin{remark}
+The theorem holds for every convex body: a body with curved parts, or with vertices of other deficits, has $\Fbar_2>0$. The proof used that rotations of the plane commute, so that the holonomy of a loop is a measure of the enclosed region. In three tangent dimensions this is no longer so. The corresponding statement is proved below when the limit is already known to be polyhedral (\cref{thm:facet3}); for general limits we prove necessary conditions (\cref{thm:necessary}).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{Faceting in \texorpdfstring{$\R^4$}{R4}: polytopes}\label{sec:facet3}
+\begin{theorem}[Faceting of polytopes]\label{thm:facet3}
+Let $P\in\cK_{A,v_0}$ be a convex polytope in $\R^4$. Then $\Fbar_3(P)=0$ if and only if $P$ is compatible. In that case there are $K_\rho\in\cK^\infty_{A,v_0}$ with $K_\rho\to P$ and $\FF_3(\partial K_\rho)\le C_P\rho$.
+\end{theorem}
+For a class $c=QG_3$ of oriented isometries $Q$ of $\R^3$ onto an oriented three-dimensional subspace $V\subset\R^4$ put
+\[
+ \mathbb T(c)=\sum_{k=1}^3(Qe_k)^{\otimes4}\in\Sym^4(\R^4).
+\]
+By \cref{lem:stab}, $\mathbb T$ is injective on the classes of a fixed $V$, and $\mathbb T(Rc)=R^{\otimes4}\mathbb T(c)$ for $R\in\SO(4)$. If $c$ is the class of $e\cdot q$ for a positive orthonormal basis $e$ of $V$ and $q\in\SO(3)$, then $\mathbb T(c)=e^{\otimes4}T_3(q)$, where $e^{\otimes4}\colon\Sym^4(\R^3)\to\Sym^4(\R^4)$ is induced by $e\colon\R^3\to V$.
+\begin{proof}[Proof of \cref{thm:facet3}]
+Sufficiency and the rate are \cref{prop:recovery}. For necessity let $K_j\in\cK^\infty_{A,v_0}$, $K_j\to P$, and $U_j\in\cA_3(M_j)$, $M_j=\partial K_j$, with $J_\omega(U_j;M_j)\to0$; such sequences exist by a diagonal choice. For an open set $W\subset\R^4$ and a tensor $\mathbb T^*$ we say that \emph{$U_j$ tends to $\mathbb T^*$ on $W$} if $\int_{M_j\cap W}|\mathbb T(U_j)-\mathbb T^*|\,\dd\HH^3\to0$. If $U_j$ tends to $\mathbb T^*$ and to $\mathbb T^{**}$ on $W$ and $\liminf_j\HH^3(M_j\cap W)>0$, then $\mathbb T^*=\mathbb T^{**}$.
+
+\emph{Step 1: charts.} We use two kinds of charts in the sense of \cref{lem:charts}. For a facet $F$ and $x\in\relint F$: $e=n_F$, and $\overline D_1$ a closed ball about $\pi_e(x)$ with $\psi_P(\overline D_1)\subset\relint F$; then $N_{\overline D_1}=\{n_F\}$ and $\kappa_0=1$. For a ridge $F\cap F'$ and a point $x$ of its relative interior: $e=(n_F+n_{F'})/|n_F+n_{F'}|$ and $e'=(n_F-n_{F'})/|n_F-n_{F'}|$. Near $x$ the polytope is the wedge $\{\ell_F\le0,\ell_{F'}\le0\}$, the hyperplane with normal $e$ through $x$ supports $P$ exactly along the ridge, and for a small closed ball $\overline D_1$ about $z_0=\pi_e(x)$
+\[
+ g_P(z)=g_P(z_0)-\tan(\vartheta/2)\,|(z-z_0)\cdot e'|,\qquad\cos\vartheta=n_F\cdot n_{F'},
+\]
+so that $\psi_P(z)$ lies in $\relint F$, in the ridge or in $\relint F'$ according as $(z-z_0)\cdot e'$ is positive, zero or negative. Here $N_{\overline D_1}$ is the great arc from $n_F$ to $n_{F'}$ and $\kappa_0=\cos(\vartheta/2)>0$. In both cases let $C$ be an oriented great circle through $n_0=n_F$, in the second case the one through $n_F$ and $n_{F'}$, oriented from $n_F$ to $n_{F'}$ along the short arc; then $N_{\overline D_1}\subset C$. Fix a positive orthonormal basis $\mathsf b$ of $V_F$.
+
+\emph{Step 2: convergence to a constant in a chart.} Consider one chart, with $D$, $g_j$, $\psi_j$ as in \cref{lem:charts}, and $j$ large. By \cref{lem:charts}(c) the normals $\nu_j\circ\psi_j$ on $\overline D$ lie in a fixed compact subset of $\mathcal N_C$ and $\eps_j:=\sup_D\dist(\nu_j\circ\psi_j,C)\to0$. Use on $\psi_j(D)$ the coordinates $z$ and the frame $e_j=\Gamma_C(\nu_j)\mathsf b$ of \cref{lem:gaussframe}. The coordinate metric lies between $\delta$ and $(1+4/\kappa_0^2)\delta$, and $|\partial_a(\nu_j\circ\psi_j)|\le|D^2g_j|$. By \cref{lem:gaussframe}(c) and \cref{lem:charts}(b) the connection form $A_j$ of $e_j$ satisfies
+\[
+ \int_D|A_j|\,\dd z\le C\,\eps_j\int_D|D^2g_j|\,\dd z\le C'\eps_j\longrightarrow0 .
+\]
+Let $F_j\colon D\to\cO_3$ be the components of $T_3(U_j)$ in this frame chart. By admissibility $DF_j=-\rho_{3*}(A_j)F_j\,\LL^3+(F_j^+-F_j^-)\otimes\nu\,\HH^2\llcorner J_{F_j}$, and by \cref{lem:compare}
+\[
+ |DF_j|(D)\le C\int_D|A_j|\,\dd z+C\int_{J_{U_j}}\theta_{U_j}\,\dd\HH^2\longrightarrow0 .
+\]
+By \ref{bv:compact}, $\|F_j-\bar F_j\|_{L^1(D)}\to0$ for the mean values $\bar F_j$. Along a subsequence $F_j\to\tau^*$ in $L^1(D)$ and almost everywhere, with a constant $\tau^*=T_3(q^*)\in\cO_3$. By the remark preceding the proof,
+\begin{equation}\label{eq:ambient}
+ \mathbb T\big(U_j(\psi_j(z))\big)=\big(\Gamma_C(\nu_j(\psi_j(z)))\,\mathsf b\big)^{\otimes4}F_j(z).
+\end{equation}
+\emph{Step 3: facet classes.} For $x\in\relint F$ consider the facet chart at $x$ and choose $\delta_x>0$, smaller than the radius of $D$, with $M_j\cap B(x,\delta_x)\subset\psi_j(D)$ for large $j$ (\cref{lem:charts}(d)); this choice does not involve subsequences. Countably many of the balls $B(x,\delta_x)$ cover $\relint F$. Apply Step 2 to the corresponding charts, for all facets, and to one ridge chart for every ridge, and pass to a diagonal subsequence along which $F_j$ converges in $L^1(D)$ in each of these countably many charts. In a facet chart $\Gamma_C(\nu_j\circ\psi_j)\to\Gamma_C(n_F)=I$ uniformly on $\overline D$. By \eqref{eq:ambient}, $\mathbb T(U_j\circ\psi_j)\to\mathsf b^{\otimes4}\tau^*=\mathbb T(c_x)$ in $L^1(D)$, where $c_x$ is the class of $\mathsf b\cdot q^*$, a class of isometries onto $V_F$. The Jacobian of $\psi_j$ is bounded, so $U_j$ tends to $\mathbb T(c_x)$ on $B(x,\delta_x)$. If two of the balls meet in $\relint F$, their intersection $W$ meets $\psi_P(D)$, hence $\liminf_j\HH^3(M_j\cap W)>0$ by \cref{lem:charts}(d), and the two classes agree. Since $\relint F$ is connected, all $c_x$ are equal to one class $c_F$.
+
+\emph{Step 4: ridges.} Consider the chart of a ridge $F\cap F'$ and let $D_\pm=\{z\in D:\pm(z-z_0)\cdot e'>\delta'\}$ for a small $\delta'>0$. On $\overline{D_+}$ the normals tend uniformly to $n_F$, so $\Gamma_C(\nu_j\circ\psi_j)\to I$; on $\overline{D_-}$ they tend uniformly to $n_{F'}$, so $\Gamma_C(\nu_j\circ\psi_j)\to\Gamma_C(n_{F'})=R_C(n_F\to n_{F'})=u_{F'F}$. By \eqref{eq:ambient} and Step 2,
+\[
+ \mathbb T(U_j\circ\psi_j)\to\mathsf b^{\otimes4}\tau^*\ \text{ in }L^1(D_+),\qquad
+ \mathbb T(U_j\circ\psi_j)\to u_{F'F}^{\otimes4}\,\mathsf b^{\otimes4}\tau^*\ \text{ in }L^1(D_-).
+\]
+A point $y\in\psi_P(D_+)\subset\relint F$ has a neighbourhood $W$ on which $U_j$ tends to $\mathbb T(c_F)$, by Step 3, and, if $W$ is small, with $M_j\cap W\subset\psi_j(D_+)$ for large $j$: by \cref{lem:charts}(d) we have $M_j\cap W\subset\psi_j(D)$, and $\pi_e(W)\subset D_+$ because $D_+$ is open. Hence $\mathbb T(c_F)=\mathsf b^{\otimes4}\tau^*$. In the same way $\mathbb T(c_{F'})=u_{F'F}^{\otimes4}\mathsf b^{\otimes4}\tau^*=\mathbb T(u_{F'F}c_F)$, and injectivity of $\mathbb T$ gives $c_{F'}=u_{F'F}c_F$. By \cref{lem:facetclasses}, $P$ is compatible.
+\end{proof}
+\begin{corollary}[Zero set among polytopes]\label{cor:zeroset}
+For a polytope $P\in\cK_{A,v_0}$ in $\R^4$, $\Fbar_3(P)=0$ if and only if $P$ is similar to an orthogonal box, to the right simplex or to a prism $T\times[0,L]$. If $v_0=A^{4/3}/16$, the only such $P$ are the regular four-cubes of side $(A/8)^{1/3}$; if $v_0>A^{4/3}/16$ there is none.
+\end{corollary}
+\begin{proof}
+\Cref{thm:facet3,thm:families} and \cref{prop:ratios}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{General convex bodies in \texorpdfstring{$\R^4$}{R4}: the loop law in the limit}\label{sec:closure}
+\Cref{thm:facet3} presupposes that the limit is a polytope. In this section and in the following ones the limit is an arbitrary convex body in $\R^4$. Here we show that the loop law survives in the limit, as a statement about the normals of the body along almost every loop, and we derive two necessary conditions for the vanishing of the relaxed cost: almost everywhere the boundary has at most one nonzero principal curvature, and the flat faces carry classes that are compatible across the ridges. These arguments are direct, and they show for concrete bodies which loop forces the cost. The complete answer, that the limit is a compatible polytope, is \cref{thm:closure}; its proof, in \cref{sec:zeroset} to \cref{sec:p3-straight}, is independent of this section.
+
+\subsection{Transport along the Gauss image}
+On a hypersurface the Levi-Civita transport along a curve is determined by the unit normal along the curve. This removes the induced metric from the comparison of holonomies on different surfaces.
+\begin{lemma}[Spherical transport]\label{lem:spherical}
+For a Lipschitz curve $n\colon[0,T]\to\Sph^3\subset\R^4$ let $R_n\colon[0,T]\to\R^{4\times4}$ be the solution of
+\begin{equation}\label{eq:spherical}
+ R'=\big(n'n^{\top}-n\,n'^{\top}\big)R,\qquad R(0)=I .
+\end{equation}
+Norms of matrices are operator norms.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $R_n(t)\in\SO(4)$ and $R_n(t)n(0)=n(t)$. If $M\subset\R^4$ is a smooth hypersurface with unit normal $\nu$, $\gamma\colon[0,T]\to M$ is piecewise $C^1$ and $n=\nu\circ\gamma$, then $R_n(t)$ restricts to the Levi-Civita parallel transport $T_{\gamma(0)}M\to T_{\gamma(t)}M$ along $\gamma$. If $n$ is closed, then $R_n(T)$ fixes $n(0)$ and is a rotation of $n(0)^\perp$ by an angle $\alpha\in[0,\pi]$ with $|R_n(T)-I|=2\sin\frac\alpha2$, the \emph{angle of $n$}; it does not depend on the choice of the initial point on the closed curve. If $n=\nu\circ\gamma$ for a closed curve $\gamma$, this is the angle of the holonomy of $\gamma$.
+\item Let $n_1,n_2\colon[0,T]\to\Sph^3$ be closed Lipschitz curves of lengths $L_1,L_2$ with $\sup|n_1-n_2|\le\eps\le\frac14$. Then
+\[
+ \big|R_{n_1}(T)-R_{n_2}(T)\big|\le32\,\eps\,(L_1+L_2).
+\]
+\item If $n$ is of class $C^1$ and $t\colon[0,1]\to[0,T]$ is Lipschitz and nondecreasing with $t(0)=0$, then $R_{n\circ t}=R_n\circ t$.
+\item If $n$ takes values in an arc of length less than $2\pi$ of a great circle, then $R_n(T)$ is the rotation in the plane of that circle which takes $n(0)$ to $n(T)$ along the arc; it fixes the orthogonal complement of the plane.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The coefficient $a=n'n^{\top}-n\,n'^{\top}$ is bounded, measurable and skew, so \eqref{eq:spherical} has a unique Lipschitz solution, with values in $\SO(4)$. Since $|n|=1$ we have $n\cdot n'=0$ almost everywhere, hence $an=n'$; thus $n$ and $R_nn(0)$ solve the same linear equation with the same initial value, and they coincide. For $w_0\perp n(0)$ the field $w=R_nw_0$ is orthogonal to $n=R_nn(0)$, so it is tangent to $M$ along $\gamma$, and $w'=aw=-(n'\cdot w)\,n$ is normal to $M$. The Levi-Civita derivative is the tangential part of the ambient derivative, so $w$ is parallel. If $n$ is closed, $R_n(T)$ fixes $n(0)$, and a rotation of a three-dimensional space by the angle $\alpha$ has distance $2\sin(\alpha/2)$ from the identity. Starting the closed curve at the parameter $t_1$ instead of $0$ replaces $R_n(T)$ by $R_n(t_1)R_n(T)R_n(t_1)^{-1}$.
+
+(b) Write $c_i=n_i$, $R_i=R_{n_i}$, $a_i=c_i'c_i^{\top}-c_ic_i'^{\top}$ and $E=c_2-c_1$. Then $|a_i|=|c_i'|$, $|R_i'|=|c_i'|$ and $|R_1(T)-I|\le L_1$. The matrix $S=R_1^{-1}R_2$ satisfies $S'=R_1^{-1}(a_2-a_1)R_1S$, so $|S'|\le|c_1'|+|c_2'|$. Expanding $a_2$ in terms of $c_1$ and $E$ gives
+\[
+ a_2-a_1=X'+Y,\qquad X=Ec_1^{\top}-c_1E^{\top},\qquad Y=2\big(c_1'E^{\top}-Ec_1'^{\top}\big)+\big(E'E^{\top}-EE'^{\top}\big),
+\]
+with $|X|\le2\eps$ and $|Y|\le\eps\,(6|c_1'|+2|c_2'|)$. Integrating by parts,
+\[
+ S(T)-I=\Big[R_1^{-1}XR_1S\Big]_0^T-\int_0^T\Big((R_1^{-1})'XR_1S+R_1^{-1}XR_1'S+R_1^{-1}XR_1S'\Big)\dd t+\int_0^TR_1^{-1}YR_1S\,\dd t .
+\]
+The two integrals are bounded by $2\eps(3L_1+L_2)$ and $\eps(6L_1+2L_2)$. The curves are closed, so $X(T)=X(0)=:X_0$ and the boundary term equals
+\[
+ R_1(T)^{-1}X_0R_1(T)\big(S(T)-I\big)+\big(R_1(T)^{-1}X_0R_1(T)-X_0\big),
+\]
+of norm at most $2\eps|S(T)-I|+4\eps L_1$. Altogether $|S(T)-I|\le2\eps|S(T)-I|+\eps(16L_1+4L_2)$, and $\eps\le\frac14$ gives $|R_2(T)-R_1(T)|=|S(T)-I|\le32\eps(L_1+L_2)$.
+
+(c) Both sides are Lipschitz. By the chain rule $(n\circ t)'=(n'\circ t)\,t'$ and $(R_n\circ t)'=t'\,(a\circ t)(R_n\circ t)$ almost everywhere, and $t'(a\circ t)$ is the coefficient of \eqref{eq:spherical} for $n\circ t$. (d) Write $n=\cos\vartheta\,c_1+\sin\vartheta\,c_2$ with orthonormal $c_1,c_2$ and a Lipschitz function $\vartheta$ with values in an interval of length less than $2\pi$. Then $a=\vartheta'(c_2c_1^{\top}-c_1c_2^{\top})$ and $R_n(t)=\exp\big((\vartheta(t)-\vartheta(0))(c_2c_1^{\top}-c_1c_2^{\top})\big)$.
+\end{proof}
+
+\subsection{The loop law in the limit}
+A \emph{graph chart} of a convex body $K\subset\R^4$ consists of a unit vector $e$, a closed ball $\overline D_1\subset e^\perp$ in the interior of $\pi_e(K)$ with $\kappa_0>0$ as in \cref{lem:charts}, and the concentric open ball $D$ of half the radius. The sets $\psi_K(D)$ of graph charts cover $\partial K$: for $x\in\partial K$ and an interior point $o$ of $K$ take $e=(x-o)/|x-o|$; then $x=\psi_K(\pi_e(o))$, every unit normal $n$ at $x$ has $n\cdot e>0$, and by \cref{lem:normals} this persists with a uniform bound over a small ball about $\pi_e(o)$. On the interior of $\overline D_1$ the function $g_K$ is concave, so that $\mu_K=-\Delta g_K$ is a nonnegative Radon measure there, and $\psi_K$ is bi-Lipschitz. A \emph{chart sweep} is a smooth embedding $Z$ of a neighbourhood of $(\R/2\pi\Z)\times\overline P$ into $D$, where $P\subset\R^2$ is open and bounded; its loops are $\zeta_p=Z(\cdot,p)$, and we put
+\[
+ C_Z=\frac{\sup|\partial_\psi Z|}{\inf|\det DZ|},
+\]
+the supremum and the infimum being taken over $(\R/2\pi\Z)\times P$.
+\begin{theorem}[Loop law in the limit]\label{thm:limitloop}
+Let $K\subset\R^4$ be a convex body with $\Fbar_3(K)=0$, and let $Z$ be a chart sweep in a graph chart of $K$. There is a measurable function $\bar L\colon P\to[0,\infty]$ with
+\[
+ \int_P\bar L\,\dd p\ \le\ C_Z\,\mu_K\big(Z((\R/2\pi\Z)\times\overline P)\big)\ <\infty
+\]
+such that for $\LL^2$-almost every $p\in P$ there are a closed Lipschitz curve $\tilde n\colon[0,1]\to\Sph^3$ of length at most $\bar L(p)$ and a nondecreasing Lipschitz map $t$ of $[0,1]$ onto $[0,2\pi]$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\tilde n(\tau)$ is a unit normal of $K$ at the point $\psi_K\big(\zeta_p(t(\tau))\big)$, for every $\tau\in[0,1]$.
+\item The angle of $\tilde n$ in the sense of \cref{lem:spherical}\textup{(a)} belongs to $\{0,\frac\pi2,\frac{2\pi}3,\pi\}$.
+\end{enumerate}
+\end{theorem}
+Thus the Gauss image of almost every loop, completed to a closed curve inside the normal cones of $K$, has the holonomy angle of a cubic rotation. Where $\partial K$ is smooth near the loop, $\tilde n$ is a reparametrisation of $\nu_K\circ\psi_K\circ\zeta_p$ and (ii) concerns the holonomy of the loop $\psi_K\circ\zeta_p$ in $\partial K$. At a point of the loop where the normal cone is the cone over a great arc, the curve $\tilde n$ may run through that arc.
+\begin{proof}
+By a diagonal choice there are $K_j\in\cK^\infty_{A,v_0}$ with $K_j\to K$ and $U_j\in\cA_3(M_j)$, $M_j=\partial K_j$, with $J_\omega(U_j;M_j)\to0$. We use the notation of \cref{lem:charts} and the map $\Xi(q)=(e-q)/(1+|q|^2)^{1/2}$, $q\in e^\perp$; it is $1$-Lipschitz from $e^\perp$ to $\Sph^3$, and $\nu_j\circ\psi_j=\Xi\circ\nabla g_j$.
+
+\emph{The loop law on $M_j$.} For large $j$ the map $\Phi_j=\psi_j\circ Z$ is a smooth embedding of $(\R/2\pi\Z)\times P$ onto an open subset of $M_j$, by \cref{lem:charts}(b), and $\pi_{\Phi_j}=\pi_Z\circ\pi_e$ with $\pi_Z=\mathrm{pr}_P\circ Z^{-1}$. The map $\pi_Z$ is the restriction of a $C^1$ map defined on a neighbourhood of the compact image of $(\R/2\pi\Z)\times\overline P$; such a map is Lipschitz on the compact set for the Euclidean distance, with some constant $\Lambda_Z$. The projection $\pi_e$ does not increase the distance of $M_j$. So $\Phi_j$ is a sweep of $M_j$ with $\Lambda_{\Phi_j}\le\Lambda_Z$. Let $\alpha_j(p)$ be the holonomy angle of its loop $\psi_j\circ\zeta_p$; it is continuous in $p$. Let $\delta_3(\alpha)=\dist(\alpha,\{0,\frac\pi2,\frac{2\pi}3,\pi\})$ be the distance of $\alpha\in[0,\pi]$ to the set of rotation angles of the elements of $G_3$. As in the proof of \cref{lem:gap}(b), a rotation with angle $\alpha$ has distance at least $\delta_3(\alpha)$ from every conjugate of $G_3$. By \cref{thm:loop}, by \eqref{eq:coarea} with $g=\theta_{U_j}$, and since $\theta\le\omega(\theta)$,
+\begin{equation}\label{eq:quant3}
+ \int_{P}\delta_3\big(\alpha_j(p)\big)\,\dd p\ \le\ \Lambda_Z^2\int_{J_{U_j}}\theta_{U_j}\,\dd\HH^2\ \le\ \Lambda_Z^2\,J_\omega(U_j;M_j)\longrightarrow0 .
+\end{equation}
+Passing to a subsequence, which we fix from now on, we may assume that $\delta_3(\alpha_j(p))\to0$ for almost every $p$.
+
+\emph{Lengths of the Gauss images.} Let $n_j^p=\nu_j\circ\psi_j\circ\zeta_p$, a closed curve on $\Sph^3$ parametrised by $[0,2\pi]$, and let $L_j(p)$ be its length. By \cref{lem:spherical}(a) its angle is $\alpha_j(p)$. Since $|D(\nu_j\circ\psi_j)|\le|D^2g_j|\le-\Delta g_j$, the change of variables $z=Z(\psi,p)$ gives
+\[
+ \int_{P}L_j(p)\,\dd p\le\sup|\partial_\psi Z|\int_{P}\!\int_0^{2\pi}|D^2g_j|\big(Z(\psi,p)\big)\,\dd\psi\,\dd p\le C_Z\int_{Z((\R/2\pi\Z)\times P)}(-\Delta g_j)\,\dd z .
+\]
+The functions $g_j$ converge uniformly to $g_K$, so the nonnegative measures $-\Delta g_j\,\LL^3$ converge to $\mu_K$ in the sense of distributions, hence weakly as measures, and the upper limit of the right-hand side is at most $C_Z\,\mu_K(Z((\R/2\pi\Z)\times\overline P))$. Let $\bar L=\liminf_jL_j$ along the fixed subsequence. By Fatou's lemma $\bar L$ satisfies the asserted bound.
+
+\emph{The limit curve.} Fix $p$ with $\delta_3(\alpha_j(p))\to0$ and $\bar L(p)<\infty$, and a subsequence $j_k$, depending on $p$, with $L_{j_k}(p)\to\bar L(p)$. Let $\lambda_k(\psi)$ be the length of $n_{j_k}^p$ on $[0,\psi]$, let $t_k\colon[0,1]\to[0,2\pi]$ be the inverse of $\psi\mapsto(\psi+\lambda_k(\psi))/(2\pi+L_{j_k}(p))$, and $\tilde n_k=n^p_{j_k}\circ t_k$. Then $t_k$ and $\tilde n_k$ are Lipschitz with the constant $2\pi+L_{j_k}(p)$, and by \cref{lem:spherical}(c) the angle of $\tilde n_k$ is $\alpha_{j_k}(p)$. By the theorem of Arzel\`a and Ascoli, along a further subsequence $t_k\to t$ and $\tilde n_k\to\tilde n$ uniformly. The map $t$ is nondecreasing, Lipschitz and onto, and $\tilde n$ is a closed Lipschitz curve of length at most $\lim L_{j_k}(p)=\bar L(p)$, by the lower semicontinuity of length. For every $\tau$ the vectors $\tilde n_k(\tau)$ are unit normals of $K_{j_k}$ at the points $\psi_{j_k}(\zeta_p(t_k(\tau)))$, which converge to $\psi_K(\zeta_p(t(\tau)))$; so (i) follows from \cref{lem:normals}. Finally, for $k$ so large that $\sup|\tilde n_k-\tilde n|\le\frac14$, \cref{lem:spherical}(b) gives
+\[
+ \big|R_{\tilde n_k}(1)-R_{\tilde n}(1)\big|\le32\,\sup|\tilde n_k-\tilde n|\,\big(L_{j_k}(p)+\bar L(p)\big)\longrightarrow0 ,
+\]
+so the angle of $\tilde n$ is the limit of the angles $\alpha_{j_k}(p)$, and $\delta_3$ vanishes on it. This is (ii).
+\end{proof}
+The proof never uses convergence of the second fundamental forms of $M_j$, which fails in general. It uses that the limits of the normals of $M_j$ are normals of $K$, and that the variation of the Gauss maps is controlled on most loops because the measures $-\Delta g_j$ converge weakly.
+
+\subsection{Two necessary conditions}
+By Alexandrov's theorem \cite[Ch.~6]{EG}, in a graph chart of a convex body $K\subset\R^4$ there are, for $\LL^3$-almost every $z_0\in D$, a vector $q_0\in e^\perp$ and a symmetric negative semidefinite endomorphism $\mathbf A$ of $e^\perp$, the \emph{Hessian} of $g_K$ at $z_0$, with
+\begin{equation}\label{eq:alexandrov}
+ g_K(z)=g_K(z_0)+q_0\cdot(z-z_0)+\tfrac12(z-z_0)\cdot\mathbf A(z-z_0)+r_{z_0}(z),\qquad|r_{z_0}(z)|\le\eta(|z-z_0|)\,|z-z_0|^2,
+\end{equation}
+where $\eta$ is nondecreasing and $\eta(s)\to0$ as $s\to0$. The graph $Q$ of the quadratic polynomial in \eqref{eq:alexandrov} is the paraboloid osculating $\partial K$ at $\psi_K(z_0)$, and the rank of $\mathbf A$ is the number of its nonzero principal curvatures at that point. Where $\partial K$ is of class $C^2$, $\mathbf A=D^2g_K(z_0)$ and $-\mathbf A/(1+|q_0|^2)^{1/2}$ is the second fundamental form of $\partial K$ in the coordinates $z$. A \emph{three-dimensional face} of $K$ is a set $F=K\cap H_F$ of dimension three, where $H_F$ is a supporting hyperplane; $n_F$ is the outer unit normal of $H_F$, $V_F=n_F^\perp$ with the orientation of \cref{sec:poly}, and $\ell_F(y)=n_F\cdot(y-y_F)$ for any $y_F\in F$.
+
+\begin{theorem}[Necessary conditions]\label{thm:necessary}
+Let $K\subset\R^4$ be a convex body with $\Fbar_3(K)=0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Rank one.)} In every graph chart of $K$ the Hessian of $g_K$ has rank at most one at $\LL^3$-almost every point of $D$. Finitely many graph charts cover $\partial K$, so this describes $\partial K$ up to a set of $\HH^3$-measure zero: almost everywhere at most one principal curvature of the osculating paraboloid is different from zero.
+\item \textup{(Flat faces.)} There are classes $c_F$ of oriented isometries $\R^3\to V_F$ modulo $G_3$, one for each three-dimensional face $F$ of $K$, such that $c_{F'}=u_{F'F}\,c_F$ whenever $F\cap F'$ has dimension two.
+\end{enumerate}
+\end{theorem}
+Here $u_{F'F}$ is the rotation in the plane $\spn(n_F,n_{F'})$ taking $n_F$ to $n_{F'}$, as in \cref{sec:poly}. For a polytope, (a) is trivial and (b) is the necessity part of \cref{thm:facet3}. Assertion (a) says that the osculating paraboloids are flat: at the point of contact all their sectional curvatures vanish. It does not exclude pieces that are curved in one direction, as on a cylinder, nor curvature carried by a set of measure zero.
+\begin{proof}
+(b) Let $K_j$ and $U_j$ be as in the proof of \cref{thm:limitloop}. The three-dimensional faces of $K$ have disjoint relative interiors of positive $\HH^3$-measure, so they are countably many, and at a point of $\relint F$ the only unit normal is $n_F$, because a supporting hyperplane through such a point contains $F$. Steps 1 to 4 of the proof of \cref{thm:facet3} use the limit body only near relative interior points of its facets and of its ridges. They apply verbatim to the three-dimensional faces $F$ of $K$ and to the two-dimensional intersections $F\cap F'$, once we show that near a relative interior point $x$ of such an intersection $K$ coincides with the wedge $\widehat W=\{\ell_F\le0,\ell_{F'}\le0\}$; then $g_K$ coincides near $\pi_e(x)$ with the function of the wedge used in Step 1 there. Clearly $K\subset\widehat W$. The plane $H_F\cap H_{F'}$ contains $F\cap F'$, so there is $r>0$ such that the disc $B_r(x)\cap H_F\cap H_{F'}$ lies in $F\cap F'$. Since $F$ and $F'$ are three-dimensional, there are $y\in F$ with $\ell_{F'}(y)<0$ and $y'\in F'$ with $\ell_F(y')<0$. Let $w$ and $w'$ be the components of $y-x$ and $y'-x$ orthogonal to that plane. Near $x$ the wedge is the set of points $x+l+\alpha w+\beta w'$ with $l$ in the direction space of the plane and $\alpha,\beta\ge0$, and for small $l,\alpha,\beta$ such a point is a convex combination of $y$, $y'$ and a point of the disc. Hence $K$, which contains the convex hull of $y$, $y'$ and the disc, contains a neighbourhood of $x$ in $\widehat W$.
+
+(a) Fix a graph chart and let $\Xi$ be as in the proof of \cref{thm:limitloop}.
+
+\emph{Step 1: normals near a second-order point.} Let $z_0\in D$ satisfy \eqref{eq:alexandrov} and let $N_Q(z)=\Xi(q_0+\mathbf A(z-z_0))$ be the unit normal of $Q$ over $z$. We claim that there is a nondecreasing function $\eps_0$ with $\eps_0(s)\to0$ as $s\to0$ such that, for $z$ near $z_0$,
+\begin{equation}\label{eq:normalexp}
+ |n-N_Q(z)|\le\eps_0(|z-z_0|)\,|z-z_0|\qquad\text{for every unit normal $n$ of $K$ at $\psi_K(z)$.}
+\end{equation}
+A unit normal $n$ at $\psi_K(z)$ has $n\cdot e>0$ and equals $\Xi(q)$, where $q=-(n-(n\cdot e)e)/(n\cdot e)$ satisfies $g_K(z')\le g_K(z)+q\cdot(z'-z)$ for all $z'\in\overline D_1$, because $n\cdot(y-\psi_K(z))\le0$ for the points $y=z'+g_K(z')e$ of $K$. For $z=z_0$ the normal is unique, because $g_K$ is differentiable at $z_0$. Let $h=z-z_0\ne0$ and $z'=z+\varsigma v$ with a unit vector $v$ and $\varsigma=\delta|h|$, $0<\delta\le1$. Inserting \eqref{eq:alexandrov} at $z'$ and at $z$ gives
+\[
+ \varsigma\,\big(q_0+\mathbf Ah-q\big)\cdot v\ \le\ \tfrac12\varsigma^2|\mathbf A|+5\,\eta(2|h|)\,|h|^2 .
+\]
+Dividing by $\varsigma$ and taking the supremum over $v$ we get $|q-q_0-\mathbf Ah|\le|h|\big(\tfrac12\delta|\mathbf A|+5\eta(2|h|)/\delta\big)$. The choice $\delta=(\eta(2|h|)+|h|)^{1/2}$, which is at most one for small $h$, and the Lipschitz bound for $\Xi$ give \eqref{eq:normalexp} with $\eps_0(s)=(\frac12|\mathbf A|+5)(\eta(2s)+s)^{1/2}$.
+
+\emph{Step 2: the choice of the point.} For $\LL^3$-almost every $z_0\in D$ the expansion \eqref{eq:alexandrov} holds and $\mu_K(\overline B_r(z_0))\le C_\mu r^3$ for all small $r$, with a constant depending on $z_0$ \cite[Thm.~2.22]{AFP}. Suppose that (a) fails in the chart. Then there is such a point $z_0$ at which $\mathbf A$ has rank at least two. The paraboloid $Q$ is a smooth hypersurface whose second fundamental form at $x_0=\psi_K(z_0)$ has rank at least two. By the Gauss equation the curvature endomorphism of an orthonormal pair is $\Rm(e_1,e_2)=\pm\,Se_1\wedge Se_2$ for the shape operator $S$, so that $\kappa:=\kappa_Q(x_0)$ is the product of the two largest principal curvatures, and $\kappa>0$.
+
+\emph{Step 3: a sweep on the paraboloid.} The proof of \cref{lem:onescale}, applied to the Riemannian manifold $Q$ with both points of that lemma equal to $x_0$, provides $r_0>0$ and, for $0<\rho\le r_0$, the sweep
+\[
+ \Phi_\rho\colon(\R/2\pi\Z)\times P^\rho\to Q,\qquad P^\rho=(\tfrac\rho8,\tfrac\rho4)\times(-\tfrac\rho8,\tfrac\rho8),
+\]
+which sends $(\psi,(u,s))$ to the point with normal coordinates $(u\cos\psi,u\sin\psi,s)$ about $x_0$, the first two coordinate directions being a maximising pair for $\kappa$. In these coordinates the metric lies between $\frac12$ and $2$ times the Euclidean one, and the holonomy angle $\alpha_Q(p)$ of the loop $\Phi_\rho(\cdot,p)$ satisfies
+\begin{equation}\label{eq:modelangle}
+ c_*\kappa\rho^2\le\alpha_Q(p)\le\tfrac\pi4\qquad(p\in P^\rho),\qquad c_*=\tfrac{\pi}{256}.
+\end{equation}
+Let $Z_\rho=\pi_e\circ\Phi_\rho$ and $\zeta_p=Z_\rho(\cdot,p)$. Since $\pi_e$ maps $Q$ diffeomorphically onto $e^\perp$ and does not increase distances, $Z_\rho$ is a chart sweep with image in $B_\rho(z_0)$, the loops $\zeta_p$ have length at most $4\rho$, $|\partial_\psi Z_\rho|\le\rho/2$, and $|\det DZ_\rho|\ge c_Q\rho$ with a constant $c_Q>0$ independent of $\rho$: the Jacobian of the cylindrical coordinates is $u\ge\rho/8$, and the map from the normal coordinates to $z$ is a diffeomorphism near $x_0$. Thus $C_{Z_\rho}\le1/(2c_Q)$. We take $r_0$ so small that $\overline B_{r_0}(z_0)\subset D$, that \eqref{eq:normalexp} holds on this ball, and that $\mu_K(\overline B_r(z_0))\le C_\mu r^3$ for $r\le r_0$. The curve $m_p=N_Q\circ\zeta_p$ is the Gauss image of the loop $\Phi_\rho(\cdot,p)$ of $Q$; it has length at most $4|\mathbf A|\rho$, since $N_Q$ is $|\mathbf A|$-Lipschitz, and by \cref{lem:spherical}(a) its angle is $\alpha_Q(p)$.
+
+\emph{Step 4: comparison.} Apply \cref{thm:limitloop} to $Z_\rho$. With $C'=C_\mu/c_Q$ we get $\int_{P^\rho}\bar L\,\dd p\le\frac12C'\rho^3$, and since $\LL^2(P^\rho)=\rho^2/32$ the set
+\[
+ P^\rho_*=\{p\in P^\rho:\ \bar L(p)\le32\,C'\rho\}\qquad\text{satisfies}\qquad\LL^2(P^\rho_*)\ge\rho^2/64 .
+\]
+For almost every $p\in P^\rho_*$ let $\tilde n$ and $t$ be as in the theorem. By (i) and \eqref{eq:normalexp}, $\sup|\tilde n-m_p\circ t|\le\eps_0(\rho)\rho$. The curve $m_p\circ t$ is closed and Lipschitz, it has the length of $m_p$, and by \cref{lem:spherical}(c) it has the angle $\alpha_Q(p)$. If $\eps_0(\rho)\rho\le\frac14$, \cref{lem:spherical}(a),(b) give for the angle $\alpha$ of $\tilde n$
+\[
+ \big|2\sin\tfrac12\alpha-2\sin\tfrac12\alpha_Q(p)\big|\le32\,\eps_0(\rho)\rho\,\big(32C'\rho+4|\mathbf A|\rho\big)=C''\,\eps_0(\rho)\,\rho^2 .
+\]
+On $[0,\frac\pi2]$ we have $0.9\,\beta\le2\sin\frac\beta2\le\beta$. Fix $\rho\le r_0$ so small that $\eps_0(\rho)\rho\le\frac14$, $C''\eps_0(\rho)\le0.4\,c_*\kappa$ and $C''\eps_0(\rho)\rho^2\le0.1$. Then \eqref{eq:modelangle} yields $\frac12c_*\kappa\rho^2\le2\sin\frac12\alpha\le\frac\pi4+0.1<0.9$, hence
+\[
+ 0\ <\ \tfrac12c_*\kappa\rho^2\ \le\ \alpha\ \le\ 2\arcsin0.45\ <\ \tfrac\pi2 ,
+\]
+and $\alpha$ is not one of the angles $0,\frac\pi2,\frac{2\pi}3,\pi$. This contradicts \cref{thm:limitloop}(ii) on the set $P^\rho_*$ of positive measure, and proves the first assertion of (a). The second holds because $\partial K$ is compact and the maps $\psi_K$ are bi-Lipschitz.
+\end{proof}
+
+\begin{corollary}\label{cor:smoothpositive}
+Let $K\subset\R^4$ be a convex body.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\Fbar_3(K)=0$ and $W\subset\R^4$ is an open set such that $\partial K\cap W$ is a hypersurface of class $C^2$, then at every point of $\partial K\cap W$ at most one principal curvature is different from zero. If $\partial K\cap W$ is smooth, its induced metric is flat.
+\item If $K$ has a unique unit normal $\nu(x)$ at every boundary point $x$ and $\nu$ is Lipschitz on $\partial K$, then $\Fbar_3(K)>0$. This applies when $\partial K$ is of class $C^{1,1}$, in particular of class $C^2$, and to every parallel body $K_0+\overline B_r(0)$, $r>0$, of a convex body $K_0\subset\R^4$. In particular $0<\Fbar_3(K)\le\FF_3(\partial K)<\infty$ for every $K\in\cK^\infty_{A,v_0}$.
+\item Let $\lambda>0$ and let $K_\lambda$ be the convex hull of the curve $X(t)=(\cos t,\sin t,\lambda\cos2t,\lambda\sin2t)$. Then $\Fbar_3(K_\lambda)>0$.
+\item Let $K=\mathbb D\times[0,1]^2\subset\R^2\times\R^2$ be the product of the closed unit disc and a square. Then $\Fbar_3(K)>0$, although $K$ satisfies both conclusions of \cref{thm:necessary}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) In a graph chart with $\psi_K(D)\subset W$ the function $g_K$ is of class $C^2$, \eqref{eq:alexandrov} holds at every point with $\mathbf A=D^2g_K$, and the set where the rank of $D^2g_K$ is at least two is open. By \cref{thm:necessary}(a) it is a null set, hence empty. For a smooth piece the Gauss equation gives $\Rm=0$.
+
+(b) Suppose that $\Fbar_3(K)=0$, and fix a graph chart. The map $\Xi$ is a diffeomorphism of $e^\perp$ onto the open hemisphere $\{n\cdot e>0\}$, with inverse $n\mapsto-(n-(n\cdot e)e)/(n\cdot e)$. If $q$ is a supergradient of the concave function $g_K$ at a point $z\in D$, then the hyperplane through $\psi_K(z)$ orthogonal to $\Xi(q)$ supports $K$ near $\psi_K(z)$, hence supports $K$, and $\Xi(q)$ is a unit normal of $K$ at $\psi_K(z)$. Since the normal is unique, $g_K$ has exactly one supergradient at every point of $D$; so $g_K$ is differentiable on $D$ and $\nabla g_K=\Xi^{-1}\circ\nu\circ\psi_K$. This map is Lipschitz, because $\psi_K$ and $\nu$ are Lipschitz and the normals over $\overline D_1$ lie in the compact set $\{n\cdot e\ge\kappa_0\}$, on which $\Xi^{-1}$ is Lipschitz. By Rademacher's theorem $\nabla g_K$ is differentiable at almost every $z_0\in D$, and its derivative there is the value $D^2g_K(z_0)$ of the bounded symmetric density of the distributional Hessian. Integrating the expansion $\nabla g_K(z_0+th)=\nabla g_K(z_0)+t\,D^2g_K(z_0)h+o(t|h|)$ over $0\le t\le1$ against $h$ gives \eqref{eq:alexandrov} at $z_0$ with $\mathbf A=D^2g_K(z_0)$. Hence $\det D^2g_K=0$ almost everywhere in $D$ by \cref{thm:necessary}(a), and the area formula for the Lipschitz map $\nabla g_K\colon D\to e^\perp$ \cite[Ch.~3]{EG} gives
+\[
+ \LL^3\big(\nabla g_K(D)\big)\ \le\ \int_D|\det D^2g_K|\,\dd z=0 .
+\]
+As $\Xi$ is smooth, $\nu(\psi_K(D))=\Xi(\nabla g_K(D))$ is an $\HH^3$-null subset of $\Sph^3$. Finitely many of the sets $\psi_K(D)$ cover $\partial K$, so $\HH^3(\nu(\partial K))=0$. But $\nu(\partial K)=\Sph^3$: every unit vector $n$ is a normal of $K$ at a point where $x\mapsto n\cdot x$ attains its maximum over $K$. This contradiction proves $\Fbar_3(K)>0$.
+
+On a compact hypersurface of class $C^{1,1}$ the unit normal is Lipschitz. The boundary points of $K_0+\overline B_r(0)$ are the points $x$ at distance $r$ from $K_0$; the unit normal at $x$ is unique and equals $(x-p(x))/r$, where $p$ is the nearest-point map of $K_0$, which is $1$-Lipschitz \cite[Sect.~1.2]{Sch}. The remaining inequalities hold because the constant sequence is admitted in \eqref{eq:Fbar} and by \cref{prop:finite}.
+
+For a boundary of class $C^2$ there is a more direct argument. Let $o$ be an interior point and $x_1\in\partial K$ a point at maximal distance $R$ from $o$. Then $K$ lies in the ball of radius $R$ about $o$, which touches $\partial K$ at $x_1$. In the graph chart with $e=(x_1-o)/R$ the function $g_K$ lies below the graph function of the ball and agrees with it at $z_0=\pi_e(o)$, so $D^2g_K(z_0)\le-R^{-1}I$ has rank three, contrary to (a).
+
+(c) For a unit vector $n$ the function $t\mapsto n\cdot X(t)$ is a nonconstant trigonometric polynomial of degree at most two without constant term. After subtraction of its maximum each of its zeros has even multiplicity, and there are at most four zeros with multiplicity; so the maximum is attained at one or two points, and the exposed faces of $K_\lambda$ are the points $X(t)$ and chords $[X(s),X(t)]$. Conversely, for $s\ne t$ modulo $2\pi$ the polynomial $-(1-\cos(\tau-s))(1-\cos(\tau-t))$ differs by a constant from $v(s,t)\cdot X(\tau)$, where in terms of $\sigma=\frac{s+t}2$ and $\delta=\frac{s-t}2$
+\[
+ v(s,t)=\Big(2\cos\delta\cos\sigma,\ 2\cos\delta\sin\sigma,\ -\frac{\cos2\sigma}{2\lambda},\ -\frac{\sin2\sigma}{2\lambda}\Big).
+\]
+Hence every chord is an exposed face with unit normal $v/|v|$. This is the only unit normal at the points of the open chord, because a trigonometric polynomial of degree at most two with double zeros at $s$ and $t$ is a multiple of the one displayed. The boundary of $K_\lambda$ off the curve is therefore the image of the map $(s,t,\mu)\mapsto(1-\mu)X(s)+\mu X(t)$, $0<\mu<1$, which is an immersion: for $s=-u$, $t=u$ the vectors $X'(u)-X'(-u)$, $X(u)-X(-u)$ and $X'(u)+X'(-u)$ are linearly independent, the first being a nonzero vector of the plane of the first and third coordinates and the other two spanning the plane of the second and fourth, with determinant $-8\lambda\sin^3u$; the general case follows from the symmetry $X(t+a)=\varrho_aX(t)$ under the rotations $\varrho_a$ by $a$ and $2a$ in the two coordinate planes. The image of the differential is the hyperplane orthogonal to $v$. In a graph chart about a point of an open chord we have $v\cdot e>0$, so the composition of the map with $\pi_e$ is a local diffeomorphism, and $g_{K_\lambda}$ is locally the composition of the smooth function $e\cdot((1-\mu)X(s)+\mu X(t))$ with its inverse. So this part of the boundary is a smooth hypersurface. Its unit normal depends on the chord only, and the vectors $v$, $\partial_\delta v$, $\partial_\sigma v$ are linearly independent for $\sin\delta\ne0$; thus the Gauss map has rank two, two principal curvatures are different from zero at every point, and (a) applies.
+
+(d) The boundary of $K$ consists of the four faces $\mathbb D\times I$, where $I$ runs through the sides of the square, and of the cylinder $\partial\mathbb D\times[0,1]^2$, whose normal at $(\cos\varphi,\sin\varphi,x_3,x_4)$ is $\hat\varrho(\varphi)=(\cos\varphi,\sin\varphi,0,0)$. The faces are flat and the cylinder has one nonzero principal curvature, so \cref{thm:necessary}(a) holds. Adjacent faces meet in $\mathbb D$ times a corner of the square, opposite faces are disjoint, and the four unfoldings are quarter turns in the plane of the third and fourth coordinates, which compose to the identity; so classes as in \cref{thm:necessary}(b) exist. Suppose $\Fbar_3(K)=0$. Let $x_0=(1,0,0,\frac12)$, a point of the ridge along which the face $F=\mathbb D\times\{0\}\times[0,1]$, with normal $-e_3$, meets the cylinder; the unit normals at the ridge point with angle $\varphi$ form the great arc from $-e_3$ to $\hat\varrho(\varphi)$. Take the graph chart with $e=(e_1-e_3)/\sqrt2$ about $z_0=\pi_e(x_0)$, and in $e^\perp$ the coordinates $(a,b,s)$ with respect to $z_0$ and the orthonormal basis $(e_1+e_3)/\sqrt2$, $e_2$, $e_4$. The point at height $\tau$ over $(a,b,s)$ has the coordinates $x_1=1+(a+\tau)/\sqrt2$, $x_2=b$, $x_3=(a-\tau)/\sqrt2$, $x_4=\frac12+s$. Near $x_0$ it belongs to $K$ exactly when $x_3\ge0$ and $x_1^2+x_2^2\le1$, that is, when $\tau\le a$ and $\tau\le2a_*(b)-a$ with $a_*(b)=((1-b^2)^{1/2}-1)/\sqrt2$. Hence $\psi_K$ maps the points with $a<a_*(b)$ into $F$ and those with $a>a_*(b)$ into the cylinder, to points with $\sin\varphi=b$ (\cref{fig:gaussimage}, left). For small $u_0>0$ the circles
+\[
+ \zeta_{(u,s)}(\psi)=(u\cos\psi,\,u\sin\psi,\,s),\qquad(u,s)\in P=(\tfrac12u_0,u_0)\times(-u_0,u_0),
+\]
+form a chart sweep. The function $\psi\mapsto u\cos\psi-a_*(u\sin\psi)$ is even, positive at $0$, negative at $\pi$ and strictly decreasing on $(0,\pi)$, its derivative being $-u\sin\psi\,\big(1-u\cos\psi/(2(1-b^2))^{1/2}\big)$ with $b=u\sin\psi$. So the circle with parameter $(u,s)$ meets the surface $a=a_*(b)$ at exactly two points, with $b=\pm b_u$ and $0<b_u\le u$; between them, on the side of $\psi=0$, it lies over the cylinder, with $|\varphi|\le\arcsin u$, and otherwise over $F$. Let $\tilde n$ and $t$ be as in \cref{thm:limitloop} for such a circle. By (i), $\tilde n=-e_3$ while $\zeta(t(\tau))$ lies over $F$, $\tilde n=\hat\varrho(\varphi)$ while it lies over the cylinder, and $\tilde n$ lies in the arc from $-e_3$ to $\hat\varrho(\varphi_\pm)$, $\varphi_\pm=\pm\arcsin b_u$, while $\zeta(t(\tau))$ is one of the two ridge points. By continuity $\tilde n$ runs through three consecutive arcs of great circles: from $-e_3$ to $\hat\varrho(\varphi_-)$, then inside the arc $\{\hat\varrho(\varphi):|\varphi|\le\arcsin u\}$ to $\hat\varrho(\varphi_+)$, and back to $-e_3$. By \cref{lem:spherical}(d) the transport along $\tilde n$ is the product of the three corresponding rotations. All three fix $e_4$; the first takes $\hat\varrho(\varphi_-)$ to $e_3$ and fixes $\hat\varrho(\varphi_-+\frac\pi2)$, the second turns the plane of $e_1,e_2$ by $\varphi_+-\varphi_-$ and fixes $e_3$, the third takes $e_3$ to $\hat\varrho(\varphi_+)$ and fixes $\hat\varrho(\varphi_++\frac\pi2)$. Hence the angle of $\tilde n$ is $\varphi_+-\varphi_-=2\arcsin b_u\in(0,\frac\pi2)$ for every loop of the sweep (\cref{fig:gaussimage}, right), in contradiction to \cref{thm:limitloop}(ii).
+\end{proof}
+The hull $K_\lambda$ was introduced in \cite[Sect.~10]{OKU} to show that the quantisation of the angles along a singular curve does not force a polytope. The unit normals at a point of the curve fill a convex region of a great two-sphere whose area plays the role of the deficit: for an edge $E$ of a polytope the corresponding area is $\beta_E$. By symmetry the area is the same at all points of the curve. It tends to $2\pi$ as $\lambda\to0$ and to $\pi$ as $\lambda\to\infty$, and it takes the value $3\pi/2$, one of the values allowed for a fourfold axis by \cref{lem:edges}, for $\lambda\approx0.1385$ (\cref{app:comp}). By (c) the relaxed cost is positive nevertheless, because the regular part of the boundary is curved in two directions. In (d) neither condition of \cref{thm:necessary} is violated: every piece of the boundary is intrinsically flat, and the cost is forced by the transport across the curved ridges, where the great arc of normals turns from point to point. The spherical triangle in the proof is the Gauss image of a loop that leaves a flat face, travels on the cylinder and returns.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\linewidth]{figures/gaussimage.pdf}
+\caption{The mechanism of \cref{cor:smoothpositive}(d). Left: a loop of the chart sweep crosses the ridge between the flat face $F$ and the cylinder twice. Right: the completed Gauss image of the loop is a spherical triangle with apex $-e_3$ and base on the great circle of the normals of the cylinder; the transport around it is the rotation by its area $\varphi_+-\varphi_-$.}
+\label{fig:gaussimage}
+\end{figure}
+
+\subsection{What the angles do not show}
+\Cref{thm:limitloop} retains the angle of the holonomy of almost every loop, and nothing else. In $\R^3$ this is enough: there the angle is the value of a measure, the curvature of the enclosed region, which is weakly continuous under Hausdorff convergence, and \cref{thm:facet2} follows. For hypersurfaces in $\R^4$ the holonomy of a loop is a rotation of three-space, it is not an additive function of the enclosed region, and no such reduction is available. The conditions of \cref{thm:necessary} alone do not suffice either, by \cref{cor:smoothpositive}(d). The proofs of \cref{thm:facet3} and of \cref{thm:necessary}(b) use more, namely the frame class itself, which can be followed through \cref{lem:gaussframe} because the Gauss image of the approximating surfaces collapses onto a great circle near the interior of a facet or of a ridge. For a general body the Gauss image near a point is only close to a great arc, and the error is measured by the second derivatives of the graph function. The next sections show that this is sufficient.

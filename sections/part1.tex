@@ -1,0 +1,341 @@
+% =====================================================================
+\clearpage
+\part{Orientation fields on a fixed manifold}\label{part:fields}
+
+% ---------------------------------------------------------------------
+\section{Orientation classes}\label{sec:classes}
+Let $d\in\{2,3\}$ and $G=G_d$. We record orientations by tensors. For $d=2$ let $V_2=\C$, $\rho_2(R_\varphi)z=e^{6i\varphi}z$ for the rotation $R_\varphi$ by $\varphi$, and $\tau_2=1$. For $d=3$ let $V_3=\Sym^4(\R^3)\subset(\R^3)^{\otimes4}$ with the induced inner product, $\rho_3(R)=R^{\otimes4}$ and $\tau_3=\sum_{j=1}^3e_j^{\otimes4}$. In both cases $\rho_d$ is an orthogonal representation of $\SO(d)$ and we put
+\[
+ T_d(Q)=\rho_d(Q)\tau_d,\qquad \cO_d=T_d(\SO(d))\subset V_d .
+\]
+\begin{lemma}[Faithfulness]\label{lem:stab}
+For $Q,Q'\in\SO(d)$, $T_d(Q)=T_d(Q')$ if and only if $Q'\in QG_d$.
+\end{lemma}
+\begin{proof}
+It suffices to show that the stabiliser of $\tau_d$ is $G_d$. For $d=2$, $e^{6i\varphi}=1$ exactly when $\varphi\in(\pi/3)\Z$. For $d=3$ the quartic form $x\mapsto\langle\tau_3,x^{\otimes4}\rangle=\sum_jx_j^4$ satisfies $\sum_jx_j^4\le(\sum_jx_j^2)^2$ on the unit sphere, with equality exactly at the six points $\pm e_j$. A rotation fixing $\tau_3$ permutes these points, hence is a signed permutation matrix of determinant one. Conversely such matrices fix $\tau_3$.
+\end{proof}
+Thus $T_d$ identifies $\SO(d)/G_d$ with the compact orbit $\cO_d$. For classes $c=QG$ and $c'=Q'G$ put
+\[
+ \dG(c,c')=\min_{g\in G}d_{\SO}(Q,Q'g)=\min_{g\in G}\ang(Q^{-1}Q'g).
+\]
+This is a metric on $\SO(d)/G$, invariant under left multiplication of both classes by the same rotation.
+
+\begin{lemma}[Comparison of distances]\label{lem:compare}
+There are constants $0<c_d\le C_d$ with
+\[
+ c_d\,\dG(QG,Q'G)\le|T_d(Q)-T_d(Q')|\le C_d\,\dG(QG,Q'G)\qquad(Q,Q'\in\SO(d)).
+\]
+\end{lemma}
+\begin{proof}
+$T_d$ is smooth on the compact group $\SO(d)$, hence Lipschitz for $d_{\SO}$ with some constant $C_d$; since $T_d(Q'g)=T_d(Q')$, the upper bound follows by minimising over $g$. For the lower bound note first that the differential of $T_d$ is injective at every point: if $\rho_{d*}(B)T_d(Q)=0$ for a skew $B$, then $\exp(tB)$ fixes $T_d(Q)$ for all $t$, so the one-parameter group $\exp(tB)$ lies in the finite group $QGQ^{-1}$ and $B=0$. Suppose the lower bound fails. Then there are $Q_n,Q'_n$ with $|T_d(Q_n)-T_d(Q'_n)|<\dG(Q_nG,Q'_nG)/n\le\pi/n$. Replacing $Q'_n$ by $Q'_ng_n$ we may assume $d_{\SO}(Q_n,Q'_n)=\dG(Q_nG,Q'_nG)$. Along a subsequence $Q_n\to Q$ and $Q'_n\to Q'$ with $T_d(Q)=T_d(Q')$, so $Q'=Qg$ by \cref{lem:stab}. Then $Q''_n=Q'_ng^{-1}\to Q$, $T_d(Q''_n)=T_d(Q'_n)$ and $d_{\SO}(Q_n,Q''_n)\ge\dG(Q_nG,Q'_nG)$. As $T_d$ is an immersion, it is bi-Lipschitz onto its image near $Q$, so $|T_d(Q_n)-T_d(Q''_n)|\ge c\,d_{\SO}(Q_n,Q''_n)\ge c\,\dG(Q_nG,Q'_nG)$ for large $n$, a contradiction.
+\end{proof}
+\begin{lemma}[Connecting rotations and the angular gap]\label{lem:gap}
+Let $\theta_2^*=\pi/3$ and $\theta_3^*=\pi/2$ be the smallest positive rotation angles in $G_2$ and $G_3$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For classes $c,c'\in\SO(d)/G$ there is $W\in\SO(d)$ with $Wc=c'$ and $\ang W=\dG(c,c')$.
+\item For $R\in\SO(d)$ and every conjugate $G'=QGQ^{-1}$, $\dist(R,G')\ge\min(\ang R,\theta^*_d-\ang R)$. In particular $\dist(R,G')=\ang R$ whenever $\ang R\le\theta_d^*/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose representatives with $d_{\SO}(Q,Q')=\dG(c,c')$ and let $W=Q'Q^{-1}$; then $WQ=Q'$ and $\ang W=\ang(Q^{-1}Q')$ by invariance of the angle under conjugation. (b) For $g\in G'$ the triangle inequality gives $d_{\SO}(R,g)\ge|\ang g-\ang R|$, and $\ang g\in\{0\}\cup[\theta^*_d,\pi]$.
+\end{proof}
+The same notions apply to frames at a point $x$ of an oriented Riemannian manifold: a class is a coset $QG$ of oriented isometries $Q\colon\R^d\to T_xM$, the group $\SO(T_xM)$ acts on classes from the left, and the stabiliser of $c=QG$ is $\Stab c=QG_dQ^{-1}$.
+
+% ---------------------------------------------------------------------
+\section{Admissible fields}\label{sec:fields}
+Let $(M,g)$ be an oriented Riemannian $d$-manifold, $\mathrm{Fr}(M)$ its bundle of oriented orthonormal frames and $E_d=\mathrm{Fr}(M)\times_{\rho_d}V_d$ the associated tensor bundle ($E_3=\Sym^4TM$, and $E_2$ is the sixth tensor power of the tangent bundle regarded as a complex line bundle). The map $T_d$ embeds the bundle $\cQ=\mathrm{Fr}(M)/G_d$ of orientations fibrewise into $E_d$, with image the orbit bundle $\cO(M)$. An \emph{orientation field} on an open set $O$ is a measurable section $U$ of $\cQ$ over $O$; equivalently a measurable section $T=T_d(U)$ of $\cO(M)$.
+
+A \emph{frame chart} $(\Omega,x,e)$ consists of an open set $\Omega\subset M$, coordinates $x\colon\Omega\to\R^d$ and a smooth oriented orthonormal frame $e=(e_1,\dots,e_d)$ on $\Omega$. A section $T$ of $E_d$ has components $T_e\colon\Omega\to V_d$, and for another frame $e'=e\cdot h$, $h\colon\Omega\to\SO(d)$ smooth, $T_{e'}=\rho_d(h)^{-1}T_e$. Let $A=A_e$ be the $\so(d)$-valued connection form of $e$, $\nabla e_b=\sum_aA^a{}_b\,e_a$. A frame $f=e\cdot q$ is parallel along a curve exactly when $\dot q+A(\dot\gamma)q=0$, and then $T_d(f)_e=\rho_d(q)\tau_d$ satisfies $\frac{\dd}{\dd t}T_d(f)_e=-\rho_{d*}(A(\dot\gamma))T_d(f)_e$.
+
+We use the following standard facts about a function $u\in BV(\Omega;\R^m)$ on an open set $\Omega\subset\R^d$; see \cite[Ch.~3]{AFP}.
+\begin{enumerate}[label=\textup{(BV\arabic*)},leftmargin=3.2em]
+\item\label{bv:structure} $Du=D^au+D^cu+D^ju$ with $D^au=\nabla u\,\LL^d$, $D^ju=(u^+-u^-)\otimes\nu_u\,\HH^{d-1}\llcorner J_u$ and $J_u$ countably $\HH^{d-1}$-rectifiable. The Cantor part $D^cu$ vanishes on every Borel set that is $\sigma$-finite for $\HH^{d-1}$ \cite[Prop.~3.92]{AFP}.
+\item\label{bv:compact} Bounded sequences in $BV(\Omega)$ are precompact in $L^1_{\rm loc}(\Omega)$, the total variation is lower semicontinuous, and on a cube or ball $B$, $\|u-\bar u\|_{L^1(B)}\le C\diam(B)\,|Du|(B)$ \cite[Thm.~3.23, Rem.~3.5, Thm.~3.44]{AFP}.
+\item\label{bv:leibniz} If $\psi\in C^1(\Omega;\R^{k\times m})$ then $\psi u\in BV_{\rm loc}$ and $D(\psi u)=\psi\,Du+(D\psi)u\,\LL^d$; the decomposition \ref{bv:structure} is preserved by $C^1$ diffeomorphisms.
+\item\label{bv:slice} (Slicing.) For a unit vector $\nu$ and $\LL^{d-1}$-almost every line $\ell$ parallel to $\nu$, the restriction $u_\ell$ is $BV$ on $\ell\cap\Omega$, $D^au_\ell$, $D^cu_\ell$, $D^ju_\ell$ are the slices of $\langle D^au,\nu\rangle$, $\langle D^cu,\nu\rangle$, $\langle D^ju,\nu\rangle$, the jump set of $u_\ell$ is $J_u\cap\ell$, and the one-sided limits of $u_\ell$ are the traces $u^\pm$, all this for almost every line \cite[Thms.~3.107, 3.108]{AFP}, applied to the components of $u$. The jump set of $u$ is the union of those of its components up to an $\HH^{d-1}$-null set, which almost every line avoids.
+\item\label{bv:glue} (Gluing.) If $E\subset\Omega$ has finite perimeter and $u,v\in BV(\Omega)\cap L^\infty$, then $w=u\mathbf 1_E+v\mathbf 1_{\Omega\setminus E}\in BV(\Omega)$ and $Dw=Du\llcorner E^{(1)}+(u^+_E-v^-_E)\otimes\nu_E\HH^{d-1}\llcorner\partial^*E+Dv\llcorner E^{(0)}$, where $E^{(1)},E^{(0)}$ are the sets of density one and zero \cite[Thm.~3.84]{AFP}. A set whose topological boundary has finite $\HH^{d-1}$ measure has finite perimeter \cite[Prop.~3.62]{AFP}, and $\partial^*E\subset\partial E$; the reference treats open sets, and $E$ differs from its interior by a subset of the null set $\partial E$.
+\item\label{bv:area} (Counting inequality.) If $\Sigma$ is a Borel subset of a complete separable metric space and $\pi\colon\Sigma\to\R^{k}$ is Lipschitz with constant $\Lambda$, then for Borel $g\ge0$, $\int_{\R^{k}}\sum_{x\in\Sigma\cap\pi^{-1}(p)}g(x)\,\dd p\le\Lambda^k\int_\Sigma g\,\dd\HH^{k}$ \cite[2.10.25]{Fed}; for rectifiable sets in Euclidean space this is part of the area formula \cite[Thm.~2.91]{AFP}.
+\end{enumerate}
+
+\begin{definition}[Covariant derivative measure]\label{def:nabla}
+A measurable section $T$ of $E_d$ over an open set $O$ is of \emph{bounded variation} if $T_e\in BV_{\rm loc}(\Omega;V_d)$ in every frame chart $\Omega\subset O$ and the measure
+\[
+ \nabla T:=\sqrt{\det g}\,\big(DT_e+\rho_{d*}(A_e)T_e\,\LL^d\big),
+\]
+where $\det g$ is the determinant of the metric in the coordinates of the chart, has finite total variation $|\nabla T|(O)$, measured with the metric $g$.
+\end{definition}
+By \ref{bv:leibniz}, $\nabla T_{e'}=\rho_d(h)^{-1}\nabla T_e$ for $e'=e\cdot h$, and under a change of coordinates the factor $\sqrt{\det g}$ compensates the Jacobian. So $\nabla T$ is a well-defined $E_d\otimes T^*M$-valued Radon measure, equal to the covariant derivative times the Riemannian volume when $T$ is smooth, and $|\nabla T|$ is a well-defined positive measure. Its decomposition reads $\nabla T=(\nabla T)^a+\sqrt{\det g}\,(D^cT_e+D^jT_e)$, where $(\nabla T)^a=\sqrt{\det g}\,(D^aT_e+\rho_{d*}(A_e)T_e\LL^d)$, and the jump part is $(T^+-T^-)\otimes\nu\,\HH^{d-1}\llcorner J_T$ with the unit conormal $\nu$ and the Hausdorff measure of the metric $g$.
+
+\begin{definition}[Admissible fields]\label{def:admissible}
+An orientation field $U$ on $O$ is \emph{admissible}, $U\in\cA_d(O)$, if $T=T_d(U)$ is of bounded variation on $O$ and its covariant derivative is a pure jump measure:
+\[
+ \nabla T=(T^+-T^-)\otimes\nu\,\HH^{d-1}\llcorner J_T ,
+\]
+that is, in every frame chart $D^aT_e=-\rho_{d*}(A_e)T_e\,\LL^d$ and $D^cT_e=0$. The jump set is $J_U=J_T$; the traces $T^\pm$ lie in the closed orbit bundle and define classes $U^\pm$; the misorientation is $\theta_U=\dG(U^-,U^+)$, defined $\HH^{d-1}$-almost everywhere on $J_U$. For a Borel $f\colon[0,\pi]\to[0,\infty]$ we put $J_f(U;O)=\int_{J_U\cap O}f(\theta_U)\,\dd\HH^{d-1}$.
+\end{definition}
+The absolutely continuous part of the derivative of an admissible field cancels the connection, so that the field is parallel away from its interfaces, and no Cantor part is allowed. A smooth parallel field is admissible with empty jump set. By \cref{lem:compare},
+\begin{equation}\label{eq:var-theta}
+ c_d\int_{J_U\cap B}\theta_U\,\dd\HH^{d-1}\le|\nabla T|(B)\le C_d\int_{J_U\cap B}\theta_U\,\dd\HH^{d-1}
+\end{equation}
+for Borel $B\subset O$; in particular $\int_{J_U}\theta_U<\infty$, and since $t\le\omega(t)$ on $[0,\pi]$ this integral is at most $J_\omega(U;O)$. The class $\cA_d$ and the angles are unchanged by a homothety $g\mapsto\lambda^2g$, which leaves the connection unchanged, so that
+\begin{equation}\label{eq:scaling}
+ \FF_d(M,\lambda^2g)=\lambda^{d-1}\,\FF_d(M,g).
+\end{equation}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $O_0,\dots,O_m\subset O$ be open, $U_i\in\cA_d(O_i)$, and let $E_0,\dots,E_m$ be pairwise disjoint Borel sets with union $O$ such that the closure of $E_i$ relative to $O$ lies in $O_i$ and $\HH^{d-1}(O\cap\partial E_i)<\infty$. Then the field $U$ equal to $U_i$ on $E_i$ belongs to $\cA_d(O)$, and for every bounded Borel $f$
+\[
+ J_f(U;O)\le\sum_{i}J_f(U_i;O_i)+\sup f\cdot\HH^{d-1}\Big(O\cap\bigcup_i\partial E_i\Big).
+\]
+\end{lemma}
+\begin{proof}
+Work in a frame chart $\Omega\Subset O$ and let $T_i$ be the components of $T_d(U_i)$. By \ref{bv:glue}, applied in $O_i\cap\Omega$ with $v=0$, the function $w_i=T_i\mathbf 1_{E_i}$ is $BV$ there; it vanishes near $\Omega\setminus O_i$, so $w_i\in BV_{\rm loc}(\Omega)$ and $Dw_i=DT_i\llcorner E_i^{(1)}+\mu_i$ with $\mu_i$ absolutely continuous with respect to $\HH^{d-1}\llcorner\partial^*E_i$. The components of $T_d(U)$ are $T_e=\sum_iw_i$. Almost every point lies in exactly one $E_i^{(1)}$, so the absolutely continuous part of $DT_e$ is $-\rho_{d*}(A_e)T_e$. The singular part is concentrated on $\Sigma=\bigcup_i(J_{T_i}\cap E_i^{(1)})\cup\bigcup_i\partial^*E_i$, which is $\sigma$-finite for $\HH^{d-1}$; by \ref{bv:structure} the Cantor part vanishes and $J_{T_e}\subset\Sigma$ up to an $\HH^{d-1}$-null set. On $J_{T_i}\cap E_i^{(1)}$ the traces of $T_e$ are those of $T_i$, and on $\partial^*E_i$ we bound $f$ by its supremum. The total variation is finite: $|\nabla T|(O)\le\sum_i|\nabla T_i|(O_i)+2|\tau_d|\sum_i\HH^{d-1}(O\cap\partial E_i)$, because the tensors have norm $|\tau_d|$.
+\end{proof}
+
+\begin{lemma}[Pure jump paths]\label{lem:path}
+Let $I\subset\R$ be an open interval and $F\in BV_{\rm loc}(I;V_d)$ with values in $\cO_d$ and purely atomic derivative, with atoms $t_k$. Let $c(t)\in\SO(d)/G$ be the class with $T_d(c(t))=F(t)$ for $t$ not an atom, $c(t_k\pm)$ its one-sided limits and $\theta_k=\dG(c(t_k-),c(t_k+))$. Let $a<b$ be points of $I$ that are not atoms, with $|DF|((a,b))<\infty$, and choose $W_k\in\SO(d)$ with $W_kc(t_k-)=c(t_k+)$ and $\ang W_k=\theta_k$ \textup{(\cref{lem:gap})}. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sum_{a<t_k<b}\theta_k<\infty$, and the products $\Pi_K$ of the $W_k$, $k\in K$, over finite sets $K$ of atoms in $(a,b)$, taken in the order of the points $t_k$ with later factors on the left, converge as $K$ increases to a rotation $\Pi(a,b)$ with $\ang\Pi(a,b)\le\sum_{a<t_k<b}\theta_k$;
+\item $\Pi(a,b)\,c(a)=c(b)$;
+\item $\dG(c(a),c(b))\le\sum_{a<t_k<b}\theta_k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $\Delta_k=F(t_k+)-F(t_k-)$. As $DF$ is purely atomic, $F(t)-F(s)=\sum_{s<t_k<t}\Delta_k$ for non-atoms $s<t$, and $\sum\theta_k\le c_d^{-1}\sum|\Delta_k|<\infty$ by \cref{lem:compare}.
+
+\emph{Step 1: \textup{(c)}.} Let $\eps>0$ and let $K$ be a finite set of atoms in $(a,b)$ with $\sum_{k\notin K}|\Delta_k|\le\eps$. The points of $K$ divide $(a,b)$ into finitely many intervals; on the $l$-th one $F$ oscillates by at most $\eps_l$, the sum of the $|\Delta_k|$, $k\notin K$, in it, so the classes at its two ends are at $\dG$-distance at most $\eps_l/c_d$. The triangle inequality gives $\dG(c(a),c(b))\le\sum_{k\in K}\theta_k+\eps/c_d$.
+
+\emph{Step 2: \textup{(a)}.} Since $d_{\SO}(XWY,XY)=\ang(Y^{-1}WY)=\ang W$, inserting factors one at a time gives $d_{\SO}(\Pi_K,\Pi_{K'})\le\sum_{k\in K'\setminus K}\theta_k$ for $K\subset K'$. The net $(\Pi_K)$ is therefore Cauchy, and $\ang\Pi_K\le\sum_{k\in K}\theta_k$ by subadditivity of the angle.
+
+\emph{Step 3: \textup{(b)}.} Fix $K$ and put $c_K(t)=\Pi_{K\cap(a,t)}^{-1}c(t)$. Its tensor $\rho_d(\Pi_{K\cap(a,t)})^{-1}F(t)$ is again $BV$ with purely atomic derivative. At an atom $t_k$ with $k\in K$ it has no jump, because $\Pi_{K\cap(a,t_k]}^{-1}c(t_k+)=\Pi_{K\cap(a,t_k)}^{-1}W_k^{-1}c(t_k+)=\Pi_{K\cap(a,t_k)}^{-1}c(t_k-)$; at the other atoms its jump has $\dG$-size $\theta_k$ by left invariance. Step 1 gives $\dG(c(a),\Pi_K^{-1}c(b))\le\sum_{k\notin K}\theta_k$, which tends to zero as $K$ increases. Hence $\Pi(a,b)^{-1}c(b)=c(a)$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{The common frame criterion}\label{sec:zero}
+\begin{theorem}[Criterion]\label{thm:criterion}
+Let $M$ be a connected oriented Riemannian $d$-manifold. Then $\FF_d(M)=0$ if and only if $\PG_{G_d}(M)$ holds. More precisely, if $U_j\in\cA_d(M)$ and $\int_{J_{U_j}}\theta_{U_j}\dd\HH^{d-1}\to0$, then a subsequence converges in $L^1_{\rm loc}$ to a smooth parallel orientation field.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency.} Assume \eqref{eq:PG} with base point $o$ and class $c_o=QG$. For $x\in M$ and a piecewise smooth path $\sigma$ from $o$ to $x$ let $U(x)$ be the parallel transport of $c_o$ along $\sigma$. If $\sigma'$ is another such path, the transports differ by the holonomy of the loop $\sigma'^{-1}\sigma$, which lies in $QGQ^{-1}=\Stab c_o$; hence $U(x)$ is well defined. In a normal neighbourhood $U$ is represented by the frame obtained from a frame at the centre by parallel transport along the radial geodesics, so $U$ is smooth. By construction $U$ is invariant under parallel transport along every path; hence $\nabla T_d(U)=0$ and $J_\omega(U;M)=0$.
+
+\emph{Necessity.} Let $U_j\in\cA_d(M)$ with $\int_{J_{U_j}}\theta_{U_j}\,\dd\HH^{d-1}\to0$; since $t\le\omega(t)$, such fields exist if $\FF_d(M)=0$. Let $T_j=T_d(U_j)$. By \eqref{eq:var-theta}, $|\nabla T_j|(M)\to0$. In a frame chart $\Omega$ with relatively compact closure in a larger chart, $D(T_j)_e=(\det g)^{-1/2}\nabla T_j-\rho_{d*}(A_e)(T_j)_e\LL^d$ and $|(T_j)_e|=|\tau_d|$, so $(T_j)_e$ is bounded in $BV(\Omega)$. By \ref{bv:compact} and a diagonal argument over a countable cover by such charts, a subsequence converges in $L^1_{\rm loc}$ and almost everywhere to a section $T$ with values in the closed bundle $\cO(M)$. Passing to the limit in $\int(T_j)_e\partial_i\phi\,\dd x=-\int\phi\,(\det g)^{-1/2}\,\dd(\nabla T_j)_i+\int\phi\,\rho_{d*}(A_i)(T_j)_e\,\dd x$ for test functions $\phi$ gives the distributional identity
+\[
+ \partial_iT_e=-\rho_{d*}(A_i)T_e .
+\]
+Thus $T_e\in W^{1,\infty}_{\rm loc}$, and differentiating the equation repeatedly shows that $T_e$ is smooth. The section $T$ is therefore smooth, parallel and, by continuity, everywhere in the orbit bundle; let $U$ be the corresponding orientation field. Parallel sections are invariant under parallel transport, so for every loop $\gamma$ at $o$ the holonomy fixes $T(o)$, that is $H_\gamma\in\Stab U(o)=QG_dQ^{-1}$ for any representative $Q$ of $U(o)$. This is \eqref{eq:PG}.
+\end{proof}
+The proof uses neither attainment of the infimum nor a global lift of the class to a frame. On a simply connected manifold the criterion says that $\FF_d(M)=0$ exactly when $M$ is flat: the holonomy group is then connected, and a connected subgroup of a finite group is trivial.
+
+% ---------------------------------------------------------------------
+\section{The loop law}\label{sec:loop}
+\begin{definition}[Sweep]\label{def:sweep}
+A \emph{sweep} of an open set $O\subset M$ is a smooth embedding $\Phi\colon(\R/L\Z)\times P\to O$ onto an open set $W$, where $P\subset\R^{d-1}$ is open and bounded, such that $\pi_\Phi=\mathrm{pr}_P\circ\Phi^{-1}\colon W\to P$ is Lipschitz for the Riemannian distance, with constant $\Lambda_\Phi$. Its loops are $\gamma_p=\Phi(\cdot,p)$.
+\end{definition}
+\begin{theorem}[Loop law]\label{thm:loop}
+Let $U\in\cA_d(O)$ and let $\Phi$ be a sweep of $O$. For $\LL^{d-1}$-almost every $p\in P$ the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The set $\gamma_p^{-1}(J_U)$ is countable, the traces of $U$ exist at its points, and $\sum_{x\in\gamma_p\cap J_U}\theta_U(x)<\infty$. Regard $\gamma_p$ as an $L$-periodic curve on $\R$. In a frame that is parallel along this curve, and which in general is not periodic, the field $U\circ\gamma_p$ agrees almost everywhere with a class-valued pure jump function $c_p$ on $\R$: its tensor has bounded variation and a purely atomic derivative, the atoms are the points of $\gamma_p^{-1}(J_U)$, and the one-sided limits there are the traces of $U$.
+\item For every $t_0\notin\gamma_p^{-1}(J_U)$, with $x_0=\gamma_p(t_0)$ and $H$ the holonomy of $\gamma_p$ based at $x_0$, there is a rotation $\Pi\in\SO(T_{x_0}M)$, the ordered product of the transported connecting rotations of \cref{lem:path}, with
+\begin{equation}\label{eq:looplaw}
+ H\,\Pi\in\Stab c_p(t_0),\qquad \dist\big(H,\Stab c_p(t_0)\big)\le\ang\Pi\le\sum_{x\in\gamma_p\cap J_U}\theta_U(x).
+\end{equation}
+\end{enumerate}
+Moreover, for every Borel $g\ge0$ on $J_U$,
+\begin{equation}\label{eq:coarea}
+ \int_P\ \sum_{x\in\gamma_p\cap J_U}g(x)\ \dd p\ \le\ \Lambda_\Phi^{\,d-1}\int_{J_U\cap W}g\,\dd\HH^{d-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Assertions (a) and (b) concern almost every $p$ and each loop separately, so we may cover $P$ by countably many discs and assume that $P$ is a disc. Let $\tilde\Phi(t,p)=\Phi(t\bmod L,p)$ on $\R\times P$, a local diffeomorphism. Choose a smooth frame along $\{0\}\times P$ and extend it by parallel transport along the curves $t\mapsto\tilde\Phi(t,p)$ to a smooth frame $\tilde e$ on $\R\times P$. Since $\tilde e(t+L,p)$ and $\tilde e(t,p)$ are frames at the same point, both parallel in $t$,
+\[
+ \tilde e(t+L,p)=\tilde e(t,p)\cdot h_p
+\]
+for a matrix $h_p\in\SO(d)$ independent of $t$; it is the matrix, in the frame $\tilde e(t,p)$, of the holonomy of $\gamma_p$ based at $\gamma_p(t)$. Let $F(t,p)$ be the components of $T=T_d(U)$ at $\tilde\Phi(t,p)$ in the frame $\tilde e$. Then $F\in BV_{\rm loc}(\R\times P;V_d)$ by \ref{bv:leibniz}, and $F(t+L,p)=\rho_d(h_p)^{-1}F(t,p)$ almost everywhere. Because $A_{\tilde e}(\partial_t)=0$ and $U$ is admissible, the $t$-component of $DF$ has no absolutely continuous part and no Cantor part: $D_tF=(F^+-F^-)\nu_t\,\HH^{d-1}\llcorner J_F$.
+
+By \ref{bv:slice}, for almost every $p$ the slice $F_p=F(\cdot,p)$ belongs to $BV_{\rm loc}(\R;V_d)$, its derivative is purely atomic with atoms exactly at $\{t:\tilde\Phi(t,p)\in J_U\}$, and its one-sided limits there are the traces of $T$. This proves (a), with $c_p$ the class of $F_p$; the sum in (a) is finite by \cref{lem:compare}, because $|DF_p|([0,L))<\infty$ for almost every $p$.
+
+For (b) fix such a $p$ and a non-atom $t_0$. The periodicity relation holds at all non-atoms, so $c_p(t_0+L)=h_p^{-1}c_p(t_0)$. By \cref{lem:path} on $(t_0,t_0+L)$ there is $\Pi$ with $\ang\Pi\le\sum\theta_k$ and $\Pi c_p(t_0)=c_p(t_0+L)=h_p^{-1}c_p(t_0)$. Hence $h_p\Pi$ fixes $c_p(t_0)$, and $d_{\SO}(h_p,h_p\Pi)=\ang\Pi$. Read in the frame $\tilde e(t_0,p)$ this is \eqref{eq:looplaw}.
+
+Finally \eqref{eq:coarea} is \ref{bv:area} for the set $J_U\cap W$ and the map $\pi_\Phi$, with $k=d-1$.
+\end{proof}
+The law is a relation between rotations, $H\,\Pi\in\Stab c_p(t_0)$; the inequality between angles is a consequence. For $d=2$ the group is abelian, and the relation reduces to a signed sum: the holonomy angle plus the signed jumps is a multiple of $\pi/3$. For $d=3$ the order of the factors matters. If $W_1$, $W_2$ are rotations by a small angle $\eps$ about two orthogonal axes and $H=(W_2W_1)^{-1}$, then $HW_2W_1=I$, whereas $HW_1W_2$ is a rotation by an angle of the order $\eps^2$, which preserves no cubic class. And rotations that preserve a cubic class each need not preserve a common one: two quarter-turns about axes at angle $\pi/4$ have a product of trace $\tfrac12-\sqrt2$, which is not the trace of a signed permutation matrix.
+
+% ---------------------------------------------------------------------
+\section{The local cost of curvature}\label{sec:local}
+For $p\in M$ let
+\[
+ \kappa(p)=\max\big\{\|\Rm_p(e_1,e_2)\|:e_1,e_2\in T_pM\ \text{orthonormal}\big\},
+\]
+the largest angular norm of the curvature endomorphism of a two-plane; for $d=2$ this is $|K(p)|$.
+
+\subsection{Holonomy of small loops}
+In a frame chart $(\Omega,x,e)$ write $A=\sum_iA_i\dd x^i$ and $F_{ij}=\partial_iA_j-\partial_jA_i+[A_i,A_j]$, so that $F_{ij}(y)$ is the matrix of $\Rm_y(\partial_i,\partial_j)$ in the frame $e$ up to the sign convention. Lengths and norms of coordinate vectors are Euclidean, and $|A|_\infty$, $|F|_\infty$ denote suprema of operator norms over unit coordinate vectors.
+\begin{lemma}\label{lem:hol}
+Let $\Omega$ be convex in the coordinates.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a piecewise $C^1$ closed curve $\gamma$ in $\Omega$ of length $\ell$, the matrix $h_\gamma$ of its holonomy satisfies $|h_\gamma-I|\le e^{a\ell}-1$ with $a=\sup_\gamma|A|$.
+\item If $e$ arises from its value at $c\in\Omega$ by parallel transport along the coordinate segments from $c$, then $A(y)[y-c]=0$ and $|A(y)|\le\tfrac12|F|_\infty|y-c|$.
+\item Let $\mathcal C$ be the coordinate circle of radius $u$ about $x_0$ in the plane $x_0+\spn(\partial_1,\partial_2)$, with its disc in $\Omega$. Then $\big|\ang h_{\mathcal C}-\pi u^2\|\Rm_{x_0}(\partial_1,\partial_2)\|\big|\le Cu^3$, where $C$ depends only on bounds for $A$ and its first two derivatives.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Parallel frames along $\gamma$ are $e\cdot q$ with $\dot q=-A(\dot\gamma)q$, $q(0)=I$, and $h_\gamma=q(\ell)$; Gr\"onwall's inequality gives the bound. (b) The first identity is the transport equation along rays. Put $c=0$. Differentiating $x^iA_i(x)=0$ gives $A_j+x^i\partial_jA_i=0$, whence $x^iF_{ij}(x)=x^i\partial_iA_j+A_j$ and $\frac{\dd}{\dd t}\big(tA_j(tx)\big)=t\,x^iF_{ij}(tx)$. Integration over $[0,1]$ gives $A_j(x)=\int_0^1t\,x^iF_{ij}(tx)\,\dd t$. (c) The frame $e'=e\cdot k$ with $k(x)=\exp(-A_i(x_0)(x-x_0)^i)$ has connection form $A'=k^{-1}Ak+k^{-1}\dd k$ vanishing at $x_0$, so $|A'|\le Cu$ on the disc $D$, and its holonomy matrix is conjugate to $h_{\mathcal C}$. The Dyson expansion gives $h'=I-\oint_{\mathcal C}A'+O(u^4)$, Stokes' theorem gives $\oint_{\mathcal C}A'=\int_D(F'_{12}-[A'_1,A'_2])=\pi u^2F'_{12}(x_0)+O(u^3)$, and $\ang h'=\|\tfrac12(h'^{\top}-h')\|+O(|h'-I|^3)$. Finally $F'_{12}(x_0)$ is conjugate to $F_{12}(x_0)$.
+\end{proof}
+
+\subsection{The lower bound at one scale}
+\begin{lemma}\label{lem:onescale}
+Let $p\in M$ with $\kappa=\kappa(p)>0$. There are $r_0>0$, depending on $(M,g,p)$, and $c_0>0$, depending only on $d$, such that for all $x\in B_{r_0}(p)$, $0<\rho\le r_0$, every open $O\supset B_\rho(x)$, every $U\in\cA_d(O)$ and every continuous concave nondecreasing $f\colon[0,\pi]\to[0,\infty)$ with $f(0)=0$,
+\[
+ J_f\big(U;B_\rho(x)\big)\ \ge\ c_0\,\rho^{d-1}f\big(c_0\kappa\rho^2\big).
+\]
+\end{lemma}
+\begin{proof}
+Take normal coordinates at $p$ in which $\partial_1,\partial_2$ at $p$ is a maximising pair, and a smooth frame $e$. Choose $r_0$ so small that on the coordinate ball of radius $4r_0$ the metric lies between $\frac12$ and $2$ times the Euclidean one as a quadratic form, $\|\Rm_y(\partial_1,\partial_2)\|\ge\kappa/2$, and the constant $C$ of \cref{lem:hol}(c) is uniform. For $x$ and $\rho$ as stated consider
+\[
+ \Phi(\psi,(u,z))=x+(u\cos\psi,u\sin\psi,z),\qquad (u,z)\in P=(\rho/8,\rho/4)\times\{z\in\R^{d-2}:|z|<\rho/8\}.
+\]
+This is a sweep with image in the coordinate ball of radius $\rho/2$ about $x$, hence in $B_\rho(x)$, and $\LL^{d-1}(P)=c\rho^{d-1}$. Moreover $\Lambda_\Phi\le2$: the map to $(u,z)$ is $1$-Lipschitz for the coordinate distance, and a curve of $M$ joining two points of the image has length at least $2^{-1/2}$ times their coordinate distance, because it either stays in the coordinate ball of radius $4r_0$ or has length at least $r_0\ge\rho$. By \cref{lem:hol}(c) every loop has holonomy angle $\alpha$ with
+\[
+ \tfrac{\pi}{128}\kappa\rho^2-C\rho^3\le\alpha\le C'\rho^2 .
+\]
+Decreasing $r_0$ we obtain $c_1\kappa\rho^2\le\alpha\le\theta_d^*/2$ with $c_1=\pi/256$. By \cref{lem:gap}(b) the distance of the holonomy to every conjugate of $G_d$ is then $\alpha$, and \cref{thm:loop} shows that the sum of $\theta_U$ over the points of $J_U$ on the loop is at least $c_1\kappa\rho^2$, for almost every loop. The function $\bar f(t)=f(\min(t,\pi))$ is concave and nondecreasing on $[0,\infty)$ with $\bar f(0)=0$, hence subadditive, and continuous; therefore $\sum f(\theta_k)\ge\bar f(\sum\theta_k)\ge f(c_1\kappa\rho^2)$ on almost every loop. Integrating over $P$ and using \eqref{eq:coarea} with $g=f\circ\theta_U$ gives $c\rho^{d-1}f(c_1\kappa\rho^2)\le2^{d-1}J_f(U;B_\rho(x))$.
+\end{proof}
+
+\subsection{The dyadic transport field}
+\begin{lemma}\label{lem:dyadic}
+Let $(\Omega,x,e)$ be a frame chart, convex in the coordinates, on which the metric lies between $\frac12$ and $2$ times the Euclidean one, and let $Q_0$ be an open coordinate cube of side $\ell_0$ whose closure lies in $\Omega$, with $d\,|F|_\infty\ell_0^2\le1$. Put $K=|F|_\infty$. There are a field $U\in\cA_d(Q_0)$ and a constant $C$ depending only on $d$ such that for every nondecreasing $f\colon[0,\pi]\to[0,\infty)$
+\begin{equation}\label{eq:dyadic}
+ J_f(U;Q_0)\ \le\ C\,\ell_0^{\,d-1}\sum_{k\ge0}2^k f\big(\min\{\pi,\,CK\ell_0^24^{-k}\}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k\ge0$ divide $Q_0$ into $2^{kd}$ open cubes of side $\ell_k=2^{-k}\ell_0$, the cubes of generation $k$. For a cube $Q$ with centre $c_Q$ and a frame $\mathsf b$ at $c_Q$ let $R_Q[\mathsf b]$ be the frame field on $\overline Q$ obtained by parallel transport of $\mathsf b$ along the coordinate segments from $c_Q$; it is smooth. Define frame fields $\mathsf f_k$, smooth on each cube of generation $k$, by $\mathsf f_0=R_{Q_0}[e(c_{Q_0})]$ and, for a child $Q'$ of $Q$,
+\[
+ \mathsf f_{k+1}|_{Q'}=R_{Q'}\big[\mathsf f_k(c_{Q'})\big].
+\]
+Let $U_k$ be the class of $\mathsf f_k$ and $T_k=T_d(U_k)$.
+
+\emph{Estimates.} In its own gauge the frame $R_Q[\mathsf b]$ has connection form bounded by $\frac12K\sqrt d\,\ell$ on a cube of side $\ell$, by \cref{lem:hol}(b), and the components of $T_d(R_Q[\mathsf b])$ in that gauge are the constant $\tau_d$. Hence, in each cube of generation $k$,
+\begin{equation}\label{eq:dy1}
+ |\nabla T_k|\le CK\ell_k\qquad\text{pointwise.}
+\end{equation}
+Let $y\in Q'\subset Q$. Both $\mathsf f_{k+1}(y)$ and $\mathsf f_k(y)$ arise from $\mathsf f_k(c_Q)$ by parallel transport, along $[c_Q,c_{Q'}]\cup[c_{Q'},y]$ and along $[c_Q,y]$. They differ by the holonomy of the triangle $y,c_Q,c_{Q'}$. In the gauge of $R_Q$ the connection form is at most $\frac14K\sqrt d\,\ell_k$ on $Q$, by \cref{lem:hol}(b), and the triangle has a perimeter of at most $\sqrt d\,\ell_k$. By \cref{lem:hol}(a) and $dK\ell_0^2\le1$ the holonomy is within $CK\ell_k^2$ of the identity. Summing the geometric series,
+\begin{equation}\label{eq:dy2}
+ \dG(U_m,U_k)\le CK\ell_k^2,\qquad|T_m-T_k|\le CK\ell_k^2\qquad(m\ge k)
+\end{equation}
+on $Q_0$ minus the faces of the cubes. Thus $T_k$ converges uniformly, off the union $S_\infty$ of all faces, to a section $T$ of the orbit bundle; let $U$ be its class.
+
+\emph{Structure of the limit.} Call a face \emph{born at generation $j\ge1$} if it lies in a mid-hyperplane of a cube of generation $j-1$; these faces have total Euclidean area $d\,\ell_0^{d-1}2^{j-1}$. Across such a face $T_{j-1}$ is smooth, so by \eqref{eq:dy2} the jump of $T_k$, $k\ge j$, across it is at most $CK\ell_{j-1}^2$. Each $T_k$ is piecewise smooth, so in the chart frame
+\[
+ D(T_k)_e=\big((\nabla T_k)_e-\rho_{d*}(A_e)(T_k)_e\big)\LL^d+\mathcal J_k ,
+\]
+where $(\nabla T_k)_e$ denotes the components of the pointwise covariant derivative of \eqref{eq:dy1} and $\mathcal J_k$ is the jump part, carried by the faces born up to generation $k$, with $|\mathcal J_k|(Q_0)\le\sum_{j\le k}C\ell_0^{d-1}2^jK\ell_{j-1}^2\le CK\ell_0^{d+1}$. For $k<m$ the measures $\mathcal J_k$ and $\mathcal J_m$ differ by at most $2\sup|T_k-T_m|$ times the area of the faces born up to generation $k$, plus the mass of $\mathcal J_m$ on the faces born later; both are at most $CK\ell_0^d\ell_k$. Hence $\mathcal J_k$ converges in total variation to a measure $\mathcal J$ that is concentrated on $S_\infty$ and absolutely continuous with respect to $\HH^{d-1}\llcorner S_\infty$. By \eqref{eq:dy1}, \eqref{eq:dy2} and \ref{bv:compact}, $T_e\in BV(Q_0)$ and
+\[
+ DT_e=-\rho_{d*}(A_e)T_e\,\LL^d+\mathcal J .
+\]
+The singular part is carried by the $\sigma$-finite set $S_\infty$, so the Cantor part vanishes by \ref{bv:structure}, and $U\in\cA_d(Q_0)$ with $J_U\subset S_\infty$ up to a null set. At $\HH^{d-1}$-almost every point of a face born at generation $j$, the two traces of $T$ lie within $CK\ell_{j-1}^2$ of the value of the continuous section $T_{j-1}$; so $\theta_U\le\min\{\pi,CK\ell_{j-1}^2\}$ there by \cref{lem:compare}. Summing over $j$ and comparing Riemannian with Euclidean areas gives \eqref{eq:dyadic}.
+\end{proof}
+
+\subsection{The local theorem}
+\begin{theorem}[Local cost of curvature]\label{thm:local}
+Let $p\in M$ with $\kappa=\kappa(p)>0$. There are constants $0<c\le C$ depending only on $d$ and $r_0>0$ depending on $(M,g,p)$ such that for $0<r\le r_0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $c\,\kappa r^{d+1}\log\dfrac{e\pi}{\kappa r^2}\le\FF_d(B_r(p))\le C\,\kappa r^{d+1}\log\dfrac{e\pi}{\kappa r^2}$;
+\item every $U\in\cA_d(B_r(p))$ satisfies $\HH^{d-1}(J_U)=\infty$ and $\HH^{d-1}(J_U\cap\{\theta_U<t\})=\infty$ for every $t>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The function $\omega$ of \eqref{eq:omega} is continuous, increasing and concave on $[0,\pi]$, since $\omega'(t)=\log(\pi/t)\ge0$ and $\omega''=-1/t$. Concavity and $\omega(0)=0$ give
+\begin{equation}\label{eq:omega-scale}
+ \omega(\lambda t)\ge\lambda\,\omega(t)\quad(0\le\lambda\le1),\qquad\omega(\lambda t)\le\lambda\,\omega(t)\quad(\lambda\ge1,\ \lambda t\le\pi).
+\end{equation}
+\emph{Lower bound.} \Cref{lem:onescale} with $x=p$, $\rho=r$, $f=\omega$ gives $J_\omega(U;B_r(p))\ge c_0r^{d-1}\omega(c_0\kappa r^2)\ge c_0^2\,r^{d-1}\omega(\kappa r^2)$ for every admissible $U$, by \eqref{eq:omega-scale}, since $c_0\le1$ and $\kappa r^2\le\pi$ for small $r$.
+
+\emph{Upper bound.} Use normal coordinates at $p$ and a frame chart as in \cref{lem:dyadic}, and the coordinate cube $Q_0$ centred at $p$ of side $\ell_0=4r$; for small $r$ it contains $B_r(p)$ and $|F|_\infty\le4\kappa$ on it. \Cref{lem:dyadic} provides $U\in\cA_d(Q_0)$ with, writing $q'=C\kappa r^2\le\pi$,
+\[
+ J_\omega(U;Q_0)\le Cr^{d-1}\sum_{k\ge0}2^k\omega(q'4^{-k})=Cr^{d-1}q'\sum_{k\ge0}2^{-k}\Big(\log\frac{e\pi}{q'}+k\log4\Big)\le C'r^{d-1}\omega(q'),
+\]
+because $\log(e\pi/q')\ge1$. By \eqref{eq:omega-scale}, $\omega(q')\le C\omega(\kappa r^2)$. Restricting $U$ to $B_r(p)$ proves (a).
+
+\emph{Infinite area.} Let $U\in\cA_d(B_r(p))$ and $0<\rho<r/8$. The ball $B_r(p)$ contains at least $c(r/\rho)^d$ disjoint balls $B_\rho(x_i)$. Apply \cref{lem:onescale} on each with $f_\eps(t)=\min(1,t/\eps)$ and $\eps=c_0\kappa\rho^2$: since $f_\eps\le1$ and $f_\eps(\eps)=1$, $\HH^{d-1}(J_U\cap B_\rho(x_i))\ge c_0\rho^{d-1}$. Hence $\HH^{d-1}(J_U)\ge c\,r^d/\rho$ for all small $\rho$, so it is infinite. By \eqref{eq:var-theta}, $\HH^{d-1}(J_U\cap\{\theta_U\ge t\})\le t^{-1}\int_{J_U}\theta_U<\infty$, which gives the second assertion.
+\end{proof}
+
+\begin{proposition}[Finiteness]\label{prop:finite}
+If $M$ is compact, then $\FF_d(M)<\infty$.
+\end{proposition}
+\begin{proof}
+Cover $M$ by finitely many open coordinate cubes $Q^{(i)}$, $0\le i\le m$, satisfying the hypotheses of \cref{lem:dyadic}, such that the concentric closed cubes $\hat Q^{(i)}$ of half the side still cover $M$. Let $U_i\in\cA_d(Q^{(i)})$ be the fields of \cref{lem:dyadic}; $J_\omega(U_i;Q^{(i)})<\infty$ by \eqref{eq:dyadic}, because for every number $q$ the series $\sum_k2^k\omega(\min\{\pi,q4^{-k}\})$ converges: all but finitely many of its terms are equal to $2^{-k}q\big(\log\frac{e\pi}q+k\log4\big)$. Apply \cref{lem:glue} with $E_i=\hat Q^{(i)}\setminus\bigcup_{i'<i}\hat Q^{(i')}$, whose boundaries have finite area, and $\sup\omega=\pi$.
+\end{proof}
+
+\subsection{Other gauges}
+Apart from the evaluation of the series in the proof of \cref{thm:local}(a), the proofs above did not use the special form of $\omega$. The following statement shows which property of the gauge decides whether curvature can be accommodated at finite cost.
+\begin{proposition}[Concave gauges]\label{prop:concave}
+Let $f\colon[0,\pi]\to[0,\infty)$ be continuous, concave and nondecreasing with $f(0)=0$. Under the hypotheses of \cref{thm:local}, with $q=\kappa r^2$,
+\[
+ \inf_{U\in\cA_d(B_r(p))}J_f(U;B_r(p))\ \asymp\ r^{d-1}\sum_{k\ge0}2^kf(q4^{-k}),
+\]
+with constants depending only on $d$ and for the same radii, independently of $f$; both sides may be infinite. In particular the infimum is finite if and only if $\int_0f(t)t^{-3/2}\dd t<\infty$; for $f(t)=t^\beta$ with $0<\beta\le1$ this means $\beta>\tfrac12$.
+\end{proposition}
+\begin{proof}
+The upper bound is \cref{lem:dyadic} together with $f(\lambda t)\le\lambda f(t)$ for $\lambda\ge1$. For the lower bound consider first $f_t(v)=\min(v,t)$, $0<t\le\pi$. Packing $c(r/\rho)^d$ disjoint balls of radius $\rho\le r/8$ and applying \cref{lem:onescale} gives $J_{f_t}(U;B_r(p))\ge c\,r^d\rho^{-1}\min(c_0\kappa\rho^2,t)$. With $\rho=\min\{r/8,(t/c_0\kappa)^{1/2}\}$ this is at least $c\,r^{d-1}\min(q,\sqrt{qt})$, which is comparable to $r^{d-1}\sum_k2^k\min(q4^{-k},t)$: the series equals $2q$ for $t\ge q$, and for $t<q$ its two parts, split at the last $k$ with $q4^{-k}\ge t$, are each comparable to $\sqrt{qt}$. A concave $f$ as in the statement is a positive mixture $f(v)=f'(\pi-)v+\int_{(0,\pi)}\min(v,t)\,\dd\mu(t)$ with $\mu=-f''$; applying the bound to each $f_t$ for a fixed $U$ and integrating gives the claim. The integral criterion follows by comparing $f$ on $[q4^{-k-1},q4^{-k}]$ with its value at the right end.
+\end{proof}
+
+\subsection{Existence of minimisers}\label{sec:existence}
+On a compact manifold the infimum $\FF_d(M)$ is attained. The property of the gauge on which this rests is the infinite slope of $\omega$ at zero; it excludes that many small jumps merge into a diffuse variation in the limit. For the gauge $f(t)=t$ this happens: on a flat torus fields with many small jumps approximate any smooth field at bounded cost. The statement is not used in the proofs of the theorems.
+\begin{proposition}[Existence of minimisers]\label{prop:existence}
+Let $M$ be a compact oriented Riemannian $d$-manifold without boundary, and let $f\colon[0,\pi]\to[0,\infty)$ be continuous, concave and nondecreasing with $f(0)=0$ and $f(t)/t\to\infty$ as $t\to0$. Let $U_n\in\cA_d(M)$ with $L=\liminf_nJ_f(U_n;M)<\infty$. Then a subsequence of $U_n$ converges almost everywhere to a field $U\in\cA_d(M)$, and $J_f(U;M)\le L$. Consequently, with $J_f=+\infty$ for the measurable orientation fields that are not admissible, $J_f(\,\cdot\,;M)$ is lower semicontinuous with respect to convergence in measure, its sublevel sets are compact, and its infimum is attained if it is finite. In particular $\FF_d(M)=J_\omega(U;M)$ for some $U\in\cA_d(M)$.
+\end{proposition}
+\begin{proof}
+The quotient $f(t)/t$ is nonincreasing, because $f$ is concave and $f(0)=0$. So $f(t)\ge f(\pi)t/\pi$ with $f(\pi)>0$, and $\delta(\eps):=\sup_{0<t\le\eps}t/f(t)=\eps/f(\eps)$ tends to zero with $\eps$. Put $f(t)=f(\pi)$ for $t>\pi$. The extended function is concave, nondecreasing and continuous on $[0,\infty)$ and vanishes at zero, hence $f(\sum_kt_k)\le\sum_kf(t_k)$ for all finite or countable sums. After passing to a subsequence, $J_f(U_n;M)\to L$.
+
+\emph{Step 1: functions of one variable.} Let $I\subset\R$ be a bounded open interval and $c\colon I\to\SO(d)/G$ measurable. Let $\mathrm V_f(c;I)$ be the supremum of the sums $\sum_{i=1}^nf\big(\dG(c(t_{i-1}),c(t_i))\big)$ over all points $t_0<\dots<t_n$ of a set $D\subset I$ of full measure at each point of which $c$ is approximately continuous. The supremum does not depend on the choice of $D$: if $D'$ is another such set and $t\in D$, there are points $t'\in D'$ arbitrarily close to $t$ with $c(t')$ arbitrarily close to $c(t)$, and $f\circ\dG$ is continuous. For a bounded open set $I\subset\R$ let $\mathrm V_f(c;I)$ be the sum of the numbers $\mathrm V_f(c;I')$ over the components $I'$ of $I$.
+
+(a) \emph{If $c_n\to c$ almost everywhere on $I$, then $\mathrm V_f(c;I)\le\liminf_n\mathrm V_f(c_n;I)$.} On an interval take for $D$ the set of the points of approximate continuity of $c$ and of all $c_n$ at which $c_n(t)\to c(t)$; every sum for $c$ is the limit of the sums for $c_n$. For open sets use Fatou's lemma for the sum over the components.
+
+(b) \emph{If the tensor $F=T_d(c)$ belongs to $BV(I;V_d)$ and has a purely atomic derivative, with jumps of size $\theta_k$, then $\mathrm V_f(c;I)=\sum_kf(\theta_k)$.} The inequality ``$\le$'' follows on each component from \cref{lem:path}(c) and the subadditivity of $f$. For ``$\ge$'' take finitely many atoms and, on both sides of each of them, points of $D$ that converge to it.
+
+(c) \emph{If $\mathrm V_f(c;I)<\infty$, then $F=T_d(c)$ belongs to $BV(I;V_d)$ and its derivative is purely atomic.} We may assume that $I$ is an interval, since the bounds below add up over the components. By \cref{lem:compare} and $t\le\pi f(t)/f(\pi)$ the sums $\sum_i|F(t_i)-F(t_{i-1})|$ over points of $D$ are at most $C\,\mathrm V_f(c;I)$; so $F$ is of bounded variation \cite[Sect.~3.2]{AFP}. Let $\eps>0$. There is a finite set $K\subset I$ such that $|DF|(P)\le c_d\eps$ for every component $P$ of $I\setminus K$. By \cref{lem:compare} the values of $c$ at two points of $D\cap P$ have a distance $t\le\eps$, and $t\le\delta(\eps)f(t)$. Hence $|DF|(P)\le C_d\,\delta(\eps)\,\mathrm V_f(c;P)$, and the sum over $P$ gives $|DF|(I\setminus K)\le C_d\,\delta(\eps)\,\mathrm V_f(c;I)$. The part of $DF$ without atoms does not charge $K$; so its mass is at most $C_d\,\delta(\eps)\,\mathrm V_f(c;I)$ for every $\eps>0$, and it vanishes.
+
+\emph{Step 2: slicing.} Let $B$ be a small ball of $M$ with normal coordinates at its centre, $\nu\in\R^d$ a unit vector, and $e$ a smooth oriented orthonormal frame on $B$ that is parallel along the lines in the direction $\nu$; it is obtained by parallel transport from the section of $B$ with the hyperplane $\nu^\perp$. Let $A\subset B$ be open. For $y\in\nu^\perp$ let $A_y$ be the set of the numbers $t$ with $y+t\nu\in A$ in the coordinates. For an orientation field $U$ on $B$ let $c_y$ be its class in the frame $e$ as a function of $t\in A_y$. The connection form of $e$ vanishes in the direction $\nu$. So if $U\in\cA_d(B)$, then as in the proof of \cref{thm:loop}, by \ref{bv:slice}, the tensor of $c_y$ has for almost every $y$ a purely atomic derivative, its atoms are the points of $J_U$ on the line, and the jumps there have the size $\theta_U$. By (b) and the area formula for the projection of the rectifiable set $J_U$ along $\nu$ \cite[Thm.~2.91]{AFP},
+\begin{equation}\label{eq:ex-slice}
+ \int_{\nu^\perp}\mathrm V_f(c_y;A_y)\,\dd y=\int_{J_U\cap A}f(\theta_U)\,|n_U\cdot\nu|\,\dd\HH^{d-1}_{\rm e},
+\end{equation}
+where $\HH^{d-1}_{\rm e}$ and $n_U$ are the Hausdorff measure and the unit normal of $J_U$ for the Euclidean metric of the coordinates. Conversely, let $T_d(U)$ be of bounded variation on $B$, and for each vector $\nu$ of a basis of $\R^d$ let $\mathrm V_f(c_y;B_y)<\infty$ for almost every $y$. Then $U\in\cA_d(B)$. For by (c) almost all slices of the components of $T_d(U)$ in the frame $e$ have purely atomic derivatives, so by \ref{bv:slice} the absolutely continuous part and the Cantor part of the derivative of these components vanish in the direction $\nu$; since the connection form of $e$ vanishes in this direction, the same holds for $\nabla T_d(U)$, and this for each vector of the basis.
+
+\emph{Step 3: the limit is admissible.} By \eqref{eq:var-theta} and $\theta\le\pi f(\theta)/f(\pi)$ the total variations $|\nabla T_d(U_n)|(M)$ are bounded. As in the proof of \cref{thm:criterion}, a subsequence of the tensors $T_d(U_n)$ converges almost everywhere to a section $T_d(U)$ of the orbit bundle; by \ref{bv:compact} and the lower semicontinuity of the total variation $T_d(U)$ is of bounded variation on $M$. Let $B$, $\nu$, $e$, $A$ be as in Step~2, and let $c_{n,y}$ be the classes of $U_n$. By Fubini's theorem $c_{n,y}\to c_y$ almost everywhere on $A_y$, for almost every $y$. Hence by (a), \eqref{eq:ex-slice} for $U_n$ and Fatou's lemma, $\mathrm V_f(c_y;A_y)$ is at most the function $\liminf_n\mathrm V_f(c_{n,y};A_y)$ of $y$, for which
+\[
+ \int_{\nu^\perp}\liminf_n\mathrm V_f(c_{n,y};A_y)\,\dd y\ \le\ \liminf_n\int_{J_{U_n}\cap A}f(\theta_{U_n})\,|n_{U_n}\cdot\nu|\,\dd\HH^{d-1}_{\rm e}\ \le\ C\,L .
+\]
+For $A=B$ this shows that $U\in\cA_d(B)$. Finitely many balls $B$ cover $M$, so $U\in\cA_d(M)$, and \eqref{eq:ex-slice} holds for $U$ as well:
+\[
+ \int_{J_U\cap A}f(\theta_U)\,|n_U\cdot\nu|\,\dd\HH^{d-1}_{\rm e}\ \le\ \liminf_n\int_{J_{U_n}\cap A}f(\theta_{U_n})\,|n_{U_n}\cdot\nu|\,\dd\HH^{d-1}_{\rm e}.
+\]
+We integrate over all unit vectors $\nu$. The integral of $|n\cdot\nu|$ over the unit sphere is the same positive number for every unit vector $n$; so with Fatou's lemma
+\begin{equation}\label{eq:ex-local}
+ \int_{J_U\cap A}f(\theta_U)\,\dd\HH^{d-1}_{\rm e}\ \le\ \liminf_n\int_{J_{U_n}\cap A}f(\theta_{U_n})\,\dd\HH^{d-1}_{\rm e}.
+\end{equation}
+
+\emph{Step 4: the global inequality.} By \eqref{eq:ex-local} for finitely many balls that cover $M$, $J_f(U;M)$ is finite. Let $\eps>0$ be small. In a ball of radius at most $\eps$ the metric differs from the Euclidean metric of its normal coordinates by a relative error of at most $C\eps^2$, and the same holds for the $(d-1)$-dimensional Hausdorff measures. Choose balls $B_i=B(x_i,\varrho_i)$, $1\le i\le m$, with $\frac\eps2<\varrho_i<\eps$, that cover $M$ and whose boundaries carry no mass of the finite measure $f(\theta_U)\,\HH^{d-1}\res J_U$; all but countably many radii have this property. The open sets $A_i=B_i\setminus\bigcup_{j<i}\overline{B_j}$ are disjoint, and they cover $M$ up to a null set of this measure. By \eqref{eq:ex-local} for the sets $A_i$,
+\[
+ J_f(U;M)=\sum_iJ_f(U;A_i)\le(1+C\eps^2)\sum_i\liminf_nJ_f(U_n;A_i)\le(1+C\eps^2)\,L .
+\]
+Let $\eps\to0$.
+
+\emph{Conclusion.} The set of all measurable orientation fields is a metric space with the distance $\int_M\dG(U,V)\,\dd\Vol$, whose convergence is the convergence in measure because $\dG\le\pi$. If $U_n\to U$ in measure and $\liminf_nJ_f(U_n;M)<\infty$, the first part, applied to a subsequence that realises the lower limit, gives $J_f(U;M)\le\liminf_nJ_f(U_n;M)$. The other statements follow, the last one with $f=\omega$ and \cref{prop:finite}.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{Examples}\label{sec:examples}
+\begin{example}[Zero cost]\label{ex:flat}
+A flat torus has trivial holonomy, so $\FF_d=0$. More generally $\FF_d(M)=0$ for every flat $M$ whose holonomy group is conjugate into $G_d$.
+\end{example}
+\begin{example}[A global obstruction without local curvature]\label{ex:screw}
+Let $L\subset\R^2$ be a lattice, $R$ a rotation with $RL=L$, and let $M_R$ be the quotient of $(\R^2/L)\times\R$ by the free isometry $(x,z)\mapsto(Rx,z+1)$. Then $M_R$ is a closed oriented flat three-manifold whose holonomy group is the cyclic group generated by $R\oplus1$: the lattice translations have trivial linear part. The cubic group $G_3$ is isomorphic to the symmetric group on the four body diagonals and contains no element of order six, while it contains rotations of orders $2,3,4$ about suitable axes. By \cref{thm:criterion}, $\FF_3(M_R)=0$ when $R$ has order $1,2,3$ or $4$, and $\FF_3(M_R)>0$ when $L$ is triangular and $R$ is the rotation by $\pi/3$. In the latter case every sufficiently small ball carries a parallel field of zero cost: the obstruction is invisible to local curvature.
+\end{example}
+\begin{example}[The round three-sphere]\label{ex:sphere}
+By \eqref{eq:scaling} and \cref{prop:finite}, $\FF_3(\Sph^3_R)=\mathfrak f\,R^2$ with $\mathfrak f=\FF_3(\Sph^3_1)<\infty$. We show
+\[
+ \mathfrak f\ \ge\ 2\pi\int_0^1\varrho\,\omega\big(\delta(\varrho)\big)\,\dd\varrho\ =\ 2.9559\ldots,
+\]
+where $\delta(\varrho)$ is the distance from $\min\{2\pi\varrho,2\pi(1-\varrho)\}$ to the set $\{0,\pi/2,2\pi/3,\pi\}$ of rotation angles of $G_3$. Let $R=1$, $\Sph^3\subset\R^4$, and consider the circles $\mathcal C_{a,b}=\{x\in\Sph^3:x_3=a,\ x_4=b\}$, $0<a^2+b^2<1$. They form a sweep of the complement of two great circles with parameter $(a,b)$, and the map $x\mapsto(x_3,x_4)$ is $1$-Lipschitz. The circle $\mathcal C_{a,b}$ is a circle of latitude in the totally geodesic two-sphere $\Sph^3\cap\spn(e_1,e_2,ae_3+be_4)$, at colatitude $\phi$ with $\cos\phi=\varrho=(a^2+b^2)^{1/2}$. Its holonomy fixes the normal of that two-sphere and rotates its tangent planes by the enclosed area $2\pi(1-\varrho)$. A rotation by angle $\alpha$ is at distance $\dist(\alpha,\{0,\pi/2,2\pi/3,\pi\})$ from the union of the conjugates of $G_3$, by \cref{lem:gap}(b) and its proof. \Cref{thm:loop} and the subadditivity of $t\mapsto\omega(\min\{t,\pi\})$ give $\sum_{\mathcal C_{a,b}\cap J_U}\omega(\theta_U)\ge\omega(\delta(\varrho))$ for almost every $(a,b)$, and integration over the disc with \eqref{eq:coarea} gives the bound. The source edition \cite{OKU} states the larger constant $(4\pi^2/\sqrt{15})\log(4e)=24.32\ldots$, obtained by averaging over all rotated copies of the single circle with $\varrho=7/8$, whose holonomy angle $\pi/4$ is at the largest possible distance from the cubic angles, with the Poincar\'e formula of integral geometry \cite[3.2.48]{Fed} in place of \eqref{eq:coarea}. That refinement is not used in Parts~I--V; it is proved in \cref{prop:p3-sphere}.
+\end{example}

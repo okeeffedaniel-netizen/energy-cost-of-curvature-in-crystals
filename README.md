@@ -1,0 +1,87 @@
+# The Full 3D Theory: the energy cost of curvature in two- and three-dimensional crystals
+
+- **Author:** Daniel O'Keeffe ([ORCID 0009-0003-1160-8898](https://orcid.org/0009-0003-1160-8898))
+- **Status:** preprint, 28 December 2026, not peer reviewed
+- **Paper:** [The_Full_3D_Theory.pdf](The_Full_3D_Theory.pdf) (421 pages)
+- **Permanent record:** [doi:10.5281/zenodo.25718422](https://doi.org/10.5281/zenodo.25718422)
+
+A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces.
+
+## Questions this paper answers
+
+### How many defects does a crystal on a sphere need?
+
+A number that grows like the square root of the number of particles. When N particles repel each other with energy r^(−s) on a closed curved surface such as a sphere, their lowest-energy state has two kinds of defects, sites with fewer than six neighbours and sites with more than six. In every region where the curvature is not zero, the number of each kind is of order √N. This is proved for straight-line distance and every s > 2, assuming sharp Gaussian bounds for the triangular lattice that OpenAI announced in September 2026 (Corollaries 48.8 and 58.5). It is in line with the grain boundary scars that [Bausch et al. (Science, 2003)](https://doi.org/10.1126/science.1081160) saw on colloidal crystals: there the number of excess defects in a scar grew linearly with the size of the sphere measured in particle spacings, which is the same as growing like √N.
+
+### When can a crystal cover a curved space without paying for curvature?
+
+Exactly when one orientation of its lattice returns to itself after being carried around every closed loop. In technical terms, the least grain boundary cost of a curved surface or three-dimensional space is zero if and only if its Levi-Civita holonomy group lies in one conjugate of the rotation group of the lattice. That group has 6 elements for the triangular lattice and 24 for the cubic lattice (Theorem 4.1).
+
+### How much energy does curvature cost a crystal?
+
+Near a point where the curvature has size κ, the least grain boundary cost in a small ball of radius r lies between two constant multiples of κ r^(d+1) log(eπ/(κr²)), where d = 2 for surfaces and d = 3 for three-dimensional spaces (Theorem 6.4). A grain boundary of misorientation angle t is charged t log(eπ/t) per unit of its length or area, the law of [Read and Shockley (1950)](https://doi.org/10.1103/PhysRev.78.275).
+
+### Which shapes let a crystal avoid the cost?
+
+Only certain polytopes. Take smooth convex surfaces of fixed area whose volume stays above a floor. Their cost can tend to zero exactly when they approach a polytope whose corner deficits are all multiples of 60 degrees (Theorem 14.1). The regular tetrahedron, octahedron and icosahedron qualify. The cube and the dodecahedron do not.
+
+One dimension higher, for convex bodies in four-dimensional space, exactly three families qualify: the boxes, one right simplex, and the prisms over one tetrahedron, a disphenoid (Theorems 10.1 and 17.1). Among these, the four-dimensional cube holds the most volume for its area (Proposition 11.1).
+
+### What does curvature add to the energy of N repelling particles?
+
+A term of order N^((s+d−1)/d), where d = 2 for surfaces and d = 3 for three-dimensional spaces. It comes after the leading term of order N^(1+s/d), which depends on the space only through its volume, by a theorem of [Hardin and Saff (2005)](https://doi.org/10.1016/j.aim.2004.05.006). Its size is given by the cost above, up to constant factors, and it is zero exactly when that cost is zero (Theorem B). This is proved for surfaces and every s > 3 under the same assumption on the triangular lattice, and for three-dimensional spaces and all sufficiently large s, assuming six statements from [Hales' proof of the Kepler conjecture (2005)](https://doi.org/10.4007/annals.2005.162.1065).
+
+### Does this solve the Thomson problem?
+
+No. The Thomson problem asks for the best arrangement of N electric charges on a sphere, which is the case s = 1. The results here are for repulsion of shorter range (s > 2 at least) and for large N. Power laws other than the electric one, on a sphere, are often called the generalized Thomson problem.
+
+## Abstract
+
+A crystal on a curved surface or in a curved space must in general break into grains, and the grain boundaries cost energy. We determine when this cost vanishes, how large it is near a curved point, and which convex shapes can avoid it. A crystal on a Riemannian d-manifold (triangular for d = 2, cubic for d = 3) is modelled by a field of frames, modulo the point group G of the lattice, that is parallel away from its jumps; a jump of misorientation angle t costs t log(eπ/t), the Read–Shockley profile. We prove that the least cost vanishes exactly when the Levi-Civita holonomy lies in one conjugate of G, and that near a point where the curvature has size k > 0 the cost of a ball of radius r is comparable to k r^(d+1) log(eπ/(k r²)). Under an area constraint and a volume floor, smooth convex surfaces in R³ can shed the cost in the limit exactly at the polytopes whose vertex deficits are multiples of π/3, and smooth convex hypersurfaces in R⁴ exactly at three explicit families: the orthogonal boxes, one right simplex, and the prisms over one disphenoid. For N particles with the Riesz energy, the sum of |x − y|^(−s) (on the sphere, the generalized Thomson problem), this cost gives, up to constant factors, the first geometry-dependent term of the minimal energy, and ground states on a curved surface have defects of both signs, each of order √N. For surfaces this is proved given sharp Gaussian minorants for the triangular lattice (energy: s > 3; defects: s > 2 with chord distance); for three-manifolds and convex shells in R⁴ the energy statement is proved for all s above an absolute threshold, which is not computed, given six statements from Hales' proof of the Kepler conjecture. The three-dimensional comparison develops a scheme of D. Goel for flat space. The proofs were written and checked with AI tools and have not been peer reviewed.
+
+## What is proved, and what it rests on
+
+| Part of the paper | Status |
+|---|---|
+| Geometry: when the cost vanishes, how large it is, which shapes avoid it (Theorem A) | Proved in full from textbook theorems and a finite computer enumeration |
+| Particles on surfaces: energy for every s > 3, number of defects for every s > 2 with straight-line distance | Proved assuming that sharp Gaussian minorants exist for the triangular lattice. OpenAI announced this in September 2026 with a formal proof in Lean, which was not examined here |
+| Particles in three-dimensional spaces and on convex shells in R⁴ | Proved for all s above a threshold that is not computed, assuming six statements quoted from Hales' published proof of the Kepler conjecture |
+
+## How it was made and checked
+
+The intuition and the ideas came from the author; the mathematics was done by AI. The text and the proofs of this edition were written by an AI system, Claude (Anthropic), starting from the author's Unified edition of 26 December 2026, his manuscript on the planar case and his research notes. The proofs were then checked in separate runs of the same system, which may share its blind spots. Seven programs repeat the finite enumerations and test constants and identities numerically. No human specialist has checked the proofs. Section 24 of the paper says what was and what was not verified.
+
+If you find a mistake, please open an issue.
+
+## Relation to earlier work
+
+The three-dimensional crystal argument builds on a method from D. Goel's preprint [3D crystallization proved for steep Lennard-Jones potentials; pressure flips hexagonal crystals to cubic](https://doi.org/10.5281/zenodo.25432981) (December 2026), which treats flat space. This work extends it to curved spaces and to the energy of grain boundaries. The physical theory of defects in curved crystals goes back to [Bowick, Nelson and Travesset (2000)](https://doi.org/10.1103/PhysRevB.62.8738). Section 1.7 of the paper lists the other earlier work.
+
+## What is in this repository
+
+| File or folder | Contents |
+|---|---|
+| `The_Full_3D_Theory.pdf` | the paper |
+| `The_Full_3D_Theory.tex`, `sections/`, `figures/` | its LaTeX source |
+| `verification/` | seven check programs in Python, with their logs |
+| `CITATION.cff` | citation details that GitHub and reference managers can read |
+
+To typeset the paper, run `pdflatex The_Full_3D_Theory.tex` three times in this folder. To run the checks, see [verification/README.txt](verification/README.txt); they need Python 3 with numpy and scipy.
+
+## How to cite
+
+O'Keeffe, D. (2026). *The Full 3D Theory: the energy cost of curvature in two- and three-dimensional crystals*. Preprint, 28 December 2026. https://doi.org/10.5281/zenodo.25718422
+
+```bibtex
+@misc{OKeeffe2026EnergyCostOfCurvature,
+  author = {O'Keeffe, Daniel},
+  title  = {The {Full 3D Theory}: the energy cost of curvature in two- and three-dimensional crystals},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25718422},
+  note   = {Preprint, 28 December 2026, not peer reviewed}
+}
+```
+
+## Keywords
+
+crystallization, curved crystals, grain boundaries, grain boundary scars, defects, curvature, holonomy, Riesz energy, generalized Thomson problem, functions of bounded variation, convex polytopes, sphere packing, Kepler conjecture

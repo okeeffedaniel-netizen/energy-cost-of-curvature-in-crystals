@@ -1,0 +1,84 @@
+% Dependency diagram for "The Full 3D Theory" (definitive edition).
+% Compile: pdflatex architecture.tex   (output is included by the main file with \includegraphics)
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{teal}{HTML}{006A69}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{rust}{HTML}{A14B1A}
+\definecolor{palerust}{HTML}{F8EDE5}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize, text=ink, >={Stealth[length=5pt]},
+  box/.style={draw=teal, fill=pale, rounded corners=2pt, line width=.5pt, align=center, inner sep=4pt, minimum height=9mm, text width=31mm},
+  big/.style={box, fill=teal, text=white, font=\sffamily\small\bfseries, text width=30mm, minimum height=11mm},
+  inp/.style={draw=rust, dashed, fill=palerust, rounded corners=2pt, line width=.6pt, align=center, inner sep=4pt, minimum height=9mm, text width=36mm},
+  prob/.style={inp, text width=36mm},
+  lab/.style={font=\sffamily\scriptsize\bfseries, text=teal},
+  arr/.style={->, draw=ink, line width=.5pt},
+  darr/.style={->, draw=rust, dashed, line width=.6pt}]
+% column 1: Part I
+\node[lab] (l1) at (0,0.9) {PART I\quad FIELDS};
+\node[box] (adm) at (0,0) {Admissible fields\\gluing, paths, slicing};
+\node[box, below=5mm of adm] (loop) {Loop law};
+\node[box, below=5mm of loop] (crit) {Criterion\\$\mathfrak F_d=0\Leftrightarrow\mathsf P_{G_d}$};
+\node[box, below=5mm of crit] (loc) {Local cost\\$\kappa r^{d+1}\log(e\pi/\kappa r^2)$};
+% column 2: Part II
+\node[lab] at (4.4,0.9) {PART II\quad POLYTOPES};
+\node[box] (links) at (4.4,0) {Unfolding, classes,\\vertex links};
+\node[box, below=5mm of links] (census) {Finite census\\of Gram matrices};
+\node[box, below=5mm of census] (fam) {Three families};
+\node[box, below=5mm of fam] (sel) {Volume ratios\\four-cube at $1/16$};
+% column 3: Part III
+\node[lab] at (8.8,0.9) {PART III\quad FACETING};
+\node[box] (round) at (8.8,0) {Rounding a\\compatible polytope};
+\node[box, below=5mm of round] (conv) {Converging surfaces:\\charts, Gauss frames};
+\node[box, below=5mm of conv] (f2) {Faceting in $\mathbb R^3$\\all convex bodies};
+\node[box, below=5mm of f2] (f3) {Faceting in $\mathbb R^4$\\all convex bodies\\(closure theorem)};
+% Theorem A
+\node[big] (A) at (4.4,-7.3) {Theorem A};
+% column 4: particle layer
+\node[lab, text=rust] at (13.2,0.9) {PART IV\quad PARTICLES};
+\node[inp] (p2) at (13.2,0) {Input (P2): surfaces\\[-1pt]{\scriptsize Part VII, given (GM)}};
+\node[inp, below=5mm of p2] (p3) {Input (P3): 3-manifolds\\[-1pt]{\scriptsize Part VI, given (K1)--(K6)}};
+\node[inp, below=5mm of p3] (p3p) {Input (P3$'$): moving shells\\[-1pt]{\scriptsize Part VI, given (K1)--(K6)}};
+\node[big, fill=rust] (B) at (13.2,-7.3) {Theorem B\\[-1pt]{\footnotesize\mdseries given the inputs}};
+% arrows inside columns
+\draw[arr] (adm) -- (loop);
+\draw[arr] (loop) -- (crit);
+\draw[arr] (crit) -- (loc);
+\draw[arr] (links) -- (census);
+\draw[arr] (census) -- (fam);
+\draw[arr] (fam) -- (sel);
+\draw[arr] (round) -- (conv);
+\draw[arr] (conv) -- (f2);
+\draw[arr] (f2) -- (f3);
+% cross arrows
+\coordinate (gap) at ($(census.south)!0.5!(fam.north)$);
+\draw[arr] (loop.east) -- ++(0.28,0) |- (gap) -- (gap -| 6.6,0) |- (f2.west);
+\draw[arr] (links.east) -- (round.west);
+\draw[arr] (loc.east) -- ++(0.5,0) |- (6.75,0.6) |- ([yshift=-2.5mm]round.west);
+% to Theorem A
+\draw[arr] (loc.south) |- ([yshift=1mm]A.west);
+\draw[arr] (sel.south) -- (A.north);
+\draw[arr] (f3.south) |- ([yshift=1mm]A.east);
+% to Theorem B
+\draw[arr] (A.east) -- ++(1.2,0) |- ([yshift=-2.5mm]B.west);
+\draw[darr] (p2.east) -- ++(0.5,0) |- ([yshift=2.5mm]B.east);
+\draw[darr] (p3.east) -- ++(0.5,0);
+\draw[darr] (p3p.east) -- ++(0.5,0);
+% the closure theorem is used for moving shells
+\draw[arr] (f3.east) -- ++(0.45,0) |- (p3p.west);
+% Part V
+\node[lab] at (4.4,-8.75) {PART V\quad PROBES OF A SUPPLIED GEOMETRY (independent of Parts II--IV)};
+\node[box, text width=40mm] (probe) at (0.45,-9.75) {Six-point probe:\\octahedron, coefficient $\alpha_sR$};
+\node[box, text width=40mm, right=7mm of probe] (ein) {Rest sheets read $G(u,u)$;\\observer agreement};
+\node[box, text width=40mm, right=7mm of ein] (clock) {The clock is not determined;\\nine strain tests};
+\draw[arr] (probe) -- (ein);
+\draw[arr] (ein) -- (clock);
+\end{tikzpicture}
+\end{document}

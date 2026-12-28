@@ -1,0 +1,239 @@
+Verification log for 'The Full 3D Theory', definitive edition
+Run started: 2026-12-27T13:20:29Z
+Python 3.13.18 | numpy 2.5.3 | scipy 1.18.1
+
+==================================================================
+census.py
+==================================================================
+axis vectors: 26   Gram signatures of independent ordered triples: 240
+PASS  26 axis vectors and 240 signatures
+matrices within the Cauchy-Schwarz bounds: 55341
+satisfying (N1) and (N2): 105 {'1111': 1, '1222': 8, '1233': 4, '2222': 80, '2223': 4, '2233': 4, '2333': 4}
+satisfying (N1)-(N3):
+   diagonal (1, 1, 1, 1)  off-diagonal (12,13,14,23,24,34) = (0, 0, 0, 0, 0, 0)  det = 1  deficits/(pi/6) = (3, 3, 3, 3)
+   diagonal (1, 2, 2, 2)  off-diagonal (12,13,14,23,24,34) = (1, 1, 1, 1, 1, 1)  det = 1  deficits/(pi/6) = (3, 6, 6, 6)
+   diagonal (1, 2, 3, 3)  off-diagonal (12,13,14,23,24,34) = (0, 1, 1, 0, 0, 1)  det = 8  deficits/(pi/6) = (3, 6, 4, 4)
+PASS  55341 matrices, 105 after (N1),(N2)
+the 105 matrices satisfying (N1) and (N2); Theta = total angles at the four rays in units of pi/6;
+(N3) requires Theta = 9, 6 or 3 at a ray of type 1, Theta = 6 at type 2, Theta = 8 or 4 at type 3
+   1111  (0, 0, 0, 0, 0, 0)         det   1  Theta = ( 9.0000,  9.0000,  9.0000,  9.0000)   <-- satisfies (N3)
+   1222  (-1, -1, -1, 1, 1, 1)      det   1  Theta = ( 9.0000, 10.7019, 10.7019, 10.7019)
+   1222  (-1, -1, 1, 1, -1, -1)     det   1  Theta = ( 9.0000,  9.6490,  9.6490, 10.7019)
+   1222  (-1, 1, -1, -1, 1, -1)     det   1  Theta = ( 9.0000,  9.6490, 10.7019,  9.6490)
+   1222  (-1, 1, 1, -1, -1, 1)      det   1  Theta = ( 9.0000,  6.0000,  9.6490,  9.6490)
+   1222  (1, -1, -1, -1, -1, 1)     det   1  Theta = ( 9.0000, 10.7019,  9.6490,  9.6490)
+   1222  (1, -1, 1, -1, 1, -1)      det   1  Theta = ( 9.0000,  9.6490,  6.0000,  9.6490)
+   1222  (1, 1, -1, 1, -1, -1)      det   1  Theta = ( 9.0000,  9.6490,  9.6490,  6.0000)
+   1222  (1, 1, 1, 1, 1, 1)         det   1  Theta = ( 9.0000,  6.0000,  6.0000,  6.0000)   <-- satisfies (N3)
+   1233  (0, -1, -1, 0, 0, 1)       det   8  Theta = ( 9.0000, 10.7019, 10.0000, 10.0000)
+   1233  (0, -1, 1, 0, 0, -1)       det   8  Theta = ( 9.0000,  9.6490,  8.0000, 10.0000)
+   1233  (0, 1, -1, 0, 0, -1)       det   8  Theta = ( 9.0000,  9.6490, 10.0000,  8.0000)
+   1233  (0, 1, 1, 0, 0, 1)         det   8  Theta = ( 9.0000,  6.0000,  8.0000,  8.0000)   <-- satisfies (N3)
+   2222  (-1, -1, -1, 0, 1, 1)      det   4  Theta = ( 8.3510,  9.6490,  9.6490, 10.9471)
+   2222  (-1, -1, -1, 1, 0, 1)      det   4  Theta = ( 8.3510,  9.6490, 10.9471,  9.6490)
+   2222  (-1, -1, -1, 1, 1, 0)      det   4  Theta = ( 8.3510, 10.9471,  9.6490,  9.6490)
+   2222  (-1, -1, -1, 1, 1, 1)      det   5  Theta = ( 7.0529,  9.6490,  9.6490,  9.6490)
+   2222  (-1, -1, 0, 0, -1, 1)      det   4  Theta = ( 9.6490,  9.6490, 10.7019, 10.7019)
+   2222  (-1, -1, 0, 0, 1, -1)      det   4  Theta = ( 9.6490, 10.7019,  9.6490, 10.7019)
+   2222  (-1, -1, 0, 1, -1, -1)     det   4  Theta = (10.7019, 10.9471, 10.9471, 10.7019)
+   2222  (-1, -1, 0, 1, 1, 1)       det   4  Theta = ( 6.0000,  8.3510,  8.3510, 10.7019)
+   2222  (-1, -1, 1, 0, -1, -1)     det   4  Theta = (10.9471, 10.7019, 10.7019, 10.9471)
+   2222  (-1, -1, 1, 1, -1, -1)     det   5  Theta = ( 9.6490,  9.6490,  9.6490,  9.6490)
+   2222  (-1, -1, 1, 1, -1, 0)      det   4  Theta = ( 8.3510,  8.3510,  9.6490,  9.6490)
+   2222  (-1, -1, 1, 1, 0, -1)      det   4  Theta = ( 8.3510,  9.6490,  8.3510,  9.6490)
+   2222  (-1, 0, -1, -1, 0, 1)      det   4  Theta = ( 9.6490,  9.6490, 10.7019, 10.7019)
+   2222  (-1, 0, -1, -1, 1, -1)     det   4  Theta = (10.7019, 10.9471, 10.7019, 10.9471)
+   2222  (-1, 0, -1, 1, 0, -1)      det   4  Theta = ( 9.6490, 10.7019, 10.7019,  9.6490)
+   2222  (-1, 0, -1, 1, 1, 1)       det   4  Theta = ( 6.0000,  8.3510, 10.7019,  8.3510)
+   2222  (-1, 0, 1, -1, -1, 1)      det   4  Theta = ( 9.6490,  8.3510,  9.6490, 10.9471)
+   2222  (-1, 0, 1, -1, 0, -1)      det   4  Theta = (10.7019,  9.6490,  9.6490, 10.7019)
+   2222  (-1, 0, 1, 1, -1, -1)      det   4  Theta = ( 9.6490,  8.3510,  9.6490,  8.3510)
+   2222  (-1, 0, 1, 1, 0, 1)        det   4  Theta = ( 6.0000,  6.0000,  9.6490,  9.6490)
+   2222  (-1, 1, -1, -1, 0, -1)     det   4  Theta = (10.9471, 10.7019, 10.9471, 10.7019)
+   2222  (-1, 1, -1, -1, 1, -1)     det   5  Theta = ( 9.6490,  9.6490,  9.6490,  9.6490)
+   2222  (-1, 1, -1, -1, 1, 0)      det   4  Theta = ( 8.3510,  8.3510,  9.6490,  9.6490)
+   2222  (-1, 1, -1, 0, 1, -1)      det   4  Theta = ( 8.3510,  9.6490,  9.6490,  8.3510)
+   2222  (-1, 1, 0, -1, -1, 1)      det   4  Theta = ( 9.6490,  8.3510, 10.9471,  9.6490)
+   2222  (-1, 1, 0, -1, 1, -1)      det   4  Theta = ( 9.6490,  8.3510,  8.3510,  9.6490)
+   2222  (-1, 1, 0, 0, -1, -1)      det   4  Theta = (10.7019,  9.6490, 10.7019,  9.6490)
+   2222  (-1, 1, 0, 0, 1, 1)        det   4  Theta = ( 6.0000,  6.0000,  9.6490,  9.6490)
+   2222  (-1, 1, 1, -1, -1, 0)      det   4  Theta = (10.9471,  8.3510,  9.6490,  9.6490)
+   2222  (-1, 1, 1, -1, -1, 1)      det   5  Theta = ( 9.6490,  7.0529,  9.6490,  9.6490)
+   2222  (-1, 1, 1, -1, 0, 1)       det   4  Theta = ( 8.3510,  6.0000,  8.3510, 10.7019)
+   2222  (-1, 1, 1, 0, -1, 1)       det   4  Theta = ( 8.3510,  6.0000, 10.7019,  8.3510)
+   2222  (0, -1, -1, -1, -1, 1)     det   4  Theta = (10.7019, 10.7019, 10.9471, 10.9471)
+   2222  (0, -1, -1, -1, 1, 0)      det   4  Theta = ( 9.6490, 10.7019,  9.6490, 10.7019)
+   2222  (0, -1, -1, 1, -1, 0)      det   4  Theta = ( 9.6490, 10.7019, 10.7019,  9.6490)
+   2222  (0, -1, -1, 1, 1, 1)       det   4  Theta = ( 6.0000, 10.7019,  8.3510,  8.3510)
+   2222  (0, -1, 1, -1, -1, 0)      det   4  Theta = (10.7019,  9.6490,  9.6490, 10.7019)
+   2222  (0, -1, 1, -1, 1, -1)      det   4  Theta = ( 9.6490,  9.6490,  8.3510, 10.9471)
+   2222  (0, -1, 1, 1, -1, -1)      det   4  Theta = ( 9.6490,  9.6490,  8.3510,  8.3510)
+   2222  (0, -1, 1, 1, 1, 0)        det   4  Theta = ( 6.0000,  9.6490,  6.0000,  9.6490)
+   2222  (0, 1, -1, -1, -1, 0)      det   4  Theta = (10.7019,  9.6490, 10.7019,  9.6490)
+   2222  (0, 1, -1, -1, 1, -1)      det   4  Theta = ( 9.6490,  9.6490,  8.3510,  8.3510)
+   2222  (0, 1, -1, 1, -1, -1)      det   4  Theta = ( 9.6490,  9.6490, 10.9471,  8.3510)
+   2222  (0, 1, -1, 1, 1, 0)        det   4  Theta = ( 6.0000,  9.6490,  9.6490,  6.0000)
+   2222  (0, 1, 1, -1, -1, 1)       det   4  Theta = (10.7019,  6.0000,  8.3510,  8.3510)
+   2222  (0, 1, 1, -1, 1, 0)        det   4  Theta = ( 9.6490,  6.0000,  6.0000,  9.6490)
+   2222  (0, 1, 1, 1, -1, 0)        det   4  Theta = ( 9.6490,  6.0000,  9.6490,  6.0000)
+   2222  (0, 1, 1, 1, 1, 1)         det   4  Theta = ( 6.0000,  6.0000,  8.3510,  8.3510)
+   2222  (1, -1, -1, -1, -1, 0)     det   4  Theta = (10.9471, 10.9471, 10.7019, 10.7019)
+   2222  (1, -1, -1, -1, -1, 1)     det   5  Theta = ( 9.6490,  9.6490,  9.6490,  9.6490)
+   2222  (1, -1, -1, -1, 0, 1)      det   4  Theta = ( 8.3510,  9.6490,  8.3510,  9.6490)
+   2222  (1, -1, -1, 0, -1, 1)      det   4  Theta = ( 8.3510,  9.6490,  9.6490,  8.3510)
+   2222  (1, -1, 0, -1, -1, 1)      det   4  Theta = ( 9.6490,  8.3510,  8.3510,  9.6490)
+   2222  (1, -1, 0, -1, 1, -1)      det   4  Theta = ( 9.6490, 10.9471,  8.3510,  9.6490)
+   2222  (1, -1, 0, 0, -1, -1)      det   4  Theta = (10.7019, 10.7019,  9.6490,  9.6490)
+   2222  (1, -1, 0, 0, 1, 1)        det   4  Theta = ( 6.0000,  9.6490,  6.0000,  9.6490)
+   2222  (1, -1, 1, -1, 0, -1)      det   4  Theta = (10.9471,  9.6490,  8.3510,  9.6490)
+   2222  (1, -1, 1, -1, 1, -1)      det   5  Theta = ( 9.6490,  9.6490,  7.0529,  9.6490)
+   2222  (1, -1, 1, -1, 1, 0)       det   4  Theta = ( 8.3510,  8.3510,  6.0000, 10.7019)
+   2222  (1, -1, 1, 0, 1, -1)       det   4  Theta = ( 8.3510, 10.7019,  6.0000,  8.3510)
+   2222  (1, 0, -1, -1, -1, 1)      det   4  Theta = ( 9.6490,  8.3510,  9.6490,  8.3510)
+   2222  (1, 0, -1, -1, 0, -1)      det   4  Theta = (10.7019, 10.7019,  9.6490,  9.6490)
+   2222  (1, 0, -1, 1, -1, -1)      det   4  Theta = ( 9.6490, 10.9471,  9.6490,  8.3510)
+   2222  (1, 0, -1, 1, 0, 1)        det   4  Theta = ( 6.0000,  9.6490,  9.6490,  6.0000)
+   2222  (1, 0, 1, -1, 0, 1)        det   4  Theta = ( 9.6490,  6.0000,  6.0000,  9.6490)
+   2222  (1, 0, 1, -1, 1, -1)       det   4  Theta = (10.7019,  8.3510,  6.0000,  8.3510)
+   2222  (1, 0, 1, 1, 0, -1)        det   4  Theta = ( 9.6490,  9.6490,  6.0000,  6.0000)
+   2222  (1, 0, 1, 1, 1, 1)         det   4  Theta = ( 6.0000,  8.3510,  6.0000,  8.3510)
+   2222  (1, 1, -1, 0, -1, -1)      det   4  Theta = (10.9471,  9.6490,  9.6490,  8.3510)
+   2222  (1, 1, -1, 1, -1, -1)      det   5  Theta = ( 9.6490,  9.6490,  9.6490,  7.0529)
+   2222  (1, 1, -1, 1, -1, 0)       det   4  Theta = ( 8.3510,  8.3510, 10.7019,  6.0000)
+   2222  (1, 1, -1, 1, 0, -1)       det   4  Theta = ( 8.3510, 10.7019,  8.3510,  6.0000)
+   2222  (1, 1, 0, 0, -1, 1)        det   4  Theta = ( 9.6490,  6.0000,  9.6490,  6.0000)
+   2222  (1, 1, 0, 0, 1, -1)        det   4  Theta = ( 9.6490,  9.6490,  6.0000,  6.0000)
+   2222  (1, 1, 0, 1, -1, -1)       det   4  Theta = (10.7019,  8.3510,  8.3510,  6.0000)
+   2222  (1, 1, 0, 1, 1, 1)         det   4  Theta = ( 6.0000,  8.3510,  8.3510,  6.0000)
+   2222  (1, 1, 1, 0, 1, 1)         det   4  Theta = ( 8.3510,  6.0000,  6.0000,  8.3510)
+   2222  (1, 1, 1, 1, 0, 1)         det   4  Theta = ( 8.3510,  6.0000,  8.3510,  6.0000)
+   2222  (1, 1, 1, 1, 1, 0)         det   4  Theta = ( 8.3510,  8.3510,  6.0000,  6.0000)
+   2222  (1, 1, 1, 1, 1, 1)         det   5  Theta = ( 7.0529,  7.0529,  7.0529,  7.0529)
+   2223  (-1, -1, 0, 1, 0, 0)       det  12  Theta = ( 8.3510,  9.6490,  9.6490, 10.0000)
+   2223  (-1, 1, 0, -1, 0, 0)       det  12  Theta = ( 9.6490,  8.3510,  9.6490, 10.0000)
+   2223  (1, -1, 0, -1, 0, 0)       det  12  Theta = ( 9.6490,  9.6490,  8.3510, 10.0000)
+   2223  (1, 1, 0, 1, 0, 0)         det  12  Theta = ( 8.3510,  8.3510,  8.3510,  6.0000)
+   2233  (-1, 0, 0, 0, 0, -1)       det  24  Theta = ( 9.6490,  9.6490, 10.0000, 10.0000)
+   2233  (-1, 0, 0, 0, 0, 1)        det  24  Theta = ( 8.3510,  8.3510, 10.0000, 10.0000)
+   2233  (1, 0, 0, 0, 0, -1)        det  24  Theta = ( 9.6490,  9.6490,  8.0000,  8.0000)
+   2233  (1, 0, 0, 0, 0, 1)         det  24  Theta = ( 8.3510,  8.3510,  8.0000,  8.0000)
+   2333  (0, 0, 0, -1, -1, -1)      det  32  Theta = (10.9471, 10.0000, 10.0000, 10.0000)
+   2333  (0, 0, 0, -1, 1, 1)        det  32  Theta = ( 8.3510,  8.0000,  8.0000, 10.0000)
+   2333  (0, 0, 0, 1, -1, 1)        det  32  Theta = ( 8.3510,  8.0000, 10.0000,  8.0000)
+   2333  (0, 0, 0, 1, 1, -1)        det  32  Theta = ( 8.3510, 10.0000,  8.0000,  8.0000)
+PASS  exactly the three matrices M_a, M_b, M_c survive
+PASS  their deficits are (3,3,3,3), (3,6,6,6), (3,6,4,4) in units of pi/6
+admissible ray lists with 5 to 8 rays: [(5, (3, 3, 4, 4, 4), (1, 1, 3, 3, 3), 6)]
+PASS  only five rays with deficits (3,3,4,4,4), types (1,1,3,3,3), degree 6
+fixed-point-free involutions: 15   ordered pairs with product of type (3,3): 120   classes under simultaneous conjugation: 1
+PASS  15 involutions, 120 pairs, one class, transitive
+
+ALL CHECKS PASSED
+[exit status 0]
+
+==================================================================
+holonomy.py
+==================================================================
+MODELS (expected: compatible, holonomy group of order 24)
+  PASS  regular 4-cube: f-vector (16, 32, 24, 8), deficits/(pi/6) [3.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  PASS  box 1 x 2 x 3 x 5: f-vector (16, 32, 24, 8), deficits/(pi/6) [3.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  PASS  right simplex: f-vector (5, 10, 10, 5), deficits/(pi/6) [3.0, 6.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  PASS  prism T x [0, 0.37]: f-vector (8, 16, 14, 6), deficits/(pi/6) [3.0, 4.0, 6.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  PASS  prism T x [0, 1/(2 sqrt 2)]: f-vector (8, 16, 14, 6), deficits/(pi/6) [3.0, 4.0, 6.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+  PASS  D4~ alcove (a right simplex): f-vector (5, 10, 10, 5), deficits/(pi/6) [3.0, 6.0], group order 24, element orders {1: 1, 2: 9, 3: 8, 4: 6}
+CONTROLS (expected: not compatible)
+  PASS  triangle x triangle: f-vector (9, 18, 15, 6), deficits/(pi/6) [4.0], group order >200, element orders None
+  PASS  triangle x square: f-vector (12, 24, 19, 7), deficits/(pi/6) [3.0, 4.0], group order >200, element orders None
+  PASS  right isosceles triangle x square: f-vector (12, 24, 19, 7), deficits/(pi/6) [3.0, 4.5], group order >200, element orders None
+  PASS  regular simplex: f-vector (5, 10, 10, 5), deficits/(pi/6) [4.947122], group order >200, element orders None
+  PASS  16-cell: f-vector (8, 24, 32, 16), deficits/(pi/6) [2.596163], group order >200, element orders None
+  PASS  24-cell: f-vector (24, 96, 96, 24), deficits/(pi/6) [1.052878], group order >200, element orders None
+  PASS  orthoscheme (C4~ alcove): f-vector (5, 10, 10, 5), deficits/(pi/6) [3.0, 4.0, 4.5, 6.0, 7.5], group order >200, element orders None
+  PASS  B4~ alcove: f-vector (5, 10, 10, 5), deficits/(pi/6) [3.0, 4.0, 4.5, 6.0, 7.5], group order >200, element orders None
+  PASS  A4~ alcove: f-vector (5, 10, 10, 5), deficits/(pi/6) [4.0, 6.0], group order >200, element orders None
+  PASS  sheared 4-cube: f-vector (16, 32, 24, 8), deficits/(pi/6) [2.443359, 3.0, 3.556641], group order >200, element orders None
+  PASS  conv(+-e1, e2, e3, e4): f-vector (5, 10, 10, 5), deficits/(pi/6) [3.0, 3.649041, 6.0], group order >200, element orders None
+  PASS  4-cube cut by x1+x2+x3+x4 <= 2: f-vector (11, 28, 26, 9), deficits/(pi/6) [2.350959, 3.0], group order >200, element orders None
+  PASS  prism over regular tetrahedron: f-vector (8, 16, 14, 6), deficits/(pi/6) [3.649041, 6.0], group order >200, element orders None
+  PASS  prism over trirectangular tetrahedron: f-vector (8, 16, 14, 6), deficits/(pi/6) [3.0, 4.17548, 7.0], group order >200, element orders None
+  PASS  prism over orthoscheme tetrahedron: f-vector (8, 16, 14, 6), deficits/(pi/6) [3.0, 4.0, 4.5, 7.5], group order >200, element orders None
+  PASS  pyramid over 3-cube: f-vector (9, 20, 18, 7), deficits/(pi/6) [1.052878, 5.350959], group order >200, element orders None
+  PASS  prism over z-stretched disphenoid: f-vector (8, 16, 14, 6), deficits/(pi/6) [2.653705, 3.0, 4.096758, 5.487413, 6.512587], group order >200, element orders None
+SUBPOLYTOPES OF THE 4-CUBE: symmetry group order 384, orbits with at least 5 vertices: 371, full-dimensional: 347, compatible: [(5, 24, [3.0, 6.0]), (16, 24, [3.0])]
+PASS  exactly two compatible subpolytopes: a 5-vertex simplex and the cube itself
+
+ALL CHECKS PASSED
+[exit status 0]
+
+==================================================================
+constants.py
+==================================================================
+PASS  gamma = pi - 2 alpha   [alpha = 54.7356 deg, gamma = 70.5288 deg]
+PASS  disphenoid T: volume 1/12 and area sqrt 2   [volume 0.083333, area 1.414214]
+PASS  T: two edges of length 1 with dihedral angle 90, four of length sqrt(3)/2 with 60   [[(0.866025, 60.0), (0.866025, 60.0), (0.866025, 60.0), (0.866025, 60.0), (1.0, 90.0), (1.0, 90.0)]]
+PASS  prism ratio maximal at L = 1/(2 sqrt 2) with value (3/2)^(1/3)/(16 sqrt 2)   [L* = 0.353553, ratio = 0.0505897]
+PASS  ratios: cube 1/16, right simplex 1/24   [simplex 0.041667, cube 0.062500, prism 0.050590]
+PASS  elementary lower bound for the unit 3-sphere: 2 pi int rho omega(delta) = 2.9559...   [2.955987; with weight theta: 0.959545; max delta = 0.785398]
+PASS  constant quoted from the source: (4 pi^2/sqrt 15) log(4e) = 24.32...   [24.3242]
+PASS  dyadic sum: sum 2^k omega(q 4^-k) = q (2 log(e pi/q) + 2 log 4)   [q = 0.37: 3.3487046250]
+PASS  FCC shells 12, 6, 24, 12, 24, 8   [[12, 6, 24, 12, 24, 8]]
+PASS  pressure identity d/dt Z(I+tB) = -(s/3) Z tr B at s = 12   [numerical -19.599204, formula -19.599204]
+PASS  second variation of the FCC energy under trace-free strain is positive (s = 12, 19, 30, 60)   [s=12: min E''/Z = 7.1, s=19: min E''/Z = 23.3, s=30: min E''/Z = 70.8, s=60: min E''/Z = 310.9]
+PASS  HCP row exceeds FCC row at equal density (s = 12, 20, 30)   [s=12: 4.136e-04, s=20: 2.912e-05, s=30: 4.328e-07]
+PASS  six points in the unit ball, s = 1: numerical minimum equals 6t(4+t)   [numerical 19.97056275, formula 19.97056275]
+PASS  six points in the unit ball, s = 4: numerical minimum equals 6t(4+t)   [numerical 6.37500000, formula 6.37500000]
+PASS  six points in the unit ball, s = 12: numerical minimum equals 6t(4+t)   [numerical 0.37646484, formula 0.37646484]
+PASS  octahedral trial on the unit 3-sphere, s = 4: (E/E0 - 1)/rho^2 -> 6 alpha_s   [estimate 0.047066, 6 alpha_s = 0.047059]
+PASS  octahedral trial on the unit 3-sphere, s = 12: (E/E0 - 1)/rho^2 -> 6 alpha_s   [estimate 0.196132, 6 alpha_s = 0.196109]
+PASS  torus family: derivative of the action along H equals chi^2(P||T) for the bump lapse of the source   [chi^2 = 0.021523, -int q H' = 0.021523]
+PASS  curved hinge: the normal area tends to 2 pi as lambda -> 0 and to pi as lambda -> infinity, and equals 3 pi/2 at lambda = 0.1385   [area(1e-6) = 6.28317, area(1e6) = 3.14159, lambda* = 0.13851]
+PASS  curved hinge: the normal area is not monotone; it falls below pi and has a minimum   [area(lambda): 0.050: 5.6641, 0.138: 4.7171, 0.500: 3.1022, 0.707: 2.8871, 1.400: 2.7614, 5.000: 2.9042, 25.000: 3.0618; equals pi at lambda = 0.4770; minimum 2.7614 at lambda = 1.377; grid check within 5.0e-04]
+
+ALL CHECKS PASSED
+[exit status 0]
+
+==================================================================
+transport.py
+==================================================================
+T1  stability of the spherical transport
+    trials: 395   largest |R1-R2| / (eps (L1+L2)): 0.3415   (bound 32)
+PASS  T1 stability bound holds in all trials
+PASS  T1 R(T) is a rotation fixing n(0)
+T2  holonomy on an ellipsoid: Gauss image against Christoffel symbols
+    loop radius u, angle from Gauss image, angle from Christoffel symbols, pi u^2 k1 k2
+    0.200   0.048505194   0.048505195   0.047588622   ratio 1.01926
+    0.100   0.011953573   0.011953573   0.011897156   ratio 1.00474
+    0.050   0.002977802   0.002977802   0.002974289   ratio 1.00118
+    0.025   0.000743792   0.000743792   0.000743572   ratio 1.00029
+PASS  T2 the two computations of the holonomy angle agree
+PASS  T2 the angle tends to pi u^2 k1 k2
+    off-centre loop: 0.031644590  0.031644590
+PASS  T2 agreement for an off-centre loop
+T3  the hulls K_lambda
+    smallest Gram determinant of (X'(s), X'(t), X(t)-X(s)): 3.178e-10
+    largest relative deviation of the Gram determinant from its closed form: 1.1e-10
+    smallest second singular value of the differential of the Gauss map: 5.357e-03
+    principal curvatures on the chords: |k_0| <= 1.2e-07, smallest of the other two 1.535e-02
+PASS  T3 v(s,t) supports K_lambda exactly along the chord
+PASS  T3 v(s,t) is orthogonal to the chord and to both tangents
+PASS  T3 the chord map is an immersion
+PASS  T3 the Gauss map has rank two
+PASS  T3 two principal curvatures are positive on the chords
+PASS  T3 determinant -8 lambda sin^3 u
+T4  the product of a disc and a square (Corollary 16.4(d))
+    u, b_u, predicted angle 2 arcsin(b_u), angle of the three great arcs
+    0.10  0.099937324  0.200208858  0.200208858
+    0.30  0.298268431  0.605755987  0.605755987
+    0.50  0.491586601  1.027821525  1.027821525
+PASS  T4 the transport around the three arcs is the rotation by 2 arcsin(b_u)
+    smooth convex approximants, loop radius u = 0.3: eps, holonomy angle, length of the Gauss image
+    0.0200  0.613430688  3.738667   (residual 1.4e-16)
+    0.0100  0.609929772  3.748862   (residual 1.9e-16)
+    0.0050  0.607924811  3.750914   (residual 1.7e-16)
+    0.0025  0.606860670  3.751843   (residual 1.7e-16)
+    limit predicted by the loop law in the limit: 0.605755987
+PASS  T4 holonomy angles of the approximants converge to the predicted angle
+PASS  T4 the predicted angle is not a cubic angle
+
+All checks of transport.py passed.
+[exit status 0]

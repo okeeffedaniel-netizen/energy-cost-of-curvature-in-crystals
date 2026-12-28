@@ -1,0 +1,889 @@
+% ---------------------------------------------------------------------
+\section{The zero set in \texorpdfstring{$\R^4$}{R4}: the theorem, and limits of cheap fields}\label{sec:zeroset}
+This section and the next four determine all convex bodies in $\R^4$ whose relaxed cost vanishes. They do not use \cref{sec:closure}.
+\begin{theorem}[Closure in $\R^4$]\label{thm:closure}
+Let $K\in\cK_{A,v_0}$ be a convex body in $\R^4$. Then $\Fbar_3(K)=0$ if and only if $K$ is a compatible polytope. In that case there are $K_\rho\in\cK^\infty_{A,v_0}$ with $K_\rho\to K$ and $\FF_3(\partial K_\rho)\le C_K\rho$.
+\end{theorem}
+With \cref{thm:families}, the zero set of $\Fbar_3$ on $\cK_{A,v_0}$ consists exactly of the members of the three families. Sufficiency and the rate are \cref{prop:recovery}. The proof of necessity is completed in \cref{sec:p3-closure-end}; its plan is as follows.
+
+\paragraph{Plan} Let $K_j\to K$ be smooth convex bodies which carry admissible fields $U_j$ with $J_\omega(U_j;\partial K_j)\to0$. The covariant derivatives of the tensors of these fields tend to zero, but the connections of the surfaces do not converge, because the second fundamental forms do not. What can be controlled is the following. In a frame that is determined by the unit normal alone, the connection form is bounded by the second fundamental form; and if the normals stay close to a great circle, there is such a frame in which it is small compared with the second fundamental form (\cref{lem:gaussframe}). This is enough for a limit.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The tensors of the fields $U_j$ have a limit, a field of cubic classes on $\partial K$, and this field is parallel in a weak sense which refers to $K$ alone (\cref{prop:limitfield}).
+\item Such a field forces $\partial K$ to be intrinsically flat near every point whose normal cone has dimension at most two, and it provides there local isometries into $\R^3$ whose transition maps are translations composed with elements of $G_3$ (\cref{thm:p3-flatchart}). We call this the \emph{atlas property}. The tangent cones of $K$ inherit it (\cref{prop:atlas0}).
+\item At a point whose normal cone has dimension three, the boundary of the tangent cone is the product of a line and a two-dimensional cone, and the transition maps allow only five values of the cone angle. At a point whose normal cone has dimension four, the link of the tangent cone is a branched covering of the sphere $S^2/G_3$. There are finitely many possibilities, and it follows that there are finitely many such points (\cref{sec:p3-singular}).
+\item An intrinsically flat piece of $\partial K$ carries no second curvature measure, even though $\partial K$ is not smooth (\cref{prop:flatsigma}). So this measure lives on the points of rank three, with a density that takes finitely many values. A balance identity for the measure then forces these points to form straight segments, and $K$ is the convex hull of its finitely many points of rank four (\cref{sec:p3-straight}).
+\end{enumerate}
+Steps (2) to (4) concern a single convex body. They are organised as in the last part of the particle argument of the Unified edition \cite[Sect.~6]{OKU}. There the field of step~(1) is the limit of the lattice orientations of particle configurations; here it is the limit of the fields $U_j$ themselves, so that no particles enter. In step~(4) the source uses a statement of Lebedeva and Petrunin on the curvature of smoothings of Alexandrov spaces \cite[Claim~4.9]{LP}; \cref{prop:flatsigma}, which is proved here directly, makes it unnecessary. \Cref{part:p3} applies steps (2) to (4) again, to the limits of particle configurations on moving shells (\cref{sec:p3-moving}).
+
+\subsection{Convex graphs and gauges}\label{sec:p3-gauges}
+From here on the graph functions are convex, and the bodies lie above their graphs: the charts are those of \cref{sec:converging,sec:closure} with the axis reversed. This subsection fixes the notation for one convex graph.
+
+\paragraph{The graph} Throughout this section and the next, $\mathsf B\subset\R^3$ is an open ball and $f$ a convex function on a convex neighbourhood of $\overline{\mathsf B}$ with Lipschitz constant at most $M$; $\Lambda_M=\sqrt{1+M^2}$. For $q\in\R^3$ let
+\[
+ X(q)=\begin{pmatrix}I\\ q^\top\end{pmatrix}\in\R^{4\times3},\qquad\nu(q)=\frac{(-q,1)}{\sqrt{1+|q|^2}}\in\R^4,
+\]
+and let
+\[
+ \Phi(y)=(y,f(y)),\qquad p=\nabla f,\qquad\lambda=\Delta f .
+\]
+Thus $D\Phi=X(p)$ where $f$ is differentiable, $X(q)^\top X(q)=I+qq^\top$, the vector $\nu(q)$ is the unit vector orthogonal to the range of $X(q)$ with positive last component, $\det(X(q),\nu(q))>0$, and the map $q\mapsto\nu(q)$ has a differential of norm at most one, so that it does not increase distances, also if the sphere carries its geodesic distance. The subdifferential $\partial f(y)$ is a nonempty compact convex subset of $\overline B(0,M)$, and $\partial f(\mathcal W)$ denotes the union of the sets $\partial f(y)$, $y\in\mathcal W$. The \emph{rank} of the point $\Phi(y)$ is $1+\dim\partial f(y)$; this is the dimension of the normal cone of the epigraph at $\Phi(y)$, which is the cone over the vectors $(q,-1)$, $q\in\partial f(y)$. The \emph{intrinsic distance} $d_f(y,y')$ of two points of $\mathsf B$ is the infimum of the lengths of the curves $\Phi\circ\gamma$ for the Lipschitz curves $\gamma$ in $\mathsf B$ from $y$ to $y'$.
+\begin{lemma}[The gradient of a convex function]\label{lem:p3-convexbv}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $p\in BV(\mathsf B;\R^3)$, $|p|\le M$, the derivative $Dp=D^2f$ is a measure with values in the symmetric positive semidefinite matrices, $|D^2f|\le\lambda$, and $\lambda(B(y,r))\le4\pi Mr^2$ for every ball $B(y,r)\subset\mathsf B$. Consequently $\lambda(\mathsf A)\le16M\,\HH^2(\mathsf A)$ for all Borel sets $\mathsf A\subset\mathsf B$.
+\item \textup{(Semicontinuity.)} For every $y\in\mathsf B$ and $\eta>0$ there is $r>0$ such that $\partial f(z)$ lies in the $\eta$-neighbourhood of $\partial f(y)$ for all $z\in B(y,r)$. If convex functions $f_n$ with Lipschitz constants at most $M$ converge to $f$ uniformly on a neighbourhood of $\overline{\mathsf B}$, then for every compact set $\mathsf P\subset\mathsf B$ and every $\eta>0$ there are $r>0$ and $n_0$ such that for $n\ge n_0$ and all $z$ within $r$ of $\mathsf P$ the set $\partial f_n(z)$ lies in the $\eta$-neighbourhood of $\partial f(\mathsf P)$; and $\nabla f_n\to\nabla f$ almost everywhere.
+\item \textup{(Jumps.)} The set of the points of approximate discontinuity of $p$ is $\{y:\dim\partial f(y)\ge1\}$, and its jump set is $J_p=\{y:\dim\partial f(y)=1\}$. For $y\in J_p$ the set $\partial f(y)$ is a segment $[p^-(y),p^+(y)]$; its end points are the one-sided approximate limits of $p$, and $p^+-p^-=|p^+-p^-|\,\xi$, where $\xi$ is the unit normal of the jump which points to the side of $p^+$. The set $\{\dim\partial f\ge2\}$ is null for $\HH^2$ and for $\lambda$, and the part of $\lambda$ on $J_p$ is $|p^+-p^-|\,\HH^2\res J_p$.
+\item \textup{(Paths.)} Let $\gamma\colon[0,1]\to\mathsf B$ be a Lipschitz curve. For almost every $s$ and every $q\in\partial f(\gamma(s))$, $(f\circ\gamma)'(s)=q\cdot\gamma'(s)$. If $\tau_k\to0$ in $\R^3$, the lengths of the curves $\Phi\circ(\gamma+\tau_k)$ converge to the length of $\Phi\circ\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The second derivatives of a convex function are measures, and the matrix $D^2f$ of these measures is symmetric and positive semidefinite \cite[Ch.~6]{EG}. Write $D^2f=\Theta\,|D^2f|$ with a field $\Theta$ of symmetric positive semidefinite matrices of Euclidean norm one. The trace of such a matrix is at least its norm, so $\lambda=\operatorname{tr}\Theta\,|D^2f|\ge|D^2f|$. For mollifications $f_\epsilon$, which are convex with Lipschitz constants at most $M$, the divergence theorem gives $\int_{B(y,r)}\Delta f_\epsilon=\int_{\partial B(y,r)}\partial_nf_\epsilon\,\dd\HH^2\le4\pi Mr^2$, and $\Delta f_\epsilon\to\lambda$ weakly; this gives the bound for open balls, and for closed balls by approximation from outside. The last assertion follows from the density bound $\lambda(B(y,r))\le4M\cdot\pi r^2$ \cite[Thm.~2.56]{AFP}.
+
+(b) Let $z_n\to y$ in $\mathsf B$ and $q_n\in\partial f_n(z_n)$ with $q_n\to q$, where $f_n\to f$ uniformly near $\overline{\mathsf B}$ (for the first assertion $f_n=f$). Passing to the limit in $f_n(w)\ge f_n(z_n)+q_n\cdot(w-z_n)$ gives $f(w)\ge f(y)+q\cdot(w-y)$ for all $w$ near $\overline{\mathsf B}$, that is, $q\in\partial f(y)$. As the subgradients are bounded by $M$, both assertions on neighbourhoods follow by contradiction. If $f$ is differentiable at $y$, then $\partial f(y)=\{\nabla f(y)\}$, and every sequence $q_n\in\partial f_n(y)$ converges to $\nabla f(y)$; this holds for almost every $y$.
+
+(c) Let $y\in\mathsf B$ and $\mathsf h(v)=\max\{q\cdot v:\ q\in\partial f(y)\}$, the directional derivative of $f$ at $y$ \cite[Sect.~1.5]{Sch}. The convex functions $f_r(v)=(f(y+rv)-f(y))/r$ decrease to $\mathsf h(v)$ as $r\downarrow0$, uniformly on $\overline B(0,1)$ by Dini's theorem. Let $r_k\downarrow0$. For almost every $v\in B(0,1)$ the function $\mathsf h$ is differentiable at $v$ and $p(y+r_kv)$ is defined for all $k$; it is a subgradient of $f_{r_k}$ at $v$, and by the argument of (b) every limit point of these subgradients is a subgradient of $\mathsf h$ at $v$. So $p(y+r_kv)\to\nabla\mathsf h(v)$ for almost every $v$, boundedly, hence in $L^1(B(0,1))$. Where it exists, $\nabla\mathsf h(v)$ is the point of $\partial f(y)$ at which $q\cdot v$ is largest. If $\partial f(y)$ is a point $q$, then $\nabla\mathsf h\equiv q$ and $y$ is a point of approximate continuity of $p$. If $\partial f(y)$ is a segment $[p^-,p^+]$ of positive length and $\xi=(p^+-p^-)/|p^+-p^-|$, then $\nabla\mathsf h=p^\pm$ on $\{\pm\xi\cdot v>0\}$, so $y$ is an approximate jump point with the traces $p^\pm$ and the normal $\xi$ \cite[Def.~3.67]{AFP}. If $\dim\partial f(y)\ge2$, then $\nabla\mathsf h$ is not almost everywhere equal to a function with at most two values, in particular not to a function which is constant on each of two complementary half balls, because $\mathsf h$ is the support function of the closed convex hull of the essential values of its gradient; so $y$ is a point of approximate discontinuity which is not a jump point. The set of these points is $\HH^2$-null by the theorem of Federer and Vol'pert \cite[Thm.~3.78]{AFP}, hence $\lambda$-null by (a). The part of $D^2f$ on $J_p$ is $(p^+-p^-)\otimes\xi\,\HH^2\res J_p$ by \ref{bv:structure}, and its trace is $|p^+-p^-|\,\HH^2\res J_p$.
+
+(d) Let $s$ be a point at which $\gamma$ and $f\circ\gamma$ are differentiable, and $q\in\partial f(\gamma(s))$. From $f(\gamma(s+\epsilon))\ge f(\gamma(s))+q\cdot(\gamma(s+\epsilon)-\gamma(s))$ for $\epsilon>0$ and for $\epsilon<0$ we get $(f\circ\gamma)'(s)\ge q\cdot\gamma'(s)$ and the reverse inequality. For the second assertion let $\gamma_k=\gamma+\tau_k$. For almost every $s$ the first assertion holds for $\gamma$ and for all $\gamma_k$ at $s$. For such $s$ choose $q_k\in\partial f(\gamma_k(s))$; then $(f\circ\gamma_k)'(s)=q_k\cdot\gamma'(s)$, every limit point of the sequence $q_k$ lies in $\partial f(\gamma(s))$ by (b), and therefore $(f\circ\gamma_k)'(s)\to(f\circ\gamma)'(s)$. The speeds $(|\gamma'|^2+((f\circ\gamma_k)')^2)^{1/2}$ are bounded by $\Lambda_M|\gamma'|$, so the lengths converge by dominated convergence.
+\end{proof}
+The \emph{diffuse part} of the derivative of a function of bounded variation is the sum $D^{\rm d}=D^a+D^c$ of its absolutely continuous part and its Cantor part. It vanishes on the sets that are $\sigma$-finite for $\HH^2$ \ref{bv:structure}. The diffuse part of $D^2f$ is a symmetric matrix of measures, because $D^2f$ and its part on $J_p$ are symmetric. The approximate limit of a function $u$ is written $\tilde u$; it is defined outside the set of approximate discontinuity, hence almost everywhere with respect to every diffuse derivative.
+
+\paragraph{Gauges} Let $\mathcal U\subset\R^3$ be a convex open set of slopes. A \emph{gauge} on $\mathcal U$ is a smooth map $J\colon\mathcal U\to\R^{4\times3}$ such that the columns of $J(q)$ form an orthonormal basis of $\nu(q)^\perp$ with $\det(J(q),\nu(q))>0$. Its \emph{coframe} and its \emph{connection} are
+\[
+ E(q)=J(q)^\top X(q)\in\R^{3\times3},\qquad\Omega(q)[\dot q]=J(q)^\top D_{\dot q}J(q)\qquad(\dot q\in\R^3);
+\]
+the matrix $\Omega(q)[\dot q]$ is skew, because $J^\top J=I$. Matrices carry the Euclidean norm, the square root of the sum of the squares of the entries, which does not change under multiplication by orthogonal matrices; and $|\Omega(q)|$ denotes the norm of the linear map $\dot q\mapsto\Omega(q)[\dot q]$. For $q^-,q^+\in\R^3$ let $U(q^-,q^+)\in\SO(4)$ be the rotation which maps $\nu(q^-)$ to $\nu(q^+)$ and is the identity on the orthogonal complement of the plane of these two vectors, with $U=I$ if $q^+=q^-$; the two vectors are never opposite. For $q^\pm\in\mathcal U$ the \emph{unfolding} is
+\[
+ Q(q^-,q^+)=J(q^+)^\top U(q^-,q^+)\,J(q^-) .
+\]
+Let $\mathsf Q_0(v)=\sum_jv_j^4=\langle\tau_3,v^{\otimes4}\rangle$ on $\R^3$. A \emph{frame} of the hyperplane $\nu(q)^\perp$ is a matrix $\mathsf W\in\R^{4\times3}$ whose columns form an orthonormal basis of this hyperplane with $\det(\mathsf W,\nu(q))>0$; its \emph{quartic} is the form $w\mapsto\mathsf Q_0(\mathsf W^\top w)$ on $\R^4$, which depends only on the class of the frame modulo $G_3$ and determines this class (\cref{lem:stab}). The frames of $\nu(q)^\perp$ are the matrices $J(q)R^\top$, $R\in\SO(3)$, and the quartic $\mathcal P$ of $J(q)R^\top$ satisfies
+\begin{equation}\label{eq:p3-pullback}
+ \mathcal P(J(q)v)=\mathsf Q_0(Rv)\quad(v\in\R^3),\qquad\mathcal P(X(q)a)=\mathsf Q_0\big(R\,E(q)a\big)\quad(a\in\R^3).
+\end{equation}
+We write $P(R)$ for the form $v\mapsto\mathsf Q_0(Rv)$ on $\R^3$ and $J(q)^*\mathcal P=P(R)$. Quartic forms are identified with symmetric tensors; then $P(R)=\sum_j(R^\top e_j)^{\otimes4}$ is the tensor $T_3(R^\top)$ of \cref{sec:classes}, and $P$ is a covering of $\SO(3)$ onto the orbit $\cO_3$ whose fibres are the cosets $G_3R$ (\cref{lem:stab}). The second identity in \eqref{eq:p3-pullback} holds because $X(q)a=J(q)E(q)a$.
+\begin{lemma}[Gauge calculus]\label{lem:p3-gauge}
+Let $J$ be a gauge on $\mathcal U$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $E^\top E=I+qq^\top$ and $\det E=(1+|q|^2)^{1/2}$. For every $\dot q\in\R^3$
+\begin{equation}\label{eq:p3-gaugeid}
+ \Omega(q)[\dot q]\,E(q)+D_{\dot q}E(q)=J(q)^\top e_4\,\dot q^\top .
+\end{equation}
+\item $Q(q^-,q^+)\in\SO(3)$, $|Q(q^-,q^+)-I|\le|q^+-q^-|\,\sup|\Omega|$, the supremum being over the segment from $q^-$ to $q^+$, and
+\begin{equation}\label{eq:p3-unfold}
+ Q(q^-,q^+)\,E(q^-)a=E(q^+)a\qquad\text{for all }a\in\R^3\text{ with }a\cdot(q^+-q^-)=0 .
+\end{equation}
+\item Let $J'$ be a second gauge on $\mathcal U$ and $O=J^\top J'$, so that $J'=JO$ with a smooth map $O\colon\mathcal U\to\SO(3)$. Then
+\[
+ E'=O^\top E,\qquad\Omega'=O^\top\Omega\,O+O^\top DO,\qquad Q'(q^-,q^+)=O(q^+)^\top Q(q^-,q^+)\,O(q^-),
+\]
+$|D_{\dot q}O|\le(|\Omega(q)|+|\Omega'(q)|)\,|\dot q|$, and the frame $J(q)R^\top$ is the frame $J'(q)(RO(q))^\top$.
+\item \textup{(Line gauges.)} Let $l\subset\R^3$ be an affine line, $C$ the great circle which contains the normals $\nu(q)$, $q\in l$, with an orientation, $n_0$ a point of $C$, and $\mathsf b\in\R^{4\times3}$ a matrix whose columns form an orthonormal basis of $n_0^\perp$ with $\det(\mathsf b,n_0)>0$. With the map $\Gamma_C$ of \cref{lem:gaussframe} for $n=4$, the map $J_l(q)=\Gamma_C(\nu(q))\,\mathsf b$ is a gauge on $\mathcal U_l=\{q:\dist(q,l)<1\}$, and
+\[
+ |\Omega_l(q)[\dot q]|\le C_0\,\dist(q,l)\,|\dot q| ,
+\]
+where $C_0$ is an absolute constant. A gauge of this form is a \emph{line gauge} of $l$. Two line gauges of the same line, for any choices of the orientation, of $n_0$ and of $\mathsf b$, differ by a constant rotation: $J_l'=J_lO$ with a constant $O\in\SO(3)$.
+\item \textup{(A global gauge.)} There is a gauge $J_\circ$ on $\mathcal U=\R^3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $JJ^\top$ is the orthogonal projection onto $\nu^\perp$, which contains the range of $X$; so $E^\top E=X^\top JJ^\top X=X^\top X$. Moreover $(X,\nu)=(J,\nu)\operatorname{diag}(E,1)$, the two matrices $(X,\nu)$ and $(J,\nu)$ have positive determinants, and $\det(E)^2=\det(I+qq^\top)=1+|q|^2$. For \eqref{eq:p3-gaugeid}, $D_{\dot q}E=(D_{\dot q}J)^\top X+J^\top D_{\dot q}X$ and $D_{\dot q}X=e_4\dot q^\top$. From $I=JJ^\top+\nu\nu^\top$ and $(D_{\dot q}J)^\top J=-J^\top D_{\dot q}J$ we get $(D_{\dot q}J)^\top=-\Omega[\dot q]J^\top+(D_{\dot q}J)^\top\nu\nu^\top$, and $\nu^\top X=0$; hence $(D_{\dot q}J)^\top X=-\Omega[\dot q]E$.
+
+(b) Let $q(t)=q^-+t(q^+-q^-)$. The vectors $(-q(t),1)$ lie in one plane, so the normals $\nu(q(t))$ move on an arc of a great circle of length less than $\pi$, and $U(t)=U(q^-,q(t))$ is the rotation in this plane by the angle from $\nu(q^-)$ to $\nu(q(t))$. With $\nu=\nu(q(t))$ it satisfies $\dot U=(\dot\nu\nu^\top-\nu\dot\nu^\top)U$. Let $Q(t)=J(q(t))^\top U(t)J(q^-)$. Since $\nu^\top UJ(q^-)=(J(q^-)^\top\nu(q^-))^\top=0$ and $J^\top\nu=0$, the term with $\dot U$ vanishes, and as in (a)
+\[
+ \dot Q=(D_{\dot q}J)^\top UJ(q^-)=-\Omega(q(t))[\dot q]\,Q,\qquad Q(0)=I .
+\]
+So $Q(t)\in\SO(3)$, and $|Q(1)-I|\le\int_0^1|\Omega(q(t))[\dot q]|\,\dd t$. Let $a\cdot(q^+-q^-)=0$. Then $X(q^-)a=X(q^+)a=:u$ is orthogonal to $\nu(q^-)$ and to $\nu(q^+)$, so $Uu=u$, and $J(q^\pm)E(q^\pm)a=X(q^\pm)a=u$. Hence $QE(q^-)a=J(q^+)^\top Uu=J(q^+)^\top u=E(q^+)a$.
+
+(c) The columns of $J$ and of $J'$ are positive orthonormal bases of the same hyperplane, so $O\in\SO(3)$ and $J'=JJ^\top J'=JO$. The formulas for $E'$ and $Q'$ are immediate, and $\Omega'=O^\top J^\top(DJ\,O+J\,DO)$. Hence $|DO|=|O^\top DO|\le|\Omega'|+|\Omega|$. Finally $J'(RO)^\top=JOO^\top R^\top$.
+
+(d) The vectors $(-q,1)$, $q\in l$, span a plane, so the normals $\nu(q)$, $q\in l$, lie on one great circle $C$. If $\dist(q,l)<1$, then $\nu(q)$ is at geodesic distance less than $1$ from $C$, because $\nu$ does not increase distances; so $\nu(q)$ lies in the domain $\mathcal N_C$ of $\Gamma_C$, and $J_l(q)$ is a gauge, since $\Gamma_C(n)\in\SO(4)$ maps $n_0$ to $n$. Its connection is $\Omega_l(q)[\dot q]=\mathsf b^\top\Gamma_C^{-1}D\Gamma_C[D\nu(q)\dot q]\,\mathsf b=\mathfrak a_{\nu(q)}(D\nu(q)\dot q)$ in the notation of \cref{lem:gaussframe}(c). As shown in the proof of that lemma, the map $n\mapsto\mathfrak a_n$ is smooth on $\mathcal N_C$ and vanishes on $C$; so $|\mathfrak a_n(v)|\le C_0\,\dist(n,C)\,|v|$ for the unit vectors $n$ at distance at most $1$ from $C$ and the vectors $v$ tangent to the sphere at $n$. Since $\dist(\nu(q),C)\le\dist(q,l)$ and $|D\nu(q)\dot q|\le|\dot q|$, this gives the bound for $\Omega_l$. The constant $C_0$ does not depend on the line: for a rotation $g$ of $\R^4$ the map of the circle $gC$ with the base point $gn_0$ is $n\mapsto g\Gamma_C(g^{-1}n)g^{-1}$, so the constants of \cref{lem:gaussframe}(c) are the same for all great circles. The rotation $R_C(n_0\to n)$ in the plane of $C$ which maps $n_0$ to $n$ does not depend on the orientation of $C$. For another base point $n_0'\in C$ and another basis $\mathsf b'$ we have $R_C(n_0'\to n)=R_C(n_0\to n)\,R_C(n_0'\to n_0)$ for $n\in C$; so the map $\Gamma_C$ for the base point $n_0'$ is $n\mapsto\Gamma_C(n)R_C(n_0'\to n_0)$, and the new gauge is $J_lO$ with the constant rotation $O=\mathsf b^\top R_C(n_0'\to n_0)\,\mathsf b'$.
+
+(e) Let $C$ be the great circle through $e_4=\nu(0)$ and $e_1$, $n_0=e_4$ and $\mathsf b=(e_1,e_2,e_3)$. For every $q\in\R^3$ the last component of $\nu(q)$ is positive, so $\nu(q)$ is not orthogonal to the plane of $C$ and belongs to $\mathcal N_C$. As in (d), $J_\circ(q)=\Gamma_C(\nu(q))\,\mathsf b$ is a gauge, now on all of $\R^3$.
+\end{proof}
+A line gauge is always understood on the domain $\mathcal U_l$; by the last assertion of \textup{(d)} the choices in its construction do not matter for what follows.
+
+\subsection{Parallel fields as limits of cheap fields}\label{sec:limitfield}
+\begin{definition}[Parallel cubic tensor fields]\label{def:p3-parallel}
+A \emph{cubic tensor field} on the graph of $f$ is a measurable map $\mathcal P$ from $\mathsf B$ into the quartic forms on $\R^4$ such that for almost every $y$ the form $\mathcal P(y)$ is the quartic of a frame of $\nu(p(y))^\perp$. For a gauge $J$ on $\mathcal U$ and an open set $\mathcal W\subset\mathsf B$ with $\partial f(\mathcal W)\subset\mathcal U$ let $T_J(y)=J(p(y))^*\mathcal P(y)$; this is a measurable map which is defined for almost every $y\in\mathcal W$ and has its values in the orbit $\cO_3$. The field $\mathcal P$ is \emph{parallel}, with the constants $\delta_0\in(0,1]$ and $C_{\mathsf H}$, if for every affine line $l\subset\R^3$, every $\delta\in(0,\delta_0]$ and every open set $\mathcal W\subset\mathsf B$ with $\partial f(\mathcal W)\subset\{q:\dist(q,l)<\delta\}$
+\begin{equation}\label{eq:p3-gaugebv}
+ T_{J_l}\in BV_{\rm loc}(\mathcal W),\qquad|DT_{J_l}|\le C_{\mathsf H}\,\delta\,\lambda\quad\text{on }\mathcal W .
+\end{equation}
+\end{definition}
+The condition does not depend on the choice of the line gauge: another choice replaces $T_{J_l}=P(R)$ by $P(RO)$ with a constant rotation $O$ (\cref{lem:p3-gauge}(c),(d)), which is the image of $T_{J_l}$ under a fixed linear isometry of the space of the tensors. As $T_{J_l}$ is bounded and $\lambda(\mathsf B)<\infty$ (\cref{lem:p3-convexbv}(a)), the condition \eqref{eq:p3-gaugebv} implies $T_{J_l}\in BV(\mathcal W)$. In words: in a gauge that is parallel along a line of slopes, the variation of the tensor is at most a constant times $\delta\lambda$, where $\lambda$ measures the bending of the graph and $\delta$ the deviation of the slopes from the line. On a smooth graph with a field of classes that is parallel for the Levi-Civita connection this holds with $C_{\mathsf H}=C\,C_0$, because the components of the field in the gauge satisfy $DR=R\,\Omega(p)[Dp]$ and $|D^2f|\le\lambda$.
+\begin{proposition}[Limits of cheap fields]\label{prop:limitfield}
+Let $f_j$, $f$ be convex functions on a convex neighbourhood of $\overline{\mathsf B}$ with Lipschitz constants at most $M$, the functions $f_j$ of class $C^\infty$, such that $f_j\to f$ uniformly. Let $M_j=\Phi_j(\mathsf B)$, $\Phi_j(y)=(y,f_j(y))$, be the graph of $f_j$ over $\mathsf B$ with the induced metric, oriented so that the frames of $\nu(\nabla f_j)^\perp$ are positive, and let $U_j\in\cA_3(M_j)$ with
+\[
+ \int_{J_{U_j}}\theta_{U_j}\,\dd\HH^2\longrightarrow0 .
+\]
+Let $\mathcal P_j(y)$ be the quartic of a frame in the class $U_j(\Phi_j(y))$. Then a subsequence of $\mathcal P_j$ converges almost everywhere in $\mathsf B$ to a cubic tensor field $\mathcal P$ on the graph of $f$, and $\mathcal P$ is parallel, with $\delta_0=\frac12$ and with an absolute constant $C_{\mathsf H}$.
+\end{proposition}
+\begin{proof}
+Let $p_j=\nabla f_j$ and $\lambda_j=\Delta f_j$, regarded as a density or as a measure.
+
+\emph{Step 1: the derivative in a gauge.} Let $J$ be a gauge on $\mathcal U$ and $\mathcal W\subset\mathsf B$ an open set with $p_j(\mathcal W)\subset\mathcal U$. The columns of $J(p_j)$ are a smooth positive orthonormal frame of $M_j$ over $\mathcal W$. The Levi-Civita derivative is the tangential part of the derivative in $\R^4$; so the connection form of this frame is, in the coordinates $y$,
+\[
+ A_a=J(p_j)^\top\partial_a\big(J(p_j)\big)=\Omega(p_j)[\partial_ap_j]\qquad(a=1,2,3).
+\]
+For a frame $\mathsf W=J(p_j)Q$ in the class of $U_j$, the components of the tensor $T_3(U_j)$ in the frame $J(p_j)$ are the form $v\mapsto\mathsf Q_0(Q^\top v)$, which is $J(p_j)^*\mathcal P_j$ by \eqref{eq:p3-pullback}. We write $T^j_J$ for this map on $\mathcal W$. By \cref{def:admissible}, $DT^j_J$ has no Cantor part, its absolutely continuous part is $-\rho_{3*}(A_a)T^j_J\,\LL^3$, $a=1,2,3$, and its jump part is at most $C\theta_{U_j}\HH^2$ on the projection of $J_{U_j}$, by \cref{lem:compare}. The projection of $M_j$ onto $\mathsf B$ does not increase $\HH^2$, and $|D^2f_j|\le\lambda_j$. Hence, for every open set $V\subset\mathcal W$,
+\begin{equation}\label{eq:limitfield}
+ |DT^j_J|(V)\ \le\ C\,\sup_{V}|\Omega(p_j)|\ \lambda_j(V)+C\int_{J_{U_j}}\theta_{U_j}\,\dd\HH^2
+\end{equation}
+with an absolute constant $C$.
+
+\emph{Step 2: compactness.} Let $J_\circ$ be the gauge on $\R^3$ of \cref{lem:p3-gauge}(e) and $T^j_\circ=J_\circ(p_j)^*\mathcal P_j$. The slopes $p_j$ lie in $\overline B(0,M)$, where the connection of $J_\circ$ is bounded, and the numbers $\lambda_j(\mathsf B)$ are bounded by \cref{lem:p3-convexbv}(a). By \eqref{eq:limitfield} the maps $T^j_\circ$, whose values lie in the compact orbit $\cO_3$, are bounded in $BV(\mathsf B)$. By \ref{bv:compact} a subsequence, which we do not relabel, converges almost everywhere to a measurable map $T_\circ$ with values in $\cO_3$. By \cref{lem:p3-convexbv}(b), $p_j\to p$ almost everywhere. Now $\mathcal P_j(y)(w)=T^j_\circ(y)\big(J_\circ(p_j(y))^\top w\big)$ for $w\in\R^4$. So $\mathcal P_j$ converges almost everywhere to
+\[
+ \mathcal P(y)(w)=T_\circ(y)\big(J_\circ(p(y))^\top w\big),
+\]
+and $\mathcal P(y)$ is the quartic of a frame of $\nu(p(y))^\perp$: of $J_\circ(p(y))R^\top$, if $T_\circ(y)=P(R)$.
+
+\emph{Step 3: the limit is parallel.} Let $l$, $\delta\in(0,\frac12]$ and $\mathcal W$ be as in \cref{def:p3-parallel}, and let $V$ be an open set whose closure is a compact subset of $\mathcal W$. By \cref{lem:p3-convexbv}(b) the set $\partial f(\overline V)$ is compact; it lies in the open set $\{\dist(\cdot,l)<\delta\}$, and by the same lemma $p_j(V)$ lies in this open set for all large $j$. There the connection of the line gauge $J_l$ is at most $C_0\delta$ (\cref{lem:p3-gauge}(d)). The maps $J_l(p_j)^*\mathcal P_j$ converge almost everywhere on $V$ to $T_{J_l}=J_l(p)^*\mathcal P$. The nonnegative measures $\lambda_j$ converge weakly to $\lambda$, because $f_j\to f$ uniformly. By the lower semicontinuity of the variation and \eqref{eq:limitfield},
+\[
+ |DT_{J_l}|(V)\ \le\ \liminf_{j\to\infty}|D(J_l(p_j)^*\mathcal P_j)|(V)\ \le\ C\,C_0\,\delta\,\limsup_{j\to\infty}\lambda_j(\overline V)\ \le\ C\,C_0\,\delta\,\lambda(\overline V).
+\]
+So $T_{J_l}\in BV_{\rm loc}(\mathcal W)$. A compact set $\mathsf K\subset\mathcal W$ has open neighbourhoods $V$ whose closures decrease to $\mathsf K$; hence $|DT_{J_l}|(\mathsf K)\le CC_0\delta\,\lambda(\mathsf K)$, and the inequality of measures \eqref{eq:p3-gaugebv} holds with $C_{\mathsf H}=CC_0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{Flat charts from a parallel field}\label{sec:p3-flatchart}
+A parallel field on a convex graph forces the graph to be intrinsically flat wherever the normal cones have dimension at most two, and its values become constant in suitable charts. This is a statement about one convex function $f$ and one field on its graph; the notation is that of \cref{sec:p3-gauges}.
+\begin{theorem}[Flat charts]\label{thm:p3-flatchart}
+Let $\mathcal P$ be a parallel cubic tensor field on the graph of $f$ over $\mathsf B$, and $y_0\in\mathsf B$ a point of rank at most two, that is, $\dim\partial f(y_0)\le1$. There are a ball $B=B(y_0,r)\subset\mathsf B$ and a map $F\colon B\to\R^3$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $F$ is a homeomorphism of $B$ onto an open set, Lipschitz with its inverse, and $\det DF>0$ almost everywhere.
+\item $|F(y)-F(y')|=d_f(y,y')$ for all $y,y'\in B$.
+\item $\mathsf Q_0\big(DF(y)a\big)=\mathcal P(y)\big(X(p(y))a\big)$ for almost every $y\in B$ and all $a\in\R^3$.
+\end{enumerate}
+If $F'\colon B'\to\R^3$ has the properties \textup{(a)--(c)} on another ball $B'\subset\mathsf B$, then on the convex set $B\cap B'$ we have $F'=gF+c$ with $g\in G_3$ and $c\in\R^3$.
+\end{theorem}
+The proof uses three lemmas. The first lifts a tensor field with small variation to a field of rotations.
+\begin{lemma}[Lifting]\label{lem:p3-lift}
+There are absolute constants $\vartheta_1>0$ and $C$ with the following property. Let $B\subset\R^3$ be an open ball, $\lambda$ a nonnegative Radon measure on $B$ such that $\lambda(B')\le\Lambda_0\rho^2$ for all balls $B'\subset B$ of radius $\rho$, and $T\in BV(B;\cO_3)$ with $|DT|\le\kappa\lambda$, where $\kappa\Lambda_0\le\vartheta_1$. Then there is $R\in BV(\frac12B;\SO(3))$, on the concentric ball of half the radius, with
+\begin{equation}\label{eq:p3-lift}
+ P(R)=T\quad\text{almost everywhere},\qquad|DR|\le C\,|DT|\quad\text{on }\tfrac12B .
+\end{equation}
+If $R,R'\in BV(B'';\SO(3))$ on a ball $B''$ satisfy $P(R)=P(R')$ almost everywhere and $|R^+-R^-|<1$, $|R'^+-R'^-|<1$ at $\HH^2$-almost all points of their jump sets, then $R'=gR$ with a constant $g\in G_3$.
+\end{lemma}
+\begin{proof}
+\emph{Existence.} Let $c$ be the centre and $\mathsf r$ the radius of $B$, let $\mathsf k_t(z)=t^{-3}\mathsf k_1(z/t)$ with a smooth function $\mathsf k_1\ge0$ supported in $B(0,1)$ of integral one, and $T_t=T*\mathsf k_t$ on $\{z\in B:\dist(z,\partial B)>t\}$. Let $|z-c|<\mathsf r/2$ and $0<t<\mathsf r/2$, and let $\bar T$ be the mean of $T$ over $B(z,t)$. By the Poincar\'e inequality \ref{bv:compact},
+\[
+ \int_{B(z,t)}|T-\bar T|\le Ct\,|DT|(B(z,t))\le Ct\,\kappa\,\lambda(B(z,t))\le C\kappa\Lambda_0t^3 .
+\]
+Hence $|T_t(z)-\bar T|\le C\kappa\Lambda_0$, and there is a point of $B(z,t)$ at which $T$ lies in $\cO_3$ and differs from $\bar T$ by at most $C\kappa\Lambda_0$. So $\dist(T_t(z),\cO_3)\le C\kappa\Lambda_0\le C\vartheta_1$. The orbit $\cO_3$ is a compact submanifold of the space of the tensors; let $\vartheta_1$ be so small that these points lie in a tubular neighbourhood on which the nearest-point projection $\Pi$ onto $\cO_3$ is smooth with $|D\Pi|\le2$. The map $\hat T(z,t)=\Pi(T_t(z))$ is continuous on the convex set $\mathbb D=B(c,\mathsf r/2)\times(0,\mathsf r/2)$, with values in $\cO_3$. As $P\colon\SO(3)\to\cO_3$ is a covering (\cref{lem:stab}) and $\mathbb D$ is simply connected, there is a continuous map $\hat R\colon\mathbb D\to\SO(3)$ with $P\circ\hat R=\hat T$. For fixed $t$ the map $\hat R(\cdot,t)$ is smooth, being locally the composition of $\hat T(\cdot,t)$ with a smooth local inverse of $P$, and the differentials of these local inverses are bounded by an absolute constant. So for every open set $\mathcal V\subset\frac12B$
+\[
+ \int_{\mathcal V}|D_z\hat R(z,t)|\,\dd z\le C\int_{\mathcal V}|DT_t|\,\dd z\le C\,|DT|\big(\mathcal V+B(0,t)\big).
+\]
+By \ref{bv:compact} there are $t_k\downarrow0$ such that $\hat R(\cdot,t_k)$ converges in $L^1(\frac12B)$ and almost everywhere to a map $R\in BV(\frac12B;\SO(3))$. Almost everywhere $T_{t_k}\to T$, hence $P(\hat R(\cdot,t_k))=\Pi(T_{t_k})\to\Pi(T)=T$, and $P(R)=T$. By the lower semicontinuity of the variation, $|DR|(\mathcal V)\le C\,|DT|(\overline{\mathcal V}\cap B)$ for open sets $\mathcal V\subset\frac12B$; applied to open neighbourhoods of a compact set that shrink to it, this gives $|DR|\le C|DT|$ on compact sets, hence on all Borel subsets of $\frac12B$.
+
+\emph{Uniqueness.} By \cref{lem:stab}, $g=R'R^\top$ has values in $G_3$ almost everywhere. It is of bounded variation and bounded, and it takes finitely many values. So the sets $\{g=g_0\}$, $g_0\in G_3$, have finite perimeter, the derivative of $g$ is concentrated on its jump set $J_g$, and at $\HH^2$-almost every point of $J_g$ the three functions have one-sided approximate limits on the two sides of $J_g$, with $R'^\pm=g^\pm R^\pm$ and $g^+\ne g^-$ \cite[Thm.~3.78]{AFP}; here we use that two rectifiable sets have the same approximate tangent plane at $\HH^2$-almost every common point, and $R^+=R^-$ at the points outside $J_R$. Two distinct elements of $G_3$ have distance at least $2$ in the Euclidean norm of matrices, a rotation by the angle $\theta$ having distance $2\sqrt2\sin\frac\theta2$ from the identity and the angles of the elements of $G_3$ being at least $\frac\pi2$. But $|g^+-g^-|\le|R'^+-R'^-|+|R^+-R^-|<2$. So $\HH^2(J_g)=0$, $Dg=0$, and $g$ is constant.
+\end{proof}
+The second lemma is the core of the argument. It shows that in a line gauge the lifted field is transported exactly along the Gauss image, without any error.
+\begin{lemma}[Exact transport]\label{lem:p3-transport}
+Let $\mathcal P$ be a parallel cubic tensor field with the constants $\delta_0$, $C_{\mathsf H}$. There are constants $\delta_1\in(0,\min\{\delta_0,\frac12\}]$ and $C$, depending only on $M$, $\delta_0$ and $C_{\mathsf H}$, with the following property. Let $l$ be an affine line, $0<\delta\le\delta_1$, and $B\subset\mathsf B$ an open ball with $\partial f(B)\subset\{q:\dist(q,l)<\delta\}$. Let $J=J_l$, with the coframe $E$, the connection $\Omega$ and the unfolding $Q$. Then there is $R\in BV(\frac12B;\SO(3))$ with $P(R)=J(p)^*\mathcal P$ almost everywhere and
+\begin{equation}\label{eq:p3-transport}
+ |DR|\le C\delta\,\lambda,\qquad D^{\rm d}R=\tilde R\,\Omega(\tilde p)\big[D^{\rm d}p\big],\qquad R^+\,Q(p^-,p^+)=R^-\ \ \HH^2\text{-a.e.\ on }J_p\cap\tfrac12B .
+\end{equation}
+Here $R^\pm$ are the one-sided approximate limits of $R$ on the sides of $p^\pm$; in particular the jump set of $R$ lies in $J_p$ up to an $\HH^2$-null set. The second relation means $D^{\rm d}_aR=\sum_b\tilde R\,\Omega(\tilde p)[e_b]\,D^{\rm d}_ap_b$ for $a=1,2,3$.
+\end{lemma}
+\begin{proof}
+In this proof $C$ denotes constants depending only on $M$ and $C_{\mathsf H}$.
+
+\emph{Step 1: a lift with small jumps.} By \cref{lem:p3-convexbv}(a) the measure $\lambda$ satisfies the hypothesis of \cref{lem:p3-lift} with $\Lambda_0=4\pi M$, and $T=T_J$ satisfies $|DT|\le C_{\mathsf H}\delta\lambda$ on $B$ by \eqref{eq:p3-gaugebv}. If $4\pi MC_{\mathsf H}\delta_1\le\vartheta_1$, \cref{lem:p3-lift} gives $R\in BV(\frac12B;\SO(3))$ with $P(R)=T$ and $|DR|\le C\delta\lambda$. The jump set $J_R$ is $\sigma$-finite for $\HH^2$, so the diffuse part of $\lambda$ vanishes on it, and by \cref{lem:p3-convexbv}(c)
+\[
+ |R^+-R^-|\,\HH^2\res J_R\le C\delta\,|p^+-p^-|\,\HH^2\res(J_R\cap J_p).
+\]
+Hence $\HH^2(J_R\setminus J_p)=0$, and $|R^+-R^-|\le C\delta|p^+-p^-|\le2MC\delta$ almost everywhere on $J_R$. At $\HH^2$-almost every point of $J_p$ the function $R$ has one-sided approximate limits $R^\pm$ on the two sides of the jump of $p$, which coincide if the point is not in $J_R$ \cite[Thm.~3.78]{AFP}.
+
+\emph{Step 2: finer gauges.} Let $y\in\frac12B$ be a point with $\dim\partial f(y)\le1$, and $0<\eta\le\delta$. Let $l_y$ be an affine line which contains $\partial f(y)$. By \cref{lem:p3-convexbv}(b) there is $r=r(y,\eta)>0$ with $B(y,2r)\subset\frac12B$ and $\partial f(B(y,2r))\subset\{\dist(\cdot,l_y)<\eta\}$. Let $J^y=J_{l_y}$, with the connection $\Omega_y$ and the unfolding $Q_y$, and $O=J^\top J^y$, a smooth map on the intersection of the domains of the two gauges; we use it on the convex set $\mathcal U=\{\dist(\cdot,l)<\delta\}\cap\{\dist(\cdot,l_y)<\eta\}$, which contains $\partial f(B(y,2r))$ and whose closure lies in that intersection. By \cref{lem:p3-gauge}(c),(d),
+\begin{equation}\label{eq:p3-Osmall}
+ J^y=JO,\qquad|D_{\dot q}O|\le C_0(\delta+\eta)|\dot q|\le2C_0\delta|\dot q|\quad\text{on }\mathcal U,
+\end{equation}
+and $J^y(p)^*\mathcal P=P(R_y)$ with $R_y=R\,O(p)$ on $B(y,2r)$. Compositions such as $O(p)$ and $E(p)$ are understood as follows. The values of $p$, of its approximate limits and of its one-sided limits at a point $z\in B(y,2r)$ lie in $\partial f(z)$ (\cref{lem:p3-convexbv}(c)), hence in the compact set $\overline{\mathcal U}\cap\overline B(0,M)$, and $O$ is smooth on a neighbourhood of this set. We may therefore replace $O$ by a smooth map with compact support which agrees with it near this set; then $O(p)$ is of bounded variation, and the chain rule for functions of bounded variation \cite[Thm.~3.96]{AFP} applies to it. The same is understood for the coframes of line gauges below. The function $R_y$ is of bounded variation, as a product of bounded functions of bounded variation, and its jumps satisfy, almost everywhere on $J_p$,
+\[
+ |R_y^+-R_y^-|\le|R^+-R^-|+|O(p^+)-O(p^-)|\le(C+2C_0)\,\delta\,|p^+-p^-|\le2M(C+2C_0)\,\delta<1,
+\]
+if $\delta_1$ is small. On the other hand \eqref{eq:p3-gaugebv} holds for the line $l_y$, the number $\eta$ and the set $B(y,2r)$; so by \cref{lem:p3-lift} and Step~1 there is $R_y^\flat\in BV(B(y,r);\SO(3))$ with $P(R_y^\flat)=J^y(p)^*\mathcal P$, $|DR_y^\flat|\le C\eta\lambda$ and jumps smaller than $1$. By the uniqueness part of \cref{lem:p3-lift}, $R_y=gR_y^\flat$ with a constant $g\in G_3$. Therefore
+\begin{equation}\label{eq:p3-Rysmall}
+ |DR_y|\le C\eta\,\lambda\quad\text{on }B(y,r),\qquad|R_y^+-R_y^-|\le C\eta\,|p^+-p^-|\quad\HH^2\text{-a.e.\ on }J_p\cap B(y,r),
+\end{equation}
+the second inequality as in Step~1.
+
+\emph{Step 3: the diffuse part.} On $B(y,r)$ we have $R=R_yO(p)^\top$. By the chain rule for functions of bounded variation \cite[Thm.~3.96]{AFP}, applied to the pair $(R_y,p)$,
+\[
+ D^{\rm d}_aR=\big(D^{\rm d}_aR_y\big)\,O(\tilde p)^\top+\tilde R_y\,\big(D_{\dot q}O(\tilde p)\big)^\top\Big|_{\dot q=D^{\rm d}_ap} .
+\]
+By \cref{lem:p3-gauge}(c), $O^\top D_{\dot q}O=\Omega_y[\dot q]-O^\top\Omega[\dot q]O$; this matrix is skew, so $(D_{\dot q}O)^\top=-\Omega_y[\dot q]\,O^\top+O^\top\Omega[\dot q]$. Inserting this and $\tilde R_yO(\tilde p)^\top=\tilde R$,
+\[
+ D^{\rm d}_aR-\tilde R\,\Omega(\tilde p)\big[D^{\rm d}_ap\big]=\Big(D^{\rm d}_aR_y-\tilde R_y\,\Omega_y(\tilde p)\big[D^{\rm d}_ap\big]\Big)\,O(\tilde p)^\top\qquad\text{on }B(y,r).
+\]
+Let $\mathsf m$ be the matrix-valued measure on the left-hand side, for $a=1,2,3$; it is defined on $\frac12B$ and does not depend on $y$ and $\eta$. By \eqref{eq:p3-Rysmall}, by $|\Omega_y(\tilde p)|\le C_0\eta$ on $B(y,r)$ and by $|D^{\rm d}p|\le\lambda$,
+\[
+ |\mathsf m|\big(B(y,r')\big)\le C\eta\,\lambda\big(B(y,r')\big)\qquad\text{for }0<r'\le r(y,\eta).
+\]
+Moreover $|\mathsf m|\le C\lambda$ on $\frac12B$. So $\mathsf m=\theta\lambda$ with a bounded density $\theta$, and by the differentiation theorem for Radon measures \cite[Thm.~2.22]{AFP}, $\theta(y)$ is the limit of $\mathsf m(B(y,r'))/\lambda(B(y,r'))$ as $r'\downarrow0$ for $\lambda$-almost every $y$. For $\lambda$-almost every $y$ we have $\dim\partial f(y)\le1$ (\cref{lem:p3-convexbv}(c)), and then $|\theta(y)|\le C\eta$ for every $\eta\in(0,\delta]$. Hence $\theta=0$ almost everywhere with respect to $\lambda$, and $\mathsf m=0$.
+
+\emph{Step 4: the jumps.} Let $z\in J_p\cap B(y,r)$ be a point at which the one-sided limits $R^\pm$ exist and the second inequality of \eqref{eq:p3-Rysmall} holds. The segment $[p^-,p^+]=\partial f(z)$ lies in $\mathcal U$, so by \cref{lem:p3-gauge}(b),(c), $Q_y=O(p^+)^\top Q\,O(p^-)$ and $|Q_y-I|\le C_0\eta|p^+-p^-|$, where $Q=Q(p^-,p^+)$. With $R_y^\pm=R^\pm O(p^\pm)$,
+\[
+ R^+Q-R^-=\big(R_y^+Q_y-R_y^-\big)\,O(p^-)^\top,
+\]
+hence $|R^+Q-R^-|\le|R_y^+-R_y^-|+|Q_y-I|\le C\eta\,|p^+-p^-|$.
+Every point of $J_p\cap\frac12B$ has rank two and is the centre of such a ball $B(y,r(y,\eta))$, and countably many of these balls cover $J_p\cap\frac12B$. So $|R^+Q-R^-|\le C\eta|p^+-p^-|$ holds $\HH^2$-almost everywhere on $J_p\cap\frac12B$, for every $\eta=\delta/k$, $k\in\N$. This proves the last relation of \eqref{eq:p3-transport}.
+\end{proof}
+The third lemma gives the injectivity of the developing map. It is proved by comparison with the development of a cylinder.
+\begin{lemma}[Lower Lipschitz bound]\label{lem:p3-lowerlip}
+For every $M$ there are $\delta_2\in(0,1]$ and $c_2>0$ with the following property. Let $g$ be a convex function on a convex neighbourhood of the closed unit ball $\overline B_1\subset\R^3$ with Lipschitz constant at most $M$, $l$ an affine line with $\partial g(B_1)\subset\{q:\dist(q,l)<\delta\}$, where $\delta\le\delta_2$, $E$ the coframe of a line gauge $J_l$, $R\in BV(B_1;\SO(3))$ with $|DR|\le\delta\,\Delta g$, and $F\colon B_1\to\R^3$ a Lipschitz map with $DF=R\,E(\nabla g)$ almost everywhere. Then $|F(y)-F(y')|\ge c_2$ for all $y,y'\in B_{1/2}$ with $|y-y'|\ge\frac14$.
+\end{lemma}
+\begin{proof}
+\emph{The development of a cylinder.} Let $e$ be a unit vector, $q_0\perp e$ with $|q_0|\le M$, and $\varphi$ a convex function on an open interval $\mathsf I\ni0$ with $|\varphi'|\le2M$. For $y=te+w$, $t\in\mathsf I$, $w\perp e$, let
+\[
+ g_*(y)=q_0\cdot w+\varphi(t),\qquad Y_0(y)=\Big(\sigma(t),\ \mathsf G_0^{1/2}\big(w+\varphi(t)\,\mathsf q\big)\Big),\qquad\sigma(t)=\int_0^t\Big(1+\frac{\varphi'^2}{1+|q_0|^2}\Big)^{1/2},
+\]
+where $\mathsf G_0=I+q_0q_0^\top$ on the plane $e^\perp$, $\mathsf q=q_0/(1+|q_0|^2)$, and $\R^3$ is identified with $\R e\oplus e^\perp$ in the target. The slopes $\nabla g_*=q_0+\varphi'(t)e$ lie on the line $l_*=q_0+\R e$. With $\tau=\varphi'(t)$, where it exists, the matrix of $DY_0$ in the splitting $\R e\oplus e^\perp$ is
+\[
+ \mathsf E_0(\tau)=\begin{pmatrix}(1+\tau^2/(1+|q_0|^2))^{1/2}&0\\ \tau\,\mathsf G_0^{1/2}\mathsf q&\mathsf G_0^{1/2}\end{pmatrix},\qquad\mathsf E_0(\tau)^\top\mathsf E_0(\tau)=\begin{pmatrix}1+\tau^2&\tau q_0^\top\\ \tau q_0&\mathsf G_0\end{pmatrix}=I+\nabla g_*\nabla g_*^\top ,
+\]
+because $\mathsf G_0\mathsf q=q_0$ and $\mathsf q\cdot q_0=|q_0|^2/(1+|q_0|^2)$; and $\det\mathsf E_0>0$. Moreover, for two points $y,y'$ with the differences $\Delta t$, $\Delta w$,
+\begin{equation}\label{eq:p3-cyl-lower}
+ |Y_0(y)-Y_0(y')|\ge\max\big\{|\Delta t|,\ |\Delta w|-M|\Delta t|\big\}\ge\frac{|\Delta t|+|\Delta w|}{M+2}\ge\frac{|y-y'|}{M+2},
+\end{equation}
+since $\sigma'\ge1$, $\mathsf G_0\ge I$, $|\varphi(t)-\varphi(t')|\le2M|\Delta t|$ and $|\mathsf q|\le\frac12$.
+
+\emph{The coframe on the line.} Let $E_*$ be the coframe of a line gauge of $l_*$. We claim that there is a constant rotation $O_*$ with
+\begin{equation}\label{eq:p3-cyl-E}
+ E_*(q_0+\tau e)=O_*\,\mathsf E_0(\tau)\qquad\text{for all }\tau\in\R .
+\end{equation}
+Both sides are smooth in $\tau$, and $E_*^\top E_*=\mathsf E_0^\top\mathsf E_0$ with positive determinants, by \cref{lem:p3-gauge}(a); so $O(\tau)=E_*(q_0+\tau e)\mathsf E_0(\tau)^{-1}\in\SO(3)$. Take $\varphi(t)=\frac12t^2$; the bound for $\varphi'$ was used only in \eqref{eq:p3-cyl-lower}. Then $g_*$ and $Y_0$ are smooth, and by \eqref{eq:p3-gaugeid}, in which $\Omega=0$ on the line $l_*$, the matrix field $\mathsf A=E_*(\nabla g_*)$ satisfies $\partial_a\mathsf A_{\cdot b}=(J^\top e_4)\,\partial_a\partial_bg_*$, which is symmetric in $a,b$. So $\mathsf A=DY_1$ for a smooth map $Y_1$ on $\R^3$, and $DY_1^\top DY_1=DY_0^\top DY_0$. The map $Y_0$ is a diffeomorphism of $\R^3$ onto itself, because $\sigma$ is increasing with $\sigma'\ge1$ and, for fixed $t$, the second component is an invertible affine function of $w$; and $Y_1\circ Y_0^{-1}$ is a smooth map whose differential is everywhere a rotation. Such a map is affine (see the remark after this proof). Hence $O(\varphi'(t))=DY_1DY_0^{-1}$ is constant, and $\varphi'(t)=t$ takes all real values.
+
+\emph{The contradiction argument.} Suppose that the lemma fails for some $M$. Then there are $\delta_k\downarrow0$ and $g_k$, $l_k$, $E_k$, $R_k$, $F_k$, $y_k$, $y_k'$ as in the statement with $|F_k(y_k)-F_k(y_k')|\to0$. We may assume $g_k(0)=0$ and $F_k(0)=0$, and, passing to a subsequence: $g_k\to g$ uniformly on $\overline B_1$, with $g$ convex with Lipschitz constant at most $M$; $l_k\to l$, the lines meeting the ball $\overline B(0,M+1)$; the base points and the bases in the definition of the line gauges converge, so that $E_k\to E$ uniformly on $\{q:|q|\le M,\ \dist(q,l)\le\frac12\}$, where $E$ is the coframe of a line gauge of $l$, the map $\Gamma_C$ of \cref{lem:gaussframe} depending continuously on the circle and on the base point; $y_k\to y$ and $y_k'\to y'$ with $|y-y'|\ge\frac14$; and $F_k\to F$ uniformly, the maps $F_k$ having Lipschitz constants at most $\Lambda_M$. As in the proof of \cref{lem:p3-convexbv}(b), applied at the points of the open ball $B_1$, at which the subgradient inequality on $B_1$ characterises the subdifferential, $\nabla g_k\to\nabla g$ almost everywhere in $B_1$; so $\nabla g\in l$ almost everywhere. Write $l=q_0+\R e$ with $q_0\perp e$. Here $|q_0|\le M$, because $l$ contains points of norm at most $M$. The Lipschitz function $g-q_0\cdot y$ has a gradient parallel to $e$ almost everywhere on the ball, so it is a function of $e\cdot y$, and $g=g_*$ on $B_1$ for a convex function $\varphi$ on $(-1,1)$ with $|\varphi'|\le M$. By \cref{lem:p3-convexbv}(a), $|DR_k|(B_1)\le4\pi M\delta_k\to0$; by the Poincar\'e inequality a subsequence of $R_k$ converges in $L^1$ to a constant rotation $R_\infty$. Hence $DF_k=R_kE_k(\nabla g_k)\to R_\infty E(\nabla g)$ in $L^1(B_1)$, and $DF=R_\infty E(\nabla g)=R_\infty O_*DY_0$ almost everywhere by \eqref{eq:p3-cyl-E}. So $F=R_\infty O_*Y_0+\mathrm{const}$, and by \eqref{eq:p3-cyl-lower} $|F(y)-F(y')|\ge\frac1{4(M+2)}$, while $|F(y)-F(y')|=\lim|F_k(y_k)-F_k(y_k')|=0$. This is a contradiction.
+\end{proof}
+A smooth map of a connected open subset of $\R^3$ whose differential is everywhere a rotation is affine: differentiating $Du^\top Du=I$ shows that the second derivatives $\partial_a\partial_bu\cdot\partial_cu$ are symmetric in $a,b$ and skew in $b,c$, hence zero.
+\begin{proof}[Proof of \cref{thm:p3-flatchart}]
+\emph{Step 1: the gauge.} Let $l_0$ be an affine line which contains $\partial f(y_0)$, and $C_\star$ the constant $C$ of \cref{lem:p3-transport}. Let $\delta=\min\{\delta_1,\delta_2/\max\{C_\star,1\}\}$, with the constants of \cref{lem:p3-transport,lem:p3-lowerlip}. By \cref{lem:p3-convexbv}(b) there is $r_0>0$ with $B(y_0,2r_0)\subset\mathsf B$ and $\partial f(B(y_0,2r_0))\subset\{\dist(\cdot,l_0)<\delta\}$. Let $J=J_{l_0}$ and let $R\in BV(B_0;\SO(3))$, $B_0=B(y_0,r_0)$, be the map of \cref{lem:p3-transport} for the ball $B(y_0,2r_0)$.
+
+\emph{Step 2: a closed coframe.} Let $\mathsf A=R\,E(p)\in BV(B_0;\R^{3\times3})$, a bounded function; its rows are regarded as one-forms. We show that they are closed. By the chain rule \cite[Thm.~3.96]{AFP} for the pair $(R,p)$, with the remark made in Step~2 of the proof of \cref{lem:p3-transport}, by \eqref{eq:p3-transport} and by \eqref{eq:p3-gaugeid}, the diffuse part of the derivative is
+\[
+ D^{\rm d}_a\mathsf A=\tilde R\Big(\Omega(\tilde p)\big[D^{\rm d}_ap\big]E(\tilde p)+D_{\dot q}E(\tilde p)\big|_{\dot q=D^{\rm d}_ap}\Big)=\tilde R\,J(\tilde p)^\top e_4\,\big(D^{\rm d}_ap\big)^\top ,
+\]
+that is, $D^{\rm d}_a\mathsf A_{\cdot b}=\tilde RJ(\tilde p)^\top e_4\,D^{\rm d}_ap_b$, which is symmetric in $a,b$ because the diffuse part of the Hessian of $f$ is symmetric. The jump set of $\mathsf A$ lies in the union of $J_R$ and of the set $\{\dim\partial f\ge1\}$ of the points of approximate discontinuity of $p$; by \cref{lem:p3-transport,lem:p3-convexbv}(c) it lies in $J_p$ up to an $\HH^2$-null set. So the jump part of $D\mathsf A$ is carried by $J_p$, and it is $(\mathsf A^+-\mathsf A^-)\otimes\xi\,\HH^2\res J_p$ with $\mathsf A^\pm=R^\pm E(p^\pm)$. Let $a\cdot\xi=0$. Then $a\cdot(p^+-p^-)=0$, and by \eqref{eq:p3-unfold} and \eqref{eq:p3-transport}
+\[
+ \mathsf A^+a=R^+E(p^+)a=R^+Q(p^-,p^+)E(p^-)a=R^-E(p^-)a=\mathsf A^-a .
+\]
+So $\mathsf A^+-\mathsf A^-=\mathsf c\otimes\xi$ for a vector $\mathsf c$, and the jump part of $D_a\mathsf A_{\cdot b}$ is $\mathsf c\,\xi_a\xi_b\,\HH^2\res J_p$, symmetric in $a,b$. Hence $\partial_a\mathsf A_{\cdot b}=\partial_b\mathsf A_{\cdot a}$ in the sense of distributions on the ball $B_0$. Mollifications of $\mathsf A$ are closed on smaller balls and have primitives; passing to the limit we obtain a Lipschitz map $F\colon B_0\to\R^3$ with
+\begin{equation}\label{eq:p3-DF}
+ DF=R\,E(p)\quad\text{almost everywhere},\qquad(DF)^\top DF=I+pp^\top,\qquad\det DF=(1+|p|^2)^{1/2}>0 ,
+\end{equation}
+by \cref{lem:p3-gauge}(a). In particular $|a|\le|DF\,a|=|X(p)a|\le\Lambda_M|a|$, and $F$ has the Lipschitz constant $\Lambda_M$.
+
+\emph{Step 3: the lower bound.} Let $y,y'\in B_*:=B(y_0,r_0/10)$, $y\ne y'$, and $\rho=3|y-y'|\le\frac35r_0$; then $B(y,\rho)\subset B_0$. Let
+\[
+ g(v)=\frac{f(y+\rho v)-f(y)}\rho,\qquad R_\rho(v)=R(y+\rho v),\qquad F_\rho(v)=\frac{F(y+\rho v)}\rho\qquad(|v|<1).
+\]
+Then $g$ is convex with Lipschitz constant at most $M$, $\partial g(B(0,1))=\partial f(B(y,\rho))$ lies within $\delta$ of $l_0$, $\Delta g(\mathcal V)=\rho^{-2}\lambda(y+\rho\mathcal V)$ and $|DR_\rho|(\mathcal V)=\rho^{-2}|DR|(y+\rho\mathcal V)\le C_\star\delta\,\Delta g(\mathcal V)$ for Borel sets $\mathcal V$, and $DF_\rho=R_\rho E(\nabla g)$. As $\max\{C_\star,1\}\delta\le\delta_2$, \cref{lem:p3-lowerlip} applies; the points $0$ and $v'=(y'-y)/\rho$ have distance $\frac13$, so $|F_\rho(0)-F_\rho(v')|\ge c_2$, that is,
+\[
+ |F(y)-F(y')|\ge3c_2\,|y-y'|\qquad\text{for all }y,y'\in B_* .
+\]
+So $F$ is injective on $B_*$ with a Lipschitz inverse, and by the invariance of domain $F(B_*)$ is open. It contains the open ball $B(F(y_0),\frac3{10}c_2r_0)$: for $r''<r_0/10$ the ball $B(F(y_0),3c_2r'')$ does not meet the compact set $F(\partial B(y_0,r''))$, so it lies in one component of the complement of this set; the set $F(B(y_0,r''))$ is open and relatively closed in this complement and contains $F(y_0)$, hence it contains the ball; now let $r''\to r_0/10$.
+
+\emph{Step 4: the intrinsic distance.} Let $\mathsf N\subset B_*$ be a null set outside which $f$ and $F$ are differentiable and \eqref{eq:p3-DF} holds. Let $\gamma\colon[0,1]\to B_*$ be a Lipschitz curve. For almost every small $\tau\in\R^3$ the curve $\gamma+\tau$ meets $\mathsf N$ only for a null set of parameters, by Fubini's theorem; for such $\tau$ the curves $F\circ(\gamma+\tau)$ and $\Phi\circ(\gamma+\tau)$ have the same speed $|DF\,\gamma'|=|X(p)\gamma'|$ almost everywhere, hence the same length. Letting $\tau\to0$ through such vectors, by the lower semicontinuity of the length under uniform convergence and by \cref{lem:p3-convexbv}(d), the length of $F\circ\gamma$ is at most the length of $\Phi\circ\gamma$. Conversely let $\sigma$ be a segment in $F(B_*)$. The set $F(\mathsf N)$ is a null set, so for almost every small $\tau$ the segment $\sigma+\tau$ meets it only for a null set of parameters. For such $\tau$ the Lipschitz curve $\gamma_\tau=F^{-1}\circ(\sigma+\tau)$ satisfies $DF(\gamma_\tau)\gamma_\tau'=\sigma'$ almost everywhere, so the speed of $\Phi\circ\gamma_\tau$ is $|X(p)\gamma_\tau'|=|\sigma'|$, and its length is the length of $\sigma$. The curves $\Phi\circ\gamma_\tau$ converge uniformly to $\Phi\circ\gamma_0$ as $\tau\to0$; so the length of $\Phi\circ F^{-1}\circ\sigma$ is at most the length of $\sigma$.
+
+Let $r=\min\big\{\frac{r_0}{10(\Lambda_M+1)},\ \frac{3c_2r_0}{20\Lambda_M}\big\}$ and $B=B(y_0,r)$, and let $y,y'\in B$. A Lipschitz curve $\gamma$ in $\mathsf B$ from $y$ to $y'$ either stays in $B_*$, and then the length of $\Phi\circ\gamma$ is at least the length of $F\circ\gamma$, which is at least $|F(y)-F(y')|$; or it leaves $B_*$, and then its length is at least $2(\frac{r_0}{10}-r)\ge2\Lambda_Mr\ge|F(y)-F(y')|$. So $|F(y)-F(y')|\le d_f(y,y')$. The points $F(y)$, $F(y')$ lie in the ball $B(F(y_0),\Lambda_Mr)\subset B(F(y_0),\frac3{20}c_2r_0)$, which lies in $F(B_*)$ by Step~3; the segment $\sigma$ between them lies in this ball, and the curve $F^{-1}\circ\sigma$ from $y$ to $y'$ gives $d_f(y,y')\le|F(y)-F(y')|$. This proves (b), and (a) holds by Step~3 and \eqref{eq:p3-DF}.
+
+\emph{Step 5: the tensor.} By the definition of $R$, $J(p)^*\mathcal P=P(R)$ almost everywhere, that is, $\mathcal P$ is the quartic of the frame $J(p)R^\top$. By \eqref{eq:p3-pullback} and \eqref{eq:p3-DF}, $\mathcal P(X(p)a)=\mathsf Q_0(RE(p)a)=\mathsf Q_0(DF\,a)$. This is (c).
+
+\emph{Step 6: uniqueness.} Let $F'$ on $B'$ have the properties (a)--(c), and let $\mathcal V=B\cap B'$, a convex open set which we may assume to be nonempty. By (b) for both maps, $|F'(y)-F'(y')|=d_f(y,y')=|F(y)-F(y')|$ for $y,y'\in\mathcal V$. So $F'\circ F^{-1}$ preserves the distances of the points of the open connected set $F(\mathcal V)$, and it is the restriction of a map $z\mapsto gz+c$ with an orthogonal matrix $g$. Then $DF'=g\,DF$ almost everywhere on $\mathcal V$, and by (c) for both maps $\mathsf Q_0(g\,DF\,a)=\mathsf Q_0(DF\,a)$ for all $a$; as $DF$ is invertible, $\mathsf Q_0\circ g=\mathsf Q_0$. As in the proof of \cref{lem:stab}, $g$ permutes the six points $\pm e_j$ at which $\mathsf Q_0$ is largest on the unit sphere, so it is a signed permutation matrix, and $\det g=\det DF'/\det DF>0$. Hence $g\in G_3$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{The atlas of a body of vanishing cost}\label{sec:atlas}
+\subsection{Ranks, tangent cones and the atlas property}
+Let $C\subsetneq\R^4$ be a closed convex set with nonempty interior. The boundary $\partial C$ carries the intrinsic distance $d_C$, the infimum of the lengths of the curves in $\partial C$ joining two points ($+\infty$ if there is none). For $x\in\partial C$ let $N_xC$ be the normal cone and $\Omega_x=N_xC\cap S^3$. The \emph{rank} of $x$ is $\dim N_xC$; we write $\partial_{\le2}C$, $S_3(C)$ and $S_4(C)$ for the sets of points of rank at most two, three and four. The \emph{tangent cone} is
+\[
+ \mathsf T_xC=\overline{\textstyle\bigcup_{t>0}t(C-x)}=\{v:\ v\cdot n\le0\ \text{for all }n\in N_xC\}.
+\]
+At a point of rank three, $\ell_x=(\spn N_xC)^\perp$ is a line, the \emph{axis}, and $\beta(x)=\HH^2(\Omega_x)>0$ is the area of the normal region in the unit sphere of $\ell_x^\perp$.
+\begin{definition}[Atlas property]\label{def:p3-atlas}
+$C$ has the \emph{atlas property} if there are relatively open sets $U_i\subset\partial C$ covering $\partial_{\le2}C$ and homeomorphisms $F_i$ of $U_i$ onto open subsets of $\R^3$ such that
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item every point of $U_i$ has a neighbourhood $W\subset U_i$ with $|F_i(y)-F_i(y')|=d_C(y,y')$ for all $y,y'\in W$;
+\item for every connected component $V$ of $U_i\cap U_j$ the map $F_j\circ F_i^{-1}$ on $F_i(V)$ is the restriction of a map $z\mapsto gz+c$ with $g\in G_3$ and $c\in\R^3$.
+\end{enumerate}
+\end{definition}
+\begin{definition}[Graph charts of a convex set]\label{def:p3-graphchart}
+A \emph{graph chart} of $C$, with the constant $M$, is a triple $(\rho,\mathsf B,f)$ of a rotation $\rho\in\SO(4)$, an open ball $\mathsf B\subset\R^3$ and a convex function $f$ on a convex neighbourhood of $\overline{\mathsf B}$ with Lipschitz constant at most $M$, such that for a compact interval $\mathsf I$ which contains $f(\overline{\mathsf B})$ in its interior
+\[
+ \rho(C)\cap(\mathsf B\times\mathsf I)=\{(y,z)\in\mathsf B\times\mathsf I:\ z\ge f(y)\}.
+\]
+Its \emph{domain} is the set $\mathsf G=\rho^{-1}\Phi(\mathsf B)$, where $\Phi(y)=(y,f(y))$.
+\end{definition}
+Every $x_0\in\partial C$ lies in the domain of a graph chart: let $o$ be an interior point of $C$ and $\rho\in\SO(4)$ with $\rho(x_0-o)=-|x_0-o|\,e_4$; take for $\mathsf B$ a small ball about the projection of $\rho o$ to $\R^3$, let $f(y)$ be the least number $z$ with $(y,z)\in\rho(C)$, and let the upper end of $\mathsf I$ be the last coordinate of $\rho o$. The domain is the set $\partial C\cap\rho^{-1}(\mathsf B\times\interior\mathsf I)$; so it is relatively open in $\partial C$, and $x\mapsto\Phi^{-1}(\rho x)$ is a homeomorphism of $\mathsf G$ onto $\mathsf B$. The normal cone of $\rho(C)$ at $\Phi(y)$ is the cone over the vectors $(q,-1)$, $q\in\partial f(y)$; so the rank of the point $\rho^{-1}\Phi(y)$ is $1+\dim\partial f(y)$, in accordance with \cref{sec:p3-gauges}. From here on graph charts are understood in this sense; up to a rotation they are the charts of \cref{sec:closure} with the axis reversed. We use the notation of \cref{sec:p3-gauges,sec:p3-flatchart}, with an index for the chart.
+
+\subsection{Intrinsic distances and tangent cones}
+For a convex function $g$ on an open ball $B\subset\R^3$ let $\Phi_g(y)=(y,g(y))$ and let $d_g$ be the intrinsic distance of the graph of $g$ over $B$; points of the graph and their base points are identified in the argument of $d_g$, so that $d_g(y,y')$ and $d_g(\Phi_gy,\Phi_gy')$ denote the same number.
+\begin{lemma}[Stability of intrinsic distances]\label{lem:p3-stab}
+Let $M\ge0$, $\varrho>0$ and $\varrho_1=(2\sqrt{1+M^2}+3)\varrho$. Let $g,h$ be convex and $M$-Lipschitz on $B_{\varrho_1}=B_{\varrho_1}(0)\subset\R^3$ with $\sup|g-h|\le\eps\le\varrho/4$. Then for all $y,y'\in B_\varrho$
+\[
+ \big|d_g(\Phi_gy,\Phi_gy')-d_h(\Phi_hy,\Phi_hy')\big|\le4\sqrt{1+M^2}\,\eps .
+\]
+\end{lemma}
+\begin{proof}
+By symmetry it is enough to bound $d_g$ by $d_h$. The lift of the segment $[y,y']$ gives $d_h(\Phi_hy,\Phi_hy')\le2\sqrt{1+M^2}\varrho$. Let $0<\eta\le\varrho$ and let $c$ be a curve in the graph of $h$ from $\Phi_hy$ to $\Phi_hy'$ of length at most $d_h(\Phi_hy,\Phi_hy')+\eta$. Its base points stay in $B_{\varrho_1-\varrho}$. The set
+\[
+ \mathsf D=\{(y'',z):\ |y''|\le\varrho_1-\tfrac14\varrho,\ z\ge g(y'')+\eps\}
+\]
+is closed and convex; let $\pi_{\mathsf D}$ be the nearest-point projection, which is $1$-Lipschitz. A point $P=(y'',h(y''))$ of $c$ is not in the interior of $\mathsf D$, since $h\le g+\eps$, and its distance from $\mathsf D$ is at most $|P-(y'',g(y'')+\eps)|\le2\eps$. So $\pi_{\mathsf D}(P)\in\partial\mathsf D$, and its base point has norm at most $\varrho_1-\varrho+2\eps<\varrho_1-\frac14\varrho$; hence $\pi_{\mathsf D}(P)$ lies on the graph of $g+\eps$. Therefore $\pi_{\mathsf D}\circ c-(0,\eps)$ is a curve in the graph of $g$, not longer than $c$, whose end points have base points within $2\eps$ of $y$ and $y'$. Joining these end points to $\Phi_gy$ and $\Phi_gy'$ by lifts of base segments costs at most $2\sqrt{1+M^2}\,\eps$ each. Hence $d_g(\Phi_gy,\Phi_gy')\le d_h(\Phi_hy,\Phi_hy')+\eta+4\sqrt{1+M^2}\,\eps$, and $\eta$ is arbitrary.
+\end{proof}
+\begin{lemma}[Tangent cones]\label{lem:p3-tangent}
+Let $C$ be as above and $x\in\partial C$. Choose coordinates $(y,z)\in\R^3\times\R$ with $x=0$ in which $C$ is, near $x$, the set above the graph of a convex $M$-Lipschitz function $f$ with $f(0)=0$, defined on a ball $B_{\varrho_0}$. Then the functions $f_r(y)=f(ry)/r$ decrease, as $r\downarrow0$, locally uniformly to a convex, positively homogeneous function $f_0$, the set $\mathsf T_xC$ is the set above the graph of $f_0$, and for every $R<\infty$
+\[
+ \sup_{|y|,|y'|\le R}\Big|\frac1r\,d_C\big(\Phi_f(ry),\Phi_f(ry')\big)-d_{\mathsf T_xC}\big(\Phi_{f_0}y,\Phi_{f_0}y'\big)\Big|\longrightarrow0\qquad(r\downarrow0).
+\]
+In particular the pointed metric spaces $(\partial C,r^{-1}d_C,x)$ converge, in the pointed Gromov--Hausdorff sense, to $(\partial\mathsf T_xC,d_{\mathsf T_xC},0)$.
+\end{lemma}
+\begin{proof}
+For convex $f$ with $f(0)=0$ the quotient $f(ry)/r$ is nondecreasing in $r$, so $f_r\downarrow f_0$ pointwise; the $f_r$ are $M$-Lipschitz, so the convergence is locally uniform, and $f_0$ is convex and positively homogeneous.
+
+\emph{The tangent cone.} If $q=(q_y,q_z)\in C$, then $tq$ belongs to $C$ and lies over $B_{\varrho_0}$ for small $t>0$, because $C$ is convex and contains the origin; so $tq_z\ge f(tq_y)\ge tf_0(q_y)$. Thus $C$ lies above the graph of $f_0$, and so does $\mathsf T_xC$, since the set above that graph is a closed cone. Conversely, if $z>f_0(y)$, then $z>f_r(y)$ for small $r$, that is $r(y,z)\in C$, so $(y,z)\in\mathsf T_xC$; and $\mathsf T_xC$ is closed.
+
+\emph{Distances.} Let $\varrho=2R$ and $\varrho_1$ as in \cref{lem:p3-stab}, and let $r$ be so small that $r\varrho_1<\varrho_0$ and that $\partial C$ coincides with the graph of $f$ inside the ball of radius $(3\sqrt{1+M^2}+1)r\varrho$ about $x$. For $|y|,|y'|\le R$ the lift of the segment $[ry,ry']$ joins $\Phi_f(ry)$ and $\Phi_f(ry')$ in $\partial C$ and has length at most $2\sqrt{1+M^2}\,rR$. A curve in $\partial C$ from $\Phi_f(ry)$ of length at most $(2\sqrt{1+M^2}+1)r\varrho$ stays in the ball just mentioned, since $|\Phi_f(ry)|\le\sqrt{1+M^2}\,rR$; so it lies in the graph of $f$, over $B_{r\varrho_1}$. Hence $d_C(\Phi_f(ry),\Phi_f(ry'))$ is the intrinsic distance of the graph of $f$ over $B_{r\varrho_1}$, which is $r$ times the intrinsic distance $d_{f_r}(\Phi_{f_r}y,\Phi_{f_r}y')$ of the graph of $f_r$ over $B_{\varrho_1}$. In the same way $d_{\mathsf T_xC}(\Phi_{f_0}y,\Phi_{f_0}y')=d_{f_0}(\Phi_{f_0}y,\Phi_{f_0}y')$ for the graph of $f_0$ over $B_{\varrho_1}$. Apply \cref{lem:p3-stab} with $g=f_0$, $h=f_r$ and $\eps=\sup_{B_{\varrho_1}}|f_r-f_0|\to0$. The last assertion restates the convergence: the maps $\Phi_{f_0}y\mapsto\Phi_f(ry)$ have distortion tending to zero on balls.
+\end{proof}
+
+\subsection{From a parallel field to the atlas}
+\begin{lemma}[From parallel tensor fields to the atlas]\label{lem:p3-tensoratlas}
+Let $C$ be as above. Suppose that there are graph charts $\mathfrak c=(\rho_{\mathfrak c},\mathsf B_{\mathfrak c},f_{\mathfrak c})$ of $C$, with one constant $M$, whose domains $\mathsf G_{\mathfrak c}$ cover $\partial C$, and for each of them a parallel cubic tensor field $\mathcal P^{\mathfrak c}$ on the graph of $f_{\mathfrak c}$ over $\mathsf B_{\mathfrak c}$, such that for any two of these charts $\mathfrak c$, $\mathfrak c'$
+\begin{equation}\label{eq:p3-compat}
+ \mathcal P^{\mathfrak c}(y)(w)=\mathcal P^{\mathfrak c'}(y')\big(\rho_{\mathfrak c'}\rho_{\mathfrak c}^{-1}w\big)\qquad(w\in\R^4)
+\end{equation}
+for almost every $y\in\mathsf B_{\mathfrak c}$ with $\rho_{\mathfrak c}^{-1}\Phi_{\mathfrak c}(y)\in\mathsf G_{\mathfrak c'}$, where $y'\in\mathsf B_{\mathfrak c'}$ is the point with $\rho_{\mathfrak c'}^{-1}\Phi_{\mathfrak c'}(y')=\rho_{\mathfrak c}^{-1}\Phi_{\mathfrak c}(y)$. Then $C$ has the atlas property.
+\end{lemma}
+\noindent In words: a field of cubic frame classes on $\partial C$ which is parallel in the weak sense of \cref{def:p3-parallel} produces the atlas. The condition \eqref{eq:p3-compat} says that the fields of the charts are the expressions of one field of quartic forms on $\partial C$.
+\begin{proof}
+\emph{Step 1: the charts.} Let $x\in\partial_{\le2}C$, let $\mathfrak c=(\rho,\mathsf B,f)$ be a chart of the family with $x\in\mathsf G_{\mathfrak c}$, and $\rho x=\Phi(y_0)$. Then $\dim\partial f(y_0)\le1$. Let $B(y_0,r)$ and $F$ be as in \cref{thm:p3-flatchart}, for the field $\mathcal P^{\mathfrak c}$, and
+\[
+ r_x=\min\Big\{r,\ \frac{\dist(y_0,\partial\mathsf B)}{2\Lambda_M+2}\Big\},\quad B_x=B(y_0,r_x),\quad U_x=\rho^{-1}\Phi(B_x),\quad F_x=F\circ\Phi^{-1}\circ\rho\ \ \text{on }U_x .
+\]
+The set $U_x$ is relatively open in $\partial C$ and contains $x$, and $F_x$ is a homeomorphism of $U_x$ onto the open set $F(B_x)$.
+
+\emph{Step 2: distances.} We claim that $d_C(\rho^{-1}\Phi(y),\rho^{-1}\Phi(y'))=d_f(y,y')$ for $y,y'\in B_x$. If $\gamma$ is a Lipschitz curve in $\mathsf B$, then $\rho^{-1}\Phi\circ\gamma$ is a curve in $\partial C$ of the same length as $\Phi\circ\gamma$; so $d_C\le d_f$, and $d_f(y,y')\le\Lambda_M|y-y'|<2\Lambda_Mr_x$. Conversely let $\mathsf c\colon[0,1]\to\partial C$ be a curve from $\rho^{-1}\Phi(y)$ to $\rho^{-1}\Phi(y')$ of length less than $2\Lambda_Mr_x$, and let $t_*$ be the supremum of the $t$ with $\mathsf c([0,t])\subset\mathsf G_{\mathfrak c}$. For $s<t_*$ the point $y(s)=\Phi^{-1}(\rho\,\mathsf c(s))$ has distance less than $2\Lambda_Mr_x$ from $y$, so it lies in the compact ball $\overline B(y_0,(2\Lambda_M+1)r_x)\subset\mathsf B$. Hence $\rho\,\mathsf c(t_*)$ is a point of the graph over this ball, $\mathsf c(t_*)\in\mathsf G_{\mathfrak c}$, and as $\mathsf G_{\mathfrak c}$ is relatively open, $t_*=1$ and the curve lies in $\mathsf G_{\mathfrak c}$. Its projection $\Phi^{-1}\circ\rho\circ\mathsf c$ is a rectifiable curve in $\mathsf B$ from $y$ to $y'$, which may be parametrised as a Lipschitz curve $\gamma$, and the length of $\Phi\circ\gamma$ is the length of $\mathsf c$. So $d_f\le d_C$ on $B_x$. With \cref{thm:p3-flatchart}(b),
+\[
+ |F_x(u)-F_x(u')|=d_C(u,u')\qquad\text{for all }u,u'\in U_x .
+\]
+This is property (a) of \cref{def:p3-atlas}, with $W=U_x$.
+
+\emph{Step 3: transitions.} Let $x,\tilde x\in\partial_{\le2}C$, with the charts $\mathfrak c=(\rho,\mathsf B,f)$ and $\tilde{\mathfrak c}=(\tilde\rho,\tilde{\mathsf B},\tilde f)$ and the maps $F$, $\tilde F$ of Step~1, and let $V$ be a connected component of $U_x\cap U_{\tilde x}$. By Step~2 for both points, $|F_{\tilde x}(u)-F_{\tilde x}(u')|=d_C(u,u')=|F_x(u)-F_x(u')|$ for $u,u'\in V$. So the map $F_{\tilde x}\circ F_x^{-1}$ preserves the distances of the points of the connected open set $F_x(V)$, and it is the restriction of a map $z\mapsto gz+c$ with an orthogonal matrix $g$. Let
+\[
+ \varrho=\tilde\rho\rho^{-1},\qquad\mathcal V=\Phi^{-1}(\rho V)\subset B_x,\qquad\zeta=\tilde\Phi^{-1}\circ\varrho\circ\Phi\colon\mathcal V\to\tilde{\mathsf B} .
+\]
+Then $\mathcal V$ is open, $\zeta$ is injective, $\zeta$ and its inverse have the Lipschitz constant $\Lambda_M$, being compositions of $\Phi$ or $\tilde\Phi$ with rotations and projections, and
+\[
+ \tilde\Phi\circ\zeta=\varrho\,\Phi,\qquad\tilde F\circ\zeta=gF+c\qquad\text{on }\mathcal V .
+\]
+For almost every $y\in\mathcal V$ the following holds: $\zeta$, $f$ and $F$ are differentiable at $y$, $\tilde f$ and $\tilde F$ are differentiable at $\zeta(y)$, property (c) of \cref{thm:p3-flatchart} holds for $F$ at $y$ and for $\tilde F$ at $\zeta(y)$, and \eqref{eq:p3-compat} holds at $y$ with $y'=\zeta(y)$; here we use that $\zeta^{-1}$ maps null sets to null sets. At such a point, with $p=\nabla f(y)$ and $\tilde p=\nabla\tilde f(\zeta(y))$, the chain rule gives
+\[
+ X(\tilde p)\,D\zeta(y)=\varrho\,X(p),\qquad D\tilde F(\zeta(y))\,D\zeta(y)=g\,DF(y).
+\]
+Hence, for $a\in\R^3$,
+\[
+ \mathsf Q_0\big(g\,DF(y)a\big)=\mathcal P^{\tilde{\mathfrak c}}(\zeta(y))\big(X(\tilde p)D\zeta(y)a\big)=\mathcal P^{\tilde{\mathfrak c}}(\zeta(y))\big(\varrho X(p)a\big)=\mathcal P^{\mathfrak c}(y)\big(X(p)a\big)=\mathsf Q_0\big(DF(y)a\big).
+\]
+As $DF(y)$ is invertible, $\mathsf Q_0\circ g=\mathsf Q_0$, and $g$ is a signed permutation matrix, as in the proof of \cref{lem:stab}. The normal cones of $\rho(C)$ at $\Phi(y)$ and of $\tilde\rho(C)$ at $\tilde\Phi(\zeta(y))$ are the rays spanned by $-\nu(p)$ and by $-\nu(\tilde p)$, and $\varrho$ maps the first set onto the second and the first point to the second; so $\varrho\,\nu(p)=\nu(\tilde p)$. Therefore
+\[
+ \big(X(\tilde p),\nu(\tilde p)\big)\begin{pmatrix}D\zeta(y)&0\\0&1\end{pmatrix}=\varrho\,\big(X(p),\nu(p)\big),
+\]
+and $\det D\zeta(y)>0$, because $\det(X(q),\nu(q))>0$ for all $q$ and $\det\varrho=1$. With $\det DF>0$ and $\det D\tilde F>0$ we get $\det g>0$. So $g\in G_3$, which is property (b).
+\end{proof}
+
+\subsection{Bodies of vanishing cost have the atlas property}
+\begin{lemma}[One field in several charts]\label{lem:overlap}
+Let $K_j\to K$ be convex bodies in $\R^4$, and let $\mathfrak c=(\rho_{\mathfrak c},\mathsf B_{\mathfrak c},f_{\mathfrak c})$ be finitely many graph charts of $K$, with the constant $M$ and the intervals $\mathsf I_{\mathfrak c}$. Suppose that there are convex functions $f_{\mathfrak c,j}$ on a neighbourhood of $\overline{\mathsf B}_{\mathfrak c}$ with Lipschitz constants at most $M$ and with $f_{\mathfrak c,j}\to f_{\mathfrak c}$ uniformly, such that for large $j$ the part of $\rho_{\mathfrak c}(\partial K_j)$ in $\mathsf B_{\mathfrak c}\times\mathsf I_{\mathfrak c}$ is the graph of $f_{\mathfrak c,j}$; let $\Phi_{\mathfrak c,j}(y)=(y,f_{\mathfrak c,j}(y))$. For each $j$ let $\mathcal P_j$ be a map from $\partial K_j$ into the quartic forms on $\R^4$. Let $\mathcal P^{\mathfrak c}_j$ be measurable maps from $\mathsf B_{\mathfrak c}$ into the quartic forms, bounded uniformly in $j$, such that for every compact set $\mathsf P\subset\mathsf B_{\mathfrak c}$, for all large $j$
+\begin{equation}\label{eq:onefield}
+ \mathcal P^{\mathfrak c}_j(y)=\mathcal P_j\big(\rho_{\mathfrak c}^{-1}\Phi_{\mathfrak c,j}(y)\big)\circ\rho_{\mathfrak c}^{-1}\qquad\text{for almost every }y\in\mathsf P .
+\end{equation}
+If $\mathcal P^{\mathfrak c}_j\to\mathcal P^{\mathfrak c}$ in $L^1_{\rm loc}(\mathsf B_{\mathfrak c})$ for each of the charts, then the limits satisfy \eqref{eq:p3-compat}.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak c$, $\mathfrak c'$ be two of the charts, $\varrho=\rho_{\mathfrak c'}\rho_{\mathfrak c}^{-1}$, let $\mathcal D$ be the open set of the $y\in\mathsf B_{\mathfrak c}$ with $\rho_{\mathfrak c}^{-1}\Phi_{\mathfrak c}(y)\in\mathsf G_{\mathfrak c'}$, and $\zeta=\Phi_{\mathfrak c'}^{-1}\circ\varrho\circ\Phi_{\mathfrak c}$ on $\mathcal D$. Let $\mathsf P\subset\mathcal D$ be compact. The set $\varrho\Phi_{\mathfrak c}(\mathsf P)$ is a compact subset of $\mathsf B_{\mathfrak c'}\times\interior\mathsf I_{\mathfrak c'}$, and $\Phi_{\mathfrak c,j}\to\Phi_{\mathfrak c}$ uniformly. So for large $j$ the points $\varrho\Phi_{\mathfrak c,j}(y)$, $y\in\mathsf P$, lie on the graph of $f_{\mathfrak c',j}$ over a fixed compact subset $\mathsf P''$ of $\mathsf B_{\mathfrak c'}$, the maps
+\[
+ \zeta_j=\Phi_{\mathfrak c',j}^{-1}\circ\varrho\circ\Phi_{\mathfrak c,j}\colon\mathsf P\to\mathsf P''
+\]
+are defined, they converge to $\zeta$ uniformly, and they are injective with the Lipschitz constant $\Lambda_M$ for $\zeta_j$ and for its inverse. By \eqref{eq:onefield} for both charts, $\mathcal P^{\mathfrak c}_j(y)=\mathcal P^{\mathfrak c'}_j(\zeta_j(y))\circ\varrho$ for almost every $y\in\mathsf P$ and large $j$.
+
+For an integrable function $u$ on $\mathsf P''$ we have $\int_{\mathsf P}|u\circ\zeta_j|\le\Lambda_M^3\int_{\mathsf P''}|u|$, by the change of variables, and the same for $\zeta$. Applied to $u=\mathcal P^{\mathfrak c'}_j-\mathcal P^{\mathfrak c'}$ this shows that $\mathcal P^{\mathfrak c'}_j\circ\zeta_j-\mathcal P^{\mathfrak c'}\circ\zeta_j\to0$ in $L^1(\mathsf P)$. Applied to $u=\mathcal P^{\mathfrak c'}-\mathsf g$ with a continuous function $\mathsf g$, for which $\mathsf g\circ\zeta_j\to\mathsf g\circ\zeta$ uniformly, it shows that $\mathcal P^{\mathfrak c'}\circ\zeta_j\to\mathcal P^{\mathfrak c'}\circ\zeta$ in $L^1(\mathsf P)$. Therefore $\mathcal P^{\mathfrak c}=\lim\mathcal P^{\mathfrak c}_j=(\mathcal P^{\mathfrak c'}\circ\zeta)\circ\varrho$ almost everywhere on $\mathsf P$. This is \eqref{eq:p3-compat}.
+\end{proof}
+\begin{proposition}[Bodies of vanishing cost]\label{prop:atlas0}
+Let $K\subset\R^4$ be a convex body with $\Fbar_3(K)=0$. Then $K$ has the atlas property, and so have the tangent cones $\mathsf T_xK$, $x\in\partial K$, and the second tangent cones $\mathsf T_v(\mathsf T_xK)$, $x\in\partial K$, $v\in\partial\mathsf T_xK$.
+\end{proposition}
+\begin{proof}
+By a diagonal choice there are $K_j\in\cK^\infty_{A,v_0}$ with $K_j\to K$ and $U_j\in\cA_3(\partial K_j)$ with $J_\omega(U_j;\partial K_j)\to0$; since $\theta\le\omega(\theta)$, the integrals $\int_{J_{U_j}}\theta_{U_j}\dd\HH^2$ tend to zero.
+
+\emph{Step 1: the body.} Let $x\in\partial K$, let $o$ be an interior point of $K$ and $e=(x-o)/|x-o|$. By \cref{lem:charts}, over a small ball of $e^\perp$ about $\pi_e(o)$ the upper boundaries of $K$ and of $K_j$, for large $j$, are the graphs of concave functions $g_K$ and $g_j$ with gradients bounded uniformly in $j$, the functions $g_j$ are smooth, and $g_j\to g_K$ uniformly; as shown in the proof of that lemma, the functions $g_j^-$ of the lower boundaries converge uniformly to $g_K^-$ as well, and $g_K^-<g_K$. We take the ball so small that the largest value of $g_K^-$ on its closure is less than the least value of $g_K$; then there is a compact interval whose interior contains the values of $g_K$ and of $g_j$, $j$ large, and which contains no value of $g_K^-$ and of $g_j^-$. We apply a rotation that takes $e$ to $-e_4$. It turns the upper boundaries into the graphs of the convex functions $-g_K$ and $-g_j$, read in the rotated coordinates, with the bodies above them, and the interval into an interval $\mathsf I$ as in \cref{def:p3-graphchart}. So there are finitely many graph charts $\mathfrak c=(\rho_{\mathfrak c},\mathsf B_{\mathfrak c},f_{\mathfrak c})$ of $K$, with one constant $M$, whose domains cover $\partial K$, and functions $f_{\mathfrak c,j}$ of class $C^\infty$ as in \cref{lem:overlap}.
+
+For $x\in\partial K_j$ let $\mathcal P_j(x)$ be the quartic form $w\mapsto\mathsf Q_0(\mathsf W^\top w)$ on $\R^4$, where $\mathsf W$ is an isometry of $\R^3$ onto $T_x\partial K_j$ in the class $U_j(x)$. The boundary of a convex body is oriented such that a positive basis of a tangent space, followed by the outer normal, is positive in $\R^4$, and in a chart the outer unit normal of $\rho_{\mathfrak c}(K_j)$ at a point of the graph is $-\nu(\nabla f_{\mathfrak c,j})$. So the columns of $\rho_{\mathfrak c}\mathsf W$ are a negative basis for the orientation used in \cref{prop:limitfield}, and $-\rho_{\mathfrak c}\mathsf W$ is a frame in the sense of \cref{sec:p3-gauges}. The two matrices have the same quartic and the same tensor $T_3$. Hence the classes of the frames $-\rho_{\mathfrak c}\mathsf W$ form an admissible field on the graph of $f_{\mathfrak c,j}$ over $\mathsf B_{\mathfrak c}$, with the same jump set and the same angles, and its quartics are the forms $\mathcal P^{\mathfrak c}_j$ given by \eqref{eq:onefield}, for almost every $y\in\mathsf B_{\mathfrak c}$. By \cref{prop:limitfield}, applied to the charts in turn, there is a subsequence along which $\mathcal P^{\mathfrak c}_j$ converges almost everywhere, for every chart $\mathfrak c$, to a parallel cubic tensor field $\mathcal P^{\mathfrak c}$. The quartics of frames are bounded; so the convergence holds in $L^1(\mathsf B_{\mathfrak c})$, and \cref{lem:overlap} gives \eqref{eq:p3-compat}. By \cref{lem:p3-tensoratlas}, $K$ has the atlas property.
+
+\emph{Step 2: tangent cones.} Let $x\in\partial K$, let $\mathfrak c=(\rho,\mathsf B,f)$ be one of the charts with $x\in\mathsf G_{\mathfrak c}$, $f_j=f_{\mathfrak c,j}$, and $\rho x=x_*=(y_*,f(y_*))$. By \cref{lem:p3-tangent}, applied in the coordinates $\rho(\,\cdot\,)-x_*$, the functions $v\mapsto(f(y_*+rv)-f(y_*))/r$ converge locally uniformly, as $r\downarrow0$, to a convex and positively homogeneous function $f_0$ on $\R^3$ with Lipschitz constant at most $M$, and $\mathsf T=\rho(\mathsf T_xK)$ is the set above the graph of $f_0$. Let $\varrho_*>0$ with $\overline B(y_*,\varrho_*)\subset\mathsf B$, and $r_k=\varrho_*/k$. Choose indices $j(1)<j(2)<\dots$ from the subsequence of Step~1 such that
+\[
+ \sup_{B(y_*,\varrho_*)}|f_{j(k)}-f|\le\frac{r_k}k,\qquad\int_{J_{U_{j(k)}}}\theta_{U_{j(k)}}\,\dd\HH^2\le\frac{r_k^2}k ,
+\]
+and let
+\[
+ f^k(v)=\frac{f_{j(k)}(y_*+r_kv)-f(y_*)}{r_k}\qquad(|v|<k).
+\]
+The graph of $f^k$ is the image of a part of the graph of $f_{j(k)}$ under the dilation $z\mapsto(z-x_*)/r_k$. This dilation does not change the tangent spaces, the connection and the angles, and it multiplies $\HH^2$ by $r_k^{-2}$. So it transports the field $U_{j(k)}$, in the form it has in the chart, to an admissible field $U^k$ on the graph of $f^k$ with $\int_{J_{U^k}}\theta_{U^k}\dd\HH^2\le1/k$. For $R>0$ and $k\ge R+1$ the functions $f^k$ are defined on $B(0,R+1)$, they are smooth and convex with Lipschitz constants at most $M$, and they converge to $f_0$ uniformly on this ball. So \cref{prop:limitfield} applies on $B(0,R)$. Taking $R=1,2,\dots$ and a diagonal sequence we find a subsequence along which the quartics of the fields $U^k$ converge almost everywhere in $\R^3$ to a cubic tensor field on the graph of $f_0$ which is parallel over every ball $B(0,R)$. The triples $(\mathrm{id},B(0,R),f_0)$, $R\in\N$, are graph charts of $\mathsf T$ whose domains cover $\partial\mathsf T$, and for them \eqref{eq:p3-compat} holds with $y'=y$. By \cref{lem:p3-tensoratlas}, $\mathsf T$ has the atlas property, and so has $\mathsf T_xK$, the property being invariant under rotations.
+
+\emph{Step 3: second tangent cones.} Let $v\in\partial\mathsf T_xK$, $\rho v=(v_*,f_0(v_*))$, and $R>|v_*|$. By \cref{lem:p3-tangent} the cone $\rho(\mathsf T_v(\mathsf T_xK))$ is the set above the graph of the function $f_{00}=\lim_{r\downarrow0}(f_0(v_*+r\,\cdot\,)-f_0(v_*))/r$. Over the ball $B(0,R)$ the smooth convex functions $f^k$ and the fields $U^k$ are a sequence of the same kind as the functions $f_j$ and the fields $U_j$ over $\mathsf B$, with the limit $f_0$ in place of $f$. So Step~2 applies word for word, with $f^k$, $U^k$, $v_*$ and $f_{00}$ in place of $f_j$, $U_j$, $y_*$ and $f_0$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{From the atlas to a polytope I: ranks three and four}\label{sec:p3-singular}
+The rest of the proof of \cref{thm:closure} is convex geometry: a convex body is a compatible polytope if its boundary and the boundaries of its tangent cones and of its second tangent cones carry charts as in \cref{def:p3-atlas}. The argument follows the plan of \cite[Sect.~6.2, 6.3]{OKU}; it is independent of the source in its details.
+\begin{theorem}[From the atlas to a compatible polytope]\label{thm:p3-polytope}
+Let $K\subset\R^4$ be a convex body such that $K$, its tangent cones $\mathsf T_xK$ for all $x\in\partial K$, and its second tangent cones $\mathsf T_v(\mathsf T_xK)$ for all $x\in\partial K$ and $v\in\partial\mathsf T_xK$, have the atlas property. Then $K$ is a polytope, and it is compatible.
+\end{theorem}
+The proof occupies the rest of this section and \cref{sec:p3-straight}; it is concluded in \cref{sec:p3-closure-end}.
+\begin{remark}[Scope of the hypotheses]\label{rem:p3-polytope-scope}
+The proof uses the atlas property of the tangent cones only at the points of $S_3(K)$, where it enters through \eqref{eq:p3-angles}, and at the points of $S_4(K)$; that of the second tangent cones is used only for $x\in S_4(K)$ and $v\in S_3(\mathsf T_xK)$. Compactness of $K$ cannot be dropped. The cone $C=\R\times\{w\in\R^3:\ w_3\ge\frac{\sqrt3}2|w|\}$ has a boundary isometric to $\R\times\mathsf C_\pi$ in the notation introduced below, and the holonomy around its axis is the rotation by $\pi$, which belongs to $G_3$. So $C$ has the atlas property, with charts $\operatorname{dev}$ on sectors as in the proof of \cref{lem:p3-rank3}; its tangent cones and second tangent cones are $C$ itself and half-spaces. But $C$ is not polyhedral. In the proof, compactness enters in \cref{sec:p3-straight} only: in the finiteness of $\HH^1(S_3(K))$, in the balance identity of \cref{lem:p3-balance}, and in the last step, where almost every unit vector has to be a normal of $K$. The normals of the cone $C$ all lie in one great two-sphere.
+\end{remark}
+
+
+\subsection{Polar cones and model spaces}
+\begin{lemma}[Polar formula]\label{lem:p3-polar}
+Let $C\subset\R^3$ be a closed convex cone with nonempty interior that contains no line, and let $N=\{n:\ n\cdot v\le0\text{ for all }v\in C\}$ be its polar cone. Then $N$ has nonempty interior, the closed curve $\partial C\cap S^2$ is rectifiable, and
+\begin{equation}\label{eq:p3-polar}
+ \operatorname{length}(\partial C\cap S^2)+\HH^2(N\cap S^2)=2\pi .
+\end{equation}
+In particular both terms lie strictly between $0$ and $2\pi$.
+\end{lemma}
+\begin{proof}
+$N$ has interior because $C$ contains no line, and $N$ contains no line because $C$ has interior. Let first $C$ be polyhedral, with $m\ge3$ extreme rays in cyclic order. Then $C\cap S^2$ is a convex spherical polygon with sides of lengths $a_1,\dots,a_m$, and $N\cap S^2$ is the convex spherical polygon whose vertices are the outer unit normals of the faces of $C$; its interior angle at the vertex belonging to the $i$-th face is $\pi-a_i$. By Girard's formula its area is $\sum_i(\pi-a_i)-(m-2)\pi=2\pi-\sum_ia_i$, which is \eqref{eq:p3-polar}. In general choose finite sets $D_1\subset D_2\subset\dots$ in $\partial C\cap S^2$ with dense union, each spanning $\R^3$, and let $C_k$ be the convex cone generated by $D_k$, with polar $N_k$. The polygons $\partial C_k\cap S^2$ are inscribed in the convex curve $\partial C\cap S^2$ and pass through the points of $D_k$, so their lengths increase to its length, which is therefore at most $2\pi$. The cones $N_k$ decrease, and $\bigcap_kN_k=N$, since a vector $n$ in all $N_k$ satisfies $n\cdot u\le0$ on a dense subset of $\partial C\cap S^2$, hence on $C$. So $\HH^2(N_k\cap S^2)\to\HH^2(N\cap S^2)$, and \eqref{eq:p3-polar} passes to the limit. Finally $\HH^2(N\cap S^2)>0$, and the length is positive.
+\end{proof}
+The Euclidean cone over the circle of length $\alpha>0$ is denoted by $\mathsf C_\alpha$: it is the plane in polar coordinates $(\rho,\phi)$, $\phi\in\R/\alpha\Z$, with the metric $\dd\rho^2+\rho^2\dd\phi^2$ completed by the apex, and with the distance given by the infimum of the lengths of curves. The spherical surface $\mathsf S_\alpha$ is $(0,\pi)\times\R/\alpha\Z$ with the metric $\dd\psi^2+\sin^2\psi\,\dd\phi^2$, completed by two poles, with the distance defined in the same way. Let $\delta\in[0,\alpha/2]$ denote the distance of $\phi$ and $\phi'$ in $\R/\alpha\Z$. Then
+\begin{equation}\label{eq:p3-model}
+\begin{aligned}
+ d_{\mathsf C_\alpha}\big((\rho,\phi),(\rho',\phi')\big)^2&=\rho^2+\rho'^2-2\rho\rho'\cos\min(\delta,\pi),\\
+ \cos d_{\mathsf S_\alpha}\big((\psi,\phi),(\psi',\phi')\big)&=\cos\psi\cos\psi'+\sin\psi\sin\psi'\cos\min(\delta,\pi).
+\end{aligned}
+\end{equation}
+For the first formula: if $\delta<\pi$, the two points lie in a sector of angle $\delta$, which is isometric to a convex plane sector, and the segment in it has the stated length; if $\delta\ge\pi$, the path through the apex has length $\rho+\rho'$. Conversely, along a curve $(\rho(a),\phi(a))$ that avoids the apex let $\varphi(a)=\min(\delta(a),\pi)$, with $\delta(a)$ the distance of $\phi(a)$ from the initial value in $\R/\alpha\Z$. Then $|\varphi'|\le|\phi'|$ almost everywhere, so the plane curve with polar coordinates $(\rho(a),\varphi(a))$ is not longer than the given one, and it joins two points of the plane at the stated distance; a curve through the apex has length at least $\rho+\rho'$. The second formula follows in the same way, with the round two-sphere in place of the plane, the spherical law of cosines, and the paths through the poles, of lengths $\psi+\psi'$ and $2\pi-\psi-\psi'$, when $\delta\ge\pi$. The space $\R\times\mathsf C_\alpha$ carries the product distance. In the coordinates $t=\mathsf r\cos\psi$, $\rho=\mathsf r\sin\psi$ it is the Euclidean cone over $\mathsf S_\alpha$: for $u=(\psi,\phi)$, $v=(\psi',\phi')$ and $\theta=d_{\mathsf S_\alpha}(u,v)\le\pi$, by \eqref{eq:p3-model},
+\[
+ (t-t')^2+\rho^2+\rho'^2-2\rho\rho'\cos\min(\delta,\pi)=\mathsf r^2+\mathsf s^2-2\mathsf r\mathsf s\cos\theta ,
+\]
+so that the distances of $\R\times\mathsf C_\alpha$ are given by
+\begin{equation}\label{eq:p3-conedist}
+ d(\mathsf ru,\mathsf sv)^2=\mathsf r^2+\mathsf s^2-2\mathsf r\mathsf s\cos\min\big(\theta,\pi\big),
+\end{equation}
+where $\theta$ is the distance of $u$ and $v$ in $\mathsf S_\alpha$. The ball of radius $1$ about a point of the axis of $\R\times\mathsf C_\alpha$ has volume $2\alpha/3$; so $\R\times\mathsf C_\alpha$ and $\R\times\mathsf C_{\alpha'}$, pointed at axis points, are isometric only if $\alpha=\alpha'$.
+\begin{lemma}[Boundaries of cones]\label{lem:p3-cone}
+Let $n\in\{3,4\}$ and let $\mathsf T\subset\R^n$ be a closed convex cone with nonempty interior that contains no line. Let $\mathsf L=\partial\mathsf T\cap S^{n-1}$, the \emph{link}, with the induced length distance $d_{\mathsf L}$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\mathsf L$ is bi-Lipschitz, for the distance of $\R^n$, to the boundary of a compact convex body in $\R^{n-1}$; it is a topological sphere of dimension $n-2$ with bi-Lipschitz local coordinates, and $d_{\mathsf L}(u,v)\le C_{\mathsf T}|u-v|$.
+\item For $u,v\in\mathsf L$ and $\mathsf r,\mathsf s\ge0$ the intrinsic distance of $\partial\mathsf T$ is given by \eqref{eq:p3-conedist} with $\theta=d_{\mathsf L}(u,v)$.
+\item $\diam(\mathsf L,d_{\mathsf L})<\pi$. If $n=3$, then $(\mathsf L,d_{\mathsf L})$ is a circle of length $\tau<2\pi$ and $(\partial\mathsf T,d_{\mathsf T})$ is isometric to $\mathsf C_\tau$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\mathsf T$ contains no line its polar cone has an interior point $-c$, so $c\cdot v>0$ on $\mathsf T\setminus\{0\}$ and $\mathsf D=\mathsf T\cap\{c\cdot v=1\}$ is a compact convex body in a hyperplane. The radial projection $v\mapsto v/|v|$ maps the relative boundary of $\mathsf D$ onto $\mathsf L$ and is bi-Lipschitz. The boundary of a convex body is locally a Lipschitz graph, and its intrinsic distance is bounded by a multiple of the chord.
+
+(b) Let $\theta=d_{\mathsf L}(u,v)$. \emph{Upper bound.} If $\theta\ge\pi$ the path through the apex has length $\mathsf r+\mathsf s$. If $\theta<\pi$ let $\omega\colon[0,\theta']\to\mathsf L$ be a curve from $u$ to $v$ parametrised by arc length, with $\theta\le\theta'<\pi$, and let $a\mapsto(\rho(a),a)$ be the straight segment, in polar coordinates of the plane, from $(\mathsf r,0)$ to $(\mathsf s,\theta')$. The curve $a\mapsto\rho(a)\omega(a)$ lies in $\partial\mathsf T$ and has speed $(\rho'^2+\rho^2)^{1/2}$, because $\omega\cdot\omega'=0$; its length is that of the segment. Let $\theta'\downarrow\theta$. \emph{Lower bound.} A curve through the apex has length at least $\mathsf r+\mathsf s$. Let $a\mapsto\rho(a)\omega(a)$ be an absolutely continuous curve in $\partial\mathsf T\setminus\{0\}$ from $\mathsf ru$ to $\mathsf sv$ and $\phi(a)=\min(d_{\mathsf L}(u,\omega(a)),\pi)$. Then $|\phi'|\le|\omega'|$ almost everywhere, so the plane curve with polar coordinates $(\rho(a),\phi(a))$ is not longer than the given curve; it joins the points with polar coordinates $(\mathsf r,0)$ and $(\mathsf s,\min(\theta,\pi))$.
+
+(c) Let $n=3$. By \cref{lem:p3-polar}, $\mathsf L$ is a closed curve of length $\tau<2\pi$, so $d_{\mathsf L}\le\tau/2<\pi$, and (b) is the distance of $\mathsf C_\tau$. Let $n=4$ and $u\ne v$ in $\mathsf L$. Choose a three-dimensional subspace $E$ containing $u$, $v$ and an interior point of $\mathsf T$. Then $\mathsf T\cap E$ is a closed convex cone in $E$ with nonempty interior containing no line, and its relative boundary is $\partial\mathsf T\cap E$, because the relative interior of $\mathsf T\cap E$ is $E\cap\interior\mathsf T$. Hence $\partial\mathsf T\cap E\cap S^3$ is a closed curve in $\mathsf L$ through $u$ and $v$, of length less than $2\pi$ by \cref{lem:p3-polar}, and $d_{\mathsf L}(u,v)<\pi$. By (a) the function $d_{\mathsf L}$ is continuous on the compact set $\mathsf L\times\mathsf L$, so its maximum is less than $\pi$.
+\end{proof}
+
+\subsection{Rank three}
+\begin{lemma}[Tangent cones at rank three]\label{lem:p3-rank3}
+Let $C\subsetneq\R^4$ be a closed convex set with nonempty interior and $x\in S_3(C)$. Then $\mathsf T_xC=\ell_x\times\mathsf C_x$, where $\mathsf C_x\subset\ell_x^\perp$ is a closed convex cone with nonempty interior containing no line, with polar cone $N_xC$ in $\ell_x^\perp$. With its intrinsic distance, $\partial\mathsf T_xC$ is isometric to $\R\times\mathsf C_{\tau(x)}$, $\tau(x)=2\pi-\beta(x)$, the axis being $\ell_x\times\{0\}$, and all points off the axis have rank at most two. If $\mathsf T_xC$ has the atlas property, then
+\begin{equation}\label{eq:p3-angles}
+ \beta(x)\in\Big\{\frac\pi2,\ \frac{2\pi}3,\ \pi,\ \frac{4\pi}3,\ \frac{3\pi}2\Big\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The cone $N_xC$ has dimension three and contains no line, because $C$ has interior points. Its polar in $\R^4$ is the product of $\ell_x$ with its polar $\mathsf C_x$ in $\ell_x^\perp$, and $\mathsf C_x$ has interior and contains no line. At a boundary point $(t,c)$ with $c\ne0$ the normal cone is $\{n\in N_xC:\ n\cdot c=0\}$, a proper face of $N_xC$, of dimension at most two. The intrinsic distance of the product $\ell_x\times\partial\mathsf C_x$ is the product of the distance of the line and of the intrinsic distance of $\partial\mathsf C_x$: a Lipschitz curve $(c_1,c_2)$ has length $\int(|c_1'|^2+|c_2'|^2)^{1/2}\ge\big((\int|c_1'|)^2+(\int|c_2'|)^2\big)^{1/2}$ by Minkowski's inequality, and equality is attained when both components are traversed at constant speed. Further, $\partial\mathsf C_x$ is isometric to $\mathsf C_\tau$ with $\tau=\operatorname{length}(\partial\mathsf C_x\cap S^2)=2\pi-\beta(x)$ by \cref{lem:p3-cone}(c) and \cref{lem:p3-polar}.
+
+Assume the atlas property. The set $\mathsf M=\R\times(\mathsf C_\tau\setminus\{\text{apex}\})$ is a connected flat manifold. Its universal covering is $\{(t,\rho,\theta):\ \rho>0,\ \theta\in\R\}$ with the metric $\dd t^2+\dd\rho^2+\rho^2\dd\theta^2$, the map $\operatorname{dev}(t,\rho,\theta)=(t,\rho\cos\theta,\rho\sin\theta)$ is a local isometry into $\R^3$, and the deck transformation $\theta\mapsto\theta+\tau$ satisfies $\operatorname{dev}\circ\operatorname{deck}=\mathsf R_\tau\circ\operatorname{dev}$ with $\mathsf R_\tau$ the rotation by the angle $\tau$ about the first axis. Let $\mathsf p$ be the covering projection. By \eqref{eq:p3-model}, two points of the covering whose angles $\theta$ differ by less than $\min(\pi,\tau/2)$ have images at the distance $|\operatorname{dev}\tilde y-\operatorname{dev}\tilde y'|$. Call a ball of the covering \emph{small} if the angle varies by less than this amount on it, if $\operatorname{dev}$ maps it onto a Euclidean ball, and if its image under $\mathsf p$ lies in a set $W$ as in property (a) of the atlas for some chart. On a small ball $\tilde W$ with chart $F_i$ the map $F_i\circ\mathsf p\circ(\operatorname{dev}|_{\tilde W})^{-1}$ preserves the distances of a Euclidean ball; a distance-preserving map of a ball into $\R^3$ is the restriction of a rigid motion. So $F_i\circ\mathsf p=\mathsf A\circ\operatorname{dev}$ on $\tilde W$ for a rigid motion $\mathsf A$, possibly improper. Join a point of a small ball $\tilde W_0$, with chart $F_{i_0}$, to its image under the deck transformation by a path, and cover the path by small balls $\tilde W_0,\tilde W_1,\dots,\tilde W_m=\operatorname{deck}(\tilde W_0)$ with charts $F_{i_k}$, $i_m=i_0$, such that consecutive balls intersect; on the union of two intersecting small balls the angle varies by less than $2\min(\pi,\tau/2)<2\pi$, so $\operatorname{dev}$ is injective on this union, and the intersection of the two balls is connected, being convex in the developed coordinates. Let $F_{i_k}\circ\mathsf p=\mathsf A_k\circ\operatorname{dev}$ on $\tilde W_k$. By property (b) of the atlas, $F_{i_{k+1}}=g_kF_{i_k}+c_k$ on $\mathsf p(\tilde W_k\cap\tilde W_{k+1})$ with $g_k\in G_3$, hence $\mathsf A_{k+1}=(g_k,c_k)\circ\mathsf A_k$, and $\mathsf A_m=(g,c)\circ\mathsf A_0$ with $g=g_{m-1}\cdots g_0\in G_3$. On the other hand, on $\tilde W_m$ we have $F_{i_0}\circ\mathsf p=F_{i_0}\circ\mathsf p\circ\operatorname{deck}^{-1}=\mathsf A_0\circ\operatorname{dev}\circ\operatorname{deck}^{-1}=\mathsf A_0\circ\mathsf R_\tau^{-1}\circ\operatorname{dev}$, so $\mathsf A_m=\mathsf A_0\mathsf R_\tau^{-1}$. Therefore $g=\mathsf a\mathsf R_\tau^{-1}\mathsf a^{-1}$, with $\mathsf a\in\mathrm O(3)$ the linear part of $\mathsf A_0$. So $G_3$ contains a rotation by the angle $\tau$. The rotation angles of the elements of $G_3$ are $0$, $\pm\pi/2$, $\pm2\pi/3$ and $\pi$, and $0<\tau<2\pi$; hence $\tau$, and with it $\beta=2\pi-\tau$, belongs to the set in \eqref{eq:p3-angles}.
+\end{proof}
+
+\subsection{The second curvature measure}
+For a closed convex set $C\subset\R^4$ with nonempty interior, $\rho>0$ and a bounded Borel set $\eta\subset\R^4$ let $\mathsf A_\rho(C,\eta)$ be the set of points $z\notin C$ with $\dist(z,C)\le\rho$ whose nearest point in $C$ lies in $\eta$. By the local Steiner formula \cite[Sect.~4.1, 4.2]{Sch},
+\[
+ \HH^4\big(\mathsf A_\rho(C,\eta)\big)=\sum_{k=1}^4\mathsf a_k(C,\eta)\,\rho^k
+\]
+with nonnegative measures $\mathsf a_k(C,\cdot)$ on the bounded Borel sets, concentrated on $\partial C$; by countable additivity they extend to all Borel sets. We put $\sigma_C=3\,\mathsf a_3(C,\cdot)$; in the notation of \cite{Sch} this is three times the curvature measure $C_1(C,\cdot)$. The following properties are used. They are stated in \cite{Sch} for convex bodies. They extend to closed convex sets and bounded Borel sets, because $\mathsf A_\rho(C,\eta)=\mathsf A_\rho(C\cap\bar B_R,\eta)$ when $\eta\subset B_{R-\rho}$: a point $z$ of either set lies in $B_R$, and its nearest points $p$ in $C$ and $p'$ in $C\cap\bar B_R$ coincide as soon as one of them lies in $\eta$, since otherwise the points of the segment $[p',p]$ near $p'$ would belong to $C\cap\bar B_R$ and be nearer to $z$ than $p'$, or $p'$ would be a second nearest point in $C$.
+\begin{enumerate}[label=\textup{($\sigma$\arabic*)},nosep]
+\item If $O\subset\R^4$ is open and $\partial C\cap O$ is a hypersurface of class $C^2$ with the unit normal $\nu$ and the principal curvatures $\kappa_1,\kappa_2,\kappa_3\ge0$, then $\sigma_C=\sigma_2\,\HH^3\res\partial C$ on the Borel subsets of $O$, with $\sigma_2=\kappa_1\kappa_2+\kappa_1\kappa_3+\kappa_2\kappa_3$; for the normal map $(y,t)\mapsto y+t\nu(y)$ maps $\eta\times(0,\rho]$ bijectively onto $\mathsf A_\rho(C,\eta)$ if $\eta\subset\partial C\cap O$, and it has the Jacobian $\prod_i(1+t\kappa_i)$.
+\item \emph{Locality.} If $C\cap O=C'\cap O$ for an open set $O$, then $\sigma_C$ and $\sigma_{C'}$ agree on the Borel subsets of $O$.
+\item \emph{Weak continuity.} If $C_j\cap\bar B_R\to C\cap\bar B_R$ in the Hausdorff distance for every large $R$, then $\int\varphi\,\dd\sigma_{C_j}\to\int\varphi\,\dd\sigma_C$ for every $\varphi\in C_c(\R^4)$.
+\item \emph{Rigid motions and scaling.} $\sigma_{\lambda\rho C+a}(\lambda\rho\eta+a)=\lambda\,\sigma_C(\eta)$ for $\lambda>0$, $\rho\in\SO(4)$, $a\in\R^4$.
+\end{enumerate}
+\begin{lemma}[Growth, product cones, density]\label{lem:p3-density}
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\sigma_C(B_r(x))\le24\pi^2r$ for all $x\in\R^4$, $r>0$.
+\item If $C=\ell\times\mathsf C'$ with a line $\ell$ and a closed convex cone $\mathsf C'\subset\ell^\perp$ with nonempty interior containing no line, then $\sigma_C=\beta\,\HH^1\res (\ell\times\{0\})$, where $\beta$ is the area of the polar cone of $\mathsf C'$ in the unit sphere of $\ell^\perp$.
+\item At every $x\in S_3(C)$ the measures $r^{-1}(\mathsf D_{x,r})_\#\sigma_C$, $\mathsf D_{x,r}(z)=(z-x)/r$, converge weakly to $\beta(x)\HH^1\res \ell_x$ as $r\downarrow0$. In particular $\sigma_C(B_r(x))/r\to2\beta(x)$.
+\item If $\beta\ge\mathsf b_0>0$ on $S_3(C)$, then $\HH^1(S_3(C)\cap E)\le(10/\mathsf b_0)\,\sigma_C(E_1)$ for every bounded set $E$, with $E_1$ the open $1$-neighbourhood of $E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\mathsf A_r(C,B_r(x))\subset B_{2r}(x)$, whose volume is $8\pi^2r^4$, and all terms of the local Steiner formula are nonnegative; so $\frac13\sigma_C(B_r(x))r^3\le8\pi^2r^4$.
+
+(ii) For bounded Borel sets $I\subset\ell$ and $\eta'\subset\ell^\perp$ the nearest-point map of $C$ is the product of the identity and the nearest-point map of $\mathsf C'$, so $\mathsf A_\rho(C,I\times\eta')=I\times\mathsf A'_\rho(\mathsf C',\eta')$ with the three-dimensional parallel set $\mathsf A'$, whose volume is a polynomial $\sum_{k=1}^3\mathsf a'_k(\eta')\rho^k$ with measures $\mathsf a'_k$. Since $\lambda\mathsf C'=\mathsf C'$, we have $\mathsf A'_{\lambda\rho}(\mathsf C',\lambda\eta')=\lambda\mathsf A'_\rho(\mathsf C',\eta')$, hence $\mathsf a'_3(\lambda\eta')=\mathsf a'_3(\eta')$ for all $\lambda>0$. A measure on $\partial\mathsf C'\setminus\{0\}$ that is finite on bounded sets and invariant under dilations vanishes, because the shells $\{2^k\le|c|<2^{k+1}\}$, $k\le0$, have equal measure and a bounded union. So $\mathsf a'_3=\mathsf a'_3(\{0\})\delta_0$, and $\mathsf A'_\rho(\mathsf C',\{0\})$ is the set of nonzero points of the polar cone of norm at most $\rho$, of volume $\beta\rho^3/3$. Hence $\sigma_C(I\times\eta')=\beta\,\HH^1(I)$ if $0\in\eta'$ and $0$ otherwise.
+
+(iii) By \textup{($\sigma$4)}, $r^{-1}(\mathsf D_{x,r})_\#\sigma_C=\sigma_{(C-x)/r}$. The sets $(C-x)/r$ increase to a set with closure $\mathsf T_xC$ as $r\downarrow0$, so their intersections with closed balls converge in the Hausdorff distance, and \textup{($\sigma$3)}, \cref{lem:p3-rank3} and (ii) give the limit $\beta(x)\HH^1\res \ell_x$. The boundary of the unit ball has measure zero for the limit, whence the last statement.
+
+(iv) Let $\delta\in(0,1)$. By (iii) every $x\in S_3(C)\cap E$ is the centre of a ball $B_{r_x}(x)$ with $5r_x<\delta$ and $\sigma_C(B_{r_x}(x))\ge\mathsf b_0r_x$. By Vitali's covering lemma there are disjoint balls $B_{r_i}(x_i)$ among them with $S_3(C)\cap E\subset\bigcup_iB_{5r_i}(x_i)$. The sum of the diameters $10r_i$ is at most $(10/\mathsf b_0)\sum_i\sigma_C(B_{r_i}(x_i))\le(10/\mathsf b_0)\sigma_C(E_1)$. Let $\delta\to0$.
+\end{proof}
+\begin{lemma}[Points of rank at least three]\label{lem:p3-curves}
+Let $C\subsetneq\R^4$ be a closed convex set with nonempty interior. Then $S_3(C)\cup S_4(C)$ is contained in a countable union of Lipschitz curves.
+\end{lemma}
+\begin{proof}
+It suffices to consider a graph chart with an $M$-Lipschitz convex function $f$ on a ball of $\R^3$; the points in question are those with $\dim\partial f(y)\ge2$. For such $y$ the projection of $\partial f(y)$ to one of the three coordinate planes contains a closed disc $\mathsf D(\mathsf c,\mathsf r)$ with rational centre and radius. Fix the plane, say that of $(y_1,y_2)$, and the disc, and let $y,y'$ be two points with this property, $w=(y_1'-y_1,y_2'-y_2)\ne0$. Choose $p\in\partial f(y)$ and $p'\in\partial f(y')$ whose projections are $\mathsf c+\mathsf rw/|w|$ and $\mathsf c-\mathsf rw/|w|$. Monotonicity of the subdifferential, $(p'-p)\cdot(y'-y)\ge0$, gives $2\mathsf r|w|\le(p_3'-p_3)(y_3'-y_3)\le2M|y_3'-y_3|$. So the set of these points is the graph of an $(M/\mathsf r)$-Lipschitz map over a subset of the $y_3$-axis, which extends to a Lipschitz curve. There are countably many planes and discs.
+\end{proof}
+
+\subsection{Flat pieces of the boundary carry no curvature}\label{sec:flatsigma}
+On a smooth hypersurface the Gauss equation expresses $\sigma_2$ by the scalar curvature of the induced metric; so the measure $\sigma_C$ vanishes on a smooth piece of $\partial C$ that is intrinsically flat. The following proposition gives the same conclusion without any smoothness. It is the point of the proof at which the source refers to \cite[Claim~4.9]{LP}.
+\begin{proposition}[Flat pieces]\label{prop:flatsigma}
+Let $C\subsetneq\R^4$ be a closed convex set with nonempty interior, and $U\subset\partial C$ a relatively open set such that every point of $U$ has a neighbourhood in $U$ which is isometric, for the intrinsic distance $d_C$, to an open subset of $\R^3$. Then $\sigma_C(U)=0$.
+\end{proposition}
+The idea is the following. Let $F$ be the local isometry onto an open subset of $\R^3$, expressed in the coordinate $y$ of a graph chart with the function $f$. Then $\sum_k\partial_aF^k\partial_bF^k=\delta_{ab}+\partial_af\partial_bf$. For smooth functions $\sigma_2(D^2u)$ is a second derivative of the matrix $(\partial_au\,\partial_bu)$; so this identity gives $\sum_k\sigma_2(D^2F^k)=\sigma_2(D^2f)$. On the other hand $D^2F^k=c_kD^2f$ with a vector $c$ of length $|\nabla f|(1+|\nabla f|^2)^{-1/2}<1$, by the formula for the Christoffel symbols of the graph. Hence $\sigma_2(D^2f)=|c|^2\sigma_2(D^2f)$, and $\sigma_2(D^2f)=0$. All this survives without smoothness, in the form of an inequality between the two sides.
+\begin{proof}
+It is enough to find for every $x_0\in U$ a neighbourhood in $\partial C$ of $\sigma_C$-measure zero. Let $(\rho,\mathsf B,f)$ be a graph chart of $C$ with $x_0$ in its domain and with the constant $M$, $\Lambda=\sqrt{1+M^2}$, and $\rho x_0=\Phi(y_0)$. Let $r>0$, $r_1=(2\Lambda+3)r$, be such that $\overline B(y_0,r_1)\subset\mathsf B$, let $d_f$ be the intrinsic distance of the graph of $f$ over $B(y_0,r_1)$, and write $B=B(y_0,r)$. By Step~2 of the proof of \cref{lem:p3-tensoratlas}, applied to the chart $(\rho,B(y_0,r_1),f)$ and to the ball $B$, the distance $d_C$ of two points over $B$ is their distance $d_f$; this step uses only that the ball $\overline B(y_0,(2\Lambda+1)r)$ lies in $B(y_0,r_1)$. So, if $r$ is small enough, the hypothesis provides a homeomorphism $F$ of $B$ onto an open subset of $\R^3$ with
+\begin{equation}\label{eq:flatiso}
+ |F(y)-F(y')|=d_f(y,y')\qquad(y,y'\in B).
+\end{equation}
+In particular $|y-y'|\le|F(y)-F(y')|\le\Lambda|y-y'|$. We write $p=\nabla f$, $\lambda=\Delta f$, and $D^2f=\Theta\lambda$ with a field $\Theta$ of symmetric positive semidefinite matrices of trace one.
+
+\emph{Step 1: $F$ is a difference of convex functions.} For $z\in B$ let $\mathsf e_z(y)=\frac12d_f(y,z)^2$, and let $D_1=2\Lambda r$. We claim that the function
+\begin{equation}\label{eq:semiconcave}
+ y\longmapsto\tfrac12\Lambda^2|y|^2+D_1f(y)-\mathsf e_z(y)
+\end{equation}
+is convex on $B$. Let first $g$ be a convex function of class $C^\infty$ with Lipschitz constant at most $M$ on a neighbourhood of $\overline B(y_0,r_1)$, and $\mathsf N$ its graph over $B(y_0,r_1)$ with the induced metric and distance $d_g$. Since $D^2g\ge0$, the second fundamental form $\mathrm{II}$ of $\mathsf N$ is semidefinite, and by the Gauss equation $\langle\Rm(V,T)T,V\rangle=\mathrm{II}(V,V)\mathrm{II}(T,T)-\mathrm{II}(V,T)^2\ge0$. Let $y,z\in B$. The lift of the segment $[z,y]$ has length at most $D_1$, and a curve in $\mathsf N$ which starts over $z$ and has length at most $(2\Lambda+1)r$ stays over the ball $\overline B(y_0,(2\Lambda+2)r)$, which is a compact subset of $B(y_0,r_1)$. So there is a shortest curve in $\mathsf N$ from $\Phi_g(z)$ to $\Phi_g(y)$; it is a geodesic $\gamma\colon[0,1]\to\mathsf N$ of constant speed $d_g(y,z)\le D_1$, which is a constant curve if $y=z$. Let $v\in\R^3$, let $V$ be the parallel vector field along $\gamma$ with $V(1)=D_v\Phi_g(y)$, and let $\gamma_\tau$ be the curve in $\mathsf N$ whose projection to $\R^3$ is that of $\gamma$ plus $\tau$ times the projection of the field $tV(t)$. Then $\gamma_\tau(0)=\Phi_g(z)$, $\gamma_\tau(1)=\Phi_g(y+\tau v)$, and the energy $E(\tau)=\frac12\int_0^1|\partial_t\gamma_\tau|^2\dd t$ is a smooth function with
+\[
+ \tfrac12d_g(y+\tau v,z)^2\le E(\tau)\ \ \text{for small }|\tau|,\qquad\tfrac12d_g(y,z)^2=E(0).
+\]
+The second derivative in $\R^4$ of the curve $\tau\mapsto\Phi_g(y+\tau v)$ at $\tau=0$ is $D^2g(y)[v,v]\,e_4$, and its covariant acceleration in $\mathsf N$ is the tangential part of this vector. By the formula for the second variation of the energy \cite[Ch.~9]{dC},
+\[
+ E''(0)=\int_0^1\big(|V|^2-t^2\langle\Rm(V,\gamma')\gamma',V\rangle\big)\dd t+D^2g(y)[v,v]\ e_4\cdot\gamma'(1)\ \le\ \Lambda^2|v|^2+D_1\,D^2g(y)[v,v].
+\]
+Hence the function $\varphi(\tau)=\frac12\Lambda^2|y+\tau v|^2+D_1g(y+\tau v)-\frac12d_g(y+\tau v,z)^2$ has at $\tau=0$ a lower support function: a function of class $C^2$ which is at most $\varphi$ near $\tau=0$, agrees with $\varphi$ at $\tau=0$, and has a nonnegative second derivative there. This holds at every point of a segment in $B$, for its direction $v$. A continuous function $\varphi$ on an interval with this property at every point is convex: otherwise there are $\alpha<\beta$ such that $\varphi-a$, with the affine function $a$ that agrees with $\varphi$ at $\alpha$ and $\beta$, is positive somewhere in $(\alpha,\beta)$; for small $\eta>0$ the function $\varphi-a+\eta(\tau-\alpha)(\tau-\beta)$ has a positive maximum over $[\alpha,\beta]$ at an interior point; if $b$ is the lower support function at this point, $b-a+\eta(\tau-\alpha)(\tau-\beta)$ has a local maximum there, although its second derivative there is at least $2\eta$. So \eqref{eq:semiconcave} is convex for $g$ in place of $f$. Apply this to the mollifications $g=f*\chi_\eps$ of $f$, which are convex with Lipschitz constants at most $M$. They converge to $f$ uniformly on $B(y_0,r_1)$, and by \cref{lem:p3-stab}, with $\varrho=r$, their distances converge to $d_f$ uniformly on $B\times B$. This proves the claim.
+
+Since $F(B)$ is open there are $z_0,\dots,z_3\in B$ whose images $q_i=F(z_i)$ are affinely independent. By \eqref{eq:flatiso}, $\mathsf e_{z_i}=\frac12|F-q_i|^2$, hence
+\[
+ (q_i-q_0)\cdot F=\mathsf e_{z_0}-\mathsf e_{z_i}+\tfrac12\big(|q_i|^2-|q_0|^2\big)\qquad(i=1,2,3),
+\]
+and the functions on the right are differences of two convex functions, by \eqref{eq:semiconcave}. So the components of $F$ are differences of convex functions on $B$, and by \cref{lem:p3-convexbv}(a) the bounded matrix field $\mathsf A=DF$ belongs to $BV_{\rm loc}(B)$.
+
+\emph{Step 2: the metric.} Almost everywhere in $B$
+\begin{equation}\label{eq:flatmetric}
+ \mathsf A^\top\mathsf A=I+pp^\top .
+\end{equation}
+Indeed, let $f$ and $F$ be differentiable at $y$, and $v\in\R^3$. The numbers $d_f(y,y+tv)/t$ tend to $|\mathsf A(y)v|$ as $t\downarrow0$ by \eqref{eq:flatiso}. They are at least $|\Phi(y+tv)-\Phi(y)|/t$, which tends to $|X(p(y))v|$; and they are at most $\frac1t\int_0^t(|v|^2+(q_\tau\cdot v)^2)^{1/2}\dd\tau$, $q_\tau\in\partial f(y+\tau v)$, the length of the lift of the segment divided by $t$, which tends to the same number, by \cref{lem:p3-convexbv}(d),(b).
+
+\emph{Step 3: the second derivatives.} We show that there is a Borel map $c\colon B\to\R^3$ with
+\begin{equation}\label{eq:weingarten}
+ D_a\partial_bF=c\,D_a\partial_bf\quad(a,b=1,2,3),\qquad|c|\le\vartheta:=\frac M\Lambda<1 .
+\end{equation}
+Let $\mathsf A_b=\partial_bF$ be the columns of $\mathsf A$. The measures $D_a\mathsf A_b$ and $D_ap_b$ are symmetric in $a,b$, and so are their diffuse parts and their jump parts.
+
+\emph{The diffuse part.} Almost everywhere with respect to $|D^{\rm d}\mathsf A|+|D^{\rm d}p|$ the approximate limits $\tilde{\mathsf A}$ and $\tilde p$ exist, and they satisfy \eqref{eq:flatmetric}. Differentiating \eqref{eq:flatmetric} with the chain rule \cite[Thm.~3.96]{AFP}, with the remark made in Step~2 of the proof of \cref{lem:p3-transport}, we get, with $\mathsf H_{ab}=D^{\rm d}_ap_b$ and $\mathsf t_{ab,c}=\tilde{\mathsf A}_c\cdot D^{\rm d}_a\mathsf A_b$,
+\[
+ \mathsf t_{ab,c}+\mathsf t_{ac,b}=\tilde p_c\,\mathsf H_{ab}+\tilde p_b\,\mathsf H_{ac}.
+\]
+Add to this identity the one with $a$ and $b$ exchanged, and subtract the one in which $a,b,c$ are replaced by $c,a,b$. By the symmetry in the first two indices, $2\mathsf t_{ab,c}=2\tilde p_c\mathsf H_{ab}$. So $\tilde{\mathsf A}^\top D^{\rm d}_a\mathsf A_b=\tilde p\,\mathsf H_{ab}$, that is, $D^{\rm d}_a\mathsf A_b=c\,D^{\rm d}_ap_b$ with $c=(\tilde{\mathsf A}^\top)^{-1}\tilde p$, and $|c|^2=\tilde p\cdot(I+\tilde p\tilde p^\top)^{-1}\tilde p=|\tilde p|^2/(1+|\tilde p|^2)\le\vartheta^2$.
+
+\emph{The jumps.} At $\HH^2$-almost every point $y$ of $J_{\mathsf A}\cup J_p$ both $\mathsf A$ and $p$ have one-sided approximate limits $\mathsf A^\pm$, $p^\pm$ with respect to one unit normal $\xi$, equal to each other for the function that does not jump \cite[Thm.~3.78]{AFP}, and \eqref{eq:flatmetric} holds for them. The jump parts are $(\mathsf A_b^+-\mathsf A_b^-)\xi_a\HH^2$ and $(p_b^+-p_b^-)\xi_a\HH^2$. By the symmetry, $\mathsf A^+-\mathsf A^-=c'\otimes\xi$ and $p^+-p^-=\mathsf j\,\xi$ with $c'\in\R^3$ and $\mathsf j\in\R$. We have to show that $c'=\mathsf jc$ with $|c|\le\vartheta$. Write $p^\pm=p_\tau+s_\pm\xi$ with $p_\tau\perp\xi$, so that $\mathsf j=s_+-s_-$, and let $\mathsf b=1+|p_\tau|^2$. On $\xi^\perp$ the two matrices $\mathsf A^\pm$ agree; they map $\xi^\perp$ onto a plane $\mathsf E$. Let $\mathsf n$ be a unit normal of $\mathsf E$, and $w_0\in\mathsf E$ the vector with $w_0\cdot\mathsf A^\pm a=p_\tau\cdot a$ for $a\perp\xi$. By \eqref{eq:flatmetric}, $|w_0|^2=p_\tau\cdot(I+p_\tau p_\tau^\top)^{-1}p_\tau=1-1/\mathsf b$, and $\mathsf A^\pm\xi\cdot\mathsf A^\pm a=s_\pm\,p_\tau\cdot a$ for $a\perp\xi$, $|\mathsf A^\pm\xi|^2=1+s_\pm^2$; hence
+\[
+ \mathsf A^\pm\xi=s_\pm w_0+\iota_\pm\,\mathsf m(s_\pm)\,\mathsf n,\qquad\mathsf m(s)=\Big(1+\frac{s^2}{\mathsf b}\Big)^{1/2},\qquad\iota_\pm\in\{1,-1\}.
+\]
+The two signs are equal. To see this, note that the maps $v\mapsto(F(y+tv)-F(y))/t$ converge uniformly on the unit ball, as $t\downarrow0$, to the map $F_0$ with $F_0(v)=\mathsf A^+v$ for $v\cdot\xi>0$ and $F_0(v)=\mathsf A^-v$ for $v\cdot\xi<0$, because they are Lipschitz and their differentials converge in $L^1$. By \eqref{eq:flatiso}, $|F_0(v)-F_0(v')|\ge|v-v'|$. If the signs were different, the images under $F_0$ of the two open half balls would lie on the same side of $\mathsf E$, and both would contain all points of this side near $0$; so $F_0$ would not be injective. Choose $\mathsf n$ such that $\iota_\pm=1$. Then $c'=\mathsf A^+\xi-\mathsf A^-\xi=\mathsf j\,w_0+(\mathsf m(s_+)-\mathsf m(s_-))\,\mathsf n$. If $\mathsf j=0$, then $c'=0$. If $\mathsf j\ne0$, by the mean value theorem $c'/\mathsf j=w_0+\mathsf m'(s)\,\mathsf n$ for a number $s$ between $s_-$ and $s_+$, and with $q=p_\tau+s\xi$
+\[
+ \Big|\frac{c'}{\mathsf j}\Big|^2=1-\frac1{\mathsf b}+\frac{s^2}{\mathsf b(\mathsf b+s^2)}=1-\frac1{\mathsf b+s^2}=\frac{|q|^2}{1+|q|^2}\le\vartheta^2 ,
+\]
+because $q$ lies in the segment $[p^-,p^+]$ and $|q|\le M$. This proves \eqref{eq:weingarten}; the two definitions of $c$ concern disjoint sets, because the diffuse parts vanish on the rectifiable set $J_{\mathsf A}\cup J_p$.
+
+\emph{Step 4: the quadratic form.} For symmetric matrices let $\mathsf s(A,B)=\frac12(\tr A\tr B-\tr AB)$. Then $\mathsf s(A,A)=\sigma_2(A)$ is the second elementary symmetric function of the eigenvalues, and $\mathsf s(A,B)\ge0$ for $A,B\ge0$, since $\tr AB\le\tr A\tr B$. Let $B'$ be a smaller concentric open ball, $\chi_\eps$ a nonnegative mollifier, $f_\eps=f*\chi_\eps$ and $F_\eps=F*\chi_\eps$. By \eqref{eq:weingarten}, for small $\eps$ and $y\in B'$,
+\[
+ D^2F^k_\eps(y)=\int\chi_\eps(y-z)\,c_k(z)\,\Theta(z)\,\dd\lambda(z)\quad(k=1,2,3),\qquad D^2f_\eps(y)=\int\chi_\eps(y-z)\,\Theta(z)\,\dd\lambda(z),
+\]
+and as $|c(z)\cdot c(z')|\le\vartheta^2$,
+\begin{equation}\label{eq:flatineq}
+\begin{aligned}
+ \sum_{k=1}^3\sigma_2\big(D^2F^k_\eps(y)\big)&=\iint\chi_\eps(y-z)\chi_\eps(y-z')\,c(z)\cdot c(z')\ \mathsf s\big(\Theta(z),\Theta(z')\big)\,\dd\lambda(z)\,\dd\lambda(z')\\
+ &\le\vartheta^2\,\sigma_2\big(D^2f_\eps(y)\big).
+\end{aligned}
+\end{equation}
+On the other hand, for a smooth function $u$,
+\[
+ \sigma_2(D^2u)=\tfrac12\Big(\sum_{a,b}\partial_a\partial_b\big(\partial_au\,\partial_bu\big)-\Delta|\nabla u|^2\Big).
+\]
+Let $\psi\in C_c^\infty(B')$, $\psi\ge0$. Integrating by parts twice we see that $\int\psi\,\sigma_2(D^2u)$ is a linear function $S_\psi$ of the matrix field $(\partial_au\,\partial_bu)$, which is continuous for the convergence of these fields in $L^1(B')$. As $\eps\to0$ the gradients of $f_\eps$ and $F^k_\eps$ converge in $L^2(B')$ to those of $f$ and $F^k$. By \eqref{eq:flatmetric}, $\sum_k\partial_aF^k\partial_bF^k=\delta_{ab}+\partial_af\,\partial_bf$, and $S_\psi$ vanishes on the constant field $\delta_{ab}$. Therefore
+\[
+ \lim_{\eps\to0}\int\psi\sum_k\sigma_2(D^2F^k_\eps)=S_\psi\Big(\sum_k\partial_aF^k\partial_bF^k\Big)=S_\psi(\partial_af\,\partial_bf)=\lim_{\eps\to0}\int\psi\,\sigma_2(D^2f_\eps).
+\]
+With \eqref{eq:flatineq} the last limit is at most $\vartheta^2$ times itself. It is nonnegative, and $\vartheta<1$. So
+\begin{equation}\label{eq:flatzero}
+ \lim_{\eps\to0}\int\psi\,\sigma_2(D^2f_\eps)\,\dd y=0\qquad\text{for all }\psi\in C_c^\infty(B'),\ \psi\ge0 .
+\end{equation}
+
+\emph{Step 5: the curvature measure.} Let $C'$ and $C'_\eps$ be the closed convex sets of the points $(y,z)$ with $y\in\overline{B'}$ and $z\ge f(y)$, respectively $z\ge f_\eps(y)$. Near the points of the graph of $f$ over $B'$ the set $\rho(C)$ coincides with $C'$; so by \textup{($\sigma$2)} it suffices to show that $\sigma_{C'}(B'\times\R)=0$, the measure $\sigma_C$ being transported by rigid motions. As $\eps\to0$, $C'_\eps\cap\overline B_R\to C'\cap\overline B_R$ for every large $R$. Over $B'$ the boundary of $C'_\eps$ is the smooth graph of $f_\eps$. With $p_\eps=\nabla f_\eps$ its metric is $\mathsf g=I+p_\eps p_\eps^\top\ge I$, and its principal curvatures are the eigenvalues of $(1+|p_\eps|^2)^{-1/2}\mathsf g^{-1/2}D^2f_\eps\,\mathsf g^{-1/2}$, which are nonnegative and not larger than the corresponding eigenvalues of $(1+|p_\eps|^2)^{-1/2}D^2f_\eps$, by the minimax principle. By \textup{($\sigma$1)}, for every $\varphi\in C_c(B'\times\R)$, $\varphi\ge0$,
+\[
+ \int\varphi\,\dd\sigma_{C'_\eps}\le\int_{B'}\varphi(y,f_\eps(y))\,\frac{\sigma_2(D^2f_\eps(y))}{1+|p_\eps|^2}\,\big(1+|p_\eps|^2\big)^{1/2}\,\dd y\le\int_{B'}\varphi(y,f_\eps(y))\,\sigma_2(D^2f_\eps(y))\,\dd y ,
+\]
+and the right-hand side tends to zero by \eqref{eq:flatzero}, with a function $\psi$ which dominates $\varphi(y,z)$ for all $z$. By \textup{($\sigma$3)}, $\int\varphi\,\dd\sigma_{C'}=0$. So $\sigma_{C'}(B'\times\R)=0$.
+\end{proof}
+
+\subsection{Rank four: the link is a branched covering}
+Let $\mathsf Q=S^2/G_3$ with the quotient distance. It is a sphere, the quotient map is a local isometry away from the $26$ points of $S^2$ on rotation axes, and these points form three orbits, which give the three \emph{poles} $\mathsf y_4,\mathsf y_3,\mathsf y_2$ of $\mathsf Q$; near $\mathsf y_k$ the space $\mathsf Q$ is isometric to a neighbourhood of a pole of $\mathsf S_{\gamma_k}$, $\gamma_k=2\pi/k$. The area of $\mathsf Q$ is $4\pi/24=\pi/6$.
+\begin{lemma}[Links]\label{lem:p3-link}
+Let $\mathsf T\subset\R^4$ be a closed convex cone with nonempty interior containing no line. Assume that $\mathsf T$ has the atlas property and that so has $\mathsf T_v\mathsf T$ for every $v\in S_3(\mathsf T)$. Let $\mathsf L$ be the link of $\mathsf T$ and $\mathsf L_3=\mathsf L\cap S_3(\mathsf T)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\mathsf L_3$ is finite, and every $u\in\mathsf L\setminus\mathsf L_3$ has a neighbourhood in $(\mathsf L,d_{\mathsf L})$ isometric to an open subset of $S^2$.
+\item There are a continuous map $q\colon\mathsf L\to\mathsf Q$ and an integer $d\ge1$ such that $q$ restricts to a $d$-sheeted covering $\mathsf L\setminus q^{-1}(\{\mathsf y_2,\mathsf y_3,\mathsf y_4\})\to\mathsf Q\setminus\{\mathsf y_2,\mathsf y_3,\mathsf y_4\}$ which is a local isometry, and $\mathsf L_3\subset q^{-1}(\{\mathsf y_2,\mathsf y_3,\mathsf y_4\})$.
+\item $\displaystyle\sum_{x\in\mathsf L_3}\beta(x)=4\pi-\frac{d\pi}6$; in particular $d\le24$.
+\item $(\mathsf L,d_{\mathsf L})$ is isometric to the metric completion of the covering space in \textup{(b)} with the pulled-back length distance.
+\end{enumerate}
+Consequently the spaces $(\mathsf L,d_{\mathsf L})$ arising in this way form finitely many isometry classes, and there is a constant $\mathsf g_0>0$, independent of $\mathsf T$, with
+\begin{equation}\label{eq:p3-gap}
+ \diam(\mathsf L,d_{\mathsf L})\le\pi-\mathsf g_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: finiteness of $\mathsf L_3$.} A point $v\ne0$ of $\partial\mathsf T$ has rank at most three, since $N_v\mathsf T\subset v^\perp$, and the rank is constant on open rays; so $S_3(\mathsf T)$ is the union of the rays through $\mathsf L_3$. By \cref{lem:p3-rank3}, applied to the points of $S_3(\mathsf T)$, we have $\beta\ge\pi/2$ there, and \cref{lem:p3-density}(iv) and (i) give $\HH^1(S_3(\mathsf T)\cap\{1\le|v|\le2\})<\infty$. Each ray meets this shell in a segment of length one. So $\mathsf L_3$ is finite.
+
+\emph{Step 2: directions.} Let $u\in\mathsf L\setminus\mathsf L_3$. The point $u$ has rank at most two; let $F$ be a chart of the atlas near $u$ and $W$ a neighbourhood as in (a) of \cref{def:p3-atlas}. By \cref{lem:p3-cone}(b), $d_{\mathsf T}(\mathsf ru,\mathsf su)=|\mathsf r-\mathsf s|$, so $\mathsf r\mapsto F(\mathsf ru)$ is a straight line of unit speed near $\mathsf r=1$: $F(\mathsf ru)=a_u+\mathsf rb_u$ with $|b_u|=1$. The same holds for $v\in\mathsf L$ near $u$, and for $\mathsf r,\mathsf s$ near $1$,
+\[
+ |a_u-a_v+\mathsf rb_u-\mathsf sb_v|^2=\mathsf r^2+\mathsf s^2-2\mathsf r\mathsf s\cos d_{\mathsf L}(u,v).
+\]
+Comparing the coefficients of these polynomials in $(\mathsf r,\mathsf s)$ gives $a_u=a_v$ and $b_u\cdot b_v=\cos d_{\mathsf L}(u,v)$. So $v\mapsto b_v$ preserves distances from a neighbourhood of $u$ in $(\mathsf L,d_{\mathsf L})$ into $S^2$ with its angular distance; by \cref{lem:p3-cone}(a) and invariance of domain its image is open. This proves (a). If $F'$ is another chart near $u$, then $F'=gF+c$ near $u$ with $g\in G_3$, so $b'_v=gb_v$: the class $q(v)$ of $b_v$ in $\mathsf Q$ does not depend on the chart, and $q\colon\mathsf L\setminus\mathsf L_3\to\mathsf Q$ is continuous and does not increase the lengths of curves.
+
+\emph{Step 3: extension.} Near $x\in\mathsf L_3$ use bi-Lipschitz coordinates of $\mathsf L$. Two points of the punctured disc of radius $\mathsf h$ about $x$ are joined in $\mathsf L\setminus\mathsf L_3$ by a curve of length at most $C\mathsf h$. So the image under $q$ of this punctured disc has diameter at most $C\mathsf h$, and $q$ has a limit at $x$. The extended map $q\colon\mathsf L\to\mathsf Q$ is continuous. It is $1$-Lipschitz: along a curve in $\mathsf L$ parametrised by arc length, the function $a\mapsto d_{\mathsf Q}(q(\text{curve}(a)),\mathsf y)$ is continuous, locally $1$-Lipschitz on the open set of parameters where the curve is not in $\mathsf L_3$, and takes finitely many values elsewhere. Such a function $\varphi$ is $1$-Lipschitz: the interval between $\varphi(a)$ and $\varphi(b)$ is contained in $\varphi([a,b])$, whose measure is at most the total length of the components of the open set in $[a,b]$, plus the measure of a finite set. This holds for every $\mathsf y\in\mathsf Q$.
+
+\emph{Step 4: a covering.} Let $\mathsf D=\{\mathsf y_2,\mathsf y_3,\mathsf y_4\}\cup q(\mathsf L_3)$, $\mathsf Q^\circ=\mathsf Q\setminus\mathsf D$ and $\mathsf L^\circ=\mathsf L\setminus q^{-1}(\mathsf D)$. On $\mathsf L^\circ$ the map $q$ is locally the composition of the isometry $v\mapsto b_v$ with the quotient map at a point with trivial stabiliser, so $q\colon\mathsf L^\circ\to\mathsf Q^\circ$ is a local isometry. It is proper, since the preimage of a compact subset of $\mathsf Q^\circ$ is closed in the compact space $\mathsf L$. The set $\mathsf L^\circ$ is not empty, since $q$ is an open map on the nonempty open set $\mathsf L\setminus\mathsf L_3$ and $\mathsf D$ is finite. A proper local homeomorphism onto its image, which is open and closed in the connected surface $\mathsf Q^\circ$, is a covering with finitely many sheets; let $d$ be their number.
+
+\emph{Step 5: ends.} Let $\mathsf y\in\mathsf D$, with cone angle $\gamma_{\mathsf y}$ ($\gamma_{\mathsf y}=2\pi$ if $\mathsf y$ is not a pole), and let $\mathsf r_0>0$ be so small that the closed disc of radius $\mathsf r_0$ about $\mathsf y$ contains no other point of $\mathsf D$ and is isometric to a disc about a pole of $\mathsf S_{\gamma_{\mathsf y}}$. Over the punctured disc the covering splits into finitely many connected components; each is a cyclic covering of some degree $m$ and is isometric, with its length distance, to the punctured disc of radius $\mathsf r_0$ about a pole of $\mathsf S_{m\gamma_{\mathsf y}}$. In such a component $\mathsf E$ the part $\{\psi\le\mathsf h\}$ has diameter at most $(2+m\gamma_{\mathsf y})\mathsf h$ for the length distance, hence for $d_{\mathsf L}$; so the end $\psi\to0$ of $\mathsf E$ converges in $\mathsf L$ to one point $x_{\mathsf E}$, and $q(x_{\mathsf E})=\mathsf y$. Conversely let $x\in q^{-1}(\mathsf y)$. The set $q^{-1}(\mathsf D)\setminus\mathsf L_3$ is discrete in $\mathsf L\setminus\mathsf L_3$ by Step 2, so $\mathsf L^\circ$ is dense in $\mathsf L$, and $x$ is the limit of points of $\mathsf L^\circ$, which eventually lie over the punctured disc and, along a subsequence, in one component $\mathsf E$; then $x=x_{\mathsf E}$. So $q^{-1}(\mathsf D)$ is finite. For $x\in q^{-1}(\mathsf y)$ a small punctured neighbourhood of $x$ is connected, lies in $\mathsf L^\circ$ and over the punctured disc, hence in one component; so $\mathsf E\mapsto x_{\mathsf E}$ is a bijection. We write $m_x$ for the degree of the component $\mathsf E$ with $x_{\mathsf E}=x$; then
+\begin{equation}\label{eq:p3-degree}
+ \sum_{x\in q^{-1}(\mathsf y)}m_x=d\qquad\text{for every }\mathsf y\in\mathsf D .
+\end{equation}
+
+\emph{Step 6: the distance near the fibre points.} Let $x=x_{\mathsf E}$ and let $\mathsf E'=\{\psi<\mathsf r_0/4\}\subset\mathsf E$. For $u,v\in\mathsf E'$ the distance in the model $\mathsf S_{m_x\gamma_{\mathsf y}}$ is less than $\mathsf r_0/2$ and is attained up to any error by curves in $\mathsf E$, whose lengths are the same in $\mathsf L$; so $d_{\mathsf L}(u,v)$ is at most the model distance. Conversely a curve in $\mathsf L$ from $u$ that leaves $\mathsf E\cup\{x\}$ has length at least $3\mathsf r_0/4$, since $q$ is $1$-Lipschitz, and a curve in $\mathsf E\cup\{x\}$ through $x$ can be replaced by a curve in $\mathsf E$ at an arbitrarily small cost in length, by the bi-Lipschitz coordinates at $x$. Hence $d_{\mathsf L}$ coincides on $\mathsf E'\cup\{x\}$ with the distance of the disc of radius $\mathsf r_0/4$ about a pole of $\mathsf S_{m_x\gamma_{\mathsf y}}$. The same argument with $\mathsf L^\circ$ in place of $\mathsf E$ shows that $d_{\mathsf L}$ is the length distance of $\mathsf L^\circ$, and $\mathsf L$ is its completion.
+
+\emph{Step 7: the cone angles.} Let $x\in q^{-1}(\mathsf y)$ and $\alpha=m_x\gamma_{\mathsf y}$. If $x\notin\mathsf L_3$, a neighbourhood of $x$ is isometric to an open subset of $S^2$ by (a) and to a disc about a pole of $\mathsf S_\alpha$ by Step 6; comparing the lengths of small circles about $x$ gives $\alpha=2\pi$. Let $x\in\mathsf L_3$. By Step 6, \cref{lem:p3-cone}(b) and \eqref{eq:p3-conedist}, a neighbourhood of the point $x$ in $(\partial\mathsf T,d_{\mathsf T})$ is isometric to a neighbourhood of an axis point in $\R\times\mathsf C_\alpha$. The dilations about that point act on $\R\times\mathsf C_\alpha$ by homotheties, so the pointed spaces $(\partial\mathsf T,r^{-1}d_{\mathsf T},x)$ converge to $\R\times\mathsf C_\alpha$ as $r\downarrow0$. By \cref{lem:p3-tangent,lem:p3-rank3} they converge to $\R\times\mathsf C_{2\pi-\beta(x)}$. Pointed Gromov--Hausdorff limits of this kind are unique up to isometry \cite[Sect.~8.1]{BBI}, and the isometry respects the base points, which lie on the axes. Hence
+\begin{equation}\label{eq:p3-fibre-angle}
+ m_x\gamma_{q(x)}=2\pi-\beta(x)\quad(x\in\mathsf L_3),\qquad m_x\gamma_{q(x)}=2\pi\quad(x\in q^{-1}(\mathsf D)\setminus\mathsf L_3).
+\end{equation}
+If $x\in\mathsf L_3$ and $q(x)$ were not a pole, the first relation would read $2\pi m_x=2\pi-\beta(x)<2\pi$, which is impossible. So $q(\mathsf L_3)$ consists of poles and $\mathsf D=\{\mathsf y_2,\mathsf y_3,\mathsf y_4\}$. This is (b), and (d) follows from the last statement of Step~6.
+
+\emph{Step 8: the count.} Let $\mathsf n=\#q^{-1}(\mathsf D)$. The surface $\mathsf L^\circ$ is a sphere with $\mathsf n$ punctures and covers the sphere with three punctures $d$ times; comparing Euler characteristics, $2-\mathsf n=-d$. By \eqref{eq:p3-fibre-angle} and \eqref{eq:p3-degree},
+\[
+ \sum_{x\in\mathsf L_3}\beta(x)=\sum_{x\in q^{-1}(\mathsf D)}\big(2\pi-m_x\gamma_{q(x)}\big)=2\pi\mathsf n-d\Big(\pi+\frac{2\pi}3+\frac\pi2\Big)=4\pi-\frac{d\pi}6 .
+\]
+This is (c), and $d\le24$ because the left-hand side is nonnegative.
+
+\emph{Step 9: finiteness and the gap.} The coverings of degree $d$ of the sphere with three punctures correspond to the conjugacy classes of homomorphisms of a free group on two generators into the symmetric group on $d$ letters; there are finitely many for each $d\le24$. By (d) the covering determines $(\mathsf L,d_{\mathsf L})$ up to isometry. Each of the finitely many spaces that arise has diameter less than $\pi$ by \cref{lem:p3-cone}(c). This gives $\mathsf g_0$.
+\end{proof}
+\begin{lemma}[Finitely many points of rank four; closedness]\label{lem:p3-vertices}
+Let $K\subset\R^4$ be a convex body.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item If the links of the cones $\mathsf T_xK$, $x\in S_4(K)$, satisfy \eqref{eq:p3-gap} with one constant $\mathsf g_0>0$, then $S_4(K)$ is finite.
+\item If $\beta\ge\mathsf b_0>0$ on $S_3(K)$, then the limit of a convergent sequence in $S_3(K)$ lies in $S_3(K)\cup S_4(K)$, and $x\mapsto\ell_x$ is continuous on $S_3(K)$. If moreover $S_4(K)$ is finite, then $S_3(K)\cup S_4(K)$ is closed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Two points of the solid section $\Theta=\mathsf T\cap S^3$ of a cone $\mathsf T=\mathsf T_xK$ at maximal spherical distance lie on its boundary $\mathsf L$: the distance is less than $\pi$ because $\mathsf T$ contains no line, and an end point in the interior could be moved away from the other one along a great circle. For points of $\mathsf L$ the spherical distance is at most $d_{\mathsf L}$. So the spherical diameter of $\Theta$ is at most $\pi-\mathsf g_0$. Suppose $S_4(K)$ is infinite. The interiors of the normal cones at distinct boundary points are disjoint, so there are distinct $x_k\in S_4(K)$ with $\HH^3(\Omega_{x_k})\to0$. Along a subsequence the sections $\Theta_k$ of $\mathsf T_{x_k}K$ converge in the Hausdorff distance to a compact set $\Theta_\infty$, and the cones over them converge to a closed convex cone $\mathsf T_\infty$ with section $\Theta_\infty$ of spherical diameter at most $\pi-\mathsf g_0$. So $\mathsf T_\infty$ contains no line, its polar cone has an interior point $n_0$, which we take of unit length, and by compactness $n_0\cdot v\le-2\mathsf c$ on $\Theta_\infty$ for some $\mathsf c>0$. For large $k$ then $n_0\cdot v\le-\mathsf c$ on $\Theta_k$, so every unit vector $n$ with $|n-n_0|<\mathsf c$ is negative on $\Theta_k$ and belongs to $N_{x_k}K$. This bounds $\HH^3(\Omega_{x_k})$ from below, a contradiction.
+
+(b) Let $x_j\in S_3(K)$, $x_j\to x$. Pass to a subsequence along which $\ell_{x_j}\to\ell_\infty$ and $\Omega_{x_j}\to\Omega_\infty$ in the Hausdorff distance. Then $\Omega_\infty\subset N_xK\cap\ell_\infty^\perp\cap S^3$, because the set of pairs of a boundary point and a normal is closed. Choose rotations $\mathsf R_j\to\mathrm{id}$ with $\mathsf R_j\ell_{x_j}=\ell_\infty$. For every $\eps>0$ the sets $\mathsf R_j\Omega_{x_j}$ lie eventually in the closed $\eps$-neighbourhood of $\Omega_\infty$ in the two-sphere $S^3\cap\ell_\infty^\perp$, whose area is therefore at least $\mathsf b_0$; letting $\eps\to0$, $\HH^2(\Omega_\infty)\ge\mathsf b_0$. A subset of positive area of a great two-sphere spans its three-space. So $\dim N_xK\ge3$, and if $x\in S_3(K)$ then $\ell_\infty^\perp=\spn N_xK$, that is, $\ell_\infty=\ell_x$. This holds for every convergent subsequence. The last statement is clear.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{From the atlas to a polytope II: straightness and the conclusion}\label{sec:p3-straight}
+We continue the proof of \cref{thm:p3-polytope}. By \cref{lem:p3-rank3,lem:p3-link,lem:p3-vertices} a convex body $K$ as in that theorem has finitely many points of rank four, the set $S_3(K)\cup S_4(K)$ is closed, the axes $\ell_x$ depend continuously on $x\in S_3(K)$, and $\beta$ takes its values in the finite set \eqref{eq:p3-angles}. In this section the second curvature measure $\sigma_K$ is shown to be carried by $S_3(K)$, and a balance identity for $\sigma_K$ forces $S_3(K)$ to consist of straight segments. Throughout, $K\subset\R^4$ is a convex body with $B(o,r_{\rm in})\subset K$.
+
+\subsection{The curvature measure is carried by the points of rank three}
+\begin{proposition}[Identification of $\sigma_K$]\label{prop:p3-sigma}
+Let $K$ have the atlas property, let $\beta\ge\pi/2$ on $S_3(K)$ and let $S_4(K)$ be finite. Then $\HH^1(S_3(K))<\infty$, the set $S_3(K)$ is countably $\HH^1$-rectifiable, its approximate tangent line at $\HH^1$-almost every point $x$ is the axis $\ell_x$, and
+\begin{equation}\label{eq:p3-sigma}
+ \sigma_K=\beta\,\HH^1\res  S_3(K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $U=\bigcup_iU_i$ be the union of the chart domains of the atlas. It is relatively open in $\partial K$, and by property (a) of \cref{def:p3-atlas} every point of $U$ has a neighbourhood in $U$ which is isometric to an open subset of $\R^3$. So $\sigma_K(U)=0$ by \cref{prop:flatsigma}.
+
+The sets $\{x\in\partial K:\dim N_xK\ge k\}$ are countable unions of compact sets, so $S_3(K)$ is a Borel set. The complement of $U$ in $\partial K$ lies in $S_3(K)\cup S_4(K)$, and $\sigma_K$ has no atoms by \cref{lem:p3-density}(i). So $\sigma_K$ is carried by $S_3(K)$. By \cref{lem:p3-density}(iv), $\HH^1(S_3(K))\le(20/\pi)\sigma_K(\R^4)<\infty$. A subset $E\subset S_3(K)$ with $\HH^1(E)=0$ is covered by balls of radii $r_i$ with $\sum_ir_i$ arbitrarily small, so $\sigma_K(E)=0$ by \cref{lem:p3-density}(i); by the Radon--Nikodym theorem $\sigma_K=\theta\,\HH^1\res  S_3(K)$ with an integrable density $\theta$. The set $S_3(K)$ is countably $\HH^1$-rectifiable by \cref{lem:p3-curves}. Hence at $\HH^1$-almost every $x\in S_3(K)$ the set has an approximate tangent line $\mathrm{Tan}_x$, and $r^{-1}(\mathsf D_{x,r})_\#\sigma_K\to\theta(x)\HH^1\res \mathrm{Tan}_x$ weakly \cite[Sect.~2.11]{AFP}. By \cref{lem:p3-density}(iii) the limit is $\beta(x)\HH^1\res \ell_x$. So $\theta=\beta$ and $\mathrm{Tan}_x=\ell_x$ almost everywhere.
+\end{proof}
+
+\subsection{A balance identity}
+For $\HH^3$-almost every $n\in S^3$ the body $K$ has exactly one boundary point $x(n)$ with $n\in N_{x(n)}K$ \cite[Sect.~2.2]{Sch}. Let
+\[
+ \Gamma_K=x_\#\big(\HH^3\res  S^3\big),\qquad\vec\Gamma_K=x_\#\big(n\,\HH^3\res  S^3\big)
+\]
+be the Gauss measure of $K$ and its vector-valued companion; thus $\Gamma_K(E)=\HH^3(\bigcup_{x\in E}\Omega_x)$ and $|\vec\Gamma_K|\le\Gamma_K$. For matrices we write $A:B=\sum_{ik}A_{ik}B_{ik}$ and $(DY)_{ik}=\partial_iY_k$.
+\begin{lemma}[Balance identity]\label{lem:p3-balance}
+For every convex body $K\subset\R^4$ there is a Borel field $B_0$ of symmetric positive semidefinite $4\times4$ matrices on $\partial K$, with $\tr B_0=1$ $\sigma_K$-almost everywhere, such that
+\begin{equation}\label{eq:p3-balance}
+ \int DY:B_0\,\dd\sigma_K=3\int Y\cdot\dd\vec\Gamma_K\qquad\text{for all }Y\in C_c^1(\R^4;\R^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Smooth bodies.} Let $\partial K$ be of class $C^\infty$ with positive principal curvatures, $\nu$ the outer unit normal, $\Pi$ the orthogonal projection to the tangent space, $\mathsf W=D\nu$ the shape operator on the tangent space, and $\sigma_1=\tr\mathsf W$. The symmetric tensor
+\[
+ B=\sigma_2\Pi-\sigma_1\mathsf W+\mathsf W^2
+\]
+has the eigenvalues $\sigma_2-\sigma_1\kappa_a+\kappa_a^2=\kappa_b\kappa_c$, $\{a,b,c\}=\{1,2,3\}$. So $B\ge0$, $\tr B=\sigma_2$ and $B:\mathsf W=3\kappa_1\kappa_2\kappa_3=3\det\mathsf W$. By the Codazzi equation $\nabla\mathsf W$ is totally symmetric, whence $\operatorname{div}\mathsf W=\nabla\sigma_1$ and $\operatorname{div}\mathsf W^2=\mathsf W\nabla\sigma_1+\frac12\nabla\tr\mathsf W^2$; with $2\sigma_2=\sigma_1^2-\tr\mathsf W^2$,
+\[
+ \operatorname{div}B=\nabla\sigma_2-\mathsf W\nabla\sigma_1-\sigma_1\nabla\sigma_1+\mathsf W\nabla\sigma_1+\tfrac12\nabla\tr\mathsf W^2=0 .
+\]
+For $Y\in C^1_c(\R^4;\R^4)$ write $Y=Y^{\rm tan}+(Y\cdot\nu)\nu$ on $\partial K$. For tangent vectors $X$ the tangential part of $D_XY$ is $\nabla_XY^{\rm tan}+(Y\cdot\nu)\mathsf WX$, so $DY:B=\nabla Y^{\rm tan}:B+(Y\cdot\nu)\,B:\mathsf W$. The first term integrates to $-\int\operatorname{div}B\cdot Y^{\rm tan}=0$ over the closed manifold $\partial K$. The Gauss map $\nu\colon\partial K\to S^3$ is a diffeomorphism with Jacobian $\det\mathsf W$ and inverse $n\mapsto x(n)$. Hence
+\[
+ \int_{\partial K}DY:B\,\dd\HH^3=3\int_{\partial K}(Y\cdot\nu)\det\mathsf W\,\dd\HH^3=3\int_{S^3}Y(x(n))\cdot n\,\dd\HH^3(n),
+\]
+which is \eqref{eq:p3-balance} with $B_0=B/\sigma_2$, by \textup{($\sigma$1)}.
+
+\emph{General bodies.} There are convex bodies $K_j\to K$ whose boundaries are hypersurfaces of class $C^\infty$ with positive principal curvatures \cite[Sect.~3.4]{Sch}. The matrix-valued measures $\hat\sigma_j=B_j\HH^3\res \partial K_j$ are positive semidefinite with trace $\sigma_{K_j}$, and $\sigma_{K_j}\to\sigma_K$ weakly, with bounded masses. Along a subsequence $\hat\sigma_j\to\hat\sigma$ weakly. For $\xi\in\R^4$ and $\varphi\ge0$ we have $0\le\int\varphi\,\xi\cdot\dd\hat\sigma_j\,\xi\le|\xi|^2\int\varphi\,\dd\sigma_{K_j}$, so $\hat\sigma=B_0\sigma_K$ with $0\le B_0\le I$, and $\tr\hat\sigma=\sigma_K$ gives $\tr B_0=1$. The left-hand sides converge because $DY$ is continuous with compact support. For the right-hand sides, if $x(n)$ is unique then the support points $x_j(n)$ of $K_j$ converge to it, since every limit point is a support point of $K$ in the direction $n$; by dominated convergence $\int_{S^3}Y(x_j(n))\cdot n\,\dd\HH^3\to\int_{S^3}Y(x(n))\cdot n\,\dd\HH^3$.
+\end{proof}
+From now on we assume the conclusions reached so far, the second of which depends on \cref{prop:p3-sigma}:
+\begin{enumerate}[label=\textup{(S\arabic*)},nosep]
+\item $S_4(K)$ is finite, $S_3(K)\cup S_4(K)$ is closed, $\beta$ takes values in the set \eqref{eq:p3-angles} on $S_3(K)$, and $x\mapsto\ell_x$ is continuous on $S_3(K)$;
+\item $\HH^1(S_3(K))<\infty$, $S_3(K)$ is countably $\HH^1$-rectifiable with approximate tangent $\ell_x$ almost everywhere, and \eqref{eq:p3-sigma} holds.
+\end{enumerate}
+We write $S_3=S_3(K)$, $S_4=S_4(K)$ and let $\mathsf t(x)$ be a unit vector spanning $\ell_x$.
+\begin{corollary}[Straightness identity]\label{cor:p3-straightness}
+Assume \textup{(S1)} and \textup{(S2)}. Then for all $Y\in C_c^1(\R^4;\R^4)$
+\begin{equation}\label{eq:p3-straightness}
+ \int_{S_3}\beta\ \mathsf t\cdot(D_{\mathsf t}Y)\,\dd\HH^1=3\int Y\cdot\dd\vec\Gamma_K ,
+\end{equation}
+and $\Gamma_K\big(\partial K\setminus(S_3\cup S_4)\big)=0$.
+\end{corollary}
+\begin{proof}
+Let $x\in S_3$ be a Lebesgue point of $B_0$ with respect to $\sigma_K$; this holds $\sigma_K$-almost everywhere. Let $Y\in C_c^1(\R^4;\R^4)$ have support in $B_R$ and put $Y_r(z)=Y((z-x)/r)$. Then
+\[
+ \int DY_r:B_0\,\dd\sigma_K=\int DY:B_0(x)\,\dd\big[r^{-1}(\mathsf D_{x,r})_\#\sigma_K\big]+\mathsf e_r,
+\]
+\[
+ |\mathsf e_r|\le\frac{\|DY\|_\infty}r\int_{B_{Rr}(x)}|B_0-B_0(x)|\,\dd\sigma_K ,
+\]
+and $\mathsf e_r\to0$ because $\sigma_K(B_{Rr}(x))\le24\pi^2Rr$. By \cref{lem:p3-density}(iii) the first term tends to $\beta(x)\int_{\ell_x}DY:B_0(x)\,\dd\HH^1$. On the right of \eqref{eq:p3-balance}, $|\int Y_r\cdot\dd\vec\Gamma_K|\le\|Y\|_\infty\Gamma_K(B_{Rr}(x))\to\|Y\|_\infty\HH^3(\Omega_x)=0$, since $\Omega_x$ lies in a great two-sphere. Hence $\int_{\ell_x}DY:B_0(x)\,\dd\HH^1=0$ for all $Y$. Take $Y(w)=\chi(w)(\xi\cdot w)\,a$ with $\xi\perp\ell_x$, $a\in\R^4$ and a cut-off $\chi$ with $\int_{\ell_x}\chi\,\dd\HH^1\ne0$. On $\ell_x$ we have $DY=\chi\,\xi\otimes a$, so $\xi\cdot B_0(x)a=0$. Thus $B_0(x)$ annihilates $\ell_x^\perp$, and with $\tr B_0=1$ we get $B_0(x)=\mathsf t(x)\otimes\mathsf t(x)$. Inserting this and \eqref{eq:p3-sigma} into \eqref{eq:p3-balance} gives \eqref{eq:p3-straightness}.
+
+The set $O=\partial K\setminus(S_3\cup S_4)$ is relatively open. For $Y$ with $\supp Y\cap\partial K\subset O$ the left-hand side of \eqref{eq:p3-straightness} vanishes, so $\vec\Gamma_K$ vanishes on $O$. Let $x_0\in O$ and $E\subset O\cap B_\eps(x_0)$ a Borel set, $\eps<r_{\rm in}$. For $x\in E$ and $n\in\Omega_x$ we have $n\cdot(x-o)\ge r_{\rm in}$, the support function of $K-o$ being at least $r_{\rm in}$, hence $n\cdot(x_0-o)\ge r_{\rm in}-\eps$ and
+\[
+ 0=(x_0-o)\cdot\vec\Gamma_K(E)\ge(r_{\rm in}-\eps)\,\Gamma_K(E).
+\]
+So $\Gamma_K(O)=0$.
+\end{proof}
+
+\subsection{Slices: finite fibres and a continuous flux}
+Fix $x_0\in S_3$, let $e=\mathsf t(x_0)$, and choose an open ball $\mathcal N$ about $x_0$ with $\overline{\mathcal N}\cap S_4=\emptyset$ and, for the orientation of the axes with $\mathsf t\cdot e>0$,
+\[
+ \mathsf t(x)\cdot e>\tfrac12\qquad(x\in S_3\cap\overline{\mathcal N}).
+\]
+This is possible by \textup{(S1)}. Let $\mathsf z(x)=(x-x_0)\cdot e$ be the \emph{height} and $x^\perp=x-x_0-\mathsf z(x)e$. A \emph{cylinder}, with $t_*\in\R$, $\mathsf w\in e^\perp$ and $t_0,\varrho>0$, is a set
+\[
+ \mathsf Z=\{x:\ |\mathsf z(x)-t_*|<t_0,\ |x^\perp-\mathsf w|<\varrho\}\subset\mathcal N,
+\]
+and it has an \emph{empty collar} if for some $\eps\in(0,\varrho)$ the set $\{|\mathsf z-t_*|\le t_0,\ \varrho-\eps\le|x^\perp-\mathsf w|\le\varrho+\eps\}$ lies in $\mathcal N$ and does not meet $S_3$. The \emph{fibre} of $\mathsf Z$ at the height $t$ is $S_3\cap\mathsf Z\cap\{\mathsf z=t\}$.
+\begin{lemma}[Fibres and flux]\label{lem:p3-fibres}
+Assume \textup{(S1)} and \textup{(S2)}.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Every fibre $S_3\cap\mathcal N\cap\{\mathsf z=t\}$ has at most $16$ points.
+\item Every point $x_1\in S_3\cap\mathcal N$ is the centre of cylinders with empty collar, of arbitrarily small radius and height, whose fibre at the height of $x_1$ is $\{x_1\}$.
+\item Let $\mathsf Z$ be a cylinder with empty collar and $\mathsf H(t)=\sum\beta(x)\mathsf t(x)$, the sum over the fibre at the height $t$. Then $\mathsf H$ is bounded, and in the sense of distributions on $(t_*-t_0,t_*+t_0)$
+\begin{equation}\label{eq:p3-flux}
+ \mathsf H'=-3\,\mathsf z_\#\big(\vec\Gamma_K\res \mathsf Z\big).
+\end{equation}
+The measure on the right has no atoms, so $\mathsf H$ agrees almost everywhere with a continuous function $\widetilde{\mathsf H}$ of bounded variation.
+\item If the fibre of $\mathsf Z$ at the height $t_1$ is not empty, then $\widetilde{\mathsf H}(t_1)\cdot e\ge\pi/8$, and the fibres at all heights sufficiently close to $t_1$ are not empty.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $x$ be a point of the fibre and $\mathsf P$ the orthogonal projection of $\R^4$ onto $e^\perp$. For $n\in\Omega_x$ and $y\in K$ with $\mathsf z(y)=t$ we have $\mathsf Pn\cdot(y-x)=n\cdot(y-x)\le0$, and $\mathsf Pn\ne0$ because $n\perp\mathsf t(x)$ and $\mathsf t(x)\cdot e>0$. So $\mathsf f_x(n)=\mathsf Pn/|\mathsf Pn|$ is a unit normal at $x$ of the section $K\cap\{\mathsf z=t\}$, a compact convex set in a three-dimensional affine space. The restriction of $\mathsf P$ to $\mathsf t(x)^\perp$ is a linear map between three-dimensional spaces with singular values $1,1,\mathsf t(x)\cdot e$; hence $\mathsf f_x$ is injective on the unit sphere of $\mathsf t(x)^\perp$ and its Jacobian is $(\mathsf t(x)\cdot e)/|\mathsf Pn|^3>\frac12$. So $\HH^2(\mathsf f_x(\Omega_x))\ge\beta(x)/2\ge\pi/4$. For two points of the fibre these sets overlap in a set of directions with more than one support point on the section, which has measure zero. The unit sphere of $e^\perp$ has area $4\pi$.
+
+(b) By (a) the fibre through $x_1$ is finite. Choose $\varrho$ and $\eps$ so small that the closed disc of radius $\varrho+\eps$ about $x_1$ in $\{\mathsf z=\mathsf z(x_1)\}$ lies in $\mathcal N$ and contains no other point of the fibre. Since $S_3\cup S_4$ is closed and $S_4\cap\overline{\mathcal N}=\emptyset$, the collar is empty when $t_0$ is small.
+
+(c) The fibres have at most $16$ points and $\beta\le3\pi/2$, so $|\mathsf H|\le24\pi$. Let $\psi\in C_c^1(t_*-t_0,t_*+t_0)$, $a\in\R^4$ and $Y(x)=\psi(\mathsf z(x))\chi(|x^\perp-\mathsf w|)\,a$ with $\chi=1$ on $[0,\varrho-\eps]$ and $\chi=0$ on $[\varrho+\eps,\infty)$. The points of $S_3\cup S_4$ in the support of $Y$ lie in $S_3\cap\mathsf Z$, at distance at least $\eps$ from the lateral boundary; near them $Y=\psi(\mathsf z)a$ and $\mathsf t\cdot D_{\mathsf t}Y=\psi'(\mathsf z)(\mathsf t\cdot e)(\mathsf t\cdot a)$. By \eqref{eq:p3-straightness}, and since $\Gamma_K$ vanishes outside $S_3\cup S_4$,
+\[
+ \int_{S_3\cap\mathsf Z}\beta\,\psi'(\mathsf z)(\mathsf t\cdot e)(\mathsf t\cdot a)\,\dd\HH^1=3\int_{\mathsf Z}\psi(\mathsf z)\,a\cdot\dd\vec\Gamma_K .
+\]
+The restriction of $\mathsf z$ to the rectifiable set $S_3$ has the tangential derivative $\mathsf t\cdot e>0$ almost everywhere, so by the coarea formula \cite[3.2.22]{Fed} the left-hand side is $\int\psi'(t)\,a\cdot\mathsf H(t)\,\dd t$. This is \eqref{eq:p3-flux}. An atom of the right-hand side at the height $t$ has mass at most $3\Gamma_K$ of the fibre, a finite set of points of rank three, and $\Gamma_K(\{x\})=\HH^3(\Omega_x)=0$ for such points.
+
+(d) Let $x_1$ be in the fibre at the height $t_1$. For small $\mathsf l$ the ball $B_{\mathsf l}(x_1)$ lies in $\mathsf Z\cap\{|\mathsf z-t_1|<\mathsf l\}$, and by the coarea formula and \eqref{eq:p3-sigma}
+\[
+ \int_{t_1-\mathsf l}^{t_1+\mathsf l}\mathsf H\cdot e\,\dd t=\int_{S_3\cap\mathsf Z\cap\{|\mathsf z-t_1|<\mathsf l\}}\beta\,(\mathsf t\cdot e)^2\,\dd\HH^1\ge\tfrac14\,\sigma_K(B_{\mathsf l}(x_1)).
+\]
+By \cref{lem:p3-density}(iii), $\sigma_K(B_{\mathsf l}(x_1))/\mathsf l\to2\beta(x_1)\ge\pi$. Dividing by $2\mathsf l$ and letting $\mathsf l\to0$ gives $\widetilde{\mathsf H}(t_1)\cdot e\ge\pi/8$. By continuity $\mathsf H\ne0$ almost everywhere near $t_1$, so the fibres at almost all heights near $t_1$ are not empty. If $t_j\to t$ and $x_j$ lies in the fibre at the height $t_j$, a limit point of the $x_j$ belongs to the closed set $S_3\cup S_4$, hence to $S_3$, and not to the collar, hence to the fibre at the height $t$.
+\end{proof}
+
+\subsection{Arcs of class $C^1$ and the exclusion of turning}
+\begin{lemma}[Arcs]\label{lem:p3-arcs}
+Assume \textup{(S1)} and \textup{(S2)}. Let $\mathsf Z$ be a cylinder with empty collar such that for all heights $t$ in an open interval $\mathsf I$ the fibre of $\mathsf Z$ is a single point $x(t)$. Then $x\colon\mathsf I\to\R^4$ is of class $C^1$ with $x'=\mathsf t(x)/(\mathsf t(x)\cdot e)$, there is $\beta_0$ in the set \eqref{eq:p3-angles} with $\beta(x(t))=\beta_0$ for all $t\in\mathsf I$, and $\widetilde{\mathsf H}(t)=\beta_0\,\mathsf t(x(t))$ on $\mathsf I$; in particular $t\mapsto\mathsf t(x(t))$ is continuous and of bounded variation.
+\end{lemma}
+\begin{proof}
+\emph{Continuity.} If $t_j\to t$ in $\mathsf I$, every limit point of $x(t_j)$ is in the fibre at the height $t$, as in the preceding proof; so $x$ is continuous, and it is injective.
+
+\emph{Rectifiability.} Let $[t_1,t_2]\subset\mathsf I$. The image of $x|[t_1,t_2]$ lies in $S_3$ and has finite $\HH^1$-measure, so this injective curve has finite length \cite[2.10.13]{Fed}. Let $c\colon[0,s_1]\to\R^4$ be its parametrisation by arc length, in the direction of increasing height. For almost every $s$ the derivative $c'(s)$ is a unit vector in the approximate tangent line of the image at $c(s)$, which for $\HH^1$-almost every point of the image is the approximate tangent line $\ell_{c(s)}$ of $S_3$ \cite[Sect.~2.11]{AFP}. So $c'=\pm\mathsf t(c)$ almost everywhere. As $\mathsf z\circ c$ is nondecreasing and $\mathsf t\cdot e>\frac12$, the sign is positive, and $(\mathsf z\circ c)'=\mathsf t(c)\cdot e\in(\frac12,1]$ almost everywhere. So $\mathsf z\circ c$ is bi-Lipschitz, $x=c\circ(\mathsf z\circ c)^{-1}$ is Lipschitz, and $x'=\mathsf t(x)/(\mathsf t(x)\cdot e)$ almost everywhere. The right-hand side is continuous by \textup{(S1)}; a Lipschitz function whose derivative agrees almost everywhere with a continuous function is of class $C^1$.
+
+\emph{The flux.} On $\mathsf I$ we have $\mathsf H(t)=\beta(x(t))\mathsf t(x(t))$, so $|\widetilde{\mathsf H}|=\beta\circ x$ almost everywhere. A continuous function on an interval which takes values in a finite set almost everywhere is constant; let $\beta_0$ be the value of $|\widetilde{\mathsf H}|$. Then $\widetilde{\mathsf H}=\beta_0\,\mathsf t\circ x$ almost everywhere, hence everywhere, both sides being continuous. Finally let $t\in\mathsf I$. Near $x(t)$ the measure $\sigma_K$ is $\beta\HH^1$ on the $C^1$ arc, and $\beta=\beta_0$ almost everywhere on it, so $\sigma_K(B_{\mathsf l}(x(t)))/(2\mathsf l)\to\beta_0$; by \cref{lem:p3-density}(iii) the limit is $\beta(x(t))$.
+\end{proof}
+\begin{lemma}[No turning]\label{lem:p3-noturn}
+In the situation of \cref{lem:p3-arcs} the vector $\mathsf t(x(t))$ does not depend on $t\in\mathsf I$: the arc is a straight segment.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a Lipschitz parameter.} Let $s$ be the arc length on a compact subarc and $\mathsf t(s)=\mathsf t(x(s))$, a continuous function of bounded variation with $x'(s)=\mathsf t(s)$. Let $u=s+\operatorname{Var}_{[s_0,s]}\mathsf t$. Since $\mathsf t$ is continuous its variation has no atoms, so $s\mapsto u$ is an increasing homeomorphism onto an interval $\mathsf J$, and $s$ and $\mathsf t$ are $1$-Lipschitz functions of $u$; moreover $s$ is strictly increasing in $u$. Let $k=\dd\mathsf t/\dd u$, defined almost everywhere; $k\perp\mathsf t$. Write $\Omega_u=\Omega_{x(u)}$, a subset of the unit sphere of $\mathsf t(u)^\perp$ of area $\beta_0$.
+
+\emph{Step 2: the sign.} At every point $u$ of differentiability of $\mathsf t$,
+\begin{equation}\label{eq:p3-sign}
+ k(u)\cdot n\le0\qquad\text{for all }n\in\Omega_u .
+\end{equation}
+Indeed, let $n\in\Omega_u$ with $k(u)\cdot n>0$. Since $\mathsf t(u)\cdot n=0$, we have $\mathsf t(v)\cdot n>0$ for all $v>u$ close to $u$, and for such $w>u$
+\[
+ n\cdot\big(x(w)-x(u)\big)=\int_{(u,w]}n\cdot\mathsf t(v)\,\dd s(v)>0,
+\]
+because $\dd s$ charges every interval. This contradicts $n\in N_{x(u)}K$.
+
+\emph{Step 3: the Gauss measure of the arc.} It suffices to prove the formula below for intervals $\mathsf I$ in a neighbourhood of each parameter value, since both sides are additive. Locally in $u$ choose a Lipschitz family of linear isometries $\mathsf U(u)\colon\R^3\to\mathsf t(u)^\perp$, and let $\Psi(u,z)=\mathsf U(u)z$ on $\mathsf J\times S^2$, with values in $S^3$. The derivatives of $\Psi$ in the directions tangent to $S^2$ are orthonormal and span the tangent space of the unit sphere of $\mathsf t(u)^\perp$ at $n=\mathsf U(u)z$; the tangent space of $S^3$ at $n$ is spanned by it and by $\mathsf t(u)$; and the component of $\partial_u\Psi$ along $\mathsf t(u)$ is $\mathsf t\cdot\mathsf U'z=-k\cdot n$, by differentiating $\mathsf t\cdot\mathsf Uz=0$. So the Jacobian of $\Psi$ is $|k\cdot n|$. On the closed set $\{(u,z):\ \mathsf U(u)z\in\Omega_u\}$ the map $\Psi$ is injective outside the preimage of a null set, because a direction which is normal at two points of the arc has more than one support point. By the area formula \cite[Ch.~3]{EG} and \eqref{eq:p3-sign}, for every interval $I\subset\mathsf J$,
+\[
+ \vec\Gamma_K\big(x(I)\big)=\int_{\bigcup_{u\in I}\Omega_u}n\,\dd\HH^3(n)=-\int_I\int_{\Omega_u}(k\cdot n)\,n\,\dd\HH^2(n)\,\dd u .
+\]
+\emph{Step 4: the equation for $k$.} Let $I=(u_1,u_2]$. In the cylinder the points of $S_3$ at the heights of $x(I)$ are the points of $x(I)$, and $\vec\Gamma_K$ is carried by $S_3\cup S_4$. So by \eqref{eq:p3-flux} and \cref{lem:p3-arcs},
+\[
+ \beta_0\int_Ik\,\dd u=\beta_0\big(\mathsf t(u_2)-\mathsf t(u_1)\big)=\widetilde{\mathsf H}\big(\mathsf z(x(u_2))\big)-\widetilde{\mathsf H}\big(\mathsf z(x(u_1))\big)=-3\,\vec\Gamma_K\big(x(I)\big).
+\]
+With Step 3, for almost every $u$,
+\begin{equation}\label{eq:p3-kturn}
+ \beta_0\,k=3\int_{\Omega_u}(k\cdot n)\,n\,\dd\HH^2(n).
+\end{equation}
+\emph{Step 5: $k=0$.} Fix such a $u$ and let $\mathsf q(n)=k\cdot n$ on the unit sphere of $\mathsf t(u)^\perp$. The coordinate functions satisfy $\nabla n_j=e_j-n_jn$ and $\Delta n_j=-2n_j$ on this sphere, and $\nabla\mathsf q=k-\mathsf qn$. Hence $\operatorname{div}(\mathsf q\nabla n_j)=k_j-3\mathsf qn_j$. Integrating over $\Omega_u$, whose area is $\beta_0$, and using \eqref{eq:p3-kturn},
+\[
+ \int_{\partial\Omega_u}\mathsf q\,\nu\,\dd\HH^1=\int_{\Omega_u}(k-3\mathsf qn)\,\dd\HH^2=\beta_0k-3\int_{\Omega_u}\mathsf q\,n\,\dd\HH^2=0,
+\]
+where $\nu$ is the outer unit conormal of $\partial\Omega_u$ in the sphere. The region $\Omega_u$ is spherically convex with nonempty interior. Let $\mathsf c$ be an interior point. At almost every boundary point the great circle orthogonal to $\nu$ supports $\Omega_u$, so $\mathsf c\cdot\nu<0$. As $\mathsf q\le0$ on $\Omega_u$ by \eqref{eq:p3-sign}, the scalar product of the last identity with $\mathsf c$ gives $\mathsf q=0$ almost everywhere on $\partial\Omega_u$, hence everywhere on it. The curve $\partial\Omega_u$ does not lie in a great circle, so it spans $\mathsf t(u)^\perp$, and $k\in\mathsf t(u)^\perp$ vanishes. Therefore $\mathsf t$ is a Lipschitz function of $u$ with derivative zero almost everywhere: it is constant.
+\end{proof}
+\begin{proposition}[The rank-three set is locally straight]\label{prop:p3-straight}
+Assume \textup{(S1)} and \textup{(S2)}. Every point of $S_3$ has a neighbourhood in which $S_3$ is a straight segment. Consequently $\Gamma_K(S_3)=0$.
+\end{proposition}
+\begin{proof}
+Let $x_0\in S_3$ and let $\mathsf Z$ be a cylinder with empty collar about $x_0$, of height interval $\mathsf I_0=(-t_0,t_0)$, by \cref{lem:p3-fibres}(b). Let $m\le16$ be the largest number of points of a fibre of $\mathsf Z$, and $\mathsf O$ the set of heights at which it is attained.
+
+\emph{$\mathsf O$ is open, and over $\mathsf O$ the set $S_3\cap\mathsf Z$ consists of straight segments.} Let $t_1\in\mathsf O$, with fibre $\{x^1,\dots,x^m\}$. By \cref{lem:p3-fibres}(b) there are disjoint cylinders $\mathsf Z^i\subset\mathsf Z$ with empty collars about the $x^i$ whose fibres at the height $t_1$ are $\{x^i\}$. By \cref{lem:p3-fibres}(d) each of them has nonempty fibres at all heights in an interval $\mathsf I$ about $t_1$; by the maximality of $m$ each of these fibres is one point, and there are no further points of $S_3\cap\mathsf Z$ at these heights. So $\mathsf I\subset\mathsf O$, and by \cref{lem:p3-arcs,lem:p3-noturn} the set $S_3\cap\mathsf Z\cap\mathsf z^{-1}(\mathsf I)$ is the union of $m$ straight segments, each a graph over $\mathsf I$.
+
+\emph{$\mathsf O=\mathsf I_0$.} Let $(t_1,t_2)$ be a connected component of $\mathsf O$ and suppose $t_2<t_0$. Over $(t_1,t_2)$ the set $S_3\cap\mathsf Z$ consists of $m$ disjoint straight segments which are graphs over the height. Their end points at the height $t_2$ belong to $S_3$ and to $\mathsf Z$, since $S_3\cup S_4$ is closed and the collar is empty. Two of the segments cannot end at the same point $x^*$: by the continuity of the axes both would have the direction $\mathsf t(x^*)$, and they would coincide. So the fibre at the height $t_2$ has at least $m$ points, $t_2\in\mathsf O$, and $\mathsf O$ contains a neighbourhood of $t_2$, a contradiction. The same holds at $t_1$. As $\mathsf O\ne\emptyset$, we get $\mathsf O=\mathsf I_0$. The fibre at the height $0$ is $\{x_0\}$; so $m=1$, and $S_3\cap\mathsf Z$ is one straight segment.
+
+\emph{The Gauss measure.} $S_3$ is covered by countably many such cylinders, hence by countably many straight segments. The unit normals at the points of a segment with direction $\mathsf t$ lie in the great two-sphere $S^3\cap\mathsf t^\perp$, which is $\HH^3$-null. So $\Gamma_K(S_3)=0$.
+\end{proof}
+
+\subsection{Conclusion of the proofs}\label{sec:p3-closure-end}
+\begin{proof}[Proof of \cref{thm:p3-polytope}]
+Let $K$ be as in the theorem. \emph{Rank three.} For $x\in S_3(K)$ the cone $\mathsf T_xK$ has the atlas property, so $\beta(x)$ lies in the set \eqref{eq:p3-angles} by \cref{lem:p3-rank3}; in particular $\beta\ge\pi/2$. \emph{Rank four.} For $x\in S_4(K)$ the cone $\mathsf T=\mathsf T_xK$ has nonempty interior and contains no line, it has the atlas property, and so have its tangent cones at its points of rank three; by \cref{lem:p3-link} its link satisfies \eqref{eq:p3-gap}. By \cref{lem:p3-vertices}, $S_4(K)$ is finite, $S_3(K)\cup S_4(K)$ is closed, and the axes are continuous on $S_3(K)$. This is \textup{(S1)}. \emph{The curvature measure.} \Cref{prop:p3-sigma} gives \textup{(S2)}. \emph{Straightness.} By \cref{cor:p3-straightness,prop:p3-straight} the Gauss measure $\Gamma_K$ vanishes on $\partial K\setminus(S_3\cup S_4)$ and on $S_3$. So $\Gamma_K$, whose total mass is $\HH^3(S^3)=2\pi^2$, is carried by the finite set $S_4=S_4(K)$, which is therefore not empty: for $\HH^3$-almost every $n\in S^3$ the support point $x(n)$ belongs to $S_4$, and the support function satisfies $h_K(n)=\max_{v\in S_4}v\cdot n$ for these $n$, hence for all $n$ by continuity. Therefore $K=\conv S_4$ is a polytope.
+
+\emph{Compatibility.} The regular part $(\partial K)_{\rm reg}$ is $\partial_{\le2}K$, the union of the relative interiors of the facets and of the two-dimensional faces. It is connected and orientable, and the transitions of the atlas are orientation preserving; the orientation character of a chart is locally constant and, since the transitions lie in $G_3\subset\SO(3)$, it agrees on overlaps, so by connectedness it is the same for all charts and all components of their domains; composing all charts with $-I$ if necessary, which normalises $G_3$, we may assume that the charts are orientation preserving. On the relative interior of a facet $F$ with direction space $V_F$ the intrinsic distance is locally the Euclidean one, so a chart $F_i$ is there the restriction of an affine isometry; let $c_F$ be the class modulo $G_3$ of the inverse of its linear part, an oriented isometry $\R^3\to V_F$. By property (b) of the atlas, and because the relative interior of $F$ is connected, $c_F$ does not depend on the chart nor on the component of its domain: two charts that meet the relative interior of $F$ are joined by a chain of charts with overlapping domains in it. Let $F$ and $F'$ share a two-dimensional face. Near a relative interior point of that face the map which is the identity on $F$ and the unfolding onto the affine hull of $F$ on $F'$ preserves the intrinsic distance; a chart of the atlas near that point differs from it by a rigid motion. Hence the linear parts of the chart on the two facets are related by the unfolding, and $c_{F'}=u_{F'F}c_F$ in the notation of \cref{lem:facetclasses}. By that lemma, $K$ is compatible.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:closure}]
+If $K$ is a compatible polytope, then $\Fbar_3(K)=0$, and the bodies $K_\rho$ exist, by \cref{prop:recovery}. Conversely let $\Fbar_3(K)=0$. By \cref{prop:atlas0} the body $K$, its tangent cones and its second tangent cones have the atlas property. By \cref{thm:p3-polytope}, $K$ is a compatible polytope.
+\end{proof}
+The theorem also controls shells whose cost is small but not zero, by compactness.
+\begin{corollary}[Cheap shells are close to the three families]\label{cor:cheapshells}
+For every $\eta>0$ there is $c>0$, depending only on $\eta$, $A$ and $v_0$, such that every $K\in\cK^\infty_{A,v_0}$ in $\R^4$ with $\FF_3(\partial K)\le c$ has Hausdorff distance less than $\eta$ from a compatible polytope that belongs to $\cK_{A,v_0}$. If $v_0>A^{4/3}/16$, there is $c>0$, depending only on $A$ and $v_0$, with $\FF_3(\partial K)\ge c$ for all $K\in\cK^\infty_{A,v_0}$.
+\end{corollary}
+\begin{proof}
+Suppose that the first assertion fails. Then there are $\eta>0$ and $K_j\in\cK^\infty_{A,v_0}$ with $\FF_3(\partial K_j)\to0$ whose distance from every compatible polytope in $\cK_{A,v_0}$ is at least $\eta$. The set of these polytopes is invariant under translations, so we may assume that $0\in K_j$. The diameters are bounded by \cref{lem:diameter}, whose proof is independent of the present part. By the Blaschke selection theorem a subsequence converges to a convex body $K$, and $K\in\cK_{A,v_0}$ because volume and surface area are continuous \cite[Sect.~1.8, 4.2]{Sch}. Hence $\Fbar_3(K)=0$, and $K$ is a compatible polytope by \cref{thm:closure}, in contradiction to $K_j\to K$. If $v_0>A^{4/3}/16$, there is no compatible polytope in $\cK_{A,v_0}$ by \cref{cor:zeroset}, and the same argument, without the condition on the distance, gives the second assertion.
+\end{proof}
+The second assertion is not empty: the ball has the ratio $|B|/\HH^3(\partial B)^{4/3}=\frac{\pi^2}2(2\pi^2)^{-4/3}\approx0.0925>\frac1{16}$. So the shells whose ratio exceeds $\frac1{16}$ by a fixed amount cost at least a positive constant, whatever their shape. The constant depends on $A$ and on this amount, and it tends to zero with the amount: the bodies $K_\rho$ which \cref{prop:recovery} assigns to the four-cube have, for small $\rho$, a ratio larger than $\frac1{16}$, by the last estimate of its proof, and their cost is at most $C\rho$.
+\begin{remark}[Scope of the theorem]\label{rem:closure}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The proof of necessity uses the gauge only through $\int_{J_U}\theta_U\,\dd\HH^2\le J_\omega(U;\,\cdot\,)$. So it applies to every gauge $f$ with $f(t)\ge ct$ for a constant $c>0$, in particular to every concave $f$ on $[0,\pi]$ with $f(0)=0$ which is positive on $(0,\pi]$.
+\item The group $G_3$ enters \cref{prop:limitfield,thm:p3-flatchart} through a tensor with the stabiliser $G_3$, and steps (3) and (4) of the plan in \cref{sec:zeroset} through the finiteness of the group. For an arbitrary finite group $G\subset\SO(3)$ the passage from the atlas to the polytope is \cref{thm:p3-finite}.
+\item The proof is by compactness and gives no lower bound for $\Fbar_3(K)$ in terms of the distance of $K$ from the three families; neither does it say anything about the values of $\Fbar_3$ where they are positive.
+\item In the Unified edition the zero set for arbitrary convex bodies is obtained through the particle system. An earlier working draft in the source archive already contains the bound which defines a parallel field, with the Laplacian of the graph function as the measure, for the limits of particle configurations. The present proof applies this idea to the fields of small cost themselves.
+\end{enumerate}
+\end{remark}

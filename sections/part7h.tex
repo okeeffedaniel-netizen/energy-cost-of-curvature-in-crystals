@@ -1,0 +1,312 @@
+% ---------------------------------------------------------------------
+\section{The lower bound and the identity}\label{sec:p2-lower}
+This section shows that arrangements which look like a field $U$ cost at least $\int_{J_U}G_\Phi$, and it proves \cref{thm:p2-main} for $p>4$. It corresponds to \cite[Sect.~6.3, 7, App.~A, Parts~F, V]{OKP}. The architecture is that of \cref{sec:p3-flatlower,sec:p3-complements,sec:p3-lower}: a surgery reduces a planar arrangement with a flat interface to the strip problem; a density argument gives a weighted lower bound for planar arrangements; the interface energy is lower semicontinuous at a single step; and on the surface these statements are applied in boxes of side $r=\mathsf a^{2/5}$, whose limit fields are reassembled. The local energies have no sign here; the weighted positivity of \cref{prop:p2-positivity} replaces the positive rows of Part~VI, and this makes several steps shorter.
+
+Throughout, $p>4$ and \textup{(GM)} is assumed. For an open subset $O$ of the plane, of a flat torus or of $M$, a field $V\in\cA_2(O)$ and a Borel set $B\subset O$ let
+\[
+ I(V;B)=\int_{J_V\cap B}G_\Phi(V^-,V^+,\nu_V)\,\dd\HH^1\in[0,\infty] .
+\]
+By \cref{prop:p2-lowerlaw,prop:p2-upperlaw} and since $\omega_2$ and $\omega$ are comparable, $c\,J_\omega(V;B)\le I(V;B)\le C\,J_\omega(V;B)$, and $G_\Phi\le C$. As in \cref{sec:p3-gridfield}, $\bar\omega(t)=\omega(\min\{t,\pi\})$, a concave and subadditive function; \cref{prop:p2-G} gives
+\begin{equation}\label{eq:p2-Gmod}
+ \big|G_\Phi(\tilde A,\tilde B,\tilde\nu)-G_\Phi(A,B,\nu)\big|\le C\Big(\bar\omega(\dG(A,\tilde A))+\bar\omega(\dG(B,\tilde B))+\bar\omega(\angle(\nu,\tilde\nu))\Big).
+\end{equation}
+
+\subsection{Matching and surgery}\label{sec:p2-surgery}
+In this subsection $X$ is a set in the plane with separation at least $q$ and covering radius at most $Q$, $\mathcal T$ is a Delaunay triangulation of $X$, and constants depend on $\Phi$, $q$ and $Q$. The metric is flat, so the microscopic orientation is constant on every regular face.
+\begin{lemma}[Displaced sets \stR]\label{lem:p2-displace}
+Let $\mathsf M$, $\mathsf M'$ be sets in the plane with separation at least $q$ and covering radius at most $Q$, $x\in\mathsf M$ and $D\ge4Q+4$. Let $\varphi$ be an injective map of $\mathsf M\cap B(x,D)$ into $\mathsf M'$ whose image contains $\mathsf M'\cap B(x,D-1)$ and which moves every point by at most $\varsigma\le\frac12$. Then $|w_{\varphi(x)}(\mathsf M')-w_x(\mathsf M)|\le C(\varsigma+D^{2-p})$.
+\end{lemma}
+\begin{proof}
+The distance of a pair changes by at most $2\varsigma$; as $|\Phi'(t)|\le Ct^{-p-1}$ for $t\ge c$, the pair terms of the points in the disc change by at most $C\varsigma$ in sum, and the other ones contribute at most $CD^{2-p}$ to each row. The two cells are determined by the sites within $2Q$, and the area of a cell is a Lipschitz function of the positions of these sites, as in the proof of \cref{lem:p2-novariation}.
+\end{proof}
+\begin{lemma}[Matching a lattice \stR]\label{lem:p2-match}
+There are constants $C_{\rm m}\ge1$ and $c_{\rm m}>0$ with the following property. Let $\mathsf R\ge1$, $0<\varsigma\le1$, $\delta=c_{\rm m}\varsigma\,\mathsf R^{-2}$, $y\in\R^2$ and $A\in\SO(2)$. Suppose that $|\ell_e-1|\le\delta$ for all edges $e$ of $\mathcal T$ that meet $B(y,4\mathsf R+C_{\rm m})$ and that the microscopic orientation on some face that meets $B(y,\mathsf R)$ is within $\delta$ of the class of $A$. Then there are $\mathsf t\in\R^2$ and an injective map $p\mapsto x(p)$ of $(A\Lambda+\mathsf t)\cap B(y,\mathsf R)$ into $X$, whose image contains $X\cap B(y,\mathsf R-1)$, with $|x(p)-p|\le\varsigma$.
+\end{lemma}
+\begin{proof}
+Let $\varrho=4\mathsf R+4Q+8$ and let $C_{\rm m}$ be so large that all faces that meet $B(y,\varrho+4Q)$ have edges with $|\ell_e-1|\le\delta\le\frac1{100}$. By \cref{lem:p2-regular}(c) the sites in $B(y,\varrho)$ have six faces, and by \cref{lem:p2-develop} and \cref{rem:p2-planar} there are a development $\zeta$ on $B(y,\varrho)$ and its inverse branch $\iota\colon B(\zeta(y),0.95\varrho)\to B(y,\varrho)$, whose image contains $B(y,0.9\varrho)$. In the plane the charts of the faces are affine; so $\iota$ is affine on the triangles of $\mathcal K$, with $\dist(D\iota,\SO(2))\le C\delta$ by \cref{lem:p2-regular}(b). On two adjacent triangles the two affine maps agree on the common edge, so $D\iota$ differs by at most $C\delta$; and any two triangles in the disc are joined by a chain of at most $C\mathsf R$ adjacent ones. Hence there is $R\in\SO(2)$ with $|D\iota-R|\le C\mathsf R\delta$ on the disc. By \eqref{eq:p2-micro} the microscopic orientation on a face is the class of the rotation in the polar decomposition of $D\iota$ there, which is within $C\mathsf R\delta$ of $R$; so $|R-A\mathsf g|\le C\mathsf R\delta$ for a rotation $\mathsf g$ by a multiple of $\frac\pi3$. Let $z_0$ be the point of $\Lambda$ nearest to $\zeta(y)$ and $\mathsf t=\iota(z_0)-A\mathsf gz_0$. For $p=A\mathsf gz+\mathsf t\in B(y,\mathsf R)$, $z\in\Lambda$, we have $|z-z_0|\le\mathsf R+|\iota(z_0)-y|\le\mathsf R+2$, so $x(p)=\iota(z)$ is defined; it is a site, because $\zeta(\iota(z))=z\in\Lambda$, and
+\[
+ |x(p)-p|=\big|\iota(z)-\iota(z_0)-A\mathsf g(z-z_0)\big|\le C\mathsf R\cdot\mathsf R\delta\le\varsigma
+\]
+if $c_{\rm m}$ is small. The map is injective, as $\iota$ is. A site in $B(y,\mathsf R-1)$ is $\iota(z)$ with $z=\zeta(x)\in\Lambda$, and $A\mathsf gz+\mathsf t$ is within $\varsigma\le1$ of it by the same estimate, so it is a point $p$ in $B(y,\mathsf R)$.
+\end{proof}
+\emph{The mask.} Let $\varpi$ be a fixed smooth probability density with support in $(0,1)$. For $L>0$ and $0<\mathsf h\le\frac18$ let $s_1,\dots,s_4$ be independent with density $\varpi$,
+\[
+ \mathsf z_+=\mathsf hL(1+s_1),\quad\mathsf z_-=-\mathsf hL(1+s_2),\quad\mathsf x_+=\tfrac L2+\mathsf hLs_3,\quad\mathsf x_-=-\tfrac L2-\mathsf hLs_4,
+\]
+and let $\Psi_{L,\mathsf h}(x,y)$ be the probability of $\mathsf x_-<x<\mathsf x_+$, $\mathsf z_-<y<\mathsf z_+$. This is a smooth function with values in $[0,1]$, equal to one on $[-\frac L2,\frac L2]\times[-\mathsf hL,\mathsf hL]$ and zero outside $\{|x|\le(\frac12+\mathsf h)L,\ |y|\le2\mathsf hL\}$, and its second derivatives are at most $C(\mathsf hL)^{-2}$.
+\begin{lemma}[Surgery \stR, given \textup{(GM)}]\label{lem:p2-surgery}
+There are constants $T_0$, $\varsigma_0>0$, $C$ and spacing bounds $q_\flat\le q_*$, $Q_\flat\ge Q_*$, depending only on $\Phi$, $q$ and $Q$, and for every integer $T\ge T_0$ and every $\varsigma\in(0,\varsigma_0]$ constants $\delta_T>0$ and $C_T$, which depend also on $T$ and $\varsigma$, such that the following holds. Let $0<\mathsf h\le\frac18$, $L\ge C_T\mathsf h^{-2}$, let $k$ be an integer with $1\le k\le1/(6\mathsf h)$, and let $c^\pm$ be classes with representatives $A^\pm$. Let $\mathsf J$ be the number of the faces of $\mathcal T$ which, for one of the signs, meet the set
+\[
+ \big\{|x|\le(\tfrac12+\mathsf h)L+C_T,\ \mathsf hL-C_T\le\pm y\le2\mathsf hL+C_T\big\}
+\]
+and have an edge with $|\ell_e-1|>\delta_T$ or a microscopic orientation farther than $\delta_T$ from $c^\pm$. Then
+\begin{equation}\label{eq:p2-surgery}
+ \sum_i\Psi_{L,\mathsf h}(x_i)\,w_i(X)\ \ge\ L\,G^k_{q_\flat,Q_\flat}(c^-,c^+)-CL\Big(T\varsigma+\frac1T+\mathsf h\Big)-C_T\frac{\mathsf J}{\mathsf hL}-C_T .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix values of $s_1,\dots,s_4$. We describe the construction at the \emph{upper cut} $\{y=\mathsf z_+\}$; the one at the lower cut is its mirror image, with $c^-$, $A^-$, $\mathsf z_-$ in the place of $c^+$, $A^+$, $\mathsf z_+$. Let $\Lambda^\pm=A^\pm\Lambda$ and $\mathsf j=(\mathsf x_-,\mathsf x_+)$.
+
+\emph{Tiles.} The tiles are the intervals $\tau=T^2[m,m+1)$, $m\in\Z$, contained in $\mathsf j$; the rest of $\mathsf j$, of length at most $2T^2$, is the margin. Let $\mathsf R_T=3T^2$ and $\delta_T=c_{\rm m}\varsigma\mathsf R_T^{-2}$, and let $y_\tau$ be the point over the centre of $\tau$ at the height $\mathsf z_+$. The tile is \emph{good} if the hypotheses of \cref{lem:p2-match} hold for $y=y_\tau$, $\mathsf R=\mathsf R_T$ and $A=A^+$, and \emph{bad} otherwise; $\beta_+$ is the union of the bad tiles and of the margin. For a good tile let $\mathsf t_\tau$ and $x_\tau$ be the translation and the map of that lemma, $\Lambda_\tau=\Lambda^++\mathsf t_\tau$, choose $\mathsf p_\tau\in\Lambda$ such that $\mathsf d_\tau=(A^+)^{-1}\mathsf t_\tau-\mathsf p_\tau$ has norm at most one, and let
+\[
+ G_\tau(u)=(A^+)^{-1}(u-\mathsf t_\tau)+\chi\Big(\frac{y(u)-\mathsf z_+}T\Big)\,\mathsf d_\tau,\qquad\mathcal G_\tau=\{G_\tau\in\Lambda\}.
+\]
+Then $\mathcal G_\tau$ coincides with $\Lambda_\tau$ on $\{y\le\mathsf z_++\frac14T\}$ and with $\Lambda^+$ on $\{y\ge\mathsf z_++\frac34T\}$, and $|DG_\tau-(A^+)^{-1}|\le C/T$, $|D^2G_\tau|\le C/T^2$; for $T\ge T_0$ it is given by a label map on the whole plane, and its rows are at most $CT^{-2}$ in absolute value, by \eqref{eq:p2-labelrow} with $D=T$. For $u\in\mathcal G_\tau$ let $\mathsf{dis}_\tau(u)=x_\tau(u)$ if $y(u)<\mathsf z_+$ and $u\in B(y_\tau,\mathsf R_T)$, and $\mathsf{dis}_\tau(u)=u$ otherwise. This map moves points by at most $\varsigma$ and is injective; let $\mathcal D_\tau$ be its image. It has separation at least $\frac9{10}-2\varsigma$ and covering radius at most $\frac7{10}+\varsigma$, and
+\begin{equation}\label{eq:p2-cutlabels}
+ \mathcal D_\tau=X\qquad\text{on }B(y_\tau,\mathsf R_T-2)\cap\{y<\mathsf z_+-\varsigma\} :
+\end{equation}
+a site of $X$ in this set is $x_\tau(u)$ with $u\in\Lambda_\tau$, $y(u)<\mathsf z_+$, and a point $\mathsf{dis}_\tau(u)$ in this set cannot be a point $u$ with $y(u)\ge\mathsf z_+$. Let $\mathsf C_\tau=\tau\times[\mathsf z_+-2T,\mathsf z_++T]$. For $T\ge T_0$ the disc $B(y_\tau,\mathsf R_T-2)$ contains the disc of radius $T$ about every point of $\mathsf C_\tau$.
+
+\emph{The new set.} Let $X''$ be the union of the following sets and of their mirror images at the lower cut: the sites of $X$ over $\mathsf j$ with $\mathsf z_-+2<y<\mathsf z_+-2$; over every good tile the points of $\mathcal D_\tau$ with $y\ge\mathsf z_+-2$; over $\beta_+$ the sites of $X$ with $\mathsf z_+-2\le y<\mathsf z_+$ and the points of $\Lambda^+$ with $y\ge\mathsf z_+$; and over the complement of $\mathsf j$ the points of $\Lambda^+$ with $y\ge0$ and those of $\Lambda^-$ with $y<0$. The \emph{walls} $\mathcal W$ are the following segments and their mirror images:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the segments over the two end points of $\mathsf j$ with $\mathsf z_--T\le y\le\mathsf z_++T$;
+\item the segments over the end points of the tiles with $\mathsf z_+-2\le y\le\mathsf z_++T$;
+\item the segments of the line $\{y=\mathsf z_+\}$ over $\beta_+$;
+\item the two half-lines of $\{y=0\}$ over the complement of $\mathsf j$.
+\end{enumerate}
+Let $Q_1=Q+2$, $T_0\ge32Q_1$ and $L\mathsf h\ge C_T\mathsf h^{-1}\ge8T$. \emph{On every square $\mathsf D\times\mathsf I$ of side $2Q_1$ that meets no wall, $X''$ coincides with one of the sets $X$, $\Lambda^\pm$, $\mathcal D_\tau$.} If $\mathsf I$ does not meet $[\mathsf z_--T,\mathsf z_++T]$, this is $\Lambda^+$ or $\Lambda^-$. Otherwise $\mathsf D$ contains no end point of $\mathsf j$. If $\mathsf D$ lies outside $\mathsf j$, then $0\notin\mathsf I$ and the set is $\Lambda^\pm$. Let $\mathsf D\subset\mathsf j$, and by the symmetry $\mathsf I\subset(\mathsf z_-+2,\infty)$. If $\mathsf I\subset(-\infty,\mathsf z_+-\varsigma)$, the set is $X$, by \eqref{eq:p2-cutlabels}; if $\mathsf I\subset(\mathsf z_++\frac34T,\infty)$, it is $\Lambda^+$. In the remaining case $\mathsf I$ lies between the heights $\mathsf z_+-\varsigma-2Q_1$ and $\mathsf z_++T$ and meets $[\mathsf z_+-2,\mathsf z_++T]$, so $\mathsf D$ contains no end point of a tile: either $\mathsf D$ lies in a good tile, and the set is $\mathcal D_\tau$; or $\mathsf D\subset\beta_+$, then $\mathsf z_+\notin\mathsf I$, and it is $\Lambda^+$ or $X$. This proves the claim. A closed disc of radius $Q_1$ about a point at distance at least $2Q_1$ from the walls lies in such a square. So with $q'=\min\{q,\frac12\}$ and $\varsigma_0\le\frac1{16}$ the hypothesis of \cref{lem:p2-patch} holds, with $2Q_1$ in the place of $Q$; let $X^\sharp$ be the set constructed there, with separation at least $q'$ and covering radius at most $4Q_1$, and put $q_\flat=\min\{q',q_*\}$, $Q_\flat=\max\{4Q_1,Q_*\}$.
+
+\emph{A competitor.} Let $W=4\mathsf hL+2T+16Q_1$ and $L'=\mathsf x_+-\mathsf x_-\in[L,(1+2\mathsf h)L]$. The set $X^\sharp$ coincides with $\Lambda^\pm$ on $\{\pm y\ge\frac W2\}$, and $W\le5\mathsf hL\le L/k$, $W\ge k$ for large $C_T$. So $X^\sharp$ is a competitor for $(c^-,c^+;L',W)$, and with $\mathsf K=\mathsf j\times[-W,W)$
+\begin{equation}\label{eq:p2-surg1}
+ w(X^\sharp;\mathsf K)\ \ge\ L'\,G^k_{q_\flat,Q_\flat}(c^-,c^+)\ \ge\ L\,G^k_{q_\flat,Q_\flat}(c^-,c^+)-C\mathsf hL ,
+\end{equation}
+because $G^k_{q_\flat,Q_\flat}\ge-C$. Indeed, let $u$ be the cost of a competitor for $(c^-,c^+;L_1,W_1)$ with these bounds, $L_1,W_1\ge1$ and $W_1\le L_1$. If $W_1$ is at least the constant $\mathsf W_0$ of \cref{lem:p2-doubling}, then $2uL_1\ge-CL_1$ by that lemma and \cref{lem:p2-periodic}. If $W_1<\mathsf W_0$, the window contains at most $CL_1$ sites, and their rows are bounded.
+
+\emph{Rows.} Let $\mathsf d(x)=\dist(x,\mathcal W)$ and let $\mathsf b$ be the total length of the bad tiles of both cuts and of the margins. The walls \textup{(i)}--\textup{(iii)} are at most $C(1+L/T^2+\mathsf b/T^2)$ segments of total length at most $C(\mathsf hL+T+L/T+\mathsf b)$, and at most $CD^2$ sites of $\mathsf K$ lie within $D\ge1$ of the half-lines \textup{(iv)}; so by \cref{lem:p2-patch}(c), for $X^\sharp$ and for $X$,
+\begin{equation}\label{eq:p2-surgwalls}
+ \sum_{x\in\mathsf K}(1+\mathsf d(x))^{2-p}\ \le\ C\mathsf E,\qquad\mathsf E=\mathsf hL+\frac LT+\mathsf b+T^2 .
+\end{equation}
+In particular the rows of the sites with $\mathsf d(x)\le8Q_1$ add up to at most $C\mathsf E$ in absolute value. We divide the other sites of $X^\sharp$ in $\mathsf K$ at heights $y\ge0$ into four groups; those below are treated in the same way.
+
+\emph{1. Inner sites:} $0\le y<\mathsf z_+-2T$. On the disc about $x$ of radius $\rho=\min\{\mathsf d(x)-4Q_1,\,\mathsf z_+-y-2,\,y-\mathsf z_--2\}$, which does not leave the column over $\mathsf j$ because of the walls \textup{(i)}, $X^\sharp=X''=X$. So the row differs from that of $x$ in $X$ by at most $C(1+\rho)^{2-p}$, and as a layer of height one contains at most $CL$ sites, the sum of these differences is at most $C\mathsf E+CLT^{3-p}$.
+
+\emph{2. Collars of good tiles:} $x\in\mathsf C_\tau$. On the disc of radius $\min\{\mathsf d(x)-4Q_1,T\}$ we have $X^\sharp=X''=\mathcal D_\tau$: its points at heights between $\mathsf z_+-2$ and $\mathsf z_++T$ lie over $\tau$, because it does not meet the walls \textup{(ii)}; above, both sets are $\Lambda^+$; below, \eqref{eq:p2-cutlabels} applies. By \cref{lem:p2-displace} and the bound for the rows of $\mathcal G_\tau$ the row is at most $C\big((1+\mathsf d(x))^{2-p}+\varsigma+T^{-2}\big)$ in absolute value. There are at most $CLT$ such sites.
+
+\emph{3. Collars of $\beta_+$:} the sites over $\beta_+$ at heights between $\mathsf z_+-2T$ and $\mathsf z_++T$. There are at most $CT\mathsf b+CT$ of them, and their rows are bounded.
+
+\emph{4. Lattice sites:} $y>\mathsf z_++T$. On the disc of radius $\min\{\mathsf d(x)-4Q_1,y-\mathsf z_+-\frac34T\}$ the set is $\Lambda^+$; the rows add up to at most $C\mathsf E+CLT^{3-p}$ in absolute value.
+
+The sites of $X$ in $\mathsf P=\mathsf j\times(\mathsf z_-,\mathsf z_+)$ that are not inner sites and have $\mathsf d(x)>8Q_1$ lie over $\beta_\pm$ within $2T$ of the cuts, or in a set $\mathsf C_\tau$. In the second case $X$ corresponds to the lattice $\Lambda_\tau$ on $B(x,T)$ with displacements of at most $\varsigma$, so the row in $X$ is at most $C(\varsigma+T^{2-p})$ in absolute value. As $T^{3-p}\le T^{-1}$, all this gives
+\begin{equation}\label{eq:p2-surg2}
+ w(X^\sharp;\mathsf K)\ \le\ \sum_{x_i\in X\cap\mathsf P}w_i(X)+CL\Big(T\varsigma+\frac1T+\mathsf h\Big)+CT\,\mathsf b+CT^2 .
+\end{equation}
+
+\emph{The mean.} For fixed $s_1,\dots,s_4$ we combine \eqref{eq:p2-surg1} and \eqref{eq:p2-surg2}. The set $X^\sharp$, which was chosen in some way, does not occur in the result, an inequality between $G^k_{q_\flat,Q_\flat}(c^-,c^+)$, the sum over $\mathsf P$ and $\mathsf b$; the last two are measurable functions of $s_1,\dots,s_4$, and we take the mean. The mean of the sum over $\mathsf P$ is $\sum_i\Psi_{L,\mathsf h}(x_i)w_i(X)$. If a tile is bad at the upper cut, there is a face as in the definition of $\mathsf J$ within $CT^2$ of $y_\tau$, provided that $C_T$ is large; a given face is near to at most $C$ tiles, and only if $|\mathsf z_+-y|\le CT^2$ for its points, which has a probability of at most $CT^2/(\mathsf hL)$. So the mean of $\mathsf b$ is at most $4T^2+CT^4\,\mathsf J/(\mathsf hL)$, and \eqref{eq:p2-surgery} follows.
+\end{proof}
+
+\subsection{The flat lower bound}
+\begin{proposition}[Flat lower bound \stR, given \textup{(GM)}]\label{prop:p2-flat}
+Let $O\subset\R^2$ be bounded and open, let $X_n\subset\R^2$ have separation at least $q\eps_n$ and covering radius at most $Q\eps_n$, $\eps_n\to0$, let their strains satisfy $\sup_n\eps_nS_n(O)<\infty$, and let their microscopic orientations $V_n$ converge in $L^1_{\rm loc}(O)$ to a field $V\in\cA_2(O)$. Then for every $f\in C^2_c(O)$ with $0\le f\le1$
+\[
+ \liminf_{n\to\infty}\ \eps_n\sum_if(x_i)\,w_i(X_n)\ \ge\ \int_{J_V}f\,G_\Phi(V^-,V^+,\nu_V)\,\dd\HH^1 ,
+\]
+the local energies being formed with lengths in units of $\eps_n$.
+\end{proposition}
+\begin{proof}
+Pass to a subsequence along which the left-hand side converges; we may assume that the limit is finite. By \cref{cor:p2-energymeasure} with $\eta_0=f$, along a further subsequence the measures $\eps_n\sum_if(x_i)w_i\delta_{x_i}$ converge, on functions of class $C^2$, to a measure $\lambda\ge0$ whose mass is this limit. We show that for every point $x_0\in J_V$ with $f(x_0)>0$
+\begin{equation}\label{eq:p2-flatdensity}
+ \liminf_{\rho\to0}\frac{\lambda(\bar B(x_0,\rho))}{2\rho}\ \ge\ f(x_0)\,G_\Phi(V^-,V^+,\nu_V)(x_0).
+\end{equation}
+Then $\lambda(B)\ge t\,\HH^1(B)$ for every Borel set $B\subset J_V$ on which $f\,G_\Phi\ge t>0$ \cite[Thm.~2.56]{AFP}, and dividing $J_V$ into the sets where $f\,G_\Phi$ lies between consecutive powers of $1+\gamma$ and letting $\gamma\to0$ we get $\lambda\ge f\,G_\Phi\,\HH^1\res J_V$, which proves the proposition.
+
+Use coordinates $(x,y)$ centred at $x_0$ with the second axis $\nu=\nu_V(x_0)$; let $c^\pm=V^\pm(x_0)$, let $V_0$ be equal to $c^\pm$ for $\pm y>0$, and $G=G_\Phi(c^-,c^+,\nu)$. By the definition of the jump points and \cref{lem:compare}, $\kappa(\rho)=\rho^{-2}\int_{B(x_0,\rho)}\dG(V,V_0)\to0$. Let $0<\gamma<1$. Choose $T$ and then $\varsigma$ such that the constant $C$ of \eqref{eq:p2-surgery} satisfies $C(T\varsigma+T^{-1})\le\gamma$, and then $\mathsf h\le\gamma$ with $C\mathsf h\le\gamma$ so small that $G^k_{q_\flat,Q_\flat}(c^-,c^+)\ge G-\gamma$ for $k=\lfloor1/(6\mathsf h)\rfloor$; this is possible, because the left-hand side increases to $G$ as $k\to\infty$, by \cref{lem:p2-spacingclass}. Let $\rho$ be small and $\eta_\rho=\Psi_{2\rho,\mathsf h}$, a smooth function supported in $\bar B(x_0,(1+6\mathsf h)\rho)$; let $m_\rho$ be the minimum of $f$ on $\bar B(x_0,2\rho)$. The function $(f-m_\rho)\eta_\rho$ is nonnegative and of class $C^2_c$; so by \cref{prop:p2-positivity}(a), in the units $\eps_n$,
+\[
+ \int\eta_\rho\,\dd\lambda=\lim_n\eps_n\sum_i(f\eta_\rho)(x_i)w_i\ \ge\ m_\rho\,\limsup_n\ \eps_n\sum_i\eta_\rho(x_i)w_i ,
+\]
+since a function of class $C^2_c$ with values in $[0,1]$, with second derivatives bounded by $K$ and with support in a disc of radius $\varrho_1\ge\eps_n$ contributes at least $-C\eps_n\cdot K\eps_n^2(\varrho_1/\eps_n)^2=-CK\varrho_1^2\,\eps_n$. Now apply \cref{lem:p2-surgery} to $\eps_n^{-1}X_n$ with $L=2\rho/\eps_n$:
+\[
+ \eps_n\sum_i\eta_\rho(x_i)w_i\ \ge\ 2\rho\,(G-3\gamma)-C_T\,\frac{\eps_n^2\,\mathsf J_n}{2\rho\,\mathsf h}-C_T\eps_n .
+\]
+The faces counted in $\mathsf J_n$ lie in $\bar B(x_0,2\rho)$, in the half-planes $\{\pm y>0\}$. Those with an edge for which $|\ell_e-1|>\delta_T$ number at most $C\delta_T^{-2}S_n(O)\le C'/\eps_n$. The others are regular; the area of a face is at least $c\eps_n^2$, and $V_n$ is farther than $\delta_T$ from $V_0$ on them; so there are at most
+\[
+ C\eps_n^{-2}\delta_T^{-1}\int_{B(x_0,2\rho)}\dG(V_n,V_0)\ \le\ C\eps_n^{-2}\delta_T^{-1}\Big(\int_{B(x_0,2\rho)}\dG(V_n,V)+4\rho^2\kappa(2\rho)\Big)
+\]
+of them. Letting $n\to\infty$, $\int\eta_\rho\,\dd\lambda\ge2\rho\,m_\rho\big(G-3\gamma-C_{T,\varsigma,\mathsf h}\,\kappa(2\rho)\big)$. The left-hand side is at most $\lambda(\bar B(x_0,(1+6\mathsf h)\rho))$. Dividing by $2(1+6\mathsf h)\rho$ and letting $\rho\to0$, and then $\gamma\to0$, we obtain \eqref{eq:p2-flatdensity}.
+\end{proof}
+\noindent No bound for the length of $J_V$ is assumed. As in dimension three all parameters are chosen for one point at a time, so that no uniformity of the limit $k\to\infty$ in the classes is needed.
+
+\subsection{The strip estimate and steps}\label{sec:p2-steps}
+Let $\mathsf q=(-\frac12,\frac12)^2$ and let $c^\pm$ be arbitrary classes with representatives $A_\pm$.
+\begin{lemma}[Strip estimate \stR, given \textup{(GM)}]\label{lem:p2-stripest}
+There are $C$ and spacing bounds $(q_\natural,Q_\natural)$, depending only on $\Phi$, with the following property. Let $0<\mathsf h\le\frac1{10}$, let $V\in\cA_2(\mathsf q)$ be equal to $c^\pm$ almost everywhere on $\mathsf q\cap\{\pm y>\mathsf h\}$, and let $k\ge1$ be an integer with $6\mathsf hk\le1$. Then
+\[
+ G^k_{q_\natural,Q_\natural}(c^-,c^+)\ \le\ I(V;\mathsf q)+C\,\mathsf h .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $I(V;\mathsf q)<\infty$; then $J_\omega(V;\mathsf q)<\infty$.
+
+\emph{A field on a torus.} Let $\frac56<\mu<1$, $\mathsf h'=\mathsf h/\mu$ and $V_\mu(x)=V(\mu x)$ on $\mu^{-1}\mathsf q$; this field is equal to $c^\pm$ for $\pm y>\mathsf h'$, and $I(V_\mu;\mathsf q)=\mu^{-1}I(V;\mu\mathsf q)$. The boundaries of the squares $\mu\mathsf q$ are disjoint for different $\mu$ and $J_V$ is $\sigma$-finite for $\HH^1$; so for all but countably many $\mu$ we have $\HH^1(J_{V_\mu}\cap\partial\mathsf q)=0$. Let $\mathsf q'\supset\overline{\mathsf q}$ be a concentric open square with closure in $\mu^{-1}\mathsf q$, $\mathbb T=\R^2/(4\Z)^2$ with the fundamental domain $[-2,2)^2$, and let $U$ be equal to $V_\mu$ on $\mathsf q'$, to $c^+$ on the rest of $\{0<y<2\}$ and to $c^-$ on the rest of $\{-2\le y\le0\}$. By \cref{lem:glue}, $U\in\cA_2(\mathbb T)$ and $J_\omega(U;\mathbb T)<\infty$.
+
+\emph{A coarse structure.} In \cref{sec:p2-coarse} for the torus $\mathbb T$ take charts $y_\kappa$ that are Euclidean coordinates. Then the metric is constant in all charts, the parallel transport is trivial, and every tree frame is constant. Let $\epsilon>0$ be small. \Cref{lem:p2-gridfield} with $O=\mathsf q$ gives a regular coarse structure with $r\le\epsilon$, whose regions lie in $\mathsf q$ or in the complement of its closure, such that the field $U_{\mathfrak S}$ which is equal to $U(c_Z)$ on the cell of the coarse square $Z$ satisfies
+\[
+ \int_{\mathcal S\cap\overline{\mathsf q}}G_\Phi(\mathsf c^-,\mathsf c^+,\nu)\,\dd\HH^1\le\mu^{-1}I(V;\mathsf q)+\epsilon .
+\]
+We take the Borel representative of $U$ that is equal to $c^\pm$ at all points of $\mathsf q'\cap\{\pm y>\mathsf h'\}$. The coarse squares have diameter at most $2\epsilon$; so $U_{\mathfrak S}=c^\pm$ on every cell in $\mathsf q$ that contains a point with $\pm y>\mathsf h'+2\epsilon$. Choose $\mathsf h''\in(\mathsf h'+2\epsilon,\mathsf h'+3\epsilon)$ such that the lines $\{y=\pm\mathsf h''\}$ meet $\mathcal S$ in finitely many points, which is possible by Sard's theorem. Let $\mathcal S_1$ be the closure of $\mathcal S\cap\mathsf q\cap\{|y|<\mathsf h''\}$, a finite union of points and arcs.
+
+\emph{Particles.} Let $\mathsf H$ be large, and let $X^{\rm pre}$ be the following set in the plane, in the complement of $\mathcal S_1$, of the two segments $\{|x|=\frac12,\ |y|\le\mathsf h''\}$ and of the two half-lines $\{y=0,\ |x|\ge\frac12\}$: on every cell in $\mathsf q\cap\{|y|\le\mathsf h''\}$ it is $\mathsf H^{-1}A\Lambda$, where $A$ is a representative of the class of $U_{\mathfrak S}$ on this cell, chosen equal to $A_\pm$ if the class is $c^\pm$; on the rest of $\{\pm y>0\}$ it is $\mathsf H^{-1}A_\pm\Lambda$. There is no discontinuity on $\{y=\pm\mathsf h''\}\cap\mathsf q$, because the cells that meet this line have the class $c^\pm$, by the choice of $\mathsf h''$; those cells whose closure only touches the line do so at finitely many points. In contact units, that is, multiplied by $\mathsf H$, this set is labelled along $\mathcal S_1$ in the sense of \ref{it:p2-B}, with the classes of $U_{\mathfrak S}$ on the two sides: for $\mathcal E$ take the points of $\mathcal S_1$ within a small distance of its finitely many end points and common points; the maps $F_\pm$ are affine, and there is no error. Let $j$ be a large integer, let $X''$ and the columns be those of \cref{lem:p2-boxes} for $\mathcal S_1$ with $j$ in the place of $k$, and let $\mathcal W$ consist of $\mathcal S_1^{\rm unc}$, of the lateral walls of the columns, of the two segments and of the two half-lines. The set $\mathcal S_1$ meets the two segments and the two half-lines in finitely many points, which we count among its exceptional points; so the arcs on which the boxes are placed have a positive distance from the segments and the half-lines, and for large $\mathsf H$ the columns are as far from them as \cref{lem:p2-boxes}(c) requires. As in the proof of \cref{thm:p2-recovery}, only simpler, since $X^{\rm pre}$ is a lattice on every disc that does not meet $\mathcal W\cup\mathcal S_1$, the hypothesis of \cref{lem:p2-patch} holds with $\frac12q_*$, $2Q_*$ and $4Q_*$ for large $j$; let $X^\sharp$ be the resulting set, and $q_\natural=\frac12q_*$, $Q_\natural=8Q_*$.
+
+\emph{The cost.} The set $X^\sharp$ coincides with $A_\pm\Lambda$ on $\{\pm y\ge\mathsf h''\mathsf H+C_j\}$, where $C_j$ bounds the heights of the columns. So it is a competitor for $(c^-,c^+;\mathsf H,W)$ with $W=2(\mathsf h''\mathsf H+C_j)$, for the window $[-\frac12\mathsf H,\frac12\mathsf H)\times[-W,W)$, and $W/\mathsf H\le1/k$ for large $\mathsf H$ if $2\mathsf h''<1/k$; as $2\mathsf hk\le\frac13$, this holds if $\mu$ is near to one and $\epsilon$ is small. By \cref{lem:p2-boxes}(c) the rows in the columns add up to at most $\mathsf H\big(\int_{\mathcal S_1}G_\Phi(\mathsf c^-,\mathsf c^+,\nu)\,\dd\HH^1+C_{\mathcal S_1}/j\big)$. For the other sites of the window we argue as in the proof of \cref{thm:p2-recovery}: the rows of a lattice vanish, so the row of a site $x$ at a distance of at least a constant from $\mathcal W$ is at most $C(\dist(x,\mathcal W)^{2-p}+\dist(x,\mathcal S_1)^{2-p})$ in absolute value, where the second term occurs only if $\dist(x,\mathcal S_1)\ge j$. By \cref{lem:p2-patch}(c), and since at most $CD^2$ sites of the window lie within $D$ of the half-lines, they contribute at most $C\mathsf H\mathsf h''+C_{\mathcal S_1}\mathsf H(j^{-1}+j^{3-p})+C$. Dividing by $\mathsf H$ and letting $\mathsf H\to\infty$, $j\to\infty$, $\epsilon\to0$ and $\mu\to1$ we obtain the assertion.
+\end{proof}
+\begin{proposition}[Lower semicontinuity at a step \stR, given \textup{(GM)}]\label{prop:p2-steps}
+Let $V_0$ be the field on $\mathsf q$ that is equal to $c^\pm$ for $\pm y>0$. There is $C$ depending only on $\Phi$ such that for every $V\in\cA_2(\mathsf q)$, every $\mathsf h\in(0,\frac1{10}]$ and every integer $k\ge1$ with $6\mathsf hk\le1$
+\begin{equation}\label{eq:p2-steps}
+ I(V;\mathsf q)\ \ge\ G^k_{q_\natural,Q_\natural}(c^-,c^+)-C\,\mathsf h-C\,\bar\omega\Big(\frac{2\mathsf e}{\mathsf h}\Big),\qquad\mathsf e=\int_{\mathsf q}\dG(V,V_0)\,\dd x .
+\end{equation}
+For a square $\mathsf q'=x_0+\ell R\mathsf q$ with a rotation $R$, $\nu=Re_2$ and a field $V\in\cA_2(\mathsf q')$, the same holds in the form $I(V;\mathsf q')\ge\ell\big[G^k_{q_\natural,Q_\natural}(R^{-1}c^-,R^{-1}c^+)-C\mathsf h-C\bar\omega(2\mathsf e/(\mathsf h\ell^2))\big]$, with $\mathsf e=\int_{\mathsf q'}\dG(V,V_0')$ for the step $V_0'$ with the values $c^\pm$ for $\pm(x-x_0)\cdot\nu>0$.
+\end{proposition}
+\begin{proof}
+This is the proof of \cref{prop:p3-steps} with lines in the place of planes. We may assume $I(V;\mathsf q)<\infty$. For almost every $y_0$ the line $\{y=y_0\}$ meets $J_V$ in an $\HH^1$-null set, and the traces of $V$ on it from both sides are equal to $V(\cdot,y_0)$ almost everywhere. By Fubini's theorem there are such numbers $y_+\in(\frac12\mathsf h,\mathsf h)$, $y_-\in(-\mathsf h,-\frac12\mathsf h)$ with $\int\dG(V(\cdot,y_\pm),c^\pm)\,\dd x\le2\mathsf e/\mathsf h$. Let $V'$ be equal to $V$ for $y_-<y<y_+$, to $c^+$ for $y\ge y_+$ and to $c^-$ for $y\le y_-$. By \ref{bv:glue} this is a field in $\cA_2(\mathsf q)$ whose jump set consists of the part of $J_V$ between the two lines and of subsets of the lines, where the traces are $V(\cdot,y_\pm)$ and $c^\pm$. By $G_\Phi\le C\omega(\dG)$ and Jensen's inequality for the concave function $\omega$ on $[0,\pi]$, $I(V';\mathsf q)\le I(V;\mathsf q)+2C\bar\omega(2\mathsf e/\mathsf h)$, and \cref{lem:p2-stripest} applies to $V'$. The second statement follows by the change of variables $x=x_0+\ell Ry$, since $G_\Phi$ is invariant under rotations.
+\end{proof}
+
+\subsection{Local fields on the surface}\label{sec:p2-localfields}
+From now on $X\subset M$ is a set with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, with the signed energy measure $\varsigma_X$ of \cref{sec:p2-local}, the strain measure $\sigma_X=\mathsf a\sum_e(\ell_e-1)^2\delta_{\mathsf c_e}$ and the microscopic orientation $U_X$, and
+\[
+ r=\mathsf a^{2/5},\qquad\eps=\frac{\mathsf a}r=\mathsf a^{3/5},\qquad\varrho=r^2,\qquad\text{so that}\qquad\frac{r^3}{\mathsf a}=\frac{\mathsf a}{r^2}=\frac\eps r=\mathsf a^{1/5},\qquad\frac{r^5}{\mathsf a}=\mathsf a .
+\]
+Constants $C$ depend on $\Phi$, $M$, $q$ and $Q$; ``for small $\mathsf a$'' means for $\mathsf a\le\mathsf a_1$ with a constant of this kind.
+
+\paragraph{The macroscopic chart} Let $x_0\in M$ and let $u$ be normal coordinates of the metric $g$ at $x_0$ on $\{|u|<3d_1\}$, with a small constant $d_1$; $E=g^{1/2}$, $|E(u)-I|\le C|u|^2$. A \emph{Euclidean field} is a field in $\cA_2(G)$ for an open set $G$ of the chart with the Euclidean structure of the coordinates. For an orientation field $U$ on $M$ let $U^u$ be the field of the classes of the frames $E\mathsf f$, where $\mathsf f$ are the matrices of the frames of $U$ in the coordinates $u$; $\dG(U^u,V^u)=\dG(U,V)$. If $V$ is a Euclidean field on $G'$ and $\Theta\colon G\to G'$ is a diffeomorphism of class $C^1$ with $|D\Theta-I|\le a\le\frac12$, then $V\circ\Theta$ is a Euclidean field, and for Borel sets $B\subset G'$ the two energies are finite or infinite together and, if they are finite,
+\begin{equation}\label{eq:p2-diffeoI}
+ \big|I(V\circ\Theta;\Theta^{-1}(B))-I(V;B)\big|\le C\int_{J_V\cap B}\min\{\omega(\theta_V),\bar\omega(Ca)\}\,\dd\HH^1 .
+\end{equation}
+The proof of \eqref{eq:p3-diffeoI} applies: the traces are the same, the normal turns by an angle of at most $Ca$, the length element changes by a factor $1+O(a)$, and one uses \eqref{eq:p2-Gmod}. For an invertible matrix $A$ with $|A-I|\le a\le\frac14$ let $I^A(W;B)=I(W\circ A^{-1};AB)$; then
+\begin{equation}\label{eq:p2-IA}
+ \big|I^A(W;B)-I(W;B)\big|\le C\int_{J_W\cap B}\min\{\omega(\theta_W),\bar\omega(Ca)\}\,\dd\HH^1 .
+\end{equation}
+
+\paragraph{Boxes} Let $0<\eta\le\frac1{40}$, and let $\chi_0\in C^2_c(\R^2)$ with values in $[0,1]$ be equal to one on $[-\frac12-3\eta,\frac12+3\eta]^2$ and vanish outside $[-\frac12-4\eta,\frac12+4\eta]^2$. For $|\mathsf c|\le2d_1$ let
+\[
+ B^t(\mathsf c)=\mathsf c+r\big(-\tfrac12-t,\tfrac12+t\big)^2,\qquad\chi_{\mathsf c}(u)=\chi_0\Big(\frac{u-\mathsf c}r\Big),\qquad A_{\mathsf c}=E(\mathsf c).
+\]
+The chart of \cref{sec:p2-orientation} with centre $\mathsf c$ and radius $r$ is taken in the orthonormal frame whose vectors have the components $A_{\mathsf c}^{-1}e_j$; $v_{\mathsf c}$ are its normal coordinates, $\Psi_{\mathsf c}=v_{\mathsf c}\circ u^{-1}$ is the transition map, and $\mathsf m(\mathsf c)=\eps S(\mathsf q_{12})=r^{-1}\sigma_X(\{y\in\mathsf q_{12}\})$ in this chart. As in \cref{lem:p3-transition}, for $|u-\mathsf c|\le30r$,
+\begin{equation}\label{eq:p2-transition}
+ \Psi_{\mathsf c}(\mathsf c)=0,\qquad|D\Psi_{\mathsf c}(u)-A_{\mathsf c}|\le Cr ,
+\end{equation}
+because $\Psi_{\mathsf c}^{-1}(v)=u(\exp_{\mathsf c}(\mathsf f_{\mathsf c}v))$ depends smoothly on $(\mathsf c,v)$ and has the differential $A_{\mathsf c}^{-1}$ at $v=0$; and the class of a frame, computed in the chart of $\mathsf c$ with the square root of its metric, and the class computed in the chart $u$ with $E$ differ by at most $Cr$. If $d_1$ is small, $\Psi_{\mathsf c}/r$ maps $B^{4\eta}(\mathsf c)$ into $\mathsf q_1$.
+\begin{lemma}[Local fields \stR, given \textup{(GM)}]\label{lem:p2-localfields}
+Let $0<\eta\le\frac1{40}$ and $0<\xi\le\delta\le\mathsf M$. There is $\mathsf a_2>0$, depending on these numbers and on the constants of the setting, such that for $\mathsf a\le\mathsf a_2$, for every $X$ as above, every $x_0\in M$ and every $\mathsf c$ with $|\mathsf c|\le2d_1$ and $\delta\le\mathsf m(\mathsf c)\le\mathsf M$ there is a Euclidean field $W$ on $B^{2\eta}(\mathsf c)$ with
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\int_{B^{2\eta}(\mathsf c)}\dG(W,U^u_X)\,\dd u\le\xi r^2$;
+\item $I^{A_{\mathsf c}}(W;B^{2\eta}(\mathsf c))\le\int\chi_{\mathsf c}\,\dd\varsigma_X+\xi r$;
+\item $J_\omega(W;B^{2\eta}(\mathsf c))\le C\,\mathsf m(\mathsf c)\,r$, where $C$ does not depend on $\eta$, $\xi$, $\delta$, $\mathsf M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose that this is false for these numbers and a constant $C$ in (iii) that is chosen below. Then there are sets $X_n$ with $\mathsf a_n\to0$ and points $x_{0,n}$, $\mathsf c_n$ for which no such field exists. We write $r_n,\eps_n,\Psi_n,A_n,\chi_n,\mathsf m_n$ for the corresponding quantities, $y_n=\Psi_n\circ u/r_n$ for the rescaled chart of $\mathsf c_n$, and pass to a subsequence with $A_n\to A$.
+
+\emph{The limit field.} Let $X_n^\flat$ be the flattening of $X_n$ in this chart. By \cref{prop:p2-flattening}(b)
+\[
+ \eps_nS^\flat_n(\mathsf q_8)\le C\big(\mathsf m_n+\varrho_n^2\eps_n^{-1}\big)=C(\mathsf m_n+\mathsf a_n).
+\]
+So by the planar form of \cref{thm:p2-orientation} a subsequence of the microscopic orientations of $X_n^\flat$ converges in $L^1_{\rm loc}(\mathsf q_8)$ to a field $V\in\cA_2(\mathsf q_7)$ with $J_\omega(V;\mathsf q_6)\le C\liminf_n\eps_nS^\flat_n(\mathsf q_8)\le C\liminf_n\mathsf m_n$. By \cref{prop:p2-flat} on $\mathsf q_7$ and \cref{prop:p2-flattening}(a), for every $f\in C^2_c(\mathsf q_5)$ with $0\le f\le1$
+\begin{equation}\label{eq:p2-lf1}
+ \int_{J_V}f\,G_\Phi(V^-,V^+,\nu_V)\,\dd\HH^1\le\liminf_n\eps_n\sum_kf(y_k)w_k(X_n^\flat)=\liminf_n\frac1{r_n}\int f\circ y_n\,\dd\varsigma_{X_n},
+\end{equation}
+because $r_n^3/\mathsf a_n+\eps_n^{p-3}\to0$. By \cref{prop:p2-flattening}(c) the tensors of $U_{X_n}$ in the chart $y_n$ converge to that of $V$ in $L^1(\mathsf q_4)$.
+
+\emph{The fields $W_n$.} Let $W_n=V\circ(\Psi_n/r_n)$ on $B^{2\eta}(\mathsf c_n)$. By \eqref{eq:p2-transition} this is a Euclidean field, and a change of variables with bounded Jacobian gives $\int_{B^{2\eta}(\mathsf c_n)}\dG(W_n,U^u_{X_n})\,\dd u\le o(r_n^2)+Cr_n^3$; so (i) holds for large $n$. Lengths in the chart are lengths in $u$ divided by $r_n$, up to bounded factors; hence $J_\omega(W_n;B^{2\eta}(\mathsf c_n))\le Cr_nJ_\omega(V;\mathsf q_2)\le Cr_n\liminf_n\mathsf m_n$, and as $\mathsf m_n\ge\delta>0$ this gives (iii) for infinitely many $n$, with a constant that does not depend on the parameters.
+
+\emph{The energy.} Let $\mathsf P_n=A_n(-\frac12-2\eta,\frac12+2\eta)^2$ and $\Theta_n(\zeta)=\Psi_n(\mathsf c_n+r_nA_n^{-1}\zeta)/r_n$. Then $I^{A_n}(W_n;B^{2\eta}(\mathsf c_n))=r_n\,I(V\circ\Theta_n;\mathsf P_n)$, and $\Theta_n(0)=0$, $|D\Theta_n-I|\le Cr_n$ on $\mathsf P_n$. With $\kappa=\eta/4$ let $\mathsf P^+=A[-\frac12-2\eta-\kappa,\frac12+2\eta+\kappa]^2\subset\mathsf q_1$, which contains $\Theta_n(\mathsf P_n)$ for large $n$. By \eqref{eq:p2-diffeoI} and dominated convergence, $I(V\circ\Theta_n;\mathsf P_n)\le I(V;\mathsf P^+)+o(1)$. Let $f\in C^2_c$ with values in $[0,1]$ be equal to one on $\mathsf P^+$, with support in the interior of $A[-\frac12-3\eta+\kappa,\frac12+3\eta-\kappa]^2$. For large $n$, $\chi_n=1$ on the support of $f\circ y_n$, by \eqref{eq:p2-transition}; so $\chi_n-f\circ y_n\ge0$, a function supported in a ball of radius $Cr_n$ with second derivatives at most $C_\eta r_n^{-2}$, and by \cref{prop:p2-positivity}(b), $\int f\circ y_n\,\dd\varsigma_{X_n}\le\int\chi_n\,\dd\varsigma_{X_n}+C_\eta\mathsf a_n$. With \eqref{eq:p2-lf1} and $\mathsf a_n/r_n\to0$
+\[
+ I(V;\mathsf P^+)\le\int_{J_V}f\,G_\Phi\,\dd\HH^1\le\liminf_n\frac1{r_n}\int\chi_n\,\dd\varsigma_{X_n}.
+\]
+So (ii) holds along a subsequence, together with (i) and (iii). This contradicts the choice of the sequence.
+\end{proof}
+
+\subsection{Reassembly and the lower bound}\label{sec:p2-reassembly}
+The rounding of \cref{sec:p3-rounding} is used in dimension two. For $0<\mathsf l\le1$ and $\mathsf o\in[0,\mathsf l)^2$ let $\mathsf R_{\mathsf l,\mathsf o}$ map a class to a class whose tensor, a point of $\Sph^1\subset\C$, is a chosen point in the same square of the grid $\mathsf o+\mathsf l\Z^2$. Then \eqref{eq:p3-round1} holds, and so does \cref{lem:p3-rounding}, with $\cA_2$, $T_2$ and $\HH^1$ in the place of $\cA_3$, $T_3$ and $\HH^2$; its proof uses only the coarea formula and \ref{bv:structure}. The inequality \eqref{eq:p3-log-sum} for $\mathsf l_n=\exp(-2^n)$ does not involve the dimension.
+\begin{theorem}[Lower bound \stR, given \textup{(GM)}]\label{thm:p2-lower}
+Let $p>4$, and let $X_N\subset M$ be sets with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, $\mathsf a\to0$, such that the strain measures $\sigma_{X_N}$ have bounded mass, the microscopic orientations converge in $L^1(M)$ to a field $U\in\cA_2(M)$, and $\int\eta\,\dd\varsigma_{X_N}\to\int\eta\,\dd\lambda$ for all $\eta\in C^2(M)$, with a measure $\lambda\ge0$. Then
+\[
+ \lambda\ \ge\ G_\Phi(U^-,U^+,\nu_U)\,\HH^1\res J_U .
+\]
+\end{theorem}
+\begin{proof}
+We write $X$ for $X_N$ and pass to a subsequence along which $\sigma_X$ converges weakly to a measure $\sigma$.
+
+\emph{Step 1: reduction to a density.} Let $x_0\in J_U$, and let $u$ be normal coordinates at $x_0$ whose second axis is $\nu_U(x_0)$; let $c^\pm$ be the classes of $U^\pm(x_0)$, $V_0$ the Euclidean field with the values $c^\pm$ for $\pm u_2>0$, and $G=G_\Phi(c^-,c^+)$. Then $\kappa(d)=d^{-2}\int_{\{|u|<d\}}\dG(U^u,V_0)\,\dd u\to0$ as $d\to0$, and for $\HH^1$-almost every $x_0\in J_U$ the number $\Theta_0=\limsup_{\rho\to0}\sigma(\bar B(x_0,\rho))/(2\rho)$ is finite \cite[Thm.~2.56]{AFP}. We show for these points
+\begin{equation}\label{eq:p2-lbdensity}
+ \liminf_{d\to0}\frac{\lambda(\bar B(x_0,d))}{2d}\ \ge\ G ;
+\end{equation}
+as in Step~1 of the proof of \cref{prop:p3-lower}, in charts in which the metric is nearly Euclidean, this implies the theorem.
+
+\emph{Step 2: parameters.} Let $C_0=4(\Theta_0+1)$ and let $d_2\le\frac12d_1$ be such that $\sigma(\bar B(x_0,2d))\le C_0d$ for $d\le d_2$. Fixed while $\mathsf a\to0$ are: $d\in(0,d_2]$; $\eta\in(0,\frac1{40}]$; $\mathsf w\in(0,\frac1{16}]$; $0<\xi\le\delta\le\mathsf M$ with $\delta\le\delta_0$, where $2\delta_0\le\mathsf b_1$ for the number of \cref{prop:p2-rigidity}; an integer $n_0\ge1$; and $\mathsf h\in(0,\frac1{10}]$ with $k=\lfloor1/(6\mathsf h)\rfloor$. Let $\Gamma=\sigma_X(\{|u|<d+30r\})$; its upper limit is at most $C_0d$. Below, $o(1)$ is a quantity that tends to zero as $\mathsf a\to0$ for fixed parameters.
+
+\emph{Step 3: boxes and local fields.} For $o\in[0,r)^2$ let $\mathsf c_i=o+r(i+(\frac12,\frac12))$, $i\in\Z^2$, and let $\mathcal I$ be the set of the $i$ with $B^{4\eta}(\mathsf c_i)\subset\{|u|<d\}$; it has at most $Cd^2r^{-2}$ elements. Write $\chi_i$, $A_i$, $\mathsf m_i$ for $\chi_{\mathsf c_i}$, $A_{\mathsf c_i}$, $\mathsf m(\mathsf c_i)$. \emph{The offset $o$ can be chosen such that}
+\begin{equation}\label{eq:p2-origin}
+ \sum_{i\in\mathcal I}\int\chi_i\,\dd\varsigma_X\ \le\ (1+8\eta)^2\int\varphi_d\,\dd\varsigma_X+o(1),
+\end{equation}
+where $\varphi_d\in C^2_c$, $0\le\varphi_d\le1$, is equal to one on $\{|u|\le d\}$ and vanishes for $|u|\ge(1+\eta)d$. Indeed, the mean over $o$ of $\sum_{i\in\mathcal I}\chi_i(u)$ is $\mathsf g(u)=r^{-2}\int\chi_0((u-\mathsf c)/r)\,\ind\{B^{4\eta}(\mathsf c)\subset\{|u|<d\}\}\,\dd\mathsf c$, a function of class $C^2$ with second derivatives at most $C_\eta r^{-2}$, with $0\le\mathsf g\le\int\chi_0\le(1+8\eta)^2$ and with support in $\{|u|\le d\}$. The function $\varphi_d-(1+8\eta)^{-2}\mathsf g$ has values in $[0,1]$; so by \eqref{eq:p2-positivity}, whose right-hand side for it is at least $-C_{\eta,d}(\mathsf a^2r^{-2}+\mathsf a^{4/3})\mathsf a^{-2}$, the integral of $(1+8\eta)^2\varphi_d-\mathsf g$ against $\varsigma_X$ is at least $-C_{\eta,d}(\mathsf a/r^2+\mathsf a^{1/3})=o(1)$. As the mean is $\int\mathsf g\,\dd\varsigma_X$, there is an offset as claimed.
+
+A point lies in the square $\mathsf q_{12}$ of the chart of $\mathsf c_i$ for at most $C$ indices $i$; so $\sum_{i\in\mathcal I}r\,\mathsf m_i\le C\Gamma$. Let $\mathcal I_1,\mathcal I_2,\mathcal I_3$ be the sets of the $i\in\mathcal I$ with $\mathsf m_i<\delta$, $\delta\le\mathsf m_i\le\mathsf M$ and $\mathsf m_i>\mathsf M$; then $\#\mathcal I_2\le C\Gamma/(\delta r)$, $\#\mathcal I_3\le C\Gamma/(\mathsf Mr)$. By \cref{prop:p2-positivity}(b) every integral in \eqref{eq:p2-origin} is at least $-C_\eta\mathsf a$; as $\mathsf a\,\#\mathcal I\le Cd^2\mathsf a/r^2=o(1)$, the sum over $\mathcal I_2$ alone satisfies the same bound. For $i\in\mathcal I_2$ let $W_i$ be a field on $B^{2\eta}(\mathsf c_i)$ as in \cref{lem:p2-localfields}. For $i\in\mathcal I_3$ let $W_i$ be an arbitrary constant. For $i\in\mathcal I_1$ the number $\mathsf b_i=\mathsf m_i+r+\eps$ is at most $2\delta$ for small $\mathsf a$, and \cref{prop:p2-rigidity} gives a constant class in the chart of $\mathsf c_i$; let $W_i$ be the constant Euclidean field with this tensor. With $\mathsf e_i=r^{-2}\int_{B^{2\eta}(\mathsf c_i)}\dG(W_i,U^u_X)\,\dd u$ we have $\mathsf e_i\le\xi$ on $\mathcal I_2$, $\mathsf e_i\le C$ on $\mathcal I_3$, and by \eqref{eq:p2-rigidity} and \eqref{eq:p2-transition}
+\[
+ \mathsf e_i\le C\Big[\frac{\mathsf b_i}{\log(e/\mathsf b_i)}+\sqrt{\eps\mathsf b_i}+r\Big]\qquad(i\in\mathcal I_1).
+\]
+Here $r\sum_{\mathcal I_1}\mathsf b_i\le C(\Gamma+d^2(1+\eps/r))$, and $r\sum_{\mathcal I_1}\sqrt{\eps\mathsf b_i}\le r(\#\mathcal I\cdot\eps\sum\mathsf b_i)^{1/2}\le C(d^2(\Gamma+d^2)\eps/r)^{1/2}=o(1)$. Adding up,
+\begin{equation}\label{eq:p2-esum}
+ r\sum_{i\in\mathcal I}\mathsf e_i\le C\,\mathsf E,\qquad\mathsf E=\Gamma\Big(\frac\xi\delta+\frac1{\mathsf M}\Big)+\frac{\Gamma+d^2}{\log(e/(2\delta))}+d^2+o(1).
+\end{equation}
+
+\emph{Step 4: cuts.} For $\mathsf s\in[-\eta r,\eta r]^2$ let $E_i=\mathsf c_i+\mathsf s+r[-\frac12,\frac12)^2$, $i\in\mathcal I$, and let $\mathsf D'$ be the interior of the union of their closures; it contains $\{|u|<d-3r\}$. Let $\tilde U$ be equal to $W_i$ on $E_i\cap\mathsf D'$. By \cref{lem:glue} this is a Euclidean field, and for almost every $\mathsf s$ its jump set consists, up to null sets, of the jump sets of the $W_i$ in the interiors $E_i^\circ$ and of subsets of the common sides of the squares, on which the traces are the values of the two fields. Let $\mathsf J$ be the sum over these sides of the integrals of $\dG(W_i,W_j)$. The mean of $\mathsf J$ over $\mathsf s$ is at most $\frac C{\eta r}\sum_ir^2\mathsf e_i$, since a side orthogonal to an axis sweeps a strip in $B^{2\eta}(\mathsf c_i)\cap B^{2\eta}(\mathsf c_j)$; so $\mathsf s$ can be fixed with $\mathsf J\le\frac C\eta\mathsf E$. By \cref{lem:p2-localfields} and \eqref{eq:p2-origin}
+\begin{equation}\label{eq:p2-ufield}
+\begin{gathered}
+ \int_{\mathsf D'}\dG(\tilde U,U^u_X)\,\dd u\le Cr\,\mathsf E,\qquad\sum_iJ_\omega(\tilde U;E_i^\circ)\le C\,\Gamma,\\
+ \sum_iI^{A_i}(\tilde U;E_i^\circ)\le(1+8\eta)^2\int\varphi_d\,\dd\varsigma_X+\frac{C\xi\Gamma}\delta+o(1).
+\end{gathered}
+\end{equation}
+
+\emph{Step 5: rounding.} Let $n$ be uniformly distributed in $\{n_0,\dots,2n_0-1\}$ and, given $n$, $\mathsf o$ uniformly distributed in $[0,\mathsf l_n)^2$; let $\bar U=\mathsf R_{\mathsf l_n,\mathsf o}\tilde U$. Almost surely this is a Euclidean field whose jump set is the set of the points of $J_{\tilde U}$ whose two traces lie in different squares of the grid. Let $\ind_{\rm s}$ be the indicator of this event and $\theta=\theta_{\tilde U}$; its conditional mean at a point is at most $\min\{1,C\theta/\mathsf l_n\}$, and the traces change by at most $C\mathsf l_n$. The three estimates of Step~5 of the proof of \cref{prop:p3-lower} hold without change, with lengths for areas:
+\begin{itemize}[nosep]
+\item on the interior jumps the density of $I^{A_i}$ increases by at most $C\ind_{\rm s}\bar\omega(C\mathsf l_n)$, whose integral has a mean of at most $\frac C{n_0}\sum_iJ_\omega(\tilde U;E_i^\circ)\le C\Gamma/n_0$, by \eqref{eq:p3-log-sum};
+\item on the cuts the density of the energy is at most $C\ind_{\rm s}\bar\omega(\theta+C\mathsf l_n)$, with a mean of at most $C\theta(1+2^n)$; so the integral has a mean of at most $C4^{n_0}\mathsf J$;
+\item the length of $J_{\bar U}$ has a mean of at most $C\exp(4^{n_0})(\Gamma+\mathsf J)$.
+\end{itemize}
+Fix $n$ and $\mathsf o$ such that each of the three quantities is at most four times its bound. As $|A_i-I|\le Cd^2$, \eqref{eq:p2-IA} gives
+\begin{equation}\label{eq:p2-r2}
+\begin{aligned}
+ I(\bar U;\mathsf D')\le(1+8\eta)^2\int\varphi_d\,\dd\varsigma_X&+C\Gamma\Big(\frac\xi\delta+\frac1{n_0}\Big)+\frac{C4^{n_0}}\eta\mathsf E\\
+ &+C\bar\omega(Cd^2)\,e^{4^{n_0}}\Big(\Gamma+\frac{\mathsf E}\eta\Big)+o(1),
+\end{aligned}
+\end{equation}
+and $\int_{\mathsf D'}\dG(\bar U,U^u_X)\,\dd u\le C\mathsf l_{n_0}d^2+Cr\mathsf E$.
+
+\emph{Step 6: comparison with the step.} Let $\ell=\mathsf wd$, and consider the squares $(\ell j,0)+\ell\mathsf q$ for the integers $j$ with $\ell(|j|+\frac12)\le(1-2\mathsf w)d$. They are disjoint, they lie in $\mathsf D'$ for small $\mathsf a$, and their number $\mathsf n$ satisfies $(1-8\mathsf w)2d\le\mathsf n\ell\le2d$. By \cref{prop:p2-steps} on each of them and the concavity of $\bar\omega$
+\[
+ I(\bar U;\mathsf D')\ge\mathsf n\ell\Big[G^k_{q_\natural,Q_\natural}(c^-,c^+)-C\mathsf h-C\bar\omega\Big(\frac{2\mathsf e}{\mathsf h\,\mathsf n\ell^2}\Big)\Big],\qquad\mathsf e=\int_{\{|u|<d\}\cap\mathsf D'}\dG(\bar U,V_0)\,\dd u,
+\]
+and $\mathsf e\le C\mathsf l_{n_0}d^2+Cr\mathsf E+C\int_M\dG(U_X,U)\,\dd A+\kappa(d)d^2$, $\mathsf n\ell^2\ge\mathsf wd^2$.
+
+\emph{Step 7: limits.} Let $\mathsf a\to0$. The integral $\int\varphi_d\,\dd\varsigma_X$ tends to $\int\varphi_d\,\dd\lambda\le\lambda(\bar B(x_0,(1+\eta)d))$, the upper limit of $\Gamma$ is at most $C_0d$, and that of $\mathsf E$ is at most
+\[
+ \mathsf E_0=C_0d\Big(\frac\xi\delta+\frac1{\mathsf M}\Big)+\frac{C_0d+d^2}{\log(e/(2\delta))}+d^2 .
+\]
+So, whenever the bracket is nonnegative,
+\begin{multline*}
+ (1-8\mathsf w)\,2d\,\Big[G^k_{q_\natural,Q_\natural}(c^-,c^+)-C\mathsf h-C\bar\omega\Big(\frac{C\mathsf l_{n_0}+2\kappa(d)}{\mathsf w\mathsf h}\Big)\Big]\le(1+8\eta)^2\lambda(\bar B(x_0,(1+\eta)d))\\
+ +CC_0d\Big(\frac\xi\delta+\frac1{n_0}\Big)+\frac{C4^{n_0}}\eta\mathsf E_0+C\bar\omega(Cd^2)e^{4^{n_0}}\Big(C_0d+\frac{\mathsf E_0}\eta\Big).
+\end{multline*}
+Let $G>0$, since otherwise there is nothing to prove, and let $0<\gamma\le\frac1{40}$ with $10\gamma<G$. Choose $\mathsf w=\eta=\gamma$; then $\mathsf h$ with $C\mathsf h\le\gamma$ and $G^k_{q_\natural,Q_\natural}(c^-,c^+)\ge G-\gamma$, by \cref{lem:p2-spacingclass}; then $n_0$ with $CC_0/n_0\le\gamma$ and $C\bar\omega(C\mathsf l_{n_0}/(\mathsf{wh}))\le\frac12\gamma$; then $\mathsf M$ and $\delta$ with $C4^{n_0}\eta^{-1}(C_0/\mathsf M+(C_0+1)/\log(e/(2\delta)))\le\gamma$; and then $\xi$ with $(CC_0+C4^{n_0}\eta^{-1}C_0)\xi/\delta\le\gamma$. For all sufficiently small $d$ the remaining terms are small, too: $C4^{n_0}\eta^{-1}d\le\gamma$, $C\bar\omega(Cd^2)e^{4^{n_0}}(C_0+\mathsf E_0/(\eta d))\le\gamma$ and $C\bar\omega(2\kappa(d)/(\mathsf{wh}))\le\frac12\gamma$. The inequality becomes
+\[
+ (1-8\gamma)\,2d\,(G-3\gamma)\le(1+8\gamma)^2\lambda(\bar B(x_0,(1+\gamma)d))+5\gamma d ,
+\]
+and dividing by $2d$ and letting $d\to0$ and then $\gamma\to0$ we obtain \eqref{eq:p2-lbdensity}.
+\end{proof}
+\checked{The architecture is that of \cref{sec:p3-lower}. Differences: the local energies have no sign, so the masks are of class $C^2$ and every passage to a larger mask uses \cref{prop:p2-positivity}; the errors are $\mathsf a$ per box and add up to $d^2\mathsf a/r^2=d^2\mathsf a^{1/5}$. The bound (iii) of the local fields comes from the orientation theorem instead of a bound of the energy by the charges. The source works with boxes of side $\mathsf a^{3/10}$ and a second-order comparison of the energies of a box and of its flattening; with $r=\mathsf a^{2/5}$ the first-order comparison of \cref{prop:p2-flattening} is sufficient, as in Part~VI.}
+
+\subsection{Proof of the main theorem for \texorpdfstring{$p>4$}{p>4}}\label{sec:p2-mainproof}
+\begin{proof}[Proof of \cref{thm:p2-main} for $p>4$]
+Let $X_N$ be minimisers of $E_N$, for one of the two distances; they exist because the energy is lower semicontinuous and finite for distinct points. By \cref{lem:p2-spacing} they have fixed spacing bounds. Let $\mathfrak c=\inf_{U\in\mathcal U}I(U;M)$, which is finite, since $\mathcal U$ is not empty (\cref{sec:local}) and $G_\Phi\le C\omega$. By \cref{thm:p2-recovery} and \eqref{eq:p2-sumw}
+\[
+ \limsup_{N\to\infty}\varsigma_{X_N}(M)=\limsup_{N\to\infty}\frac{E_{\min}(N)-NZ^\triangle_\Phi}{\mathsf H}\le\mathfrak c .
+\]
+Choose a subsequence along which $\varsigma_{X_N}(M)$ converges to its lower limit. By \cref{cor:p2-strain} the strain measures have bounded mass; so by \cref{thm:p2-orientation} a further subsequence of the microscopic orientations converges in $L^1(M)$ to a field $U\in\mathcal U$, and by \cref{cor:p2-energymeasure} the measures $\varsigma_{X_N}$ converge to a measure $\lambda\ge0$ with $\lambda(M)=\lim\varsigma_{X_N}(M)$. By \cref{thm:p2-lower}
+\[
+ \liminf_{N\to\infty}\varsigma_{X_N}(M)=\lambda(M)\ \ge\ I(U;M)\ \ge\ \mathfrak c .
+\]
+So the limit exists and equals $\mathfrak c$, and $U$ attains the infimum. The same argument along an arbitrary subsequence shows that every subsequence of the minimisers has a further one whose microscopic orientations converge in measure to a field that attains the infimum. All results used hold for the intrinsic and for the chord distance, with the same function $G_\Phi$.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:p2-RS}, \cref{thm:p2-curv}\textup{(1)} and \cref{thm:p2-chord} for exponents above four]
+The two inequalities of \cref{thm:p2-RS} are \cref{prop:p2-lowerlaw,prop:p2-upperlaw}; the first holds for all $s>3$. If $M$ is flat, it is a torus, by the theorem of Gauss and Bonnet, its holonomy is trivial, and a parallel field has no jumps; so $\mathfrak c_M(\Phi)=0$. If $M$ is not flat, let $U\in\mathcal U$ be a field that attains the infimum. By \cref{prop:p2-lowerlaw} and \cref{thm:p2-curv}(2) on a small disc on which $K$ does not vanish, $\mathfrak c_M(\Phi)=I(U;M)\ge c\int_{J_U}\omega_2(\dG(U^-,U^+))\,\dd\HH^1>0$. The third statement is \cref{thm:p2-main} for the chord distance and $\Phi(t)=t^{-s}$, with \cref{prop:p2-G}, \cref{thm:p2-RS} and \cref{thm:p2-curv}(1).
+\end{proof}
+\noindent With this, the input \textup{(P2)} is proved for $s>4$, given \textup{(GM)}, by \cref{prop:p2-P2}. The remaining exponents are the subject of the next section.

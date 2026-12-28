@@ -1,0 +1,67 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{14213D}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{pale}{HTML}{E8F3F1}
+\definecolor{rust}{HTML}{A0491C}
+\definecolor{palerust}{HTML}{F6E9E1}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round, font=\small]
+% ------------------------------------------------------------------ left: the chart
+\begin{scope}
+\def\uu{1.55}
+% regions: ridge a = -b^2/4 (schematic scale), face to the left, cylinder to the right
+\fill[pale] plot[domain=-2.3:2.3, samples=60] ({-0.22*\x*\x},{\x}) -- (-2.9,2.3) -- (-2.9,-2.3) -- cycle;
+\fill[palerust] plot[domain=-2.3:2.3, samples=60] ({-0.22*\x*\x},{\x}) -- (2.6,2.3) -- (2.6,-2.3) -- cycle;
+\draw[teal, line width=1pt] plot[domain=-2.3:2.3, samples=60] ({-0.22*\x*\x},{\x});
+\node[teal, anchor=west] at (-2.85,2.0) {face $F$};
+\node[teal, anchor=west] at (-2.85,1.58) {normal $-e_3$};
+\node[rust, anchor=east] at (2.55,2.0) {cylinder};
+\node[rust, anchor=east] at (2.55,1.58) {normal $\hat\varrho(\varphi)$};
+\node[teal, anchor=west] (rl) at (0.25,-2.02) {ridge $a=a_*(b)$};
+\draw[teal, line width=.4pt] (rl.west) -- (-0.74,-1.86);
+% the loop
+\draw[ink, line width=.9pt] (0,0) circle (\uu);
+\draw[ink, -{Stealth[length=5pt]}] ({\uu*cos(40)},{\uu*sin(40)}) arc (40:52:\uu);
+% crossing points: solve u cos q = -0.22 u^2 sin^2 q  -> q about 108.6 degrees for u = 1.55
+\fill[ink] ({\uu*cos(108.6)},{\uu*sin(108.6)}) circle (1.6pt);
+\fill[ink] ({\uu*cos(108.6)},{-\uu*sin(108.6)}) circle (1.6pt);
+\node[ink, anchor=south west] at ({\uu*cos(108.6)+0.02},{\uu*sin(108.6)+0.03}) {$\varphi_+$};
+\node[ink, anchor=north west] at ({\uu*cos(108.6)+0.02},{-\uu*sin(108.6)-0.03}) {$\varphi_-$};
+\node[ink] at (0.55,0.0) {$\zeta_p$};
+\draw[ink, ->] (-2.9,-2.6) -- (-2.0,-2.6) node[right] {$a$};
+\draw[ink, ->] (-2.9,-2.6) -- (-2.9,-1.7) node[above] {$b$};
+\end{scope}
+% ------------------------------------------------------------------ right: the sphere
+\begin{scope}[shift={(7.4,0)}]
+\def\rr{2.25}
+\shade[ball color=pale, opacity=.55] (0,0) circle (\rr);
+\draw[ink!55, line width=.4pt] (0,0) circle (\rr);
+% equator (normals of the cylinder), drawn as an ellipse
+\draw[rust!70, line width=.5pt, dashed] (-\rr,0) arc (180:0:{\rr} and {0.62});
+\draw[rust, line width=.6pt] (-\rr,0) arc (180:360:{\rr} and {0.62});
+% apex -e3 at the top
+\coordinate (N) at (0,\rr);
+% base points on the front half of the equator
+\coordinate (A) at ({\rr*sin(-34)},{-0.62*cos(34)});
+\coordinate (B) at ({\rr*sin(34)},{-0.62*cos(34)});
+% the triangle
+\fill[rust!35, opacity=.8] (N) to[bend right=17] (A) arc ({-90-34}:{-90+34}:{\rr} and {0.62}) to[bend right=17] (N);
+\draw[ink, line width=.9pt, -{Stealth[length=5pt]}] (N) to[bend right=17] (A);
+\draw[ink, line width=.9pt] (B) to[bend right=17] (N);
+\draw[ink, line width=.9pt, -{Stealth[length=5pt]}] (A) arc ({-90-34}:{-90+10}:{\rr} and {0.62});
+\draw[ink, line width=.9pt] (A) arc ({-90-34}:{-90+34}:{\rr} and {0.62});
+\fill[ink] (N) circle (1.6pt) (A) circle (1.6pt) (B) circle (1.6pt);
+\node[ink, above] at (N) {$-e_3$};
+\node[ink, anchor=north east] at ($(A)+(0.05,-0.12)$) {$\hat\varrho(\varphi_-)$};
+\node[ink, anchor=north west] at ($(B)+(-0.05,-0.12)$) {$\hat\varrho(\varphi_+)$};
+\node[rust, anchor=west] at (\rr+0.1,0.05) {$\{\hat\varrho(\varphi)\}$};
+\node[ink] at (0,0.2) {area};
+\node[ink] at (0,-0.2) {$\varphi_+-\varphi_-$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,286 @@
+% ---------------------------------------------------------------------
+\section{The exponent: an effective search and an explicit affine estimate}\label{sec:p3-exponent}
+The threshold $s_0$ of \cref{thm:p3-W} is not computed in this manuscript. This section shows that it is computable: a search is described that returns an integer which is a sufficient threshold whenever it terminates, and it terminates given \textup{(K1)--(K6)} (\cref{thm:p3-effective}). The source asserts a statement of this kind for its own form of the proof \cite[Thm.~11.1]{OKU}; here the conditions of the search are set up for the proof given in \cref{sec:p3-W,sec:p3-W2,sec:p3-W3}, and their sufficiency is proved. The section ends with an explicit inequality for affinely deformed lattices that does not depend on the packing theorems.
+
+\subsection{The constants of the comparison}\label{sec:p3-explicit}
+In the proof of \cref{thm:p3-W} the losses are absorbed by the gains through the choices \textup{(1)--(6)} of \cref{sec:p3-conclusion}. These choices involve only the constants in front of the quantities $M$, $B$, $H$ and $Q$. The constants in front of the error $\mathcal R=\flux(f)+\cE$ are not absorbed by anything, and their values do not matter for the threshold. We record admissible values of the former. Let
+\[
+ \bar{\mathsf K}=19302,\qquad\text{so that}\quad\mathsf K_\circ=6144\,\pi\le\bar{\mathsf K}\quad\text{and}\quad\mathsf U_\circ=2\pi^2\le20 .
+\]
+We write $C_{\rm cr}$ for the constant $C$ of \cref{lem:p3-credit}, which bounds the absolute row sums of the currents and occurs in item (c) of that lemma. As before, $C_{\mathsf c}$ and $C_\natural$ are the constants of \cref{lem:p3-distorted,lem:p3-model}. All three are taken to be at least one.
+\begin{lemma}[Explicit constants \stR]\label{lem:p3-explicit}
+Let $s\ge19$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The constant $C$ in \eqref{eq:p3-P} can be taken to be $C_{\mathsf P}=1.5\cdot10^7\,\bar{\mathsf K}^4\,C_{\rm cr}\,C_{\mathsf c}\,(R_*+16)^3$, and the constant in front of $K^3B$ on the left of \eqref{eq:p3-lambda-part} to be $378\,\bar{\mathsf K}$.
+\item The constant in \eqref{eq:p3-taylor} can be taken to be $C_{\rm Tay}=7\,C_\natural^2$; the number $\delta_0$ of \eqref{eq:p3-delta0} can be replaced by $\min\{\delta_\natural,\,(406\,C_\natural^2)^{-1}\}$; and the constant in front of the braces in \eqref{eq:p3-short-low} can be taken to be $C_{\mathsf X}=1.7\cdot10^6\,\bar{\mathsf K}\,C_\natural^2$.
+\item In \cref{lem:p3-bonds} we have $\sum_c|\kappa_{xy,c}|\le11\,r$, and the term $D^{14}(B+H+Q)$ in \eqref{eq:p3-band} has a coefficient at most $C_{\rm band}A_D$ with $C_{\rm band}=70\,\bar{\mathsf K}^3a_0^3\,(K^3+c^{-2})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We go through the proofs of the three statements and keep the constants. By \eqref{eq:p3-G2D} a ball of radius $t$, $1\le t\le\rho_0D$, contains at most $2\bar{\mathsf K}D^{1/2}t^3$ sites, and at most $64\,\bar{\mathsf K}$ of the centres $i_\alpha$ lie within $2L_0$ of a site. The letter $C$ denotes constants in front of $\mathcal R$, which are not evaluated.
+
+(a) \emph{The cut-off.} Let $d(i,k)\le R_0'+20$. Then $\tau d(i,k)\le\frac12$, and $\tau J\ge2$. Step~2 of the proof of \cref{prop:p3-P} gives
+\begin{equation}\label{eq:p3-lambda2}
+ \lambda_i\le2\,(\lambda_k+e^{-\tau J}),\qquad|\lambda_i-\lambda_k|\le2\tau\,d(i,k)\,(\lambda_k+e^{-\tau J}),
+\end{equation}
+because $e^{1/2}/(1-e^{-2})<2$. In the first bound of \eqref{eq:p3-collar} a point of $\mathfrak D$ receives at most $2\bar{\mathsf K}(3K)^3$ sites, so the constant in front of $K^3B$ is at most $54\,\bar{\mathsf K}$. As $e_s\le7$ by \eqref{eq:p3-affine-e}, this gives the second assertion of (a).
+
+\emph{The partition.} Let $d(i,j)\le11$. The functions $\varphi_\beta$ have the Lipschitz constant $1/L_0$, at most $64\,\bar{\mathsf K}$ of them are different from zero at $i$ or at $j$, and their sum is at least $\frac12$; so $|\pi^\alpha_i-\pi^\alpha_j|\le(2+2\cdot64\,\bar{\mathsf K})\frac{11}{L_0}\le1430\,\bar{\mathsf K}/L_0$. With \eqref{eq:p3-lambda2} and $44\tau\le1$, the estimate of Step~3 of the proof of \cref{prop:p3-P} becomes $|h_i-h_j|\le1430\,\bar{\mathsf K}\,\Theta_i$.
+
+\emph{The currents.} In \eqref{eq:p3-oldchart} the local sum $\mathsf S_i=\sum_{k:\,d(i,k)\le R_0'}(z_k+\ind_Z(k))$ has a coefficient at most $C_{\rm cr}C_{\mathsf c}$: if $\varrho_i\le R_0'$, the row sum is at most $C_{\rm cr}$ and $\mathsf S_i\ge1$; otherwise it is at most $C_{\rm cr}\xi$ with $\xi\le C_{\mathsf c}\big(\sum_{k:\,d(i,k)\le12}z_k+2\eta'\big)$, by Step~4 of the proof of \cref{lem:p3-chart}. Hence in Step~3 of the proof of \cref{prop:p3-P}
+\[
+ \Big|\sum_{i,j}h_iB^\alpha_{ij}\Big|\le715\,\bar{\mathsf K}\,C_{\rm cr}C_{\mathsf c}\sum_{i\in B(i_\alpha,L_0+11)}\Theta_i\,(\mathsf S_i+C\eta_\alpha).
+\]
+A site lies in $B(i_\alpha,L_0+11)$ for at most $64\,\bar{\mathsf K}$ indices $\alpha$. A ball of radius $R_0'$ contains at most $2\bar{\mathsf K}R_0'^3$ sites, and $\lambda_i+e^{-\tau J}\le3(\lambda_k+e^{-\tau J})$ for $d(i,k)\le R_0'$; so in Step~4
+\[
+ \sum_i\Theta_i\mathsf S_i\le6\,\bar{\mathsf K}R_0'^3\big(\tau+L_0^{-1}\big)\Big(M+54\,\bar{\mathsf K}K^3e^{-\tau J}B\Big)+C\mathcal R .
+\]
+The product of the coefficients is $715\cdot64\cdot6\,\bar{\mathsf K}^3C_{\rm cr}C_{\mathsf c}R_0'^3$, and $715\cdot64\cdot6\cdot54=14\,826\,240$. Since $\tau+L_0^{-1}\le1$ and $R_0'=R_*+16$, the losses with $\tau$, $L_0^{-1}$ and $e^{-\tau J}$ are covered by $C_{\mathsf P}$. The remaining loss is $\big((1+\zeta)^3-1\big)\sum_if_i\lambda_iu_i\le4\zeta\cdot8\mathsf U_\circ\cdot54\,\bar{\mathsf K}K^3B+C\mathcal R$, and $4\cdot8\cdot20\cdot54=34\,560$; it is covered as well.
+
+(b) \emph{The Taylor constant.} For $s\ge19$ the numbers $s(s+1)\,1.3^{-s-2}$ and $s\,1.3^{-s-1}$ decrease in $s$, and they are at most $1.54$ and $0.1$; moreover $P_s\ge2\sqrt2\,s>53$. By \cref{lem:p3-model}(d) and the chain rule the second partial derivatives of $\Phi_{\mathsf T}$ and $\Phi_{\mathsf O}$ are at most $P_sC_\natural+3(1.54\,C_\natural^2+0.1\,C_\natural)\le1.1\,P_sC_\natural^2$. A cell has at most twelve edges, so $|\mathrm{Rem}_{\mathsf t}(d)|\le\frac12\cdot1.1\,P_sC_\natural^2\big(\sum_e|d_e|\big)^2\le6.6\,P_sC_\natural^2\sum_ed_e^2$.
+
+\emph{The number $\delta_0$.} It is used in \eqref{eq:p3-deltasharp}, in the definition of $s_\sharp$, and in \eqref{eq:p3-quadcoef}. The first inequality in \eqref{eq:p3-quadcoef} holds if $s\delta_0\ge1$, and the second if $4(4C_{\rm Tay}+1)\,e_s\,\delta_0\le3v$. As $e_s\le7$ and $v>\frac7{10}$, the latter is true if $14\,(4C_{\rm Tay}+1)\,\delta_0\le1$, and $14\,(28\,C_\natural^2+1)\le406\,C_\natural^2$.
+
+\emph{The exchange terms.} In Step~2 of the proof of \cref{prop:p3-short} the exchange terms of a cell $\mathsf C$ are at most $9\,C_\natural P_s\osc_{\mathsf C}(g)\sum_{e\subset\mathsf C}|d_e|$: there are at most six shares, each of them differs from its ideal value by at most $C_\natural\max_e|d_e|$, and at most three diagonals, for which $|L_o-\sqrt2|\le C_\natural\sum_e|d_e|$ and $|W'|\le s\,1.3^{-s-1}\le1\le P_s$ between $L_o$ and $\sqrt2$. In Step~3 the replacement of $\bar g_{\mathsf C}$ by $g_e$ costs at most $P_s\mathcal X$ in the linear terms, by \eqref{eq:p3-dPhi}, and $C_{\rm Tay}P_s\mathcal X$ in the quadratic ones. In Step~4, \eqref{eq:p3-lambda2} gives $\osc_{B(k,2)}\lambda\le8\tau(\lambda_k+e^{-\tau J})$, and $(\lambda_k+e^{-\tau J})(z_k+24\zeta)\le\lambda_kz_k+48\,(e^{-\tau J}+\zeta)$; an edge belongs to at most four cells. So
+\[
+ \mathcal X\ \le\ 32\,\tau\Big\{M+48\,(e^{-\tau J}+\zeta)\cdot54\,\bar{\mathsf K}K^3B\Big\}+C\mathcal R\ \le\ 10^5\,\bar{\mathsf K}\,\tau\Big\{M+K^3\big(e^{-\tau J}+\zeta\big)B\Big\}+C\mathcal R ,
+\]
+and $\big(9\,C_\natural+1+7\,C_\natural^2\big)\cdot10^5\,\bar{\mathsf K}\le C_{\mathsf X}$.
+
+(c) \emph{The coefficients of long bonds.} By the proof of \cref{lem:p3-bonds} it suffices to write $n^\top(\operatorname{sym}\nabla u)\,n$, for a unit vector $n$, on a tetrahedron and on the eight pieces of an octahedron as a combination of the first variations $\delta\ell_e$ of the edges of the cell, and to bound the sum of the absolute values of the coefficients by $11$; the averages which make the coefficients equivariant do not increase this sum. Let $\{i,j,k\}=\{1,2,3\}$ denote the coordinates. We use $|n_in_j|\le\frac12$, $|n_i^2+n_j^2-n_k^2|\le1$ and $\sum_{i<j}|n_in_j|\le1$.
+
+\emph{Tetrahedron.} The six edges are parallel to the vectors $(e_i\pm e_j)/\sqrt2$. If $\delta^\pm_{ij}$ are their first variations and $S=\operatorname{sym}\nabla u$, then $\delta^\pm_{ij}=\frac12(S_{ii}+S_{jj})\pm S_{ij}$. Solving for $S$ we obtain
+\[
+ n^\top Sn=\sum_{i<j}\Big[\tfrac12\big(n_i^2+n_j^2-n_k^2\big)\big(\delta^+_{ij}+\delta^-_{ij}\big)+n_in_j\big(\delta^+_{ij}-\delta^-_{ij}\big)\Big].
+\]
+For each pair $i<j$ the two coefficients have the absolute sum $\max\{|n_i^2+n_j^2-n_k^2|,\,2|n_in_j|\}\le1$. The total is at most $3$.
+
+\emph{Octahedron.} Let the centre be the origin and the vertices $\sigma e_i/\sqrt2$, $\sigma=\pm1$, with the displacements $b_i+\sigma w_i$, as in the proof of \cref{lem:p3-isostatic}. The edge between $\sigma e_i/\sqrt2$ and $\sigma'e_j/\sqrt2$ has the first variation
+\[
+ \delta^{ij}_{\sigma\sigma'}=\tfrac1{\sqrt2}\Big[(w_i)_i+(w_j)_j+\sigma(b_i-b_j)_i-\sigma'(b_i-b_j)_j-\sigma\sigma'\big((w_i)_j+(w_j)_i\big)\Big].
+\]
+So the following means of the four variations belonging to a pair $\{i,j\}$, taken with signs, are
+\begin{gather*}
+ \mathsf a_{ij}=\tfrac14\sum_{\sigma,\sigma'}\delta^{ij}_{\sigma\sigma'}=\tfrac1{\sqrt2}\big((w_i)_i+(w_j)_j\big),\qquad\mathsf b_{ij}=\tfrac14\sum_{\sigma,\sigma'}\sigma\sigma'\,\delta^{ij}_{\sigma\sigma'}=-\tfrac1{\sqrt2}\big((w_i)_j+(w_j)_i\big),\\
+ \mathsf c_{ij}=\tfrac14\sum_{\sigma,\sigma'}\sigma\,\delta^{ij}_{\sigma\sigma'}=\tfrac1{\sqrt2}(b_i-b_j)_i,\qquad\mathsf c_{ji}=\tfrac14\sum_{\sigma,\sigma'}\sigma'\,\delta^{ij}_{\sigma\sigma'}=\tfrac1{\sqrt2}(b_j-b_i)_j .
+\end{gather*}
+On the piece spanned by the centre, which receives the displacement $m=\frac13(b_1+b_2+b_3)$, and by the vertices $\sigma_ie_i/\sqrt2$, the gradient $G$ of the interpolant has the columns $\sqrt2\,(w_i+\sigma_i(b_i-m))$. Since $(b_i-m)_i=\frac{\sqrt2}3(\mathsf c_{ij}+\mathsf c_{ik})$ and $(b_i-m)_j=\frac{\sqrt2}3(\mathsf c_{jk}-2\mathsf c_{ji})$,
+\begin{gather*}
+ G_{ii}=\mathsf a_{ij}+\mathsf a_{ik}-\mathsf a_{jk}+\tfrac23\sigma_i(\mathsf c_{ij}+\mathsf c_{ik}),\\
+ G_{ij}+G_{ji}=-2\,\mathsf b_{ij}+\tfrac23\big[\sigma_i(\mathsf c_{jk}-2\mathsf c_{ji})+\sigma_j(\mathsf c_{ik}-2\mathsf c_{ij})\big].
+\end{gather*}
+In $n^\top Gn=\sum_in_i^2G_{ii}+\sum_{i<j}n_in_j(G_{ij}+G_{ji})$ the coefficients of the means $\mathsf a$ have the absolute sum $\sum_{i<j}|n_i^2+n_j^2-n_k^2|\le3$, those of the means $\mathsf b$ at most $2$, and those of the means $\mathsf c$ at most $\frac23\cdot2+\frac23\cdot6=\frac{16}3$. Each mean is a combination of four variations with the coefficients $\pm\frac14$. The total is at most $\frac{31}3<11$.
+
+\emph{The bands.} We follow the proof of \cref{prop:p3-band}. The ball $B(0,2D)$ contains at most $(4D+1)^3\le125\,D^3$ points of $L$. Hence
+\begin{equation}\label{eq:p3-bandnumbers}
+ |r_{iD}|\le9\,\bar{\mathsf K}A_DD^{7/2},\qquad|\bar\alpha_D|\le21\,A_DD^4,\qquad\sum_e|c_{ie}|\le1375\,A_DD^4 ;
+\end{equation}
+for the first, $\frac12\big(2\bar{\mathsf K}(2D)^3D^{1/2}+125D^3\big)\le9\,\bar{\mathsf K}D^{7/2}$; for the second, $\frac1{12}\cdot2D\cdot125D^3\le21D^4$; for the third, $\frac12\cdot125D^3\cdot11\cdot2D=1375D^4$. In Step~2 the coefficient of $\eps^2$ in the estimate of $\ell_{ij}-|y|-\sum_c\kappa_{0y,c}d_{e(c)}$ is at most $2+88(2D+1)\le266\,D$, and Taylor's formula adds at most $A_D\eps^2$. There are at most $(4D+3)^3\le343\,D^3$ points $y$, the row carries the factor $\frac12$, and $\eps\le10\,C_{\mathsf c}(60D)^2(U_i+2\eta')$. So the part of $|\mathrm{Rem}_{iD}|$ that contains $U_i$ is at most
+\[
+ \tfrac12\cdot343\cdot267\cdot2\cdot(36000)^2\,C_{\mathsf c}^2\,A_DD^8U_i^2\ \le\ 1.2\cdot10^{14}\,C_{\mathsf c}^2\,A_DD^8U_i^2 .
+\]
+In Step~4 a ball of radius $a_0D$ contains at most $2\bar{\mathsf K}a_0^3D^{7/2}$ sites. The remainders therefore contribute at most $2.4\cdot10^{14}\,C_{\mathsf c}^2\,\bar{\mathsf K}a_0^3A_DD^{23/2}Q\le\bar{\mathsf K}a_0^3c^{-2}A_DD^{14}Q$ and multiples of $\mathcal R$; note $c^{-2}\ge(7000\cdot60^2)^2C_{\mathsf c}^2>6\cdot10^{14}\,C_{\mathsf c}^2$. The contacts that occur have regular endpoints, and a regular site has twelve contacts. So a mark receives at most $2\bar{\mathsf K}a_0^3D^{7/2}$ rejected sites and at most $12\cdot16\,\bar{\mathsf K}a_0^3D^{7/2}$ near contacts, and $2\cdot27\,\bar{\mathsf K}a_0^3D^{7/2}$ sites lie within $3a_0D$ of it. By \eqref{eq:p3-bandnumbers} the rejected sites and the near contacts contribute at most
+\[
+ \big(18\,\bar{\mathsf K}^2+21\cdot192\,\bar{\mathsf K}+54\cdot1375\,\bar{\mathsf K}\big)\,a_0^3A_DD^{15/2}\sum_\mu\sup_{B(\mu,3a_0D)}f\ \le\ 23\,\bar{\mathsf K}^2a_0^3A_DD^{15/2}\sum_\mu\sup_{B(\mu,3a_0D)}f .
+\]
+A point of $\mathfrak D$ receives at most $2\bar{\mathsf K}(K+1)^3\le3\,\bar{\mathsf K}K^3$ marks of the collar, so the last sum is at most $3\,\bar{\mathsf K}K^3B+H+c^{-2}D^6Q$, up to terms with $\#Z$, with the window errors and with the oscillations. Altogether the coefficients of $D^{14}A_DB$, $D^{14}A_DH$ and $D^{14}A_DQ$ are at most $\big(69\,\bar{\mathsf K}^3K^3+24\,\bar{\mathsf K}^2c^{-2}\big)a_0^3\le C_{\rm band}$.
+\end{proof}
+
+\subsection{The tests}\label{sec:p3-search}
+A sentence of the first-order theory of the ordered field of the real numbers with rational parameters is decidable: Tarski's algorithm determines in finitely many steps whether it is true \cite{Tar,BCR}. Algebraic numbers such as $\sqrt2$ and $\sqrt{2/3}$ are definable in this theory. The search uses five families of such sentences. We first explain why the objects that occur in them are accessible to the theory.
+\begin{itemize}[nosep]
+\item \emph{Barlow packings.} A Barlow packing with a marked point $p$ is a set $p+Q\Lambda_w$, where $Q\in\mathrm O(3)$ and $\Lambda_w$ is the packing with a layer in the plane $z_3=0$ that contains the origin and with the sequence $w\in\{1,2\}^{\Z}$ of the differences of successive offsets, in multiples of $b_0$. The set $\Lambda_w\cap B(0,t)$ depends on finitely many letters of $w$. So a statement about all Barlow packings, or about some Barlow packing, that involves only the points in a ball of fixed radius about $p$ is a finite conjunction, or disjunction, of statements about $(p,Q)\in\R^3\times\mathrm O(3)$. The same holds for ideal stars.
+\item \emph{Volumes.} The relation $t=|\mathsf P|$ for a convex polytope $\mathsf P$ with at most $m$ vertices is expressed by the existence of at most $2m$ simplices with disjoint interiors and with the union $\mathsf P$ whose volumes, given by determinants, add up to $t$: triangulate the boundary, which gives at most $2m-4$ triangles, and join them to an interior point. So the volumes of bounded Voronoi cells are definable functions of the sites. The same holds for the volumes and the shares of the reconstructed cells, which are unions of at most eight convex polytopes with disjoint interiors.
+\item \emph{Derivatives.} If a function on an open set is definable, then the statements that its partial derivatives through order two exist on a box and are bounded by a given number belong to the theory.
+\end{itemize}
+In the following tests the numbers in brackets are parameters, positive rational numbers or integers.
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item $[\delta_{\mathsf T},C_{\mathsf T}]$: \emph{the table test.} The assertion of \cref{lem:p3-table} holds with these two numbers.
+\item $[\eps_{\mathsf c},C_{\mathsf c}]$: \emph{the core test.} The assertions (a), (b) and (c) of \cref{lem:p3-distorted} hold with these numbers, and with some $\kappa_{\mathsf c}>0$, for every core that consists of the cells of a Barlow packing meeting an open ball of radius at most $20$ about one of its points.
+\item $[\mathsf r,\eps_\natural,\delta_\natural,C_\natural]$: \emph{the model test.} For each of the two models let $\mathsf N$ be the orthogonal complement of the infinitesimal rigid motions at $x^{\mathsf t}$, and $\mathsf V$ the set of the $q\in x^{\mathsf t}+\mathsf N$ with $|q_a-x_a|<\mathsf r$ for all $a$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $\mathsf F$ is injective on $\mathsf V$, and its differential is invertible on $\mathsf N$ at every point of $\mathsf V$;
+\item every tuple $p$ with $|p_a-x_a|\le\eps_\natural$ for all $a$ is the image of a point of $\mathsf V$ under a proper rigid motion, and $|\nabla\Phi_p-I|\le\frac12$ on every simplex of the model cell;
+\item every point of the box $[-2\delta_\natural,2\delta_\natural]^{\mathsf I_{\mathsf t}}$ is $\mathsf F(q)$ for some $q\in\mathsf V$ with $|q_a-x_a|\le\frac12\eps_\natural$ for all $a$;
+\item the functions $\mathsf{Vol}$, $\mathsf L_o$ and $\mathsf{sh}_a$ of \cref{lem:p3-model}, formed with the inverse $\mathsf q$ of $\mathsf F|_{\mathsf V}$, satisfy on $\mathsf B_{\mathsf t}$ the bounds of \cref{lem:p3-model}(d) with $C_\natural$, and $\mathsf L_o\ge1.3$.
+\end{enumerate}
+\item $[\eps;R_*,\delta_*]$: \emph{the inference test.} Every $1$-separated set $\Pi\subset B(0,R_*+2)$ with $0\in\Pi$, in which the star of every point of $\Pi\cap B(0,R_*)$ is $\delta_*$-ideal, has a two-way fit through the radius $14$ about $0$ with the error $\eps$.
+\item $[\eps_0,\xi_0,C_{\rm cr};\delta,\beta;R]$: \emph{the credit test.} Let $y_1,\dots,y_m$ be points of $B(0,R+30)$ which are $1$-separated and such that every point of $B(0,R+26)$ is within $3$ of one of them. Then there are numbers $B_{ij}=-B_{ji}$, $1\le i,j\le m$, which vanish if $|y_i-y_j|>11$, and numbers $c_i\ge0$ for the \emph{roots}, the indices $i$ with $|y_i|\le R$, such that for every root
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $|A_i|-v=c_i-\sum_jB_{ij}$ and $\sum_j|B_{ij}|\le C_{\rm cr}$, where $A_i$ is the Voronoi cell of $y_i$ in the list;
+\item $c_i\ge\beta$ if the star of $y_i$ in the list is not $\frac\delta4$-ideal;
+\item $c_i\ge\beta\sum_a(|y_{j_a}-y_i|-1)$ whenever twelve points $y_{j_a}$ of the list and an ideal star $\{u_a\}$ satisfy $|y_{j_a}-y_i-u_a|\le\eps_0$ for all $a$;
+\item $\sum_j|B_{ij}|\le C_{\rm cr}\,\xi$ whenever the list has a two-way fit with an error $\xi\le\xi_0$ through the radius $8$ about $y_i$.
+\end{enumerate}
+\end{enumerate}
+These are sentences about boundedly many real variables. A $1$-separated set in a ball of radius $t$ has at most $(2t+1)^3$ points, so in \textup{(T4)} and \textup{(T5)} there are finitely many cases according to the number of the points; the maps $\iota$ of the two-way fits are maps between finite sets; and in \textup{(T5)} the Voronoi cells of the roots are polytopes with boundedly many vertices, contained in the balls of radius $3$ about the roots. (If the cell of a root contained a point farther away, it would by convexity contain a point $x$ with $3<|x-y_i|<4$; but $x$ lies in $B(0,R+26)$ and is within $3$ of a point of the list.)
+
+\subsection{The search}
+Let $\mathfrak t$ be a finite tuple consisting of positive rational numbers
+\[
+ \delta_{\mathsf T},\ C_{\mathsf T},\ \eps_{\mathsf c},\ C_{\mathsf c},\ \mathsf r,\ \eps_\natural,\ \delta_\natural,\ C_\natural,\ \eps_0,\ \xi_0,\ C_{\rm cr},\ \delta_*,\ \delta,\ \beta,\ \tau,\ \zeta
+\]
+and of positive integers $R_*,L_0,J,n$. Put
+\begin{gather*}
+ \eps_{\rm fit}=\min\big\{\tfrac12\eps_0,\tfrac12\xi_0,\tfrac14\eps_{\mathsf c},\eps_\natural,\tfrac1{100}\big\},\qquad K=61+R_*+J,\qquad a_0=R_*+140,\\
+ c=\min\Big\{\frac\delta{30},\ \frac1{7000\cdot60^2\,C_{\mathsf c}}\Big\},\qquad\varkappa_0=8L_0+2R_*+520,\qquad\rho_0=\varkappa_0+3a_0+3K,
+\end{gather*}
+and let $C_{\mathsf P}$, $C_{\mathsf X}$, $C_{\rm band}$ be the rational numbers given in \cref{lem:p3-explicit}. The tuple is called \emph{admissible} if the following conditions hold.
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item The tests \textup{(T1)}$[\delta_{\mathsf T},C_{\mathsf T}]$, \textup{(T2)}$[\eps_{\mathsf c},C_{\mathsf c}]$ and \textup{(T3)}$[\mathsf r,\eps_\natural,\delta_\natural,C_\natural]$ are passed; $C_{\mathsf T}$, $C_{\mathsf c}$, $C_\natural$, $C_{\rm cr}\ge1$, $\eps_{\mathsf c}\le\frac1{20}$, $\eps_\natural,\delta_\natural\le\frac1{100}$, $\eps_0\le\frac18$ and $\beta\le1$.
+\item The test \textup{(T4)}$[\eps_{\rm fit};R_*,\delta_*]$ is passed, $R_*\ge14$ and $\delta_*\le\frac18$.
+\item $2C_{\mathsf T}\delta\le\min\{\delta_*,\eps_0,\frac1{20}\}$ and $\delta\le\min\big\{\frac12\delta_{\mathsf T},\ \frac{\xi_0}{4C_{\mathsf c}},\ \frac1{1000\,C_{\mathsf c}},\ \frac12\delta_\natural,\ \frac1{406\,C_\natural^2},\ \frac1{40}\big\}$.
+\item The test \textup{(T5)}$[\eps_0,\xi_0,C_{\rm cr};\delta,\beta;3L_0]$ is passed.
+\item $(2R_*+72)\,\tau\le1$, $8(C_{\mathsf P}+C_{\mathsf X})\,\tau\le\beta$, $L_0\ge100$, $\beta L_0\ge8C_{\mathsf P}$, $\tau J\ge2$ and $8(C_{\mathsf P}+C_{\mathsf X})K^3\,2^{-\lfloor\tau J\rfloor}\le\beta$.
+\item $\zeta\le\min\{\frac14\delta,\frac1{28}\eps_{\mathsf c},\frac14\eps_\natural\}$ and $8(C_{\mathsf P}+C_{\mathsf X})K^3\zeta\le\beta$.
+\item The integer $n$ satisfies
+\begin{equation}\label{eq:p3-explicit-exponent}
+\begin{gathered}
+ n\ \ge\ \max\Big\{110,\ \frac1{\delta_\natural},\ 406\,C_\natural^2,\ \frac4\zeta,\ \frac{540\,\bar{\mathsf K}K^3}\beta\Big\},\\
+ (1+\zeta)^n\ge7\Big(1+\frac n3\Big),\qquad8\cdot10^6\cdot2^{30}\,C_{\rm band}\,(1+n)^2\Big(\frac{50}{51}\Big)^n\le\beta .
+\end{gathered}
+\end{equation}
+\end{enumerate}
+\begin{theorem}[Effective selection \stR; \textup{(c)} given \textup{(K1)--(K6)}]\label{thm:p3-effective}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item It is decidable whether a tuple is admissible.
+\item If $\mathfrak t$ is admissible, then \cref{thm:p3-W} holds with the padding $\varkappa_0$, the radius $\rho_0$ and the threshold $s_0=n$. The proof of this implication does not use the inputs \textup{(K1)--(K6)}.
+\item Given \textup{(K1)--(K6)}, there is an admissible tuple.
+\end{enumerate}
+Consequently the search through all tuples, in the order of a fixed enumeration, terminates, given \textup{(K1)--(K6)}; and when it terminates, it returns an integer that is a sufficient threshold in \cref{thm:p3-W} for all comparison spaces at once. No bound for the running time is asserted, the search has not been carried out, and no numerical value is claimed.
+\end{theorem}
+\begin{proof}
+(a) The tests are decidable by \cref{sec:p3-search}, and the other conditions are inequalities between rational numbers.
+
+(b) Let $\mathfrak t$ be admissible. In the proof of \cref{thm:p3-W} we take the numbers of $\mathfrak t$ for the constants with the same names, and we check that everything that was used of these constants is available.
+
+\emph{The constants \textup{(C1)}.} \Cref{lem:p3-table}, and \cref{lem:p3-distorted} for the cores that occur in the proof, hold with the numbers of $\mathfrak t$ by \textup{(T1)} and \textup{(T2)}; the cores used in the proofs of \cref{lem:p3-chart,lem:p3-local,lem:p3-devcells} consist of the cells that meet an open ball of radius $9.5$ or $3$ about a point of the packing. \Cref{lem:p3-model} holds as well. By (i) of \textup{(T3)} and the inverse function theorem, $\mathsf F|_{\mathsf V}$ is a diffeomorphism onto an open set, which contains the box $[-2\delta_\natural,2\delta_\natural]^{\mathsf I_{\mathsf t}}$ by (iii); so its inverse $\mathsf q$ is of class $C^\infty$ near $\mathsf B_{\mathsf t}$, $\mathsf q(0)=x^{\mathsf t}$, and $|\mathsf q(d)_a-x_a|\le\frac12\eps_\natural$ on $\mathsf B_{\mathsf t}$ by (iii) and the injectivity. If $p$ is a tuple with $|p_a-x_a|\le\eps_\natural$ and $\mathsf F(p)\in\mathsf B_{\mathsf t}$, then $p=\mathsf gq$ with a proper motion $\mathsf g$ and $q\in\mathsf V$ by (ii), and $\mathsf F(q)=\mathsf F(p)$, so $q=\mathsf q(\mathsf F(p))$. This is \cref{lem:p3-model}(a). Parts (b) and (c) of that lemma and the values at $d=0$ in (d) were derived from (a); the smoothness of $\mathsf{Vol}$ follows from the bound for $\nabla\Phi_p$ in (ii), as there; and the bounds in (d) are (iv).
+
+\emph{The inference.} \Cref{lem:p3-inference} is used in the proofs of \cref{lem:p3-chart,lem:p3-local}, both times with the radius $14$ and the tolerance $\eps_{\rm fit}$. Let $\Pi$ be a $1$-separated set with $0\in\Pi$ such that the star of every point of $\Pi\cap B(0,R_*)$ in $\Pi$ is $\delta_*$-ideal. The star of such a point is the same in $\Pi\cap B(0,R_*+2)$, and a two-way fit through the radius $14\le R_*$ involves only the points of $\Pi$ in $B(0,14)$. So \textup{(T4)} gives the conclusion of the lemma.
+
+\emph{The conditions \textup{(C2)--(C7)}.} They hold by \textup{(E2)}, \textup{(E3)}, \textup{(E5)}, \textup{(E6)} and by the definitions of $\eps_{\rm fit}$ and $\varkappa_0$, with $\eta_*=\delta/30$; the number $\delta_0$ in \eqref{eq:p3-deltasharp} is replaced by $\min\{\delta_\natural,(406\,C_\natural^2)^{-1}\}$, as is allowed by \cref{lem:p3-explicit}(b).
+
+\emph{The credit.} \Cref{lem:p3-credit} is used only in the proof of \cref{lem:p3-chart}, for the set $Y_0$ constructed there. This set is $1$-separated and $3$-covering, the images of the sites of $B(i_\alpha,2L_0+11)$ lie in $B(\mathsf c,3L_0)$, and $\rho_2\ge4L_0+R_*+100\ge3L_0+30$; so the points of $Y_0$ in $B(\mathsf c,3L_0+30)$ are developed sites. The list of the points $y-\mathsf c$, $y\in Y_0\cap B(\mathsf c,3L_0+30)$, satisfies the hypotheses of \textup{(T5)} with $R=3L_0$: a point of $B(0,3L_0+26)$ is within $3$ of a point of $Y_0-\mathsf c$, which belongs to the list. For the images $y_i$ of the sites $i\in B(i_\alpha,2L_0)$, which are roots, the Voronoi cell in $Y_0$ and the one in the list agree, because both are contained in the ball of radius $3$ about $y_i$; the star and the two-way fits through the radius $8$ agree as well, for they depend only on the points within $9$ of $y_i$. We use the numbers $c_i$ and $B_{ij}$ provided by \textup{(T5)} in place of those of \cref{lem:p3-credit}. The proof of \cref{lem:p3-chart} then goes through, with the constant $\beta$ of $\mathfrak t$: in Step~3 the bound $c^\alpha_i\ge\beta z_i$ follows from (ii) and (iii) of \textup{(T5)}, and in Step~4 the bounds for the currents follow from (i) and (iv), since $\xi\le2C_{\mathsf c}\delta\le\xi_0$ by \textup{(E3)}.
+
+\emph{The choices of \cref{sec:p3-conclusion}.} The constants of \cref{lem:p3-explicit} are available. As $e^{-\tau J}\le2^{-\lfloor\tau J\rfloor}$, the conditions (2), (3) and (4) hold by \textup{(E5)} and \textup{(E6)}. So the estimate for $\sum_if_ir_i$ that precedes \eqref{eq:p3-W-Y} holds for $s\ge s_\sharp=\max\{19,1/\delta_0\}$, with $378\,\bar{\mathsf K}K^3$ for the term $CK^3$ in the bracket.
+
+\emph{The exponent.} Let $s\ge n$ be a real number. Then $s\ge s_\sharp$ by the first line of \eqref{eq:p3-explicit-exponent}. Since $P_s\ge2\sqrt2\,s$ and $378\cdot4/(2\sqrt2)<540$, the bound $s\ge540\,\bar{\mathsf K}K^3/\beta$ gives $378\,\bar{\mathsf K}K^3\le\frac\beta4P_s$. The function $(1+s)^2(\frac{50}{51})^s$ decreases for $s\ge110$, because $\frac2{1+s}\le\frac2{111}<\frac1{51}\le\log\frac{51}{50}$; and $\frac{10}{17}\cdot\frac53=\frac{50}{51}$. So the last condition of \eqref{eq:p3-explicit-exponent} gives
+\[
+ \gamma_s=C_{\rm band}\,10^6\,2^{30}(1+s)^2\Big(\frac{17}{10}\Big)^{-s}\ \le\ \frac\beta8\,(T')^{-s}\ \le\ \min\Big\{\frac\beta8P_s,\ \frac14P_s,\ \frac18(T')^{-s}\Big\},
+\]
+and \eqref{eq:p3-W-Y} follows. It remains to verify that the two brackets in \eqref{eq:p3-red-low} are positive. For $s\ge4/\zeta$ we have $\log(1+\zeta)\ge\frac\zeta2\ge\frac2s>\frac1{3+s}$; so $(1+\zeta)^s/(1+\frac s3)$ increases, and $(1+\zeta)^s\ge7(1+\frac s3)>e_s(1+\frac s3)=e_s+P_sv$ for $s\ge n$, by the second condition and \eqref{eq:p3-affine-e}. For $s\ge19$, $e_s+P_sv\ge6\,(1+\frac{19}3)=44$, while $C_\flat2^{3-s}\le34\,\bar{\mathsf K}\,2^{-16}<11$. No other lower bound for $s$ was used in the proof of \cref{thm:p3-W}.
+
+(c) We choose the numbers in the order of the proof of \cref{thm:p3-W}. The assertion of \cref{lem:p3-table} persists if $\delta_{\mathsf T}$ is decreased and $C_{\mathsf T}$ is increased, that of \cref{lem:p3-distorted} if $\eps_{\mathsf c}$ is decreased and $C_{\mathsf c}$ is increased (for part (b) this follows from its proof, in which $|\Phi_p-\mathrm{id}|\le\max_x|p_x-x|$), and up to isometries there are finitely many cores as in \textup{(T2)}; so there are rational numbers that pass \textup{(T1)} and \textup{(T2)}. For \textup{(T3)} we follow the proof of \cref{lem:p3-model}: for a small rational $\mathsf r$ the map $\mathsf F$ is injective with an invertible differential on $\mathsf V$; then (ii) holds for all small $\eps_\natural$, (iii) for all small $\delta_\natural$, and (iv) for all large $C_\natural$. Let $\eps_0$, $\xi_0$ and $C$ be the absolute constants of \cref{lem:p3-credit}, which rests on \textup{(K1)--(K6)}; the assertions of the lemma persist if the first two are decreased and the last is increased, so we may take them to be rational, and $C_{\rm cr}$ is this $C$.
+
+\Cref{lem:p3-inference} with the radius $14$ and the tolerance $\eps_{\rm fit}$ gives an integer $R_*\ge14$ and a rational $\delta_*\le\frac1{20}$ that pass \textup{(T4)}: the radius may be increased, and $\delta_*$ may be decreased by \cref{lem:p3-stars}(e). Choose a rational $\delta$ with \textup{(E3)}, and then a rational $\beta\le\frac{\sqrt2}{192}$ that is at most the constant $\beta$ which \cref{lem:p3-credit} provides for $\frac\delta4$ in place of $\delta$.
+
+With these numbers the test \textup{(T5)} is passed for every $R$. Let a list as in \textup{(T5)} be given, and let $F$ be a maximal set of points outside $B(0,R+26)$ at distance at least one from each other and from the list. The union $Y_0$ of the list and $F$ is $1$-separated. It is $3$-covering: the points of $B(0,R+26)$ are within $3$ of the list by assumption, and the others are within $1$ of $Y_0$ by the maximality of $F$. \Cref{lem:p3-credit}, applied to $Y_0$ with $\frac\delta4$ in place of $\delta$, provides numbers $B_{ij}$ and $c_i$. The points of $F$ are at distance at least $26$ from the roots. So for a root the entries $B_{ij}$ with $y_j\in F$ vanish, the Voronoi cell, which is contained in the ball of radius $3$ about the root, is the same in $Y_0$ and in the list, and so are the star and the fits through the radius $8$. Hence (i) to (iv) hold for the restriction of these numbers to the list.
+
+The numbers $C_{\mathsf P}$ and $C_{\mathsf X}$ are now determined. Choose $\tau$ small and $L_0$ large according to \textup{(E5)}; then $J$ so large that $\tau J\ge2$ and $8(C_{\mathsf P}+C_{\mathsf X})K^3\,2^{-\lfloor\tau J\rfloor}\le\beta$, where $K=61+R_*+J$; then $\zeta$ according to \textup{(E6)}. This fixes $C_{\rm band}$, and \textup{(E7)} holds for all large $n$.
+\end{proof}
+\begin{remark}[What the theorem says, and what it does not say]\label{rem:p3-effective}
+Part (b) reduces \cref{thm:p3-W} to a finite computation: a single admissible tuple, once found and verified, would prove the comparison without the inputs \textup{(K1)--(K6)}; these inputs guarantee that such a tuple exists. The computation is far beyond any practical reach. The test \textup{(T5)} quantifies over the positions of up to $(6L_0+61)^3$ points, and by \textup{(E5)}
+\[
+ L_0\ge8\,C_{\mathsf P}\ge8\cdot1.5\cdot10^7\cdot19302^4\cdot30^3>10^{29} .
+\]
+The integer returned would be enormous as well: $J\ge2/\tau\ge16\,C_{\mathsf P}$ gives $K>8\cdot10^{29}$, and then $n\ge540\,\bar{\mathsf K}K^3>10^{96}$. The theorem is a statement of principle about the proof of \cref{thm:p3-W}, whose constants were not optimised; it gives no information about the smallest exponent for which the comparison is true, and none about exponents of physical interest.
+\end{remark}
+\checked{The source \cite[Thm.~11.1]{OKU} states the search for its own form of the comparison proof, with other tests and other numerical values. The conditions \textup{(E1)--(E7)} and the constants of \cref{lem:p3-explicit} are those of the present proof. The arithmetic in \cref{lem:p3-explicit} and in \cref{rem:p3-effective}, and the bound for the coefficients of long bonds, for which random directions give the maxima $3$ on a tetrahedron and $3.06$ on the pieces of an octahedron, are confirmed numerically in \cref{app:comp}. The decidability of the first-order theory of the real numbers is Tarski's theorem.}
+
+\subsection{Two consequences of the comparison}
+\begin{corollary}[Periodic configurations \stR, given \cref{thm:p3-W}]\label{cor:p3-periodic}
+Let $s\ge s_0$, the threshold of \cref{thm:p3-W}. Let $X\subset\R^3$ be a set which is invariant under a lattice $\Gamma$ of translations and has $n$ points in a period, where $n$ is the covolume of $\Gamma$. Then its energy per point,
+\[
+ \frac1n\sum_{x\in X/\Gamma}\ \sum_{y\in X\setminus\{x\}}|x-y|^{-s},
+\]
+is at least $Z_{3,s}$, the energy per point of the lattice $L_3$.
+\end{corollary}
+\begin{proof}
+The spacing is $h=1$ and the contact length is $b=v^{-1/3}$. A periodic set with finitely many points in a period is $c_0$-separated and $R_0$-covering in contact units for some $c_0\le1\le R_0$, which depend on $X$; the threshold $s_0$ does not depend on them. Let $w_i=2v^{s/3}r_i$ be the rows \eqref{eq:p3-row}. The Voronoi cells of the points of a period have the total volume $n$, so the pressure terms add up to zero over a period, and
+\[
+ \sum_{i\in X/\Gamma}w_i=n\,\big(\mathsf e(X)-Z_{3,s}\big),
+\]
+where $\mathsf e(X)$ is the energy per point. Let $\mathsf L\ge1$, and let $f$ be the indicator function of the set of the sites of $X\cup Y$ in the cube $[0,\mathsf L]^3$; here $Y$ is the modified set of \cref{thm:p3-W}. In flat space $\cE=0$ (\cref{prop:p3-recognition}(c)), and the charges are nonnegative, so \eqref{eq:p3-W} gives $\sum_{i\in X}f_ir_i\ge-C_s\flux(f)$. The oscillation of $f$ over a ball $B(i,C_\flux D)$ is at most one, and it vanishes unless $i$ lies within $C_\flux Db$ of the boundary of the cube. The number of such sites is at most $C\,\mathsf L^2(1+D)$ if $C_\flux Db\le\mathsf L$ and at most $C(\mathsf L+D)^3\le CD^3$ otherwise, with a constant depending on $X$, and $q_i\le3$. Hence
+\[
+ \flux(f)\le C\sum_DD^{14-s}\,\mathsf L^2(1+D)^3\le C_s\,\mathsf L^2\qquad(s>18).
+\]
+On the other hand the cube contains $\mathsf L^3/n+O(\mathsf L^2)$ periods and $O(\mathsf L^2)$ further points, and the rows are bounded and periodic; so $\sum_{i\in X}f_ir_i=\frac{\mathsf L^3}n\sum_{i\in X/\Gamma}r_i+O(\mathsf L^2)$. Dividing by $\mathsf L^3$ and letting $\mathsf L\to\infty$ we obtain $\sum_{i\in X/\Gamma}r_i\ge0$.
+\end{proof}
+\noindent The corollary is stated for every periodic configuration; no uniform separation is needed, because the threshold of \cref{thm:p3-W} does not depend on the separation and the covering radius. It rests on the statements \textup{(K1)--(K6)} through \cref{thm:p3-W}.
+
+\begin{corollary}[Strain alone \stR]\label{rem:p3-strain}
+Let $\delta$, $\zeta$ be as in the proof of \cref{thm:p3-W}, and let $X\subset\R^3$ be a set which is $(1+\zeta)^{-1}$-separated and $R$-covering in contact units for some $R<2$, and all of whose sites are regular and of cubic type in the sense of \cref{sec:p3-marks}. Then, for every $s\ge s_0$ and every finitely supported weight $0\le f\le1$,
+\[
+ c_s\sum_if_iq_i-C_s\flux(f)\ \le\ \sum_if_ir_i\ \le\ C_s\Big(\sum_if_iq_i+\flux(f)\Big),\qquad q_i=\sum_{e\ni i}d_e^2 ,
+\]
+and the proof of this statement does not use the inputs \textup{(K1)--(K6)}.
+\end{corollary}
+\begin{proof}
+No site is deleted and no point can be added, so $Y=X$. In Euclidean space all window errors vanish and $Z=\emptyset$; by assumption $\mathfrak D=\emptyset$. Hence $\varrho\equiv\infty$, $\lambda\equiv0$, $g=f$, $Y_*=Y$, $B=M=H=0$, and the charges \eqref{eq:p3-charges} are $q_i=\sum_{e\ni i}d_e^2$. In the proof of \cref{thm:p3-W} the part $\sum_if_i\lambda_ir_i$ is absent, and the remaining part is estimated by \cref{prop:p3-short,prop:p3-band,lem:p3-cancel}. These rest on \cref{lem:p3-local,lem:p3-model,lem:p3-cells,lem:p3-devcells,lem:p3-patch,lem:p3-relabel}, which use \cref{lem:p3-stars,prop:p3-layers,lem:p3-barlow-cells,lem:p3-isostatic,lem:p3-inference,lem:p3-distorted,lem:p3-regdev}, the compactness remark in Step~1 of the proof of \cref{lem:p3-chart} and the bound for the oscillation of $\lambda$ in Step~2 of the proof of \cref{prop:p3-P}. None of these uses \textup{(K1)--(K6)}: \cref{lem:p3-credit} enters the proof of \cref{thm:p3-W} only through the relation \eqref{eq:p3-oldchart}, which is used in \cref{prop:p3-P} alone. The constants $\eps_0$, $\xi_0$ of \cref{lem:p3-credit} occur in the conditions \textup{(C2)}, \textup{(C3)} on $\delta$, but only as positive numbers.
+\end{proof}
+\noindent For a smooth metric the same argument applies if all sites are regular and of cubic type and all windows at scale one are accurate, with the window error $\cE$ retained in the two bounds.
+
+\subsection{An explicit estimate for affine deformations}
+The following statement is independent of everything else in this part. It uses the contact normalisation of \cref{sec:p3-units}: $L=2^{-1/2}D_3$ has twelve vectors of length one, the cell volume is $v=2^{-1/2}$, the half row is $e_s=\frac12\sum_{y\in L\setminus\{0\}}|y|^{-s}$ and $P_s=se_s/(3v)$. Let $\mathcal U$ be a set of six contact vectors, one from each pair $\pm u$, and $\|\cdot\|$ the Frobenius norm.
+\begin{proposition}[Pressure coercivity for affine lattices \stR]\label{prop:p3-affine}
+Let $F$ be a $3\times3$ matrix with positive determinant whose symmetric polar factor is $I+S$ with $\|S\|\le\frac1{100}$. For every real $s\ge12$,
+\begin{equation}\label{eq:p3-affine}
+ \frac s5\sum_{u\in\mathcal U}\big(|Fu|-1\big)^2\ \le\ \frac12\sum_{y\in L\setminus\{0\}}|Fy|^{-s}-e_s+P_sv\,(\det F-1)\ \le\ C_s\sum_{u\in\mathcal U}\big(|Fu|-1\big)^2,
+\end{equation}
+with $C_s=\frac{25}{12}\,e_s\big(s(s+1)(\frac{100}{99})^{s+2}+s\big)$.
+\end{proposition}
+\begin{proof}
+Only $I+S$ matters; let $\mathsf H=\|S\|\le\epsilon=\frac1{100}$, $a_u=u\cdot Su$ and $d_u=|(I+S)u|-1$.
+
+\emph{Step 1: strains.} The six vectors of $\mathcal U$ are $(e_i\pm e_j)/\sqrt2$, $i<j$, up to signs, so $\sum_uu\otimes u=2I$ and
+\[
+ \sum_u|Su|^2=2\mathsf H^2,\qquad\sum_ua_u^2=\tfrac12(\tr S)^2+\tfrac12\sum_iS_{ii}^2+2\sum_{i<j}S_{ij}^2\ \ge\ \tfrac12\mathsf H^2 .
+\]
+From $(1+d_u)^2-(1+a_u)^2=|Su|^2-a_u^2\ge0$ and $d_u+a_u\ge-2\epsilon$,
+\[
+ 0\le d_u-a_u\le\frac{|Su|^2}{2(1-\epsilon)} .
+\]
+Hence $(\sum_u(d_u-a_u)^2)^{1/2}\le\sum_u(d_u-a_u)\le\mathsf H^2/(1-\epsilon)$, and with $|d_u|\le|Su|$,
+\begin{equation}\label{eq:p3-affine-d}
+ \frac{12}{25}\,\mathsf H^2\le\sum_ud_u^2\le2\mathsf H^2 ;
+\end{equation}
+the lower bound holds because $(\sum_ud_u^2)^{1/2}\ge\mathsf H(2^{-1/2}-\frac1{99})\ge\frac{69}{99}\mathsf H$ and $(\frac{69}{99})^2>\frac{12}{25}$.
+
+\emph{Step 2: the half row beyond the contacts.} The squared lengths of the vectors of $L$ are integers; there are $12$ vectors of squared length $1$, $6$ of squared length $2$, $24$ of squared length $3$, and at most $(2^{n+3}+1)^3\le729\cdot2^{3n}$ vectors of length less than $2^{n+2}$, by disjoint balls of radius $\frac12$. For $s\ge12$ therefore
+\[
+ 0\le e_s-6\le3\cdot2^{-s/2}+12\cdot3^{-s/2}+\frac{729}2\sum_{n\ge0}2^{3n}2^{-(n+1)s}\le3\cdot2^{-s/2}+12\cdot3^{-s/2}+366\cdot2^{-s}.
+\]
+At $s=12$ the right-hand side is less than $0.1527<\frac16$. After multiplication by $(1-\epsilon)^{-s-2}$ each term is a constant times a power $\mathsf q^{s}$ with $\mathsf q<1$, so the product decreases in $s$; at $s=12$ it is less than $0.1527\cdot(\frac{100}{99})^{14}<0.176$. Thus
+\begin{equation}\label{eq:p3-affine-e}
+ e_s<\frac{37}6,\qquad(1-\epsilon)^{-s-2}(e_s-6)<\frac7{36}\qquad(s\ge12).
+\end{equation}
+\emph{Step 3: the three contributions.} Let $\Delta$ be the middle term of \eqref{eq:p3-affine}.
+\emph{Contacts.} For $|d|\le\epsilon$ and $\mathsf z=sd$ we have $(1+d)^{-s}\ge e^{-\mathsf z}$, and $e^{-\mathsf z}-1+\mathsf z\ge\mathsf z^2/2$ for $\mathsf z\le0$, while for $\mathsf z\ge0$, $e^{-\mathsf z}-1+\mathsf z=\int_0^{\mathsf z}(1-e^{-t})\,\dd t\ge\int_0^{\mathsf z}\frac t{1+t}\,\dd t\ge\frac{\mathsf z^2}{2(1+\mathsf z)}$. So
+\[
+ (1+d)^{-s}-1+sd\ \ge\ \frac{s^2d^2}{2(1+s\epsilon)} .
+\]
+The contacts contribute $\sum_u((1+d_u)^{-s}-1)$ to the half row, hence at least
+\[
+ -s\sum_ua_u-\frac{s\mathsf H^2}{1-\epsilon}+\frac{s^2}{2(1+s\epsilon)}\sum_ud_u^2 .
+\]
+\emph{Other vectors.} The Hessian of $x\mapsto|x|^{-s}$ has the eigenvalues $-s|x|^{-s-2}$ and $s(s+1)|x|^{-s-2}$, and $|y+tSy|\ge(1-\epsilon)|y|$. So for $|y|>1$
+\[
+ |(I+S)y|^{-s}\ \ge\ |y|^{-s}-s|y|^{-s-2}\,y\cdot Sy-\tfrac s2(1-\epsilon)^{-s-2}|y|^{-s}\mathsf H^2,
+\]
+and the half sum of the last terms is at least $-\frac s2\mathsf H^2(1-\epsilon)^{-s-2}(e_s-6)\ge-\frac{7}{72}s\mathsf H^2$ by \eqref{eq:p3-affine-e}.
+\emph{First order.} The linear terms of the contacts and of the other vectors add up to $-\frac s2\sum_y|y|^{-s-2}y\cdot Sy=-\frac s3e_s\tr S$, as in \cref{lem:pressure}.
+\emph{Pressure.} For a symmetric $3\times3$ matrix, $\det(I+S)=1+\tr S+\frac12((\tr S)^2-\mathsf H^2)+\det S$, and $|\det S|\le\frac12\epsilon\mathsf H^2$, the eigenvalues having absolute value at most $\epsilon$. So
+\[
+ P_sv\,(\det F-1)\ \ge\ \frac s3e_s\tr S-\frac s3e_s\cdot\frac{1+\epsilon}2\,\mathsf H^2\ \ge\ \frac s3e_s\tr S-\frac{37}{36}(1+\epsilon)\,s\mathsf H^2 .
+\]
+\emph{Step 4: the lower bound.} The first-order terms cancel. The three negative coefficients add up to
+\[
+ \frac{100}{99}+\frac7{72}+\frac{37}{36}\cdot\frac{101}{100}<2.146<\frac{13}6,
+\]
+and by \eqref{eq:p3-affine-d} the quadratic term of the contacts is at least $\frac{12}{25}\cdot\frac{s}{2(1+s\epsilon)}\,s\mathsf H^2$, where the factor increases with $s$ and equals $\frac{18}7$ at $s=12$. Hence
+\[
+ \Delta\ \ge\ \Big(\frac{18}7-\frac{13}6\Big)s\mathsf H^2=\frac{17}{42}\,s\mathsf H^2\ \ge\ \frac25\,s\mathsf H^2\ \ge\ \frac s5\sum_ud_u^2 .
+\]
+\emph{Step 5: the upper bound.} By Taylor's formula with the larger eigenvalue of the Hessian, the half row is at most $e_s-\frac s3e_s\tr S+\frac12s(s+1)(1-\epsilon)^{-s-2}e_s\mathsf H^2$, and $\det(I+S)-1-\tr S\le\frac12(3\mathsf H^2-\mathsf H^2)+\frac12\epsilon\mathsf H^2\le(1+\epsilon)\mathsf H^2$. So $\Delta\le e_s\big(\frac12s(s+1)(\frac{100}{99})^{s+2}+\frac s3(1+\epsilon)\big)\mathsf H^2$, and \eqref{eq:p3-affine-d} gives the claim.
+\end{proof}
+\noindent Since every site of an affine lattice has the same row, \eqref{eq:p3-affine} holds for sums of rows against nonnegative weights. The proposition shows, for $s\ge12$ and without any input from the theory of packings, that the excess row \eqref{eq:p3-row} of a homogeneously strained lattice is comparable to the squared contact strains; this is the model case of the charges of \cref{thm:p3-W}. A numerical test of \eqref{eq:p3-affine} is reported in \cref{app:comp}.

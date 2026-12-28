@@ -1,0 +1,365 @@
+% ---------------------------------------------------------------------
+\section{Microscopic rigidity}\label{sec:p2-rigidity}
+This section contains the first two steps of \cref{sec:p2-plan}: the lattice is optimal at every density, the local energy has no first variation, and the energy above the lattice value controls the strain. It corresponds to \cite[Sect.~4, Part~L, Sect.~R.2]{OKP}. Throughout, $M_{\mathsf H}$ denotes $M$ with the metric $\mathsf H^2g$; it has area $b_\triangle N$, area element $\dd A_{\mathsf H}$ and intrinsic distance $\ell$, and $\ell_{ij}=\ell(x_i,x_j)$. The letter $r$ denotes either $\ell$ or the chord distance multiplied by $\mathsf H$; always $r\le\ell$.
+
+\subsection{The lattice is optimal at every density}
+\begin{lemma}[Periodic comparison \stR, given \textup{(GM)}]\label{lem:p2-periodic}
+Let $X$ be a periodic set in the plane with $m$ points in a period cell of area $A_0$, and let $x=b_\triangle m/A_0$ be its density relative to $\Lambda$. Then the local energies \eqref{eq:p2-w} of the points of one period satisfy
+\[
+ \sum_{i=1}^mw_i\ \ge\ P^\triangle_\Phi\,A_0\,(x-1)^2\ \ge\ 0 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $v>0$, let $f=f_v$ be the function of \textup{(GM)} and $B_v=\widehat f(0)/b_\triangle$. Let $\Pi$ be the lattice of periods and $\Pi^*$ its dual. Sum $f$ over the ordered pairs of distinct points of $X$ whose first point lies in the period cell. Adding and subtracting the diagonal and applying the Poisson summation formula over $\Pi$,
+\[
+ \sum_{i=1}^m\sum_{j\ne i}f(x_i-x_j)=\frac1{A_0}\sum_{\xi\in\Pi^*}\widehat f(\xi)\Big|\sum_{i=1}^me^{2\pi i\xi\cdot x_i}\Big|^2-mf(0)\ \ge\ \frac{m^2}{A_0}\widehat f(0)-mf(0),
+\]
+since all terms of the sum over $\Pi^*$ are nonnegative and we keep the one at $\xi=0$. As $f$ lies below the Gaussian and $m/A_0=x/b_\triangle$, \eqref{eq:p2-GM-identity} gives
+\begin{equation}\label{eq:p2-gauss-periodic}
+ \sum_{i=1}^m\sum_{j\ne i}e^{-v|x_i-x_j|^2}\ \ge\ m\big[xB_v-f(0)\big]=m\big[\Theta(v)-1+(x-1)B_v\big].
+\end{equation}
+Apply this to the lattice $x^{-1/2}\Lambda$, which has relative density $x$ and for which the left-hand side is $m[\Theta(v/x)-1]$: the function $x\mapsto\Theta(v/x)-\Theta(v)-(x-1)B_v$ is nonnegative on $(0,\infty)$ and vanishes at $x=1$, so its derivative vanishes there, which gives
+\begin{equation}\label{eq:p2-Bv}
+ B_v=-v\,\Theta'(v)=\sum_{z\ne0}v|z|^2e^{-v|z|^2}.
+\end{equation}
+In particular $B_v$ does not depend on the choice of $f_v$, and \eqref{eq:p2-gauss-periodic} is an inequality between explicit measurable functions of $v$. Since $\Phi'(t)=-2t\int ve^{-vt^2}\dd\mu_\Phi$,
+\[
+ \int B_v\,\dd\mu_\Phi(v)=-\frac12\sum_{z\ne0}|z|\,\Phi'(|z|)=b_\triangle P^\triangle_\Phi,\qquad\int(\Theta(v)-1)\,\dd\mu_\Phi(v)=Z^\triangle_\Phi .
+\]
+Integrating \eqref{eq:p2-gauss-periodic} against $\mu_\Phi$ gives $\sum_{i=1}^m\sum_{j\ne i}\Phi(|x_i-x_j|)\ge mZ^\triangle_\Phi+m(x-1)b_\triangle P^\triangle_\Phi$; the left-hand side may be infinite. The cells of one period have total area $A_0$, so the pressure terms add up to $P^\triangle_\Phi(A_0-b_\triangle m)$. With $b_\triangle m=xA_0$ the sum of the $w_i$ is at least $P^\triangle_\Phi A_0[x(x-1)-(x-1)]=P^\triangle_\Phi A_0(x-1)^2$.
+\end{proof}
+\noindent Integrating the inequality for pairs of distinct points, and not the Gaussian energies themselves, avoids the divergent diagonal when $\Phi(0)=\infty$. No homogeneity of $\Phi$ is used. The lemma is \cite[Lemma~4.1]{OKP}; the proof above is complete.
+
+\subsection{The local energy has no first variation}
+\begin{lemma}[Rows of a nearly affine patch \stR]\label{lem:p2-novariation}
+Let $\Phi$ satisfy \eqref{eq:p2-profile}, \eqref{eq:p2-p} with $p>3$. Let $x_i$ be a site of a set $X$ in the plane, or in $M_{\mathsf H}$, with separation at least $q$ and covering radius at most $Q$; on the surface use normal coordinates at $x_i$ and the intrinsic distance. Let $D\ge1$ and let $\psi$ be a map from the disc of radius $D$ about the origin of the plane of $\Lambda$ into these coordinates with $\psi(0)=x_i$, bi-Lipschitz with constants in a fixed interval $[\Lambda_0^{-1},\Lambda_0]$ and with $|D^2\psi|\le\mathsf h$. Suppose that every point $\psi(z)$ with $z\in\Lambda$, $|z|\le D$, is a site, and that every site within distance $c_0D$ of $x_i$ is of this form. Let $B=D\psi(0)$ and $e=\dist(B,\SO(2))$. Then
+\begin{equation}\label{eq:p2-R5}
+ |w_i|\le C\big(e^2+\mathsf h+(1+D)^{2-p}\big)\quad\text{in the plane},\qquad|w_i|\le C\big(e^2+\mathsf h+\mathsf H^{-2}+(1+D)^{2-p}\big)\quad\text{on }M_{\mathsf H},
+\end{equation}
+with $C$ depending on $\Phi$, $q$, $Q$, $\Lambda_0$, $c_0$ and, on the surface, on $M$.
+\end{lemma}
+\begin{proof}
+For bounded $D$ the assertion is $|w_i|\le C$, which holds because the row $\sum_{j\ne i}\Phi(|x_i-x_j|)$ is bounded by separation and the decay of $\Phi$, and the cell lies in the ball of radius $Q$. So let $D\ge D_0(q,Q,\Lambda_0,c_0)$, and let $e$ be small; otherwise the bound is again trivial.
+
+\emph{The pair sum.} For $z\in\Lambda$, $|z|\le D$, Taylor's formula gives $|\psi(z)-x_i-Bz|\le\frac12\mathsf h|z|^2$; in normal coordinates at $x_i$ the distance from $x_i$ is the Euclidean norm. As $|\Phi'(t)|\le Ct^{-p-1}$ for $t\ge c$ and all lengths are comparable, $|\Phi(|\psi(z)-x_i|)-\Phi(|Bz|)|\le C\mathsf h|z|^{1-p}$, and $\sum_{z\ne0}|z|^{1-p}<\infty$ since $p>3$. The sites at distance at least $c_0D$ from $x_i$ contribute at most $C(1+D)^{2-p}$, by counting in dyadic annuli with the separation, and so do the lattice points with $|z|>c_0D/\Lambda_0$ to $\sum_z\Phi(|Bz|)$. Hence
+\[
+ \sum_{j\ne i}\Phi(|x_i-x_j|)=\sum_{z\ne0}\Phi(|Bz|)+O\big(\mathsf h+(1+D)^{2-p}\big).
+\]
+\emph{The affine lattice.} Write $B=R(I+C_0)$ with $R\in\SO(2)$ and $C_0$ symmetric, $|C_0|\le Ce$. The sum $\sum_{z\ne0}\Phi(|Bz|)$ does not change if $B$ is replaced by $I+C_0$; it is twice continuously differentiable in $C_0$ near $0$, by the bounds for $\Phi'$ and $\Phi''$, and by \cref{lem:p2-firstvar}
+\[
+ \sum_{z\ne0}\Phi(|Bz|)=Z^\triangle_\Phi-b_\triangle P^\triangle_\Phi\tr C_0+O(e^2).
+\]
+\emph{The cell.} The Voronoi cell of $x_i$ is contained in the ball of radius $Q$ and is determined by the sites within distance $2Q$, which are points $\psi(z)=x_i+Bz+O(\mathsf h)$ with $|z|\le2Q\Lambda_0$. In the plane it is the intersection of boundedly many half-planes whose boundaries are within $C\mathsf h$ of those for the lattice $x_i+B\Lambda$, and the area of such an intersection is a Lipschitz function of the half-planes; the cell of the lattice has area $b_\triangle\det B=b_\triangle(1+\tr C_0+O(e^2))$. On $M_{\mathsf H}$, in normal coordinates on a bounded ball the metric is Euclidean up to $O(\mathsf H^{-2})$ in $C^1$, the functions $y\mapsto\ell(y,x_j)^2-\ell(y,x_i)^2$ differ from their Euclidean counterparts by $O(\mathsf H^{-2})$ and have gradients bounded below, since $|x_j-x_i|\ge q$, and the area density is $1+O(\mathsf H^{-2})$. So $|V_i|=b_\triangle(1+\tr C_0)+O(e^2+\mathsf h)$ in the plane, with an additional $O(\mathsf H^{-2})$ on the surface.
+
+Adding the three parts, the terms $\mp b_\triangle P^\triangle_\Phi\tr C_0$ cancel.
+\end{proof}
+\noindent This is \cite[Lemma~4.2]{OKP} and (R5) of its Part~R. Compressing a crystal raises its pair energy to first order; the same compression shrinks the cells, and with the coefficient $P^\triangle_\Phi$ the two effects cancel. Passing from the intrinsic to the chord distance of an embedding changes the sum of the rows of an arrangement with fixed spacing bounds by $O(1)$ if $p>4$, and by $O(\mathsf H^{4-p})$, with a logarithm at $p=4$, if $3<p\le4$: at scaled distance $L\le c\mathsf H$ the relative difference of chord and arc is $O(L^2/\mathsf H^2)$, which gives per site $O(\mathsf H^{-2}\sum_{L\le c\mathsf H}L^{4-p}+\mathsf H^{2-p})$ over dyadic $L$.
+\begin{lemma}[Cuts \stR]\label{lem:p2-cut}
+Let $X$, $X'$ be two sets in the plane, or two subsets of $M_{\mathsf H}$, with separation at least $q$ and covering radius at most $Q$, and let $p>4$; for \textup{(a)} and \textup{(b)} it is enough that $p>2$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The local energies are bounded: $|w_i|\le C(\Phi,q,Q)$.
+\item If $X$ and $X'$ agree in the ball of radius $R\ge1$ about a common site, its local energies in the two sets differ by at most $C(1+R)^{2-p}$.
+\item If $X$ and $X'$ agree outside a set $\Sigma$ that is contained in the $C_1$-neighbourhood of a segment, or of an arc of a fixed smooth curve, of length $L$, then the sum of $|w_i-w_i'|$ over the common sites at distance at least $T\ge1$ from $\Sigma$ is at most
+\begin{equation}\label{eq:p2-R4}
+ C\big(L\,T^{3-p}+T^{4-p}\big).
+\end{equation}
+In particular cutting or replacing an arrangement along a line of length $L$ changes the sum of the local energies of the unchanged sites by $O(1+L)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The row is at most $\sum_k\#\{j:2^kq\le|x_i-x_j|<2^{k+1}q\}\,\Phi(2^kq)\le C\sum_k4^k(2^kq)^{-p}$, and the cell lies in the ball of radius $Q$. (b) Once $R\ge4Q$ the cell is the same in both sets, and the pairs beyond distance $R$ contribute at most $C\sum_{2^k\ge R}4^k2^{-kp}\le CR^{2-p}$ to either row. (c) There are at most $C(LR+R^2)$ sites at distance between $R$ and $2R$ from $\Sigma$, and by (b) each of them changes by at most $CR^{2-p}$. Summing over dyadic $R\ge T$ gives \eqref{eq:p2-R4}, since $p>4$.
+\end{proof}
+\noindent This is (R4) of \cite{OKP}. The same count shows where the condition $p>4$ comes from: the localisation of the energy along cuts requires $\sum_RR^{3-p}<\infty$. When two arrangements are joined along a cut, the sites near the cut must be rearranged so that the separation persists; this is done in \cref{lem:p2-patch}, at a cost proportional to the length of the cut and with a covering radius that grows by a factor two.
+
+\subsection{Spacing of minimisers}
+\begin{lemma}[Net bounds \stR]\label{lem:p2-spacing}
+Let $\Phi$ satisfy \eqref{eq:p2-profile} with $\Phi(t)=O(t^{-p})$, $p>2$. There are $0<q<Q$ depending only on $\Phi$ and $M$ such that every minimiser of $E_N$, for the intrinsic or the chord distance, has separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$; its rows $\sum_{j\ne i}\Phi(\mathsf H\dist(x_i,x_j))$ are bounded by a constant.
+\end{lemma}
+\begin{proof}
+Work in $M_{\mathsf H}$. There are $0<c\le C$ with $ct^2\le|B_t(x)|\le Ct^2$ for all $x$ and all $t$ up to the diameter, by compactness and normal coordinates, and chords and arcs are comparable: $\kappa\ell\le r\le\ell$ with a constant $\kappa\in(0,1]$, so that $\Phi(\ell)\le\Phi(r)\le\Phi(\kappa\ell)$. We write the proof for $r=\ell$; in general the upper bounds for sums and integrals of $\Phi$ hold with $\Phi(\kappa\,\cdot)$ in the place of $\Phi$, and the lower bounds as they stand. Let $X$ be a minimiser and $\rho_i$ the row of $x_i$. Moving $x_i$ to a point $y$ changes the energy by $2(\sum_{j\ne i}\Phi(\ell(y,x_j))-\rho_i)\ge0$.
+
+\emph{Rows.} Choose $c_2$ with $Cc_2^2\le\frac12b_\triangle$, and let $\Omega$ be the complement of the balls of radius $c_2$ about the sites other than $x_i$; then $|\Omega|\ge\frac12b_\triangle N$. Averaging the inequality over $y\in\Omega$,
+\[
+ \rho_i\le\frac{2}{b_\triangle N}\sum_{j\ne i}\int_{\ell(y,x_j)\ge c_2}\Phi(\ell(y,x_j))\,\dd A_{\mathsf H}(y)\le\frac2{b_\triangle}\sum_{k\ge0}C(2^{k+1}c_2)^2\,\Phi(2^kc_2)=:C_3<\infty .
+\]
+\emph{Separation.} $\Phi(\ell_{ij})\le\rho_i\le C_3$, and $\Phi(t)\uparrow\Phi(0)=\infty$ as $t\downarrow0$ by monotone convergence; so $\ell_{ij}\ge q$ with $\Phi(q)=C_3$.
+
+\emph{Covering.} By packing there is $C_4$, depending only on $c$, such that some pair of sites is at distance at most $C_4$; one of its points, $x_i$, has $\rho_i\ge\Phi(C_4)>0$. If no site lies within distance $t\ge1$ of a point $y$, then by the separation $\sum_{j\ne i}\Phi(\ell(y,x_j))\le\sum_{k\ge0}C(2^{k+1}t/q)^2\Phi(2^kt)\le C't^{2-p}$, and the inequality of the first paragraph gives $\Phi(C_4)\le C't^{2-p}$. This bounds $t$.
+\end{proof}
+\noindent This is the paragraph \emph{Spacing at minima} of \cite[Sect.~L.1]{OKP}; compare \cref{lem:p3-net}.
+
+\subsection{Strain}
+Let $X\subset M$ have separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$, and let $\mathsf H$ be larger than the number $\mathsf H_0(M,q,Q)$ of \cref{prop:p2-mesh}, as always when triangulations occur. Let $T$ be a triangulation that refines the dual of the intrinsic Voronoi diagram of $X$, that is, a triangulation of the intrinsic Delaunay polygons (\cref{sec:p2-geometry}). The \emph{strain} of $X$ is
+\begin{equation}\label{eq:p2-S}
+ S=S_T=\sum_{\{i,j\}\in T}(\ell_{ij}-1)^2 ,
+\end{equation}
+the sum over the edges of $T$, with lengths in contact units.
+\begin{proposition}[Strain coercivity \stR, given \textup{(GM)}]\label{prop:p2-strain}
+Assume \textup{(GM)}. For arrangements with separation at least $q\mathsf a$ and covering radius at most $Q\mathsf a$ there are constants $c>0$ and $C$, depending on $\Phi$, $M$, $q$ and $Q$, such that
+\[
+ E_N-NZ^\triangle_\Phi\ \ge\ c\,S-C\,\mathsf H^{2/3}\quad\text{if }p>\tfrac{10}3,\qquad E_N-NZ^\triangle_\Phi\ \ge\ c\,S-o(\mathsf H)\quad\text{for every }p>3,
+\]
+the term $o(\mathsf H)$ being uniform on this class of arrangements.
+\end{proposition}
+\begin{corollary}[Bounded strain \stR, given \textup{(GM)} and the upper bound]\label{cor:p2-strain}
+If $E_{\min}(N)-NZ^\triangle_\Phi\le C\mathsf H$, then minimisers satisfy $S\le C\mathsf H$: the strain measure, which puts the mass $\mathsf a(\ell_e-1)^2$ at the midpoint of each edge $e$ of $T$, has bounded total mass.
+\end{corollary}
+\begin{proof}
+Minimisers satisfy the spacing bounds by \cref{lem:p2-spacing}; apply \cref{prop:p2-strain}.
+\end{proof}
+\noindent The hypothesis of the corollary is the upper bound of \cref{thm:p2-recovery} for $p>4$ and of \cref{sec:p2-long} for $3<p\le4$. This is the compactness on which everything else rests: strain of order one per unit length is exactly what a finite length of interfaces carries.
+
+The bound of \cref{prop:p2-strain} has two sources. The minorants of \textup{(GM)}, transplanted to the surface patch by patch, bound the energy of every Gaussian from below by its lattice value; the transplantation costs $O(\mathsf H^{2/3})$. For steep Gaussians, which see only nearest neighbours, an elementary inequality for the overlap of discs shows that a bond of length $\ell$ costs at least a multiple of $(\ell-1)^2$ more than a lattice bond at the same density. Because $\Phi(0)=\infty$, the measure $\mu_\Phi$ has unbounded support, and a band of steep Gaussians of positive mass is always present. The proof occupies the rest of this section; it is Part~L of \cite{OKP}, which treats the larger class of profiles
+\begin{equation}\label{eq:p2-L1}
+\begin{gathered}
+ \Phi(t)=\int_{(0,\infty)}e^{-vt^2}\,\dd\mu_\Phi(v),\qquad\mu_\Phi\ge0,\qquad\Phi(t)<\infty\ \ (t>0),\\
+ \mu_\Phi\big((0,v]\big)\le Cv^{3/2}\quad(0<v\le1),
+\end{gathered}
+\end{equation}
+which contains the inverse cube. For $v>0$ put
+\[
+ \mathsf G_v=\sum_{i,j}e^{-vr_{ij}^2},\qquad\mathsf D_v=\mathsf G_v-N\Theta(v),
+\]
+the first sum including $i=j$. Then $E_N-NZ^\triangle_\Phi=\int\mathsf D_v\,\dd\mu_\Phi(v)$ whenever $E_N<\infty$, since $E_N=\int(\mathsf G_v-N)\dd\mu_\Phi$, $Z^\triangle_\Phi=\int(\Theta(v)-1)\dd\mu_\Phi$ and the second integral converges absolutely. The \emph{reference correction} is
+\begin{equation}\label{eq:p2-L2}
+ R_{\mathsf H}=\int_{(0,1]}\mathsf B_v\,\dd\mu_\Phi(v),\qquad\mathsf B_v=\frac1{b_\triangle^2}\iint_{M_{\mathsf H}^2}e^{-vr(x,y)^2}\,\dd A_{\mathsf H}(x)\,\dd A_{\mathsf H}(y)-\frac{N\pi}{b_\triangle v}.
+\end{equation}
+\begin{theorem}[Strain bound for mixtures \stR, given \textup{(GM)}]\label{thm:p2-L3}
+Assume \textup{(GM)}, let $\Phi$ satisfy \eqref{eq:p2-L1} and let $\mu_\Phi$ have unbounded support. On arrangements with fixed separation and covering radius in contact units,
+\begin{equation}\label{eq:p2-L3}
+ E_N\ \ge\ NZ^\triangle_\Phi+R_{\mathsf H}+c\,S_T-o(\mathsf H),\qquad c>0,
+\end{equation}
+with $o(\mathsf H)$ uniform on this class. Moreover $R_{\mathsf H}=O(\mathsf H)$, and $R_{\mathsf H}=o(\mathsf H)$ if $\mu_\Phi((0,v])=o(v^{3/2})$ as $v\to0$. If $\int_{(0,1]}v^{-5/3}\dd\mu_\Phi<\infty$, then $E_N\ge NZ^\triangle_\Phi+cS_T-C\mathsf H^{2/3}$.
+\end{theorem}
+\noindent \Cref{prop:p2-strain} is the case \eqref{eq:p2-p}: for $p>3$ the measure satisfies $\mu_\Phi((0,v])=o(v^{3/2})$, and $\int_{(0,1]}v^{-5/3}\dd\mu_\Phi<\infty$ if $p>\frac{10}3$, by an integration by parts. The closed surface may have curvature of either sign. Positivity of the excess at order $\mathsf H$ requires in addition a geometric obstruction that forces $S_T\gtrsim\mathsf H$; this is the subject of \cref{sec:p2-orientation}.
+
+\subsection{Uniform estimates for the minorants}
+\begin{lemma}[Moments \stR, given \textup{(GM)}]\label{lem:p2-moments}
+Let $f=f_v$ be as in \textup{(GM)}, and for $j\in\{0,2\}$ let $\mathsf M_j(v)=v^{-1-j/2}$ for $v\le1$ and $\mathsf M_j(v)=ve^{-v}$ for $v>1$. Then
+\begin{equation}\label{eq:p2-L5}
+ \int_{\R^2}|x|^j|f(x)|\,\dd x\le C\,\mathsf M_j(v),\qquad0\le f(0)\le\frac{\widehat f(0)}{b_\triangle}=B_v\le C\,\mathsf M_0(v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\int f=\widehat f(0)\ge0$. The Fourier transform of $|x|^2f$ is $-\Delta\widehat f/(4\pi^2)$, and the Poisson summation formula gives
+\[
+ 0<\sum_{w\in\Lambda}|w|^2e^{-v|w|^2}=\sum_{w\in\Lambda}|w|^2f(w)=-\frac1{4\pi^2b_\triangle}\sum_{\xi\in\Lambda^*}\Delta\widehat f(\xi).
+\]
+Every $\xi\in\Lambda^*\setminus\{0\}$ is a minimum of $\widehat f\ge0$, so $\Delta\widehat f(\xi)\ge0$ there, and therefore $\int|x|^2f=-\Delta\widehat f(0)/(4\pi^2)>0$. For $j=0,2$ the integral of $|x|^jf$ is thus nonnegative, so $\int|x|^j|f|\le2\int|x|^jf_+$, and $f_+\le e^{-v|x|^2}$. For $v\le1$ this gives $2\pi/v$ and $2\pi/v^2$. Let $v>1$. Since $\widehat f\ge0$, $|f|\le f(0)$, and $f(0)\ge0$; by \eqref{eq:p2-GM-identity}, $f(0)\le\widehat f(0)/b_\triangle=B_v$, and $B_v=\sum_{w\ne0}v|w|^2e^{-v|w|^2}\le Cve^{-v}$ by \eqref{eq:p2-Bv}. So the part of $\int|x|^jf_+$ in the unit disc is at most $Cve^{-v}$, and the part outside is at most $\int_{|x|>1}|x|^je^{-v|x|^2}\le Ce^{-v}$. For $v\le1$, $B_v\le C/v$ by comparison of the sum with an integral.
+\end{proof}
+\noindent This is (L5), (L6) of \cite{OKP}. No bound on Schwartz seminorms of $f_v$, uniform in $v$, is needed anywhere, and no measurable dependence of $f_v$ on $v$.
+
+\subsection{Equal-area charts and the bound for the negative part}
+\begin{proposition}[Negative part \stR, given \textup{(GM)}]\label{prop:p2-L7}
+Assume \textup{(GM)}. There are $C$, $c_1>0$ such that for all sufficiently large $\mathsf H$ and \emph{all} sets of $N$ points of $M$, with multiplicity allowed,
+\begin{equation}\label{eq:p2-L7}
+ (-\mathsf D_v)_+\le CN\begin{cases}v^{-1}\min\{1,(\mathsf H^2v)^{-2/3}\}&0<v\le1,\\[2pt]\mathsf H^{-4/3}e^{-c_1v}&v\ge1.\end{cases}
+\end{equation}
+On a compact interval $I\subset(0,\infty)$, $\mathsf D_v\ge\frac12(\mathsf U_v+\mathsf T_v)-C_I\mathsf H^{2/3}$ with the nonnegative quantities $\mathsf U_v$, $\mathsf T_v$ defined in the proof.
+\end{proposition}
+\begin{proof}
+Constants depend on $M$, on $\phi$ and on the constants of \eqref{eq:p2-L5}.
+
+\emph{Step 1: trivial range.} If $0<v\le1$ and $\mathsf H^2v$ is bounded by a fixed constant $\mathsf y_0$, use $\mathsf G_v\ge0$ and $\Theta(v)\le C/v$.
+
+\emph{Step 2: charts that preserve area.} Otherwise let $\delta=(\mathsf H^2v)^{-1/6}$ for $v\le1$, the threshold $\mathsf y_0$ of Step~1 being so large that $\delta$ is below a small fixed chart radius, and $\delta=\mathsf H^{-1/3}$ for $v>1$; let $\mathsf L=\mathsf H\delta$. In polar coordinates at $z\in M$ for the metric $g$, with distance $t$ and direction $\varpi$, write $\dd A=j_z(t,\varpi)\,\dd t\,\dd\varpi$, and define the planar chart
+\[
+ \psi_z(x)=\rho\,\varpi,\qquad\rho^2=2\int_0^tj_z(s,\varpi)\,\dd s,\qquad P_z=\mathsf H\psi_z .
+\]
+Here the unit tangent vectors at $z$ are identified with the unit vectors of the plane by an orthonormal frame at $z$; another frame changes $\psi_z$ by a rotation of the plane, and all quantities formed below with $\psi_z$ are invariant under such rotations, because $\phi$ and $f$ are radial. Since $\rho\,\dd\rho\,\dd\varpi=j_z\,\dd t\,\dd\varpi$, the map $\psi_z$ preserves area, and $P_z$ maps the area of $M_{\mathsf H}$ to planar area. If $y$ are normal coordinates at $z$ and $\theta_z$ is the density of the area in them, then $\rho^2/t^2=2\int_0^1\sigma\,\theta_z(\sigma y)\,\dd\sigma$; so, for frames that depend smoothly on $z$, $\psi_z(x)$ is a smooth function of $z$ and $x$ together, for $x$ in a ball of fixed radius about $z$, and a diffeomorphism of this ball onto its image. Along a unit speed geodesic from $z$, with the curvature $k(\tau)$ at the parameter $\tau$, the function $j=j_z(\cdot,\varpi)$ solves the Jacobi equation $j''+kj=0$ with $j(0)=0$, $j'(0)=1$. Hence $j(s)=s-\int_0^s(s-\tau)\tau k(\tau)\,\dd\tau+O(s^5)$, and
+\begin{equation}\label{eq:p2-rho}
+ \rho^2=t^2-\int_0^t\tau(t-\tau)^2k(\tau)\,\dd\tau+O(t^6).
+\end{equation}
+In particular $\rho=t-K(z)t^3/24+O(t^4)$. The radial stretch $\partial_t\rho=j_z/\rho$ of $\psi_z$ is $1-K(z)t^2/8+O(t^3)$, the transverse stretch $\rho/j_z$ is its inverse, and the mixed term $\partial_\varpi\rho/j_z$ is $O(t^3)$, because $\rho^2/t^2$ is a smooth function of $y$ whose terms up to the second order are radial. Hence for $w=\exp_x^{-1}z$ and a unit tangent vector $e$ at $x$
+\begin{equation}\label{eq:p2-L8}
+ |D\psi_z(x)e|^2=1+\frac{K(x)}4\big(|w|^2-2(w\cdot e)^2\big)+\mathsf c_3(x,e;w)+O(|w|^4),
+\end{equation}
+uniformly, where $\mathsf c_3$ is a homogeneous cubic polynomial in $w$: the left-hand side is a smooth function of $x$, $e$ and $w$, and its expansion to the second order follows from the two stretches. The covariant Hessian of $\psi_z$ vanishes at $z$, where $\psi_z$ agrees with the normal coordinates to the second order, and it is $O(t)$.
+
+\emph{Step 3: averaging over the centres.} Let $0\le\phi\le1$ be a smooth radial function supported in the unit disc and equal to one on the disc of radius $\frac12$, $A_\phi=\int\phi^2$, $\phi^2(u)=F(|u|^2)$, $\phi_{\mathsf L}(u)=\phi(u/\mathsf L)$, $\mathsf w_z(x)=\phi_{\mathsf L}(P_zx)$, extended by zero, and $\langle\cdot\rangle=\int_M(\cdot)\,\dd A(z)/(A_\phi\delta^2)$. We claim that
+\begin{equation}\label{eq:p2-L9}
+ \mathsf m^2(x):=\langle\mathsf w_z(x)^2\rangle=1+O(\delta^4),\qquad\big\langle\mathsf w_z(x)^2\big(|D\psi_z(x)e|^2-1\big)\big\rangle=O(\delta^4).
+\end{equation}
+For the first identity exchange the roles of $z$ and $x$ inside the cut-off: $\int_M\phi^2(\psi_x(z)/\delta)\,\dd A(z)=A_\phi\delta^2$, because $\psi_x$ preserves area. Let $w=\exp_x^{-1}z$ and $t=|w|$. The points $z$ and $x$ are joined by one geodesic, and \eqref{eq:p2-rho}, applied along it from $z$ and from $x$, gives
+\[
+ |\psi_z(x)|^2-|\psi_x(z)|^2=-\int_0^t\tau(t-\tau)(t-2\tau)\,k(\tau)\,\dd\tau+O(t^6)=\frac{t^5}{60}\,k'(t/2)+O(t^6),
+\]
+where $k$ is the curvature along the geodesic from $z$ to $x$: the weight $\tau(t-\tau)(t-2\tau)$ is odd about the midpoint, and $\int_0^t\tau(t-\tau)(t-2\tau)(\tau-t/2)\,\dd\tau=-t^5/60$. As $k'(t/2)=-\nabla K(x)\cdot w/|w|+O(|w|)$, the difference is $\mathsf q_5(w)+O(|w|^6)$ with the odd quintic $\mathsf q_5(w)=-\frac1{60}|w|^4\,\nabla K(x)\cdot w$. Both squared radii are $|w|^2+O(|w|^4)$. So the difference of the two cut-offs is $F'(|w|^2/\delta^2)\,\mathsf q_5(w)/\delta^2+O(\delta^4)$ for $|w|\le2\delta$, and it vanishes for $|w|>2\delta$. The first term is odd in $w$ and of size $O(\delta^3)$; it integrates to zero against the Lebesgue measure of the normal coordinates $w$ at $x$, and $\dd A(z)=(1+O(|w|^2))\,\dd w$. Dividing the integral over $\{|w|\le2\delta\}$ by $A_\phi\delta^2$ gives the first identity. For the second identity replace $\mathsf w_z(x)^2$ by $F(|w|^2/\delta^2)$ and $\dd A(z)$ by $\dd w$; this changes the integrand by $O(\delta^2)$ times the quantity $|D\psi_z(x)e|^2-1=O(\delta^2)$. After the replacement the quadratic term of \eqref{eq:p2-L8} integrates to zero, because the circular mean of $(w\cdot e)^2$ is $\frac12|w|^2$; the cubic term is odd; and the remainder is $O(\delta^4)$.
+
+\emph{Step 4: transplanting a pair.} Let $x,y\in M$ with $0<\ell(x,y)\le4\mathsf L$, let $e$ be the initial direction of the shortest geodesic $\mathsf c$ from $x$ to $y$, of length $\mathsf d=\ell(x,y)/\mathsf H\le4\delta$ in the metric $g$, and let $z$ be a centre in the support of $\mathsf w_z(x)$ or of $\mathsf w_z(y)$; the chart at $z$ contains both points. Let $\mathsf Q=|P_zx-P_zy|^2/\ell(x,y)^2$. The derivative of $s\mapsto D\psi_z(\mathsf c(s))\mathsf c'(s)$ is the covariant Hessian of $\psi_z$ on $(\mathsf c',\mathsf c')$, which is $O(\delta)$; so $\psi_z(y)-\psi_z(x)=\mathsf d\,D\psi_z(x)e+O(\delta\mathsf d^2)$, and
+\[
+ \mathsf Q=|D\psi_z(x)e|^2+O(\delta\ell/\mathsf H),\qquad|\mathsf Q-1|\le C\delta^2,
+\]
+by \eqref{eq:p2-L8}. Let $s=v\ell^2$. As $e^{-a}\le1-a+\frac12a^2e^{|a|}$ and $s|\mathsf Q-1|\le\frac12s$ for small $\delta$, we have $e^{-s\mathsf Q}\le e^{-s}(1-s(\mathsf Q-1))+Cs^2\delta^4e^{-s/2}$. With $2\mathsf w_z(x)\mathsf w_z(y)\le\mathsf w_z(x)^2+\mathsf w_z(y)^2$, with \eqref{eq:p2-L9} at $x$ and, in the same way, at $y$,
+\begin{equation}\label{eq:p2-L10}
+ \big\langle\mathsf w_z(x)\mathsf w_z(y)\,e^{-v|P_zx-P_zy|^2}\big\rangle\le e^{-s}+Ce^{-s/2}\big[(1+s+s^2)\delta^4+s\delta\ell/\mathsf H\big]\le e^{-vr^2}+C\delta^4e^{-v\ell^2/4}.
+\end{equation}
+For the last step, $r\le\ell$; $(1+s+s^2)e^{-s/2}\le Ce^{-s/4}$; and $s\ell e^{-s/2}\le Cv^{-1/2}e^{-s/4}$, while $\delta/(\mathsf H\sqrt v)\le\delta^4$ by the choice of $\delta$. If $\ell(x,y)>4\mathsf L$, the product $\mathsf w_z(x)\mathsf w_z(y)$ vanishes for all $z$, because the two points of a chart at which the cut-off does not vanish are at distance less than $4\mathsf L$; and for $x=y$ the left-hand side is $\mathsf m^2(x)\le1+C\delta^4$. So \eqref{eq:p2-L10} holds for all pairs of points.
+
+\emph{Step 5: the Fourier square.} In the chart at $z$ write $\mathsf w_i=\mathsf w_z(x_i)$, $P_i=P_zx_i$, omitting the points of weight zero, and let $g_v=e^{-v|\cdot|^2}$,
+\begin{gather*}
+ \nu_z=\sum_i\mathsf w_i\delta_{P_i}-b_\triangle^{-1}\phi_{\mathsf L}(u)\,\dd u,\\
+ \mathsf U_v=\Big\langle\int\widehat f(\xi)\,|\widehat{\nu_z}(\xi)|^2\,\dd\xi\Big\rangle,\qquad
+ \mathsf T_v=\Big\langle\sum_{i\ne j}\mathsf w_i\mathsf w_j\,(g_v-f)(P_i-P_j)\Big\rangle .
+\end{gather*}
+Both are nonnegative by \textup{(GM)}. Expand $\int\widehat f|\widehat{\nu_z}|^2=\iint f(u-u')\,\dd\nu_z(u)\,\dd\nu_z(u')$ into the discrete sum, the cross term and the diffuse term. As $f$ is radial, its first moments vanish, and Taylor's formula with the second moment of \eqref{eq:p2-L5} gives $f*\phi_{\mathsf L}=\widehat f(0)\phi_{\mathsf L}+O(\mathsf L^{-2}\mathsf M_2)$ uniformly. After averaging, the cross term, counted once, is therefore $b_\triangle^{-1}\widehat f(0)\sum_i\mathsf m^2(x_i)+O(N\mathsf L^{-2}\mathsf M_2)$, since $\mathsf w_i\phi_{\mathsf L}(P_i)=\mathsf w_i^2$ and $\langle\mathsf w_i\rangle=O(1)$; the diffuse term is $b_\triangle^{-2}\big(\widehat f(0)A_\phi\mathsf L^2+O(\mathsf M_2)\big)\langle1\rangle=N\widehat f(0)/b_\triangle+O(N\mathsf L^{-2}\mathsf M_2)$, since $\langle1\rangle=b_\triangle N/(A_\phi\mathsf L^2)$; and the diagonal of the discrete sum is $f(0)\sum_i\mathsf m^2(x_i)$. Hence
+\[
+ \Big\langle\sum_{i\ne j}\mathsf w_i\mathsf w_j\,g_v(P_i-P_j)\Big\rangle=\mathsf U_v+\mathsf T_v+\Big(\frac{2\widehat f(0)}{b_\triangle}-f(0)\Big)\sum_i\mathsf m^2(x_i)-\frac{N\widehat f(0)}{b_\triangle}+O\big(N\mathsf L^{-2}\mathsf M_2\big).
+\]
+By \eqref{eq:p2-L9}, \eqref{eq:p2-L5} and \eqref{eq:p2-GM-identity} the two middle terms are $N(\Theta(v)-1)+O(N\delta^4\mathsf M_0)$. By \eqref{eq:p2-L10}, summed over the ordered pairs of distinct indices, the left-hand side is at most $\mathsf G_v-N+C\delta^4(\mathsf G^\ell_{v/4}-N)$, where $\mathsf G^\ell_u=\sum_{i,j}e^{-u\ell_{ij}^2}$. This gives
+\begin{equation}\label{eq:p2-L11}
+ \mathsf D_v\ \ge\ \mathsf U_v+\mathsf T_v-C\big[N\delta^4\mathsf M_0+N\mathsf L^{-2}\mathsf M_2+\delta^4(\mathsf G^\ell_{v/4}-N)\big].
+\end{equation}
+
+\emph{Step 6: absorbing the last term.} At these scales $\mathsf G^\ell_{v/8}\le C\mathsf G^\ell_v\le C\mathsf G_v$. Indeed, take a maximal $v^{-1/2}$-separated set of points of $M_{\mathsf H}$, assign every site to a nearest point of this set, and let $n_k$ be the numbers of the sites of the resulting cells. Two sites of one cell are at distance at most $2v^{-1/2}$, so $\mathsf G^\ell_v\ge e^{-4}\sum_kn_k^2$. Two sites of the cells $k$, $k'$, whose centres are at distance $\mathsf mv^{-1/2}$, are at distance at least $(\mathsf m-2)_+v^{-1/2}$; with $2n_kn_{k'}\le n_k^2+n_{k'}^2$ this gives $\mathsf G^\ell_{v/8}\le C\sum_kn_k^2$, because the number of the centres within the distance $\mathsf mv^{-1/2}$ of a given one is at most $C(\mathsf m+1)^2$, by packing, and $\sum_{\mathsf m}(\mathsf m+1)^2e^{-(\mathsf m-2)_+^2/8}<\infty$. For $v\le1$ substitute $\mathsf G_v=N\Theta(v)+\mathsf D_v$ in \eqref{eq:p2-L11} and move the term $C\delta^4\mathsf D_v$ to the left. Since $\mathsf L^{-2}\mathsf M_2=\delta^4/v$, $\mathsf M_0=1/v$ and $\Theta(v)\le C/v$, this proves \eqref{eq:p2-L7} for $v\le1$. For $v>1$ and $\mathsf D_v<0$ split the pairs at $\ell=\frac12$:
+\[
+ \mathsf G^\ell_{v/4}-N\le e^{3v/16}(\mathsf G_v-N)+e^{-v/32}\mathsf G^\ell_{v/8}\le CNe^{-c_1v},
+\]
+using $\mathsf G_v-N<N(\Theta(v)-1)=O(Ne^{-v})$ and $\mathsf G^\ell_{v/8}\le C\mathsf G_v\le CN$; with $\delta^4=\mathsf H^{-4/3}$, $\mathsf L^{-2}=\mathsf H^{-4/3}$ and $\mathsf M_0=\mathsf M_2=ve^{-v}$ this proves \eqref{eq:p2-L7} for $v>1$. On a compact interval $I$ the inequality \eqref{eq:p2-L11}, rearranged in the same way, gives the last assertion, because $N\delta^4\le C_I\mathsf H^{2/3}$ there.
+\end{proof}
+\checked{This is the argument of \cite[Part~L]{OKP}, with the following details supplied: the expansion \eqref{eq:p2-rho} and the resulting odd quintic in the difference of the two squared chart radii, on which the first cancellation of \eqref{eq:p2-L9} rests; the reduction of the second cancellation to the circular mean of \eqref{eq:p2-L8}; the estimate of $\mathsf Q$ through the Hessian of the chart; and the elementary inequality for the exponential. The integral $\int_0^1u(1-u)(1-2u)(u-\frac12)\,\dd u=-\frac1{60}$ and the stretches of the chart were recomputed.}
+
+\begin{lemma}[Equidistribution \stR, given \textup{(GM)}]\label{lem:p2-equi}
+Assume \textup{(GM)} and \eqref{eq:p2-L1}. If along a sequence of arrangements $\int(-\mathsf D_v)_+\dd\mu_\Phi=o(N)$ and $E_N\le NZ^\triangle_\Phi+o(N)$, then the empirical measures $\nu_N=N^{-1}\sum_i\delta_{x_i}$ converge weakly to the normalised area $\sigma=\dd A/A$.
+\end{lemma}
+\begin{proof}
+The hypothesis $E_N\le NZ^\triangle_\Phi+o(N)$ includes that $E_N$ is finite, so $\int\mathsf D_v\,\dd\mu_\Phi=E_N-NZ^\triangle_\Phi$. Let $\mathsf h$ be smooth on $M$ with $\int\mathsf h\,\dd\sigma=0$, and $\lambda\in\R$. Fix a compact interval $I\subset(0,\infty)$ with $\mu_\Phi(I)>0$, and let $v\in I$; then $\delta\to0$ uniformly on $I$. In Step~5 of the proof of \cref{prop:p2-L7} replace the measure $\nu_z$ by $\nu_z^\lambda=\sum_i\mathsf w_i\delta_{P_i}-b_\triangle^{-1}(1+\lambda\mathsf h(z))\phi_{\mathsf L}(u)\,\dd u$. Again $\int\widehat f\,|\widehat{\nu^\lambda_z}|^2\ge0$ and $f\le g_v$. In the expansion the cross term now carries the factor $1+\lambda\mathsf h(z)$ and the diffuse term the factor $(1+\lambda\mathsf h(z))^2$. Since $\mathsf h$ is Lipschitz and $\mathsf w_z(x)$ vanishes unless $z$ is within $2\delta$ of $x$, $\langle\mathsf h(z)\mathsf w_z(x_i)^2\rangle=\mathsf h(x_i)+O(\delta)$; and $\langle(1+\lambda\mathsf h(z))^2\rangle=\langle1\rangle\,(1+\lambda^2\int\mathsf h^2\,\dd\sigma)$, because the mean of $\mathsf h$ vanishes. With $B_v=\widehat f(0)/b_\triangle$ we obtain, as in Step~5,
+\[
+ \Big\langle\sum_{i\ne j}\mathsf w_i\mathsf w_j\,g_v(P_i-P_j)\Big\rangle\ \ge\ N(\Theta(v)-1)+NB_v\Big(2\lambda\int\mathsf h\,\dd\nu_N-\lambda^2\int\mathsf h^2\,\dd\sigma\Big)-C_{I,\lambda}N\delta ,
+\]
+and then, by \eqref{eq:p2-L10} and Step~6 of that proof,
+\begin{equation}\label{eq:p2-L13}
+ \mathsf D_v\ \ge\ N\,B_v\Big(2\lambda\int\mathsf h\,\dd\nu_N-\lambda^2\int\mathsf h^2\,\dd\sigma\Big)-o_I(N),
+\end{equation}
+uniformly on $I$. By \eqref{eq:p2-Bv}, $B_v$ is bounded below on $I$ by a positive constant. If the measures $\nu_N$ did not converge to $\sigma$, there would be a smooth function $\mathsf h$ with vanishing mean and a subsequence along which $\int\mathsf h\,\dd\nu_N\to\mathsf m\ne0$. With $\lambda=\mathsf m/\int\mathsf h^2\dd\sigma$ the bracket of \eqref{eq:p2-L13} tends to $\mathsf m^2/\int\mathsf h^2\dd\sigma>0$, so $\mathsf D_v\ge c_0N$ on $I$ for large $N$. Then $\int\mathsf D_v\,\dd\mu_\Phi\ge c_0N\mu_\Phi(I)-\int(-\mathsf D_v)_+\,\dd\mu_\Phi\ge c_0N\mu_\Phi(I)-o(N)$, which contradicts $\int\mathsf D_v\,\dd\mu_\Phi\le o(N)$.
+\end{proof}
+\noindent Only scalar bounds for $\mathsf D_v$ enter. The integrability of the negative part is shown in \cref{sec:p2-L7}.
+
+\subsection{Steep Gaussians}
+The second ingredient needs no Fourier analysis. It uses the following facts about the triangulation, proved in \cref{sec:p2-geometry} (\cref{prop:p2-mesh}): for an arrangement with fixed separation and covering in $M_{\mathsf H}$ the intrinsic Delaunay polygons are embedded with empty circumdiscs and bounded diameter, the valences are bounded, and the planar comparison triangles with the intrinsic edge lengths are uniformly shape regular; every comparison triangle $\bar{\mathsf T}$ is mapped onto its face $\mathsf T$ by a map $\phi_{\mathsf T}$ that preserves arc length on the edges and has singular values $1+O(\mathsf H^{-2})$, so that areas and angles of faces agree with those of the comparison triangles up to $O(\mathsf H^{-2})$. It also uses the developments of \cref{lem:p2-develop}. The proofs in \cref{sec:p2-geometry} do not use the present section.
+\begin{proposition}[Strict estimate \stR]\label{prop:p2-L14}
+Let $X$ consist of $n\asymp N$ points of $M_{\mathsf H}$, of area $b_\triangle N$, with fixed separation and covering. There are $v_0$, $c>0$ and $C$ such that for all $v\ge v_0$
+\begin{equation}\label{eq:p2-L14}
+ \sum_{i\ne j}e^{-v\ell_{ij}^2}\ \ge\ n\big(\Theta(v)-1\big)+B_v\,(n-N)+c\,ve^{-v}S_T-Cve^{-v},
+\end{equation}
+where $B_v=\sum_{w\ne0}v|w|^2e^{-v|w|^2}=6ve^{-v}+O(ve^{-3v})$ is the number \eqref{eq:p2-Bv}. The same holds with chords, since $r\le\ell$.
+\end{proposition}
+\begin{proof}
+Write $S=S_T$ and $W_v(t)=e^{v(1-t^2)}$.
+
+\emph{Step 1: an inequality for one bond.} Let
+\[
+ \mathsf h(t)=\int_{\min(t,2/\sqrt3)}^{2/\sqrt3}\sqrt{4/3-u^2}\,\dd u ,
+\]
+the area of the intersection of two planar discs of radius $1/\sqrt3$ whose centres are at distance $t$. For all sufficiently large $v$, uniformly for $t$ in the bounded range of the lengths of Delaunay edges,
+\begin{equation}\label{eq:p2-L14b}
+ \frac{W_v(t)-1}{2v}-\sqrt3\,[\mathsf h(t)-\mathsf h(1)]\ \ge\ c_0(t-1)^2 .
+\end{equation}
+Indeed $(W_v(t)-1)/v=\int_0^{1-t^2}e^{vu}\,\dd u$ is nondecreasing in $v$. The left-hand side of \eqref{eq:p2-L14b} vanishes at $t=1$ together with its first derivative, because $W_v'(1)/(2v)=-1$ and $\mathsf h'(1)=-\sqrt{4/3-1}=-1/\sqrt3$; its second derivative at $t=1$ is $(4v^2-2v)/(2v)-\sqrt3\cdot\sqrt3=2v-4$. So for a fixed $v>2$ the inequality holds near $t=1$. Away from $t=1$, as $v\to\infty$ the left-hand side tends to $+\infty$ for $t<1$ and to $\sqrt3[\mathsf h(1)-\mathsf h(t)]>0$ for $t>1$. By monotonicity in $v$, continuity and compactness there are a common threshold and a common constant $c_0$.
+
+\emph{Step 2: counting by discs.} Let $y$ be a point of $M_{\mathsf H}$ such that no shortest arc from a site within the distance one to $y$ passes through a vertex of the Voronoi diagram; this excludes a set of measure zero, because there are finitely many sites and vertices. The sites in the disc of radius $1/\sqrt3$ about $y$, if there are any, span a connected subgraph of the Delaunay graph: on the shortest arc from such a site $x$ to $y$ every site nearest to a point $z$ of the arc lies in the disc, since $\ell(y,x')\le\ell(y,z)+\ell(z,x')\le\ell(y,x)$; the cells met by the arc are therefore cells of sites of the disc. A point of the arc that belongs to two cells is an interior point of a common arc of their boundaries, by \cref{prop:p2-mesh}(a), so that the two sites are joined by an edge; as the arc is connected, all these sites are connected by such edges, and one of them is a site nearest to $y$. Hence the number of edges with both ends in the disc is at least the number of sites in the disc minus one. Integrate over $y$. Each disc has area $\pi/3+O(\mathsf H^{-2})$, and the discs about the ends of an edge of length $\ell_{ij}$ intersect in the area $\mathsf h(\ell_{ij})+O(\mathsf H^{-2})$, by comparison with Euclidean discs in normal coordinates. With $3(n-\chi)$ edges, $\chi$ the Euler characteristic, and since $3\mathsf h(1)=\pi/3-b_\triangle$,
+\[
+ \sum_{\rm edges}\mathsf h(\ell_{ij})\ \ge\ \frac{n\pi}3-b_\triangle N-O(1)=3n\,\mathsf h(1)+b_\triangle(n-N)-O(1).
+\]
+Summing \eqref{eq:p2-L14b} over the edges and doubling, the ordered pairs joined by an edge contribute to $\sum W_v(\ell_{ij})$ at least
+\begin{equation}\label{eq:p2-L14c}
+ 6n+4\sqrt3\,b_\triangle v(n-N)+4c_0vS-Cv .
+\end{equation}
+
+\emph{Step 3: the signed area identity.} For a face $\mathsf T$ let $F_{\mathsf T}$ be the linear part of the affine map from a unit equilateral triangle onto the comparison triangle, and $C_{\mathsf T}=F_{\mathsf T}^\top F_{\mathsf T}-I$; a change of the labelling of the reference triangle conjugates this tensor. By the cosine rule $\|C_{\mathsf T}\|^2\le C\sum_{\partial\mathsf T}(\ell_{ij}-1)^2$. The comparison triangle has area $\frac12b_\triangle\sqrt{\det(I+C_{\mathsf T})}=\frac12b_\triangle(1+\frac12\tr C_{\mathsf T}+O(\|C_{\mathsf T}\|^2))$, and the face differs from it in area by $O(\mathsf H^{-2})$. The $2(n-\chi)$ faces have total area $b_\triangle N$; hence
+\begin{equation}\label{eq:p2-L14d}
+ \Big|\sum_{\mathsf T}\tr C_{\mathsf T}-4(N-n)\Big|\le C(1+S).
+\end{equation}
+
+\emph{Step 4: pairs that are not joined by an edge.} Let $\mathsf R$ be the radius of a shell of $\Lambda$ with $\sqrt3\le\mathsf R\le\log\mathsf H$, and $m_{\mathsf R}\le C\mathsf R^2$ the number of its vectors. Call a site $x_i$ a \emph{good root} for $\mathsf R$ if all faces of $T$ that meet the ball $B(x_i,8\mathsf R)$ are regular, that is, have edges of lengths in $[\frac{99}{100},\frac{101}{100}]$ \textup{(\cref{sec:p2-develop})}. There are at most $CS$ irregular faces; so by packing at most $C\mathsf R^2S$ sites are not good roots. For a good root all sites in $B(x_i,8\mathsf R)$ have six faces, by \cref{lem:p2-regular}(c). Let $\delta_i$ be a development on $B(x_i,8\mathsf R)$ with $\delta_i(x_i)=0$, and $\iota_i$ its inverse branch on the disc of radius $7.6\,\mathsf R$ about $0$ (\cref{lem:p2-develop}). For $w\in\Lambda$ with $|w|=\mathsf R$ the point $\iota_i(w)$ is a site, because $\delta_i\circ\iota_i=\mathrm{id}$ and a development takes the points of $\Lambda$ only at sites. It is not joined to $x_i$ by an edge, because $\delta_i$ takes the neighbours of $x_i$ to vectors of length one; and different vectors $w$, of the same shell or of different shells, give different sites. Two developments that vanish at $x_i$ differ by a rotation by a multiple of $\pi/3$, which permutes every shell; so for a root that is good for several shells the sites $\iota_i(w)$ may be taken from one development. Altogether the ordered pairs $(x_i,\iota_i(w))$ are distinct, and none of them is joined by an edge.
+
+\emph{Step 5: the cost of a path and the cancellation.} Let $x_i$ be a good root, $|w|=\mathsf R$, $e=w/\mathsf R$, $x_j=\iota_i(w)$, and let $\alpha_{\mathsf T}(i,w)$ be the fraction of the parameters $\sigma\in[0,1]$ for which $\iota_i(\sigma w)$ lies in the face $\mathsf T$, a point that belongs to several faces being divided equally among them; so $\sum_{\mathsf T}\alpha_{\mathsf T}(i,w)=1$. On a unit triangle that $\delta_i$ associates with $\mathsf T$ the map $\iota_i$ is an affine map onto $\bar{\mathsf T}$ followed by $\phi_{\mathsf T}$. So, with the tensor $C_{\mathsf T}$ of Step~3 expressed in the coordinates of $\delta_i$, the squared speed of the path $\sigma\mapsto\iota_i(\sigma w)$ in $\mathsf T$ is at most $(1+C\mathsf H^{-2})\,\mathsf R^2(1+e^\top C_{\mathsf T}e)$; on an edge the two adjacent faces give the same value, because both maps preserve arc length there. As $\ell_{ij}$ is at most the length of the path, the Cauchy--Schwarz inequality gives
+\[
+ \ell_{ij}^2\le\mathsf R^2\Big(1+\sum_{\mathsf T}\alpha_{\mathsf T}(i,w)\,e^\top C_{\mathsf T}e+C\mathsf H^{-2}\Big),
+\]
+and, since $e^{-x}\ge1-x$,
+\begin{equation}\label{eq:p2-L14e}
+ W_v(\ell_{ij})\ \ge\ e^{v(1-\mathsf R^2)}\Big[1-v\mathsf R^2\sum_{\mathsf T}\alpha_{\mathsf T}(i,w)\,e^\top C_{\mathsf T}e-Cv\mathsf R^2\mathsf H^{-2}\Big].
+\end{equation}
+We claim that
+\begin{equation}\label{eq:p2-L14f}
+ \Big|\sum_{x_i\ {\rm good}}\ \sum_{|w|=\mathsf R}\ \sum_{\mathsf T}\alpha_{\mathsf T}(i,w)\,e_w^\top C_{\mathsf T}e_w-m_{\mathsf R}(N-n)\Big|\le C\mathsf R^4m_{\mathsf R}(1+S),\qquad e_w=w/\mathsf R .
+\end{equation}
+Collect the terms of one face $\mathsf T$, and let $y_{\mathsf T}$ be one of its vertices. Only roots within $3\mathsf R$ of $y_{\mathsf T}$ contribute, since the paths have length at most $\mathsf R/0.95$; so at most $C\mathsf R^2m_{\mathsf R}$ pairs $(i,w)$ occur. Call $\mathsf T$ \emph{deep} if all faces that meet $B(y_{\mathsf T},20\mathsf R)$ are regular; at most $C\mathsf R^2S$ faces are not deep, and as the tensors $C_{\mathsf T}$ are bounded, these faces contribute at most $C\mathsf R^4m_{\mathsf R}S$. Let $\mathsf T$ be deep, let $\delta$ be a development on $B(y_{\mathsf T},20\mathsf R)$, $\iota$ its inverse branch on the disc of radius $19\mathsf R$ about $\delta(y_{\mathsf T})$, and $\sigma_0=\delta(\mathsf T)$, a triangle of the lattice $\Lambda$. All sites $x_i$ within $3\mathsf R$ of $y_{\mathsf T}$ are good roots. On $B(x_i,8\mathsf R)$ the two developments $\delta_i$ and $\delta-\delta(x_i)$ vanish at $x_i$; so $\delta=\delta(x_i)+\mathsf g_i\delta_i$ with a rotation $\mathsf g_i$ by a multiple of $\pi/3$, and $\iota_i(\sigma w)=\iota(\delta(x_i)+\sigma\mathsf g_iw)$ by the uniqueness of liftings. Conversely, if $z\in\Lambda$, $|w|=\mathsf R$ and the segment from $z$ to $z+w$ meets $\sigma_0$, then $|z-\delta(y_{\mathsf T})|\le\mathsf R+1$, and $\iota(z)$ is a site within $3\mathsf R$ of $y_{\mathsf T}$. So $(i,w)\mapsto(\delta(x_i),\mathsf g_iw)$ is a bijection of the pairs with $\alpha_{\mathsf T}(i,w)>0$ onto the pairs $(z,w)\in\Lambda\times\{|w|=\mathsf R\}$ for which the fraction $\alpha_{\sigma_0}(z,w)$ of the segment from $z$ to $z+w$ in $\sigma_0$ is positive, and it preserves the fractions. Hence the contribution of $\mathsf T$ is $\tr(\mathsf A\,C_{\mathsf T})$, in the coordinates of $\delta$, with
+\[
+ \mathsf A=\sum_{z\in\Lambda}\sum_{|w|=\mathsf R}\alpha_{\sigma_0}(z,w)\,e_w\otimes e_w .
+\]
+The rotation by $\frac{2\pi}3$ about the centre of $\sigma_0$ preserves $\Lambda$, the shell and $\sigma_0$; so the symmetric matrix $\mathsf A$ commutes with it and is a multiple $\kappa I$ of the identity. The half turn about the midpoint of an edge of $\sigma_0$ exchanges $\sigma_0$ with a triangle of the other orientation, for which $\kappa$ is therefore the same; and for fixed $w$ the fractions of the segments from $z$ to $z+w$, $z\in\Lambda$, in one triangle of each orientation add up to the fractions of one segment in all triangles, that is, to one. So $4\kappa=m_{\mathsf R}$. Consequently the deep faces contribute $\frac14m_{\mathsf R}\sum_{\mathsf T\ {\rm deep}}\tr C_{\mathsf T}$, which differs from $\frac14m_{\mathsf R}\sum_{\mathsf T}\tr C_{\mathsf T}$ by at most $Cm_{\mathsf R}\mathsf R^2S$, and \eqref{eq:p2-L14d} gives \eqref{eq:p2-L14f}. The first-order effect of the strain is thus the effect of the mean density alone.
+
+Sum \eqref{eq:p2-L14e} over the good roots and the vectors of the shell. As $n\mathsf H^{-2}\le C$, the pairs of the shell $\mathsf R$ contribute to $\sum W_v(\ell_{ij})$ at least
+\[
+ n\,m_{\mathsf R}e^{v(1-\mathsf R^2)}+v\mathsf R^2m_{\mathsf R}\,e^{v(1-\mathsf R^2)}(n-N)-Cv\,\mathsf R^6m_{\mathsf R}\,e^{v(1-\mathsf R^2)}(1+S),\qquad v\ge1 .
+\]
+
+\emph{Step 6: summation.} All other pairs that are not joined by an edge are dropped, which is allowed because the terms are positive. Since $\mathsf R^2\ge3$, the losses of the shells with $\sqrt3\le\mathsf R\le\log\mathsf H$ add up to at most $Cve^{-2v}(1+S)$, uniformly for $v\ge1$, because $\sum_{\mathsf R}\mathsf R^6m_{\mathsf R}e^{-(\mathsf R^2-3)}<\infty$; for the shells with $\mathsf R>\log\mathsf H$ of the ideal lattice, $\sum_{\mathsf R>\log\mathsf H}(n+v\mathsf R^2|n-N|)\,m_{\mathsf R}e^{v(1-\mathsf R^2)}\le Cve^{-2v}$. The nearest shell enters \eqref{eq:p2-L14c} with $4\sqrt3\,b_\triangle v(n-N)=6v(n-N)$, which is the term $v\mathsf R^2m_{\mathsf R}e^{v(1-\mathsf R^2)}(n-N)$ for $\mathsf R=1$. So
+\[
+ \sum_{i\ne j}W_v(\ell_{ij})\ \ge\ \sum_{w\in\Lambda\setminus\{0\}}e^{v(1-|w|^2)}\big(n+v|w|^2(n-N)\big)+4c_0vS-Cv-Cve^{-2v}(1+S).
+\]
+Choose $v_0\ge1$ so large that $Ce^{-2v}\le2c_0$ for $v\ge v_0$, and multiply by $e^{-v}$; this is \eqref{eq:p2-L14} with $c=2c_0$.
+\end{proof}
+\checked{This is the argument of \cite[Part~L]{OKP}. Supplied here are the development and its inverse branch with explicit radii (\cref{lem:p2-develop}), the bijection between the paths that meet a deep face and the segments of the ideal lattice, the value $\kappa=\frac14m_{\mathsf R}$, which shows that all shells together react to a change of the number of the sites with the coefficient $B_v$, and the count of the losses. The derivatives at $t=1$ in Step~1 and the identity $3\mathsf h(1)=\pi/3-b_\triangle$ (the area of the lens is $\frac23\arccos\frac{\sqrt3}2-\frac1{2\sqrt3}$) were recomputed.}
+
+\begin{corollary}[Arbitrary arrangements \stR]\label{cor:p2-L15}
+Let $X$ be any set of $N$ points of $M_{\mathsf H}$. Delete successively one end of a pair at distance less than $\frac15$ until no such pair remains, and let $X_{\rm del}$ be the set of deleted points. Then insert points at distance at least $4$ from the current set until the covering radius is at most $4$; let $X_{\rm ins}$ be the set of inserted points and $X'$ the resulting set. Then $\#X'\asymp N$, and for $v$ above a fixed threshold
+\begin{equation}\label{eq:p2-L15}
+ \mathsf D_v\ \ge\ c\,ve^{-v}\big(S_{X'}+\#X_{\rm del}+\#X_{\rm ins}\big)-Cve^{-v}+c\sum_{i<j:\ \ell_{ij}<1/5}e^{-v\ell_{ij}^2},
+\end{equation}
+where $S_{X'}$ is the strain of $X'$.
+\end{corollary}
+\begin{proof}
+The set $X'$ has separation at least $\frac15$ and covering radius at most $4$; so $n=\#X'\asymp N$ by packing and covering, and \eqref{eq:p2-L14} applies to it with constants that do not depend on $X$. An inserted point has distance at least $4$ from the points present at its insertion, and the points inserted later have distance at least $4$ from it. So the pairs of $X'$ with an inserted point contribute at most $C\,\#X_{\rm ins}\,e^{-16v}$ to the sum over $X'$, by packing, and the sum over the ordered pairs of $X'\setminus X_{\rm ins}=X\setminus X_{\rm del}$ is at least that over $X'$ minus this number. Every pair of points of $X$ at distance less than $\frac15$ contains a deleted point; and if to each deleted point we assign a pair at distance less than $\frac15$ to which it belonged when it was deleted, the other end being present at that time, then different deleted points receive different pairs. Hence with $\mathsf s_v=\sum_{i<j:\,\ell_{ij}<1/5}e^{-v\ell_{ij}^2}$ we have $\mathsf s_v\ge\#X_{\rm del}\,e^{-v/25}$ and
+\[
+ \sum_{i\ne j\,\in X}e^{-v\ell_{ij}^2}\ \ge\ \sum_{i\ne j\,\in X'}e^{-v\ell_{ij}^2}-C\,\#X_{\rm ins}\,e^{-16v}+\mathsf s_v+\#X_{\rm del}\,e^{-v/25}.
+\]
+Subtract $N(\Theta(v)-1)$, insert \eqref{eq:p2-L14}, and use $n-N=\#X_{\rm ins}-\#X_{\rm del}$. The coefficient of $\#X_{\rm ins}$ is at least $B_v-Ce^{-16v}\ge cve^{-v}$ for large $v$, and that of $\#X_{\rm del}$ is at least $e^{-v/25}-(\Theta(v)-1)-B_v\ge cve^{-v}$, since $\Theta(v)-1=O(e^{-v})$ and $B_v=O(ve^{-v})$. As $r\le\ell$, the left-hand side may be replaced by the sum with $r$.
+\end{proof}
+\noindent The constants of \cref{prop:p2-L7,prop:p2-L14,cor:p2-L15} depend on the metric only through its area, a lower bound for the injectivity radius and bounds for finitely many derivatives in normal coordinates. This is used in \cref{sec:p2-below}, where the metric varies with $N$.
+
+\subsection{The reference term and the conclusion}\label{sec:p2-L7}
+\begin{lemma}[Bulk reference \stR; the statements on $\mathsf D_v$ given \textup{(GM)}]\label{lem:p2-L16}
+With $\mathsf B_v$ as in \eqref{eq:p2-L2} and $y=\mathsf H^2v$,
+\begin{equation}\label{eq:p2-L16}
+ |\mathsf B_v|\le CNv^{-1}\min\{1,y^{-1}\}\qquad(v>0).
+\end{equation}
+For a dyadic band $u\le\mathsf H^2v<2u$ with $v\le1$, the integrals of the right-hand sides of \eqref{eq:p2-L7} and \eqref{eq:p2-L16} against $\mu_\Phi$, divided by $\mathsf H$, are at most
+\begin{equation}\label{eq:p2-L17}
+ C\min\{u^{1/2},u^{-1/6}\}.
+\end{equation}
+Consequently, under \eqref{eq:p2-L1}, $R_{\mathsf H}=O(\mathsf H)$ and $\int(-\mathsf D_v)_+\dd\mu_\Phi=O(\mathsf H)$; both are $o(\mathsf H)$ if $\mu_\Phi((0,v])=o(v^{3/2})$; and $\int(-\mathsf D_v)_+\dd\mu_\Phi=O(\mathsf H^{2/3})$ if $\int_{(0,1]}v^{-5/3}\dd\mu_\Phi<\infty$.
+\end{lemma}
+\begin{proof}
+For $y\le1$ the double integral in $\mathsf B_v$ is at most $N^2$, by the total area, and $N^2\le CN\mathsf H^2\le CN/v$; the second term is $O(N/v)$. For $y\ge1$, without a restriction on $v$, integrate in normal coordinates about each point $x$. In scaled units, on a disc of radius $\epsilon\mathsf H$ the density of the area is $1+O(\ell^2/\mathsf H^2)$ and $r^2=\ell^2+O(\ell^4/\mathsf H^2)$, also for chords; so the row $\int e^{-vr(x,\cdot)^2}\dd A_{\mathsf H}$ differs from the planar value $\pi/v$ by at most
+\[
+ C\mathsf H^{-2}\int_0^\infty(t^2+vt^4)e^{-cvt^2}t\,\dd t+C(\mathsf H^2+v^{-1})e^{-c'y}\le\frac C{\mathsf H^2v^2},
+\]
+the second term accounting for the points outside the disc and for the planar tail. Integrating over $x$ gives \eqref{eq:p2-L16}. On the band, $\mu_\Phi$ has mass $O(u^{3/2}\mathsf H^{-3})$ and $N\asymp\mathsf H^2$, so the two integrals are at most $C\mathsf H^2\cdot(\mathsf H^2/u)\min\{1,u^{-2/3}\}\cdot u^{3/2}\mathsf H^{-3}=C\mathsf H\min\{u^{1/2},u^{-1/6}\}$. Summing over the dyadic $u$ gives $O(\mathsf H)$, and $o(\mathsf H)$ under the stronger hypothesis, by the summability of \eqref{eq:p2-L17} and the convergence on each fixed band. For $v\ge1$ the bound \eqref{eq:p2-L7} integrates to $C\mathsf H^{2/3}\int_{[1,\infty)}e^{-c_1v}\dd\mu_\Phi<\infty$. Finally $\int_{(0,1]}CNv^{-1}(\mathsf H^2v)^{-2/3}\dd\mu_\Phi=C\mathsf H^{2/3}\int v^{-5/3}\dd\mu_\Phi$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:p2-L3}]
+\emph{Step 1: a crude bound.} Fix a compact interval $I\subset[v_0,\infty)$ with $\mu_\Phi(I)>0$; this is possible since $\mu_\Phi$ has unbounded support. By \eqref{eq:p2-L14} with $n=N$ and $r\le\ell$, $\mathsf D_v\ge cve^{-v}S_T-Cve^{-v}$ on $I$, so $\int_I\mathsf D_v\,\dd\mu_\Phi\ge2c'S_T-C$. On the complement use \cref{lem:p2-L16}. Hence, for every arrangement of the class,
+\begin{equation}\label{eq:p2-crude}
+ E_N-NZ^\triangle_\Phi=\int\mathsf D_v\,\dd\mu_\Phi\ \ge\ 2c'S_T-C\mathsf H ,
+\end{equation}
+and the error is $C\mathsf H^{2/3}$ if $\int_{(0,1]}v^{-5/3}\dd\mu_\Phi<\infty$, which is the last assertion of the theorem.
+
+\emph{Step 2: the borderline tail.} Along a sequence of arrangements that equidistributes,
+\begin{equation}\label{eq:p2-L18}
+ \int_{(0,1]}(\mathsf D_v-\mathsf B_v)_-\,\dd\mu_\Phi=o(\mathsf H).
+\end{equation}
+Indeed, with $y=\mathsf H^2v$ and the unscaled distance, $e^{-vr(x,x')^2}=\mathsf K_y(x,x'):=e^{-y\dist(x,x')^2}$. For a fixed $u>0$ the functions $\mathsf K_y$, $u\le y\le2u$, form a compact set in $C(M\times M)$. As the measures $\nu_N$ converge weakly to $\sigma$, so do the measures $\nu_N\otimes\nu_N$ to $\sigma\otimes\sigma$, and $N^{-2}\mathsf G_v=\iint\mathsf K_y\,\dd\nu_N\dd\nu_N$ converges to $\iint\mathsf K_y\,\dd\sigma\dd\sigma$ uniformly for $y\in[u,2u]$: on a compact set of continuous functions the pointwise convergence of functionals of norm one is uniform. The first term of $\mathsf B_v$ in \eqref{eq:p2-L2} is $N^2\iint\mathsf K_y\,\dd\sigma\dd\sigma$, and $\Theta(v)-\pi/(b_\triangle v)=O(v^{-1}e^{-c/v})$ as $v\to0$, by the Poisson summation formula. So $\mathsf D_v-\mathsf B_v=o(N^2)+O(Nv^{-1}e^{-c/v})=o(\mathsf H^4)$ uniformly on the band $u\le\mathsf H^2v<2u$, whose mass is $O(u^{3/2}\mathsf H^{-3})$; the band contributes $o(\mathsf H)$. The bands with $u\le u_0$ or $u\ge1/u_0$ contribute at most $\eps(u_0)\mathsf H$ with $\eps(u_0)\to0$ as $u_0\to0$, by $(\mathsf D_v-\mathsf B_v)_-\le(\mathsf D_v)_-+|\mathsf B_v|$ and the summability of \eqref{eq:p2-L17}.
+
+\emph{Step 3: conclusion.} Suppose that \eqref{eq:p2-L3} failed by $\epsilon\mathsf H$ along a sequence, with $c=c'$. Then by \eqref{eq:p2-crude}, $S_T=O(\mathsf H)$ and $E_N\le NZ^\triangle_\Phi+O(\mathsf H)$. By \cref{lem:p2-equi,lem:p2-L16} the sequence equidistributes. Then \eqref{eq:p2-L18} on $(0,1]$, the bound \eqref{eq:p2-L7} for $v\ge1$ outside $I$, and Step~1 on $I$ give $E_N-NZ^\triangle_\Phi\ge R_{\mathsf H}+2c'S_T-o(\mathsf H)$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of \cref{prop:p2-strain}]
+Under \eqref{eq:p2-p} with $p>3$, $\mu_\Phi((0,v])\le Cv^{p/2}=o(v^{3/2})$; so \eqref{eq:p2-L1} holds and $R_{\mathsf H}=o(\mathsf H)$ by \cref{lem:p2-L16}. The support of $\mu_\Phi$ is unbounded, because otherwise $\Phi(0)=\mu_\Phi((0,\infty))$ would be finite, by \eqref{eq:p2-p} and $\Phi(1)<\infty$. The second inequality is \eqref{eq:p2-L3}. If $p>\frac{10}3$, then $\int_{(0,1]}v^{-5/3}\dd\mu_\Phi\le C\sum_{k\ge0}2^{5k/3}2^{-kp/2}<\infty$, and the first inequality is the last assertion of \cref{thm:p2-L3}.
+\end{proof}
+\noindent The source adds two complements. For arrangements without spacing bounds the same proof gives \eqref{eq:p2-L3} with $S_T$ replaced by $S_{X'}+\#X_{\rm del}+\#X_{\rm ins}+\#\{\{i,j\}:\ell_{ij}<\frac15\}$, by \cref{cor:p2-L15}; there is then no prior bound on multiplicities, and the crude bound forces this quantity to be $O(\mathsf H)$. For the inverse cube, $\dd\mu_\Phi=v^{1/2}\dd v/\Gamma(\frac32)$, the reference term \eqref{eq:p2-L2} may be replaced by the integral over all $v>0$ at the cost $O(1)$, because $|\mathsf B_v|\le CN\mathsf H^{-2}v^{-2}\le Cv^{-2}$ for $v\ge1$ by \eqref{eq:p2-L16} and $\int_1^\infty v^{-2}v^{1/2}\dd v<\infty$; and with $\dist$ the unscaled distance
+\begin{equation}\label{eq:p2-L19}
+ R_{\mathsf H}=\frac{\mathsf H}{b_\triangle^2}\int_M\lim_{\epsilon\downarrow0}\Big(\int_{\dist(x,y)>\epsilon}\dist(x,y)^{-3}\,\dd A(y)-\frac{2\pi}\epsilon\Big)\dd A(x)+O(1):
+\end{equation}
+the radial push-forward of the area near a point has density $2\pi t+O(t^3)$, its difference to $2\pi t\,\dd t$ is absolutely integrable against $t^{-3}$, and the integral over the Gaussian parameter and this signed measure may be interchanged. This geometric term is part of the continuum reference energy at $s=3$ (\cref{sec:p2-long}); the coefficient of a defect core is not determined by it.

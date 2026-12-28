@@ -1,0 +1,22 @@
+PASS  gauge: J is a frame of the normal's complement   [1.1e-15]
+PASS  coframe: E^T E = I + q q^T, det E = (1+|q|^2)^(1/2)   [1.1e-14]
+PASS  identity Omega E + DE = J^T e_4 dq^T   [2.4e-10]
+PASS  unfolding: Q is a rotation and Q E(q-) a = E(q+) a for a orthogonal to the jump   [2.1e-14]
+PASS  line gauge: the connection vanishes on the line   [4.0e-10]
+PASS  line gauge: |Omega(q)| / dist(q, l) is bounded for dist < 0.95   [largest value 1.408]
+PASS  rank-one graph, field transported along the slopes: the coframe R E(p) is closed   [3.3e-09]
+PASS  second derivatives of the development: D_a A_b = c D_a p_b   [2.7e-11]
+PASS  |c|^2 = |p|^2 / (1+|p|^2)   [3.7e-14]
+PASS  ridge: the jump of the coframe is c' (x) xi   [1.8e-15]
+PASS  ridge: formula for |c'|^2 / (jump of the slope)^2   [4.7e-12]
+PASS  ridge: |c| is at most the largest value of |q|(1+|q|^2)^(-1/2) at the end points   [largest excess -3.0e-06]
+      with the wrong side of the ridge the quotient would reach 8456.66; the choice of the side matters
+PASS  s(A,B) >= 0 for positive semidefinite A, B   [smallest normalised value 2.5e-03]
+PASS  cone over a circle: Lambda^2|y|^2/2 + D_1 f - d(.,z)^2/2 is midpoint convex   [smallest second difference 6.7e-08]
+PASS  disc with a wall: convex with the term D_1 f, not convex without it   [smallest second differences -5.3e-15 and -3.2e-04]
+PASS  smoothed R x cone: integral of sigma_2(D^2 f) = pi a^2   [5.3092916, 5.3092916]
+PASS  smoothed R x cone: integral of sigma_2 of the graph = area of the normal region   [2.4522596, 2.4522596]
+PASS  the curvature of the graph is at most that of the Hessian
+PASS  cone angles tau with a rotation by tau in G_3   [[90.0, 120.0, 180.0, 240.0, 270.0]]
+PASS  volume ratio of the ball exceeds 1/16   [0.092505]
+20 tests, 20 passed

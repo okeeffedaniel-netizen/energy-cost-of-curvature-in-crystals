@@ -1,0 +1,355 @@
+% ---------------------------------------------------------------------
+\subsection{The flat lower bound}\label{sec:p3-flatlower}
+In this subsection and the next the space is $\R^3$. A \emph{flat configuration} with spacing $\eps$ is a set $X\subset\R^3$ of sites which is $c_0$-separated and $R_0$-covering in contact units, that is, with the distances $c_0b\eps$ and $R_0b\eps$, where $b=v^{-1/3}$ and $c_0\le1\le R_0$ are fixed. Throughout, $s\ge s_0$, the threshold of \cref{thm:p3-W}. The set $Y$, the charges $q_i$, the site errors $t_i$ for the matching radius $\mathsf r=12$, the good sites and the observed orientation are those of \cref{sec:p3-W,sec:p3-recognition,sec:p3-measured}. In flat space no site is marked, $\cE=0$, and the window at a site $i$ is $p\mapsto(p-x_i)/(b\eps)$ at every scale, without error. So the observed frame at a good site $i$ is the frame $U_i\in\SO(3)$ of \cref{lem:p3-mesh}(a), with the labels $\mathsf z_i$, for which
+\begin{equation}\label{eq:p3-flatframe}
+ \big|(b\eps)^{-1}(x_k-x_i)-U_i\mathsf z_i(k)\big|\le C\,t_i\qquad(k\in\mathcal S^i),
+\end{equation}
+and the observed orientation at a point is the class of $U_i$ for the nearest site $i$ of $X$, if this site is good, and a fixed class otherwise; it is constant on the Voronoi cell of every good site, and this cell contains the ball of radius $\frac12c_0b\eps$ about the site. The class of $U_i$ is the class of the lattice $x_i+\eps U_iL_3$ which the configuration resembles near $x_i$. The rows $w_i(X)$ are in the spacing units of the configuration. All these notions are invariant under dilations and rigid motions of the configuration; in particular $w_i(X)=w_i(\eps^{-1}X)$, the right-hand side for the spacing $1$. Constants $C$ depend on $c_0$, $R_0$, $s$ and on the constants fixed in the proof of \cref{thm:p3-W}. Two classes $c^\pm$ with representatives $A^\pm\in\SO(3)$ are fixed, points are written $x=(x',z)$, the cell problem is that of the normal $e_3$ with the tangential axes $e_1,e_2$, and $\Lambda^\pm=A^\pm L_3$.
+\begin{lemma}[Matching a lattice \stR]\label{lem:p3-match}
+Let $X$ be a flat configuration with spacing $1$. There are constants $C_{\rm m}$ and $c_{\rm m}>0$ such that the following holds for $\mathsf R\ge1$, $0<\varsigma\le1$ and $\delta=c_{\rm m}\varsigma\,\mathsf R^{-3}$. Let $y\in\R^3$, let $c$ be a class, and suppose that every site $i$ of $X$ in $B(y,8\mathsf R+C_{\rm m})$ has $t_i\le\delta$ and an observed orientation at distance at most $\delta$ from $c$. Then for every representative $A$ of $c$ there are $\mathsf t\in\R^3$ and an injective map $p\mapsto x(p)$ from $(AL_3+\mathsf t)\cap B(y,\mathsf R)$ into $X$, whose image contains $X\cap B(y,\mathsf R-1)$, with $|x(p)-p|\le\varsigma$ for all $p$.
+\end{lemma}
+\begin{proof}
+In this proof $d=|\cdot|/b$ is the distance in contact units, $B_{\rm c}(p,\rho)$ is the ball of radius $\rho$ for $d$, and $\mathsf R'=\mathsf R/b$. We take $c_{\rm m}\le\eps_{\rm g}$, so that $\delta\le\eps_{\rm g}<1$ and all sites in question are good. Recall from the proof of \cref{prop:p3-recognition}(b): if $t_i<1$, the sets $X$ and $Y$ have the same sites in $B_{\rm c}(i,\rho_{\mathsf r})$, these sites are regular and of cubic type, and the contacts in this ball have strains at most $t_i$. In particular every point of $B_{\rm c}(i,\rho_{\mathsf r}-2)$ has a site of $X$ within $2$, because $Y$ is $2$-covering.
+
+\emph{The sites near $y$.} Let $\mathsf R''=6\mathsf R'+7R_0+R_*+44$, and let $C_{\rm m}$ be so large that $B_{\rm c}(y,\mathsf R''+R_0+2)$ is contained in the ball of the statement; so all sites of $X$ in it have $t_i\le\delta$. Then every point $p\in B_{\rm c}(y,\mathsf R''+2)$ has a site of $X$ within $2$. Indeed, let $i\in X$ with $d(i,p)\le R_0$. If $d(i,p)>\rho_{\mathsf r}-2$, the point of the segment from $x_i$ to $p$ at the distance $\rho_{\mathsf r}-3$ from $i$ has a site $i_1\in X$ within $2$, and $d(i_1,p)\le d(i,p)-(\rho_{\mathsf r}-5)$; after finitely many such steps we arrive at a site $i'\in X$ with $d(i',p)\le\rho_{\mathsf r}-2$, and all these sites lie within $R_0$ of $p$. Consequently every site $j$ of $Y$ in $B_{\rm c}(y,\mathsf R'')$ lies within $2$ of a site $i\in X$ with $t_i\le\delta$; so it belongs to $X$, it is regular and of cubic type, and all contacts with an endpoint in $B_{\rm c}(y,\mathsf R'')$ have strains at most $\delta$.
+
+\emph{The patch.} Let $i_0\in X$ with $d(i_0,y)\le R_0$, and $n=\lceil3(\mathsf R'+R_0+2)\rceil+9$; then $2n+R_*+11+R_0\le\mathsf R''$. \Cref{lem:p3-patch} applies at $i_0$ with the window $p\mapsto(p-x_{i_0})/b$, at a dyadic scale $D$ with $\varkappa_0D\ge2n+R_*+4$, and with this $n$, provided that $10C_{\mathsf c}n^2\delta\le\frac1{100}$: every site in $B_{\rm c}(i_0,2n+R_*)$ is regular and of cubic type, and $E\le\delta$ in \eqref{eq:p3-patchsmall}. It gives $U\in\mathrm O(3)$ and an injective map $\mathsf z\colon\mathcal S_n\to L$ with $\mathsf z(i_0)=0$,
+\[
+ \big|b^{-1}(x_k-x_{i_0})-U\mathsf z(k)\big|\le10\,C_{\mathsf c}n^2\delta\quad(k\in\mathcal S_n),\qquad\mathsf z(\mathcal S_n)\supset L\cap B(0,n/3),
+\]
+and $\mathcal S_n$ contains every site $k$ with $d(i_0,k)\le\frac{n-6}3-1$, in particular every site with $d(i_0,k)\le\mathsf R'+R_0+2$. The sites of $\mathcal S_n$ lie in $B_{\rm c}(i_0,2n)$ and belong to $X$. Replacing $(\mathsf z,U)$ by $(-\mathsf z,-U)$ we may assume $\det U=1$.
+
+\emph{The class.} Let $U_{i_0}$ and $\mathsf z_{i_0}$ be the observed frame at $i_0$ and its labels, as in \eqref{eq:p3-flatframe}; they are provided by the same lemma with $n=45$. Let $\mathcal T$ be the set of the sites with $|\mathsf z_{i_0}(k)|\le3$. These sites are joined to $i_0$ by at most nine contacts (\cref{lem:p3-patch}(c)), so they belong to $\mathcal S_9\subset\mathcal S_{n-1}$, and by \cref{lem:p3-patch}(b) for the two labellings the contacts in $\mathcal T$ correspond to the pairs of labels at distance one, for $\mathsf z_{i_0}$ and for $\mathsf z$. By \cref{lem:p3-relabel} with $R=2$ there is $A'\in\mathsf G$ with $\mathsf z(k)=A'\mathsf z_{i_0}(k)$ for $|\mathsf z_{i_0}(k)|\le2$. For the twelve sites in contact with $i_0$, whose labels $\mathsf z_{i_0}(k)$ are the twelve spokes $u$, the two estimates give $|(U_{i_0}-UA')u|\le Cn^2\delta$; as $\sum_uu\otimes u=4I$, this gives $|U_{i_0}-UA'|\le Cn^2\delta$, and $\det A'=1$, both frames being proper and the error small. So the class of $U$ is within $Cn^2\delta$ of the class of $U_{i_0}$, which is within $\delta$ of $c$; by the definition of $\dG$ there is $g\in G_3$ with $|U-Ag|\le Cn^2\delta$.
+
+\emph{The map.} Let $\mathsf t=x_{i_0}$. As $G_3$ preserves $L$ and $bL=L_3$, the points of $AL_3+\mathsf t$ are the points $p=x_{i_0}+bAgz$, $z\in L$. For such a point in $B(y,\mathsf R)$ we have $|z|\le\mathsf R'+R_0\le n/3$, so $z=\mathsf z(k)$ for a unique site $k\in\mathcal S_n$; let $x(p)=x_k$. This map is injective, and
+\[
+ |x(p)-p|\le b\,\big|b^{-1}(x_k-x_{i_0})-Uz\big|+b\,|U-Ag|\,|z|\le Cn^3\delta .
+\]
+A site $k\in X$ with $x_k\in B(y,\mathsf R-1)$ has $d(i_0,k)\le\mathsf R'+R_0$ and belongs to $\mathcal S_n$; the point $p=x_{i_0}+bAg\,\mathsf z(k)$ is within $Cn^3\delta$ of $x_k$. As $n\le C\mathsf R$, we can choose $c_{\rm m}$ so small that $Cn^3\delta\le\varsigma$ and $10C_{\mathsf c}n^2\delta\le\frac1{100}$ for $\delta=c_{\rm m}\varsigma\mathsf R^{-3}$; then $p\in B(y,\mathsf R)$ and $x(p)=x_k$.
+\end{proof}
+For $L>0$ and $0<\mathsf h\le\frac18$ let
+\[
+ \mathsf s=[-\tfrac L2,\tfrac L2)^2,\qquad\psi(z)=\min\Big\{1,\frac{(2\mathsf hL-|z|)_+}{\mathsf hL}\Big\},\qquad\bar f(x)=\ind_{\mathsf s}(x')\,\psi(z).
+\]
+\begin{lemma}[Surgery \stR]\label{lem:p3-surgery}
+There are constants $T_0$, $\varsigma_0>0$, $C$ and net bounds $(q^\sharp,Q^\sharp)$ with $q^\sharp\le q_*$ and $Q^\sharp\ge Q_*$, which depend only on $c_0$, $R_0$, $s$ and on the constants fixed in the proof of \cref{thm:p3-W}, and for every integer $T\ge T_0$ and every $\varsigma\in(0,\varsigma_0]$ constants $\delta_T>0$ and $C_T$, which depend also on $T$ and $\varsigma$, with the following property. Let $X$ be a flat configuration with spacing $1$, $0<\mathsf h\le\frac18$, $L\ge C_T\mathsf h^{-2}$, and $k$ an integer with $1\le k\le1/(5\mathsf h)$. Let $\mathsf J$ be the number of the sites $i$ of $X$ with $|x_i'|_\infty\le\frac L2+C_T$ and $\mathsf hL-C_T\le\pm z_i\le2\mathsf hL+C_T$, for one of the two signs, for which $t_i>\delta_T$ or the observed orientation has distance larger than $\delta_T$ from $c^\pm$. Then
+\begin{equation}\label{eq:p3-surgery}
+ \sum_{i}\bar f(x_i)\,w_i(X)\ \ge\ L^2\,S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)-CL^2\Big(T\varsigma+\frac1T+T^{4-s}+\mathsf h\Big)-C_T\,\frac{\mathsf J}{\mathsf hL}-C_TL .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $z_+\in[\mathsf hL,2\mathsf hL]$ and $z_-\in[-2\mathsf hL,-\mathsf hL]$; they are chosen at the end. Let $\mathsf P=\mathsf s\times(z_-,z_+)$. We describe the construction at the \emph{upper cut} $\{z=z_+\}$. At the lower cut it is the mirror image under $z\mapsto-z$, with $c^-$, $\Lambda^-$ and $z_-$ in the place of $c^+$, $\Lambda^+$ and $z_+$. We write $|x|_\infty$ for the largest of the absolute values of the three coordinates, and a \emph{cube} is an open cube $\{x:|x-u|_\infty<\rho\}$.
+
+\emph{Tiles.} The \emph{tiles} are the squares $\tau=T^2(m+[0,1)^2)$, $m\in\Z^2$, that are contained in $\mathsf s$; the rest of $\mathsf s$ is the \emph{margin}, of area at most $4LT^2$. Let $\mathsf R_T=3T^2$ and $\delta_T=c_{\rm m}\varsigma\mathsf R_T^{-3}$, and for a tile let $y_\tau$ be the point over its centre at the height $z_+$. The tile is \emph{good} if every site $i$ of $X$ in $B(y_\tau,8\mathsf R_T+C_{\rm m})$ has $t_i\le\delta_T$ and an observed orientation within $\delta_T$ of $c^+$, and \emph{bad} otherwise; $\beta_+$ denotes the union of the bad tiles and of the margin. For a good tile \cref{lem:p3-match} gives a translation $\mathsf t_\tau$ and a map $x_\tau$ on the points of $\Lambda_\tau=\Lambda^++\mathsf t_\tau$ in $B(y_\tau,\mathsf R_T)$; for $T\ge T_0$ the ball $B(y_\tau,\mathsf R_T-2)$ contains the ball of radius $T$ about every point of
+\[
+ \mathsf C_\tau=\tau\times[z_+-2T,\,z_++T].
+\]
+Choose $\mathsf p_\tau\in L_3$ such that $\mathsf d_\tau=(A^+)^{-1}\mathsf t_\tau-\mathsf p_\tau$ has norm at most $b$, and let, with the function $\chi$ of the tiling construction in the proof of \cref{prop:p3-tension}(d),
+\[
+ G_\tau(x)=(A^+)^{-1}(x-\mathsf t_\tau)+\chi\Big(\frac{z-z_+}T\Big)\mathsf d_\tau,\qquad\mathcal G_\tau=\{p:\ G_\tau(p)\in L_3\}.
+\]
+Then $\mathcal G_\tau$ coincides with $\Lambda_\tau$ on $\{z\le z_++\frac14T\}$ and with $\Lambda^+$ on $\{z\ge z_++\frac34T\}$, and $|DG_\tau-(A^+)^{-1}|\le C/T$, $|D^2G_\tau|\le C/T^2$. For $T\ge T_0$, with $T_0$ so large that $C/T_0\le\zeta$, the map $G_\tau$ changes distances by factors between $\frac78$ and $1+\zeta$, the set $\mathcal G_\tau$ is $q_*$-separated, every ball of radius $b$ contains a point of it, as in the proof of \cref{prop:p3-tension}(d), and by \eqref{eq:p3-newpatch} with $D=T$ its rows are at most $C(T^{-2}+T^{3-s})\le CT^{-2}$ in absolute value. For $p\in\mathcal G_\tau$ let
+\[
+ \mathsf{dis}_\tau(p)=x_\tau(p)\ \text{ if }z(p)<z_+\text{ and }p\in B(y_\tau,\mathsf R_T),\qquad\mathsf{dis}_\tau(p)=p\ \text{ otherwise},
+\]
+and $\mathcal D_\tau=\mathsf{dis}_\tau(\mathcal G_\tau)$. The map $\mathsf{dis}_\tau$ moves the points by at most $\varsigma$; so it is injective, $\mathcal D_\tau$ is $(q_*-2\varsigma)$-separated, and every ball of radius $b+\varsigma$ contains a point of it. Moreover
+\begin{equation}\label{eq:p3-cutlabels}
+ \mathcal D_\tau\cap\{z<z_+-\varsigma\}\cap B(y_\tau,\mathsf R_T-2)=X\cap\{z<z_+-\varsigma\}\cap B(y_\tau,\mathsf R_T-2):
+\end{equation}
+a site of $X$ in this set is $x_\tau(p)$ for a point $p\in\Lambda_\tau$ with $z(p)<z_+$, hence equal to $\mathsf{dis}_\tau(p)$; and a point $\mathsf{dis}_\tau(p)$ in this set is not $p$ with $z(p)\ge z_+$, so it is the site $x_\tau(p)$.
+
+\emph{The new set.} Let $X''$ be the union of the following sets and of their mirror images at the lower cut:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item the sites $x$ of $X$ with $x'\in\mathsf s$ and $z_-+2<z<z_+-2$;
+\item for every good tile $\tau$, the points of $\mathcal D_\tau$ which lie over $\tau$ at heights $z\ge z_+-2$;
+\item the sites of $X$ over $\beta_+$ at the heights $z_+-2\le z<z_+$, and the points of $\Lambda^+$ over $\beta_+$ at the heights $z\ge z_+$;
+\item outside the column over $\mathsf s$, the points of $\Lambda^+$ with $z\ge0$ and of $\Lambda^-$ with $z<0$.
+\end{enumerate}
+We assume $\mathsf hL\ge4T$; then the sets $\mathsf C_\tau$ lie above the height $2T$, and the sets of the two cuts are far apart. By \eqref{eq:p3-cutlabels} and its mirror image,
+\begin{equation}\label{eq:p3-surg-regions}
+\begin{gathered}
+ X''=X\ \text{ on }\ \mathsf s\times(z_-+\varsigma,\,z_+-\varsigma)\ \cup\ \beta_+\times[0,z_+),\qquad X''=\mathcal D_\tau\ \text{ on }\ \mathsf C_\tau\ \text{ for a good tile }\tau,\\
+ X''=\Lambda^+\ \text{ on }\ \{z\ge z_++\tfrac34T\}\ \cup\ \beta_+\times[z_+,\infty)\ \cup\ (\R^2\setminus\mathsf s)\times[0,\infty),
+\end{gathered}
+\end{equation}
+in the sense that the two sets have the same points in the region named; and correspondingly at the lower cut, with $\Lambda^-$ on $(\R^2\setminus\mathsf s)\times(-\infty,0)$. The sets $X$, $\Lambda^\pm$ and $\mathcal D_\tau$ are the \emph{models}. The \emph{walls} are the following sets and their mirror images:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the parts at the heights $z_--T\le z\le z_++T$ of the vertical planes over the four sides of $\mathsf s$;
+\item the parts at the heights $z_+-2\le z\le z_++T$ of the vertical planes over the sides of the tiles;
+\item the part of the plane $\{z=z_+\}$ over $\beta_+$;
+\item the part of the plane $\{z=0\}$ outside the column over $\mathsf s$.
+\end{enumerate}
+Let $\mathfrak d(x)$ be the distance of $x$ from the walls in the norm $|\cdot|_\infty$, $Q_1=(R_0+2)b$ and $Q^\sharp=2Q_1$. Let $X'$ be the set of the points of $X''$ with $\mathfrak d\ge Q_1$, let $\mathsf F$ be a maximal set of points at distance at least $Q^\sharp$ from one another and from $X'$, and
+\[
+ X^\sharp=X'\cup\mathsf F,\qquad\mathsf N^\sharp=\{x:\ \mathfrak d(x)<Q^\sharp\},\qquad W=4\mathsf hL+2T+2Q^\sharp .
+\]
+
+\emph{Cubes that meet no wall.} We assume $T_0\ge8Q^\sharp+16$ and $\varsigma_0\le1$. \emph{Claim: on every cube of side at most $2Q^\sharp$ which meets no wall, $X''$ coincides with one of the models.} Let $D\times I$ be such a cube, with a square $D$ and an interval $I$. If $I$ does not meet $[z_--T,z_++T]$, the cube lies in $\{z>z_++T\}$ or in $\{z<z_--T\}$, and $X''=\Lambda^\pm$ on it. Otherwise $D$ does not meet the boundary of $\mathsf s$, by \textup{(i)}. If $D$ lies outside $\mathsf s$, then $0\notin I$ by \textup{(iv)}, and $X''=\Lambda^\pm$ on the cube. Let $D\subset\mathsf s$; by the symmetry we may assume that $I\subset(z_-+2,\infty)$. If $I\subset(-\infty,z_+-\varsigma)$, then $X''=X$ on the cube, and if $I\subset(z_++\frac34T,\infty)$, then $X''=\Lambda^+$. In the remaining case $I\subset(z_+-\varsigma-2Q^\sharp,z_++T)$ and $I$ meets $[z_+-2,z_++T]$, so $D$ meets no side of a tile, by \textup{(ii)}: either $D$ lies in a good tile $\tau$, the cube lies in $\mathsf C_\tau$ and $X''=\mathcal D_\tau$ on it; or $D\subset\beta_+$, then $z_+\notin I$ by \textup{(iii)}, and $X''=\Lambda^+$ on the cube if $I$ lies above $z_+$, and $X''=X$ if it lies below. This proves the claim.
+
+\emph{$X^\sharp$ is a competitor.} Let $\varsigma_0=\frac1{16}\min\{c_0b,q_*\}$ and $q^\sharp=\min\{c_0b,\,q_*-2\varsigma_0\}$; then $\varsigma_0\le q^\sharp/8$. All models are $q^\sharp$-separated, and every point of the space has a point of each of the models $X$ and $\Lambda^\pm$ within $R_0b$, and a point of $\mathcal D_\tau$ within $2b$. Two points $u,u'\in X'$ with $|u-u'|<q^\sharp$ would lie in the cube of side $2Q_1$ about $u$, which meets no wall; this contradicts the claim. So $X'$ is $q^\sharp$-separated, and $X^\sharp$ is $q^\sharp$-separated and $Q^\sharp$-covering by \cref{lem:p3-rows}(b). Next, $\mathsf F\subset\mathsf N^\sharp$: let $\mathfrak d(y)\ge Q^\sharp$. The cube of side $2Q^\sharp$ about $y$ meets no wall, so $X''$ coincides on it with a model, which has a point $u$ within $(R_0+1)b$ of $y$. Then $u\in X''$ and $\mathfrak d(u)\ge Q^\sharp-(R_0+1)b\ge Q_1$, so $u\in X'$ and $|u-y|<Q^\sharp$; hence $y\notin\mathsf F$. Consequently
+\begin{equation}\label{eq:p3-surg-out}
+ X^\sharp\setminus\mathsf N^\sharp=X''\setminus\mathsf N^\sharp ,
+\end{equation}
+and $X^\sharp$ coincides with $\Lambda^\pm$ on $\{\pm z\ge2\mathsf hL+T+Q^\sharp\}=\{\pm z\ge W/2\}$, since the walls lie at the heights $|z|\le2\mathsf hL+T$. Let $C_T\ge8T+8Q^\sharp$. Then $W\le5\mathsf hL\le L/k$, and $W\ge4\mathsf hL\ge4C_T/\mathsf h\ge k$, $L\ge k$. So $X^\sharp$ is a competitor for $(c^-,c^+,e_3;L,W)$ with the net bounds $(q^\sharp,Q^\sharp)$, for the column $\mathsf s\times[-W,W)$, and
+\begin{equation}\label{eq:p3-surgery1}
+ w\big(X^\sharp;\mathsf s\times[-W,W)\big)\ge L^2\,S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3).
+\end{equation}
+
+\emph{Rows.} The rows are bounded, and \cref{lem:p3-rows} applies to all the sets that occur, with the net bounds $(\frac12q^\sharp,Q^\sharp)$. Let $\mathsf a$ be the total area of the bad tiles of the two cuts and of the margin. The walls consist of four rectangles with the sides $L$ and at most $4\mathsf hL+2T$; of at most $8L^2T^{-4}$ rectangles with the sides $T^2$ and $T+2$; of the bad tiles, squares of side $T^2$ of total area at most $\mathsf a$; of parts of eight rectangles with the sides $L$ and $T^2$, which contain the margins; and of the wall \textup{(iv)}. For a site $x_i\in X^\sharp\setminus\mathsf N^\sharp$ let $\mathsf d_i=\mathfrak d(x_i)-Q^\sharp\ge0$. In the open ball of radius $\mathsf d_i$ about $x_i$ the sets $X^\sharp$ and $X''$ coincide, by \eqref{eq:p3-surg-out}. By \cref{lem:p3-rows}(c), applied to these rectangles, and because a site of the column at a height $z_--T\le z\le z_++T$ is not farther from the walls \textup{(i)} than from the wall \textup{(iv)}, while the other sites of the column have distance at least $\mathsf hL$ from the wall \textup{(iv)},
+\begin{equation}\label{eq:p3-surg-tails}
+ \#\big(X^\sharp\cap\mathsf N^\sharp\cap\mathsf K\big)+\!\!\sum_{x_i\in X^\sharp\cap\mathsf K\setminus\mathsf N^\sharp}\!\!(1+\mathsf d_i)^{3-s}\ \le\ C\Big(\mathsf hL^2+\frac{L^2}T+\mathsf a+LT^2+L^2T^{4-s}\Big),\qquad\mathsf K=\mathsf s\times[-W,W),
+\end{equation}
+and the same bound holds for the sites of $X$ in $\mathsf K$ in the place of those of $X^\sharp$. We divide the sites of $X^\sharp$ in $\mathsf K\setminus\mathsf N^\sharp$ into four groups; the sites below the height $0$ are treated in the same way.
+
+\emph{1. Inner sites:} $0\le z_i<z_+-2T$. These are sites of $X$, by \eqref{eq:p3-surg-regions}. Let $D_i=\min\{\mathsf d_i,\,z_+-\varsigma-z_i,\,z_i-z_--\varsigma\}$. The open ball of radius $D_i$ about $x_i$ lies over $\mathsf s$: its centre does, at a height at which the walls \textup{(i)} are present, and if the ball contained a point over the complement of $\mathsf s$, the point of the boundary of $\mathsf s$ on the horizontal segment between the two, taken at the height of the centre, would be a point of a wall at a distance less than $\mathsf d_i$. So $X^\sharp=X''=X$ on this ball by \eqref{eq:p3-surg-regions}, and by \cref{lem:p3-rows}(a)
+\[
+ w_i(X^\sharp)\le w_i(X)+C(1+\mathsf d_i)^{3-s}+C(z_+-z_i)^{3-s}+C(z_i-z_-)^{3-s}.
+\]
+A layer of height one of the column contains at most $CL^2$ sites; so the last two terms add up to at most $CL^2\sum_{j\ge0}(2T+j)^{3-s}+CL^2\,\mathsf hL\,(\mathsf hL)^{3-s}\le CL^2T^{4-s}$.
+
+\emph{2. Collars of good tiles:} $x_i\in\mathsf C_\tau$ for a good tile $\tau$. Let $D_i=\min\{\mathsf d_i,T\}$ and $\mathsf B_i=B(x_i,D_i)$. This ball lies in $B(y_\tau,\mathsf R_T-2)$, and it lies over $\mathsf s$ by the argument of the first group for the walls \textup{(i)}. Its points at the heights between $z_+-2$ and $z_++T$ lie over $\tau$: if $y$ is such a point of the ball with $y'\notin\tau$, let $p'$ be the point at which the segment from $x_i'$ to $y'$ leaves $\tau$; then $p=(p',z(y))$ is a point of a wall \textup{(ii)}, and $|p-x_i|\le|y-x_i|<D_i\le\mathsf d_i<\mathfrak d(x_i)$, which is impossible. So $X''=\mathcal D_\tau$ on $\mathsf B_i$: at the heights between $z_+-2$ and $z_++T$ by \eqref{eq:p3-surg-regions}, above them because both sets are $\Lambda^+$ there, and below them by \eqref{eq:p3-surg-regions} and \eqref{eq:p3-cutlabels}. Let $x_i=\mathsf{dis}_\tau(p)$. By \cref{lem:p3-rows}(a) for $X^\sharp$ and $\mathcal D_\tau$, by \cref{lem:p3-rows}(e) for $\mathcal D_\tau$ and $\mathcal G_\tau$, and by the bound for the rows of $\mathcal G_\tau$,
+\[
+ |w_i(X^\sharp)|\le C(1+D_i)^{3-s}+C\varsigma+|w_p(\mathcal G_\tau)|\le C\big((1+\mathsf d_i)^{3-s}+\varsigma+T^{-2}\big).
+\]
+There are at most $CL^2T$ such sites.
+
+\emph{3. Collars of $\beta_+$:} the sites over $\beta_+$ at the heights between $z_+-2T$ and $z_++T$. There are at most $CT\mathsf a+CLT$ of them, the margin being contained in four strips of length $L$.
+
+\emph{4. Lattice sites:} $z_i>z_++T$. Let $D_i=\min\{\mathsf d_i,\,z_i-z_+-\frac34T\}$. On the ball of radius $D_i$ about $x_i$ we have $X^\sharp=X''=\Lambda^+$, so $|w_i(X^\sharp)|\le C(1+\mathsf d_i)^{3-s}+C(z_i-z_+-\frac34T)^{3-s}$, and the last terms add up to at most $CL^2T^{4-s}$.
+
+\emph{The original rows.} A site of $X$ in $\mathsf P$ at a height $z_i\ge0$ which is not one of the inner sites lies in $\mathsf N^\sharp$, or over $\beta_+$ at a height of at least $z_+-2T$, or in $\mathsf C_\tau$ for a good tile $\tau$. In the last case the set which consists of the points $x_\tau(p)$, $p\in\Lambda_\tau\cap B(y_\tau,\mathsf R_T)$, and of the points of $\Lambda_\tau$ outside this ball coincides with $X$ on $B(x_i,T)$, and it corresponds to the lattice $\Lambda_\tau$ with displacements at most $\varsigma$; so $|w_i(X)|\le C(\varsigma+T^{3-s})$ by \cref{lem:p3-rows}(a),(e), the rows of a lattice being zero. Adding the four groups, the sites in $\mathsf N^\sharp$ and the sites below the height $0$, we obtain from \eqref{eq:p3-surg-tails}
+\begin{equation}\label{eq:p3-surgery2}
+ w\big(X^\sharp;\mathsf s\times[-W,W)\big)\le\sum_{x_i\in X\cap\mathsf P}w_i(X)+CL^2\Big(T\varsigma+\frac1T+T^{4-s}+\mathsf h\Big)+CT\,\mathsf a+CLT^2 .
+\end{equation}
+
+\emph{The choice of the cuts.} Let $z_+$ and $z_-$ be independent and uniformly distributed in their intervals. For every $z$ the probability of $z_-<z<z_+$ is $\psi(z)$, so the mean of $\sum_{X\cap\mathsf P}w_i(X)$ is $\sum_i\bar f(x_i)w_i(X)$. A tile is bad at the upper cut only if a site $i$ of $X$ with $t_i>\delta_T$, or with an observed orientation farther than $\delta_T$ from $c^+$, lies in $B(y_\tau,8\mathsf R_T+C_{\rm m})$. Such a site is one of the $\mathsf J$ sites of the statement, if $C_T\ge8\mathsf R_T+C_{\rm m}$; for a given site this happens for at most $C$ tiles, and only if $|z_i-z_+|\le8\mathsf R_T+C_{\rm m}$, an event of probability at most $CT^2/(\mathsf hL)$. So the mean of $\mathsf a$ is at most $CT^6\mathsf J/(\mathsf hL)+4LT^2$. Choosing $z_\pm$ such that the right-hand side of \eqref{eq:p3-surgery2}, a function of $(z_+,z_-)$ with finitely many values, does not exceed its mean, we obtain \eqref{eq:p3-surgery} from \eqref{eq:p3-surgery1}.
+\end{proof}
+Let $X_n$ be flat configurations with spacings $\eps_n\to0$. In flat space \cref{thm:p3-W} says: for every finitely supported weight $0\le g\le1$ on $X_n\cup Y_n$
+\begin{equation}\label{eq:p3-flatW}
+\begin{gathered}
+ c\sum_ig_iq_i-C\,\flux(g)\ \le\ \sum_{i\in X_n}g_iw_i(X_n)\ \le\ C\Big(\sum_ig_iq_i+\flux(g)\Big),\\
+ \flux(g)=\sum_i\sqrt{q_i}\sum_DD^{14-s}\osc_{B_{\rm c}(i,CD)}g,
+\end{gathered}
+\end{equation}
+where $c>0$, $B_{\rm c}(i,\rho)$ is the ball of radius $\rho b\eps_n$ about $x_i$, the sums over $i$ are over the sites of $X_n\cup Y_n$, and the charges are bounded. A function on $\R^3$ is used as a weight through its values at the sites.
+\begin{lemma}[Two estimates of the flux \stR]\label{lem:p3-fluxes}
+Let $O\subset\R^3$ be bounded and open, and suppose that $\mathsf M=\sup_n\eps_n^2\sum_{x_i\in O}q_i<\infty$, the sum being over the sites of $X_n\cup Y_n$ in $O$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every Lipschitz function $g$ on $\R^3$ and every compact set $E\subset O$,
+\[
+ \eps_n^2\sum_i\sqrt{q_i}\sum_DD^{14-s}\,\ind_{\{B_{\rm c}(i,CD)\cap E\ne\emptyset\}}\,\osc_{B_{\rm c}(i,CD)}g\ \longrightarrow\ 0 .
+\]
+In particular $\eps_n^2\flux(g)\to0$ if $g$ has compact support in $O$.
+\item Let $(y',z)$ be orthonormal coordinates centred at a point of $O$, $\ell>0$, $0<\mathsf h\le\frac18$, $\mathcal J\subset\Z^2$ finite, $\mathsf s_j=\ell(j+[-\frac12,\frac12)^2)$, $\psi_\ell(z)=\min\{1,(2\mathsf h\ell-|z|)_+/(\mathsf h\ell)\}$ and
+\[
+ g=\sum_{j\in\mathcal J}\ind_{\mathsf s_j}(y')\,\psi_\ell(z).
+\]
+Suppose that all points within $\mathsf h\ell$ of the cylinders $\mathsf s_j\times[-2\mathsf h\ell,2\mathsf h\ell]$, $j\in\mathcal J$, lie in a closed ball $\bar B\subset O$ of radius $\rho$. Then
+\begin{equation}\label{eq:p3-cylflux}
+ \limsup_{n\to\infty}\eps_n^2\flux(g)\le C\,\mathsf h\,\ell^2\,\#\mathcal J ,
+\end{equation}
+with a constant $C$ which depends only on $c_0$, $R_0$, $s$ and on the constants fixed in the proof of \cref{thm:p3-W}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $d_0$ be the distance of $E$ from the complement of $O$. The oscillation of $g$ over $B_{\rm c}(i,CD)$ is at most $2CDb\eps_n\Lip(g)$. For $CDb\eps_n<d_0$ the sites whose ball meets $E$ lie in $O$; their number is at most $C_O\eps_n^{-3}$, and by the Cauchy--Schwarz inequality the sum of $\sqrt{q_i}$ over them is at most $(C_O\eps_n^{-3}\cdot\eps_n^{-2}\mathsf M)^{1/2}$. For the larger $D$ there are at most $C_{O,d_0}D^3$ such sites, with bounded charges. As $s>18$, the expression is at most
+\[
+ C\Lip(g)\,(C_O\mathsf M)^{1/2}\,\eps_n^{1/2}\sum_DD^{15-s}+C_{O,d_0}\Lip(g)\,\eps_n^3\!\!\sum_{D\ge d_0/(Cb\eps_n)}\!\!D^{18-s}\ \longrightarrow\ 0 .
+\]
+If $g$ has compact support $E\subset O$, its oscillation over a ball that does not meet $E$ vanishes.
+
+(b) Let $\mathcal V$ be the union of the rectangles $\partial\mathsf s_j\times[-2\mathsf h\ell,2\mathsf h\ell]$, $j\in\mathcal J$; there are $4\#\mathcal J$ of them, with the sides $\ell$ and $4\mathsf h\ell$. By \cref{lem:p3-rows}(c) in spacing units at most $C\#\mathcal J\,(\mathsf h\ell^2\eps_n^{-2}D+\ell\eps_n^{-1}D^2+D^3)$ sites lie within $CDb\eps_n$ of $\mathcal V$; for these we use that the oscillation is at most one and that the charges are bounded. Their contribution to $\eps_n^2\flux(g)$ is at most $C\#\mathcal J\,(\mathsf h\ell^2+\ell\eps_n+\eps_n^2)$. Let $x_i$ be a site whose ball $\mathsf B=B_{\rm c}(i,CD)$ does not meet $\mathcal V$. The part of $\mathsf B$ in the slab $|z|\le2\mathsf h\ell$ is convex, and no point of it lies over the boundary of a square $\mathsf s_j$, $j\in\mathcal J$; so it lies over one of these squares or over the complement of their union, and on $\mathsf B$ the function $g$ is equal to $\psi_\ell(z)$ or to zero. Hence $\osc_{\mathsf B}g\le\min\{1,2CDb\eps_n/(\mathsf h\ell)\}$, and the oscillation vanishes unless $\mathsf B$ meets one of the cylinders $\mathsf s_j\times[-2\mathsf h\ell,2\mathsf h\ell]$. For $CDb\eps_n\le\mathsf h\ell$ such sites lie in $\bar B$ and within $3\mathsf h\ell$ of the plane $z=0$; there are at most $C\rho^2\mathsf h\ell\eps_n^{-3}$ of them, and the sum of $\sqrt{q_i}$ over them is at most $(C\rho^2\mathsf h\ell\eps_n^{-3}\cdot\eps_n^{-2}\mathsf M)^{1/2}$. For the larger $D$ there are at most $C_{\rho,\mathsf h\ell}D^3$ such sites. So the contribution of these sites to $\eps_n^2\flux(g)$ is at most
+\[
+ C\,\frac{\eps_n}{\mathsf h\ell}\,\big(\rho^2\mathsf h\ell\,\mathsf M\big)^{1/2}\eps_n^{-1/2}\sum_DD^{15-s}+C_{\rho,\mathsf h\ell}\,\eps_n^2\!\!\sum_{D\ge\mathsf h\ell/(Cb\eps_n)}\!\!D^{17-s}\ \longrightarrow\ 0 .
+\]
+\end{proof}
+\begin{proposition}[Flat lower bound \stR, given \cref{thm:p3-W}]\label{prop:p3-flat-lower}
+Let $O\subset\R^3$ be bounded and open. Let $X_n$ be flat configurations with spacings $\eps_n\to0$ whose scaled charges in $O$ are bounded,
+\[
+ \sup_n\ \eps_n^2\!\!\sum_{i\in X_n\cup Y_n,\ x_i\in O}\!\!q_i<\infty ,
+\]
+and whose observed orientation fields $V_n$ converge in $L^1(O)$ to a field $V\in\cA_3(O)$, that is, $\int_O\dG(V_n,V)\,\dd x\to0$. Then for every Lipschitz function $f\colon\R^3\to[0,1]$ with compact support in $O$
+\begin{equation}\label{eq:p3-flat-lower}
+ \liminf_{n\to\infty}\ \eps_n^2\sum_{i}f(x_i)\,w_i(X_n)\ \ge\ \int_{J_V}f\,\tau_{3,s}(V^-,V^+,\nu_V)\,\dd\HH^2 .
+\end{equation}
+\end{proposition}
+The integrand is a Borel function on $J_V$, by the continuity of $\tau_{3,s}$, and it does not depend on the orientation of the normal (\cref{prop:p3-tension}(d)). No bound for the area of $J_V$ is assumed, and none follows; that the right-hand side is finite is part of the statement, the left-hand side being bounded by \eqref{eq:p3-flatW} and \cref{lem:p3-fluxes}(a).
+\begin{proof}
+Constants $C$ do not depend on $n$ and on the parameters introduced below, unless indicated. We pass to a subsequence along which the left-hand side of \eqref{eq:p3-flat-lower} converges and the measures $\theta_n=\eps_n^2\sum_{x_i\in O}q_i\delta_{x_i}$ converge weakly$^*$ on the closure of $O$ to a finite measure $\theta$; let $\mathsf M=\sup_n\theta_n(O)$.
+
+\emph{Step 1: good points and the covering.} Let $\mathsf T=T_3(V)$, a function of bounded variation on $O$ whose derivative is the jump measure $(\mathsf T^+-\mathsf T^-)\otimes\nu_V\,\HH^2\llcorner J_V$. For $x\in J_V$ let $\tau(x)=\tau_{3,s}(V^-(x),V^+(x),\nu_V(x))$; it is positive, by \cref{prop:p3-tension}(b), and bounded. Fix an integer $j\ge1$ and let
+\[
+ K=\{x\in J_V:\ f(x)>0,\ |\mathsf T^+(x)-\mathsf T^-(x)|\ge1/j\},\qquad\lambda_K=f\,\tau\,\HH^2\llcorner K .
+\]
+Then $\HH^2(K)\le j\,|D\mathsf T|(O)<\infty$, $K$ is countably $\HH^2$-rectifiable, and $\lambda_K$ is a finite measure. As these sets increase to $J_V\cap\{f>0\}$, it suffices to show that the limit of the left-hand side of \eqref{eq:p3-flat-lower} is at least $(1-C\gamma)(\lambda_K(\R^3)-\gamma)$ for every $j$ and every $\gamma\in(0,\frac1{40})$. Consider the following three properties of a point $x\in K$:
+\begin{enumerate}[label=\textup{(g\arabic*)},nosep]
+\item $\lambda_K(\bar B(x,\rho))/(\pi\rho^2)\to f(x)\tau(x)$ as $\rho\to0$;
+\item $\Theta_x:=\limsup_{\rho\to0}\theta(\bar B(x,\rho))/(\pi\rho^2)<\infty$;
+\item $\rho^{-3}\int_{B^\pm(x,\rho)}\dG(V,V^\pm(x))\,\dd y\to0$ as $\rho\to0$, where $B^\pm(x,\rho)$ is the set of the $y\in B(x,\rho)$ with $\pm(y-x)\cdot\nu_V(x)>0$.
+\end{enumerate}
+\textup{(g1)} holds $\HH^2$-almost everywhere on $K$ by \cite[Thm.~2.83]{AFP}, \textup{(g2)} by \cite[Thm.~2.56]{AFP}, and \textup{(g3)} at every point of $J_V$, by the definition of the approximate jump points \cite[Def.~3.67]{AFP} and by \cref{lem:compare}. So there is a Borel set $K_0\subset K$ with $\lambda_K(K\setminus K_0)=0$ all of whose points have the three properties.
+
+Let $x\in K_0$, $c^\pm=V^\pm(x)$, $\nu=\nu_V(x)$ and $a=f(x)\tau(x)>0$. Fix orthonormal coordinates $(y',z)$ centred at $x$ with the last axis $\nu$; the cell problem is taken in these axes. We choose, in this order and depending on $x$ and $\gamma$: an integer $T\ge T_0$ and then $\varsigma\in(0,\varsigma_0]$ such that the constant $C$ of \eqref{eq:p3-surgery} satisfies $C(T\varsigma+T^{-1}+T^{4-s})\le\gamma\tau(x)$, with the constants $\delta_T$, $C_T$ of \cref{lem:p3-surgery}; a number $\mathsf h\in(0,\frac18]$ such that $C\mathsf h\le\gamma a$ for the constants of \eqref{eq:p3-surgery} and \eqref{eq:p3-cylflux}, and such that
+\[
+ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,\nu)\ge(1-\gamma)\,\tau(x)\qquad\text{for }k=\lfloor1/(5\mathsf h)\rfloor ,
+\]
+which is possible because $S^k_{q^\sharp,Q^\sharp}$ increases to $\tau_{3,s}$ as $k\to\infty$ (\cref{prop:p3-tension}(a)); the number $\kappa=\gamma^2a\,\mathsf h\,\delta_T/C_T$; and finally $\rho_x>0$ such that for all $0<\rho\le\rho_x$
+\begin{gather*}
+ \bar B(x,\rho)\subset O,\qquad\lambda_K(\bar B(x,\rho))\le(1+\gamma)\,a\,\pi\rho^2,\qquad\theta(\bar B(x,\rho))\le(\Theta_x+1)\pi\rho^2,\\
+ \Lip(f)\,\rho\,(\Theta_x+2)\le\gamma a,\qquad\int_{B^\pm(x,\rho)}\dG(V,c^\pm)\,\dd y\le\kappa\rho^3 .
+\end{gather*}
+The closed balls $\bar B(x,\rho)$, $x\in K_0$, $0<\rho\le\rho_x$, form a fine cover of $K_0$. By the Vitali--Besicovitch covering theorem \cite[Thm.~2.19]{AFP} countably many disjoint ones cover $\lambda_K$-almost all of $K_0$; so there are finitely many disjoint balls $\bar B_m=\bar B(x_m,\rho_m)$, $1\le m\le\mathsf m$, of this family with
+\begin{equation}\label{eq:p3-fl-cover}
+ \sum_m\lambda_K(\bar B_m)\ge\lambda_K(\R^3)-\gamma .
+\end{equation}
+We write $a_m$, $T_m$, $\mathsf h_m$, and so on, for the data of $x_m$.
+
+\emph{Step 2: one ball.} Fix $m$ and drop the index. In the coordinates of $x$ let $\ell=\gamma\rho$, let $\mathcal J$ be the set of the $j\in\Z^2$ for which the square $\mathsf s_j=\ell(j+[-\frac12,\frac12)^2)$ lies in the disc $|y'|\le(1-2\gamma)\rho$, and let $g$ be the function of \cref{lem:p3-fluxes}(b). The squares cover the disc of radius $(1-4\gamma)\rho$, so
+\[
+ (1-8\gamma)\pi\rho^2\le\ell^2\,\#\mathcal J\le\pi\rho^2 ,
+\]
+and the cylinders $\mathsf s_j\times[-3\mathsf h\ell,3\mathsf h\ell]$ lie in $\bar B(x,(1-\gamma)\rho)$, so that \cref{lem:p3-fluxes}(b) applies with the ball $\bar B(x,\rho)$. Let $L_n=\ell/\eps_n$, and let $n$ be so large that $L_n\ge C_T\mathsf h^{-2}$. We apply \cref{lem:p3-surgery} to the configuration $\eps_n^{-1}(X_n-\mathsf a_j)$ in the coordinates $(y',z)$, where $\mathsf a_j$ is the centre of $\mathsf s_j$, with $L=L_n$; its weight is $\bar f_j=\ind_{\mathsf s_j}(y')\psi_\ell(z)$ at the original sites. With the choice of the parameters,
+\[
+ \sum_i\bar f_j(x_i)\,w_i(X_n)\ge L_n^2\,(1-3\gamma)\,\tau(x)-C_T\,\frac{\mathsf J_j}{\mathsf hL_n}-C_TL_n .
+\]
+We multiply by $\eps_n^2$ and add over $j\in\mathcal J$:
+\begin{equation}\label{eq:p3-fl-ball}
+ \eps_n^2\sum_ig(x_i)\,w_i(X_n)\ \ge\ (1-3\gamma)(1-8\gamma)\,\tau(x)\,\pi\rho^2-\frac{C_T}{\mathsf h\ell}\,\eps_n^3\sum_{j\in\mathcal J}\mathsf J_j-C_T\,\eps_n\ell\,\#\mathcal J .
+\end{equation}
+If $n$ is large, a site is counted in $\mathsf J_j$ for at most four $j$, and then it lies, together with the ball of radius $\frac12c_0b\eps_n$ about it, in one of the two layers
+\[
+ \mathsf L^\pm=\big\{|y'|\le(1-\gamma)\rho,\ \tfrac12\mathsf h\ell\le\pm z\le3\mathsf h\ell\big\}\subset B^\pm(x,\rho).
+\] The sites of $\mathsf L^\pm$ with $t_i>\delta_T$ number at most $\delta_T^{-2}\sum t_i^2\le C\delta_T^{-2}\eps_n^{-2}\mathsf M$, by \cref{prop:p3-recognition}(a), in which no site is marked. The other sites counted are good, because $\delta_T\le\eps_{\rm g}$; the field $V_n$ is constant on the ball of radius $\frac12c_0b\eps_n$ about each of them, at a distance larger than $\delta_T$ from $c^\pm$, and these balls are disjoint. So there are at most
+\[
+ C\delta_T^{-1}\eps_n^{-3}\int_{B^\pm(x,\rho)}\dG(V_n,c^\pm)\,\dd y\le C\delta_T^{-1}\eps_n^{-3}\Big(\int_O\dG(V_n,V)\,\dd y+\kappa\rho^3\Big)
+\]
+of them. Hence $\limsup_n\eps_n^3\sum_j\mathsf J_j\le C\delta_T^{-1}\kappa\rho^3$, and by \eqref{eq:p3-fl-ball} and the choice of $\kappa$
+\begin{equation}\label{eq:p3-fl-ball2}
+ \liminf_{n\to\infty}\ \eps_n^2\sum_ig(x_i)\,w_i(X_n)\ \ge\ (1-11\gamma)\,\tau(x)\,\pi\rho^2-C\gamma\,a\,\rho^2 .
+\end{equation}
+
+\emph{Step 3: conclusion.} Let $g_m$ be the function $g$ of the $m$-th ball and $G=\sum_mg_m$; these functions have disjoint supports in the balls $\bar B_m$, and $0\le G\le1$. Let $\Lambda=\Lip(f)$; we may assume $\Lambda>0$. Let $\varphi_m$ be the function $\frac12+(f-f(x_m))/(2\Lambda\rho_m)$, cut off at the values $0$ and $1$; on $\bar B_m$ no cut-off occurs. Then
+\[
+ f=\sum_mf(x_m)\,g_m+\sum_m2\Lambda\rho_m\big(g_m\varphi_m-\tfrac12g_m\big)+f\,(1-G).
+\]
+For the first sum we have \eqref{eq:p3-fl-ball2}, multiplied by $f(x_m)\le1$. For the weights $g_m\varphi_m$ and $\frac12g_m$, with values in $[0,1]$, the two inequalities of \eqref{eq:p3-flatW}, the first with its nonnegative charge term dropped, give
+\[
+ \eps_n^2\Big|\sum_i\big(g_m\varphi_m-\tfrac12g_m\big)(x_i)\,w_i\Big|\le C\,\theta_n(\bar B_m)+C\eps_n^2\big(\flux(g_m\varphi_m)+\flux(g_m)\big).
+\]
+The oscillation of $g_m\varphi_m$ over a ball is at most the sum of the oscillations of $g_m$ and of $\varphi_m$, and it vanishes if the ball does not meet $\bar B_m$; so $\eps_n^2\flux(g_m\varphi_m)\le\eps_n^2\flux(g_m)+o(1)$ by \cref{lem:p3-fluxes}(a) for the Lipschitz function $\varphi_m$ and the set $E=\bar B_m$. By \eqref{eq:p3-cylflux}, and because $\limsup_n\theta_n(\bar B_m)\le\theta(\bar B_m)$, the upper limit of the left-hand side is at most $C(\Theta_{x_m}+1+\mathsf h_m)\rho_m^2$; multiplied by $2\Lambda\rho_m$ this is at most $C\gamma a_m\rho_m^2$, by the choice of $\rho_{x_m}$. For the last weight, $0\le f(1-G)\le1$, the first inequality of \eqref{eq:p3-flatW} gives
+\[
+ \eps_n^2\sum_i\big(f(1-G)\big)(x_i)\,w_i\ \ge\ -C\eps_n^2\Big(\flux(f)+\sum_m\flux(g_m)\Big),
+\]
+whose lower limit is at least $-C\sum_m\mathsf h_m\rho_m^2\ge-C\gamma\sum_ma_m\rho_m^2$ by \cref{lem:p3-fluxes} and the choice of $\mathsf h_m$. Adding the three parts,
+\begin{align*}
+ \lim_{n\to\infty}\eps_n^2\sum_if(x_i)\,w_i(X_n)\ &\ge\ (1-C\gamma)\sum_ma_m\pi\rho_m^2\\
+ &\ge\ \frac{1-C\gamma}{1+\gamma}\sum_m\lambda_K(\bar B_m)\ \ge\ (1-C\gamma)\big(\lambda_K(\R^3)-\gamma\big),
+\end{align*}
+by the choice of $\rho_{x_m}$ and by \eqref{eq:p3-fl-cover}. This is what had to be shown.
+\end{proof}
+\checked{\Cref{prop:p3-flat-lower} replaces the flat lower bound of \cite[Sect.~5]{OKU}, which is stated there for limits with finitely many flat interfaces and two particle cuts. The form given here is local and weighted, it needs no assumption on the area of the jump set, and all parameters are chosen pointwise, so that no uniformity of the convergence $S^k\to\tau_{3,s}$ in the datum is used. The surgery of \cref{lem:p3-surgery} cuts by labels: on a good tile the configuration is a small displacement of one lattice, and the lattice points above the cut are moved to the points of the exterior lattice by the transition of \cref{prop:p3-tension}(d).}
+% ---------------------------------------------------------------------
+\subsection{Flat tori, the strip estimate and steps}\label{sec:p3-complements}
+For an open subset $O$ of $\R^3$ or of a flat torus, a field $V\in\cA_3(O)$ and a Borel set $B\subset O$ let
+\[
+ I(V;B)=\int_{J_V\cap B}\tau_{3,s}(V^-,V^+,\nu_V)\,\dd\HH^2\ \in[0,\infty].
+\]
+By \cref{prop:p3-tension}(b),(c), $c\,J_\omega(V;B)\le I(V;B)\le C\,J_\omega(V;B)$, and $\tau_{3,s}\le C$. If two admissible fields coincide almost everywhere on an open set, they have the same jump points, traces and normals there. Hence, in the situation of \cref{lem:glue}, with the interiors $E_i^\circ$ of the sets $E_i$,
+\begin{equation}\label{eq:p3-glueI}
+ I(U;O)\le\sum_iI(U_i;E_i^\circ)+C\,\HH^2\Big(O\cap\bigcup_i\partial E_i\Big),
+\end{equation}
+because every point of $O$ lies in one of the interiors or in one of the boundaries.
+
+\paragraph{Periodic lifts} Let $\mathbb T=\R^3/\mathsf B\Z^3$ be a flat torus of volume $A$ with its intrinsic distance, and $X\subset\mathbb T$ a set of $N$ sites, $h=(A/N)^{1/3}$, which is $c_0$-separated and $R_0$-covering in contact units. Its preimage $\tilde X\subset\R^3$, the \emph{lift}, is a flat configuration with spacing $h$. Let $\iota$ be half the length of the shortest nonzero period, and $2R_0bh<\iota$. Then the Voronoi cells of the lift are the preimages of the Voronoi cells of $X$; the pair terms of the row of a site in $\mathbb T$ are those of the nearest lifts of the other sites, and all other points of the lift have distance at least $\iota$ from the lifted site. Counting the points of the lift in dyadic shells we get
+\begin{equation}\label{eq:p3-liftrows}
+ 0\le w_i(\tilde X)-w_i(X)\le C_{\mathbb T}\,h^{s-3}
+\end{equation}
+for corresponding sites. The charges, the site errors and the observed orientation of the lift are those of a flat configuration in $\R^3$ (\cref{sec:p3-flatlower}), for an arbitrary modification $\tilde Y$ of the lift as in \cref{lem:p3-reduction}; the rows of the lift are periodic.
+\begin{lemma}[The recovery sets on a flat torus \stR, given \cref{thm:p3-W}]\label{lem:p3-toruslocal}
+Let $\mathbb T$ be a flat torus, $U\in\cA_3(\mathbb T)$ with $J_\omega(U;\mathbb T)<\infty$, and let $X_N$ be sets as in \cref{prop:p3-upper} for $M=\mathbb T$ and $U$, with the property of the lifts stated there. Let $\tilde U$ be the lift of $U$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The observed orientation fields of the lifts $\tilde X_N$ converge to $\tilde U$ in $L^1$ on bounded sets, and the scaled charges $h^2\sum_{x_i\in O}q_i$ of the lifts are bounded for every bounded set $O$.
+\item For every Lipschitz function $f\colon\mathbb T\to[0,1]$,
+\[
+ \lim_{N\to\infty}h^2\sum_if(x_i)\,w_i(X_N)=\int_{J_U}f\,\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The convergence is part of \cref{prop:p3-upper}; it holds on every translate of a fundamental domain and for every choice of the modification $\tilde Y$ and of the frames. Let $\mathsf F$ be a half-open fundamental parallelepiped, or a translate of it, and $g$ its indicator. By \eqref{eq:p3-flatW}, by the periodicity of the rows and by \eqref{eq:p3-liftrows},
+\[
+ c\sum_{x_i\in\mathsf F}q_i\le\sum_{x_i\in\tilde X_N\cap\mathsf F}w_i(\tilde X_N)+C\flux(g)\le\sum_{i}w_i(X_N)+C_{\mathbb T}Nh^{s-3}+C\flux(g).
+\]
+The charges are bounded, and at most $C_{\mathbb T}(h^{-2}D+D^3)$ sites lie within $CDbh$ of the boundary of $\mathsf F$ (\cref{lem:p3-rows}(c), applied to rectangles which contain the faces); so $\flux(g)\le C_{\mathbb T}h^{-2}$. As $h^2\sum_iw_i(X_N)$ is bounded above, by \cref{prop:p3-upper}, the scaled charges in $\mathsf F$ are bounded, uniformly in the translate.
+
+(b) Let $(\varphi_l)$ be a finite partition of unity on $\mathbb T$ by Lipschitz functions with values in $[0,1]$, each supported in a ball of radius less than $\iota/2$, and for each $l$ let $O_l\subset\R^3$ be an open ball which the projection maps isometrically onto a neighbourhood of the support of $\varphi_l$. Let $f_l$ be the function on $\R^3$ which is the lift of $f\varphi_l$ on $O_l$ and vanishes elsewhere; it is Lipschitz with compact support in $O_l$. Every site in the support of $\varphi_l$ has exactly one lift in $O_l$, so by \eqref{eq:p3-liftrows}
+\[
+ h^2\sum_if(x_i)\,w_i(X_N)=\sum_lh^2\sum_{x_i\in\tilde X_N}f_l(x_i)\,w_i(\tilde X_N)+O\big(h^2\,N\,h^{s-3}\big),
+\]
+and the error tends to zero. By (a), \cref{prop:p3-flat-lower} applies to the lifts on $O_l$, with the field $\tilde U\in\cA_3(O_l)$ and the function $f_l$; adding over $l$,
+\[
+ \liminf_{N\to\infty}h^2\sum_if(x_i)\,w_i(X_N)\ge\sum_l\int_{J_{\tilde U}\cap O_l}f_l\,\tau_{3,s}\,\dd\HH^2=\int_{J_U}f\,\tau_{3,s}(U^-,U^+,\nu_U)\,\dd\HH^2 .
+\]
+The same holds for $1-f$. As $\limsup_Nh^2\sum_iw_i(X_N)\le I(U;\mathbb T)<\infty$ by \cref{prop:p3-upper}, we get $\limsup_Nh^2\sum_if(x_i)w_i(X_N)\le I(U;\mathbb T)-\int_{J_U}(1-f)\tau_{3,s}\,\dd\HH^2$, which is the integral of $f\tau_{3,s}$.
+\end{proof}
+In the next two statements $Q=(-\frac12,\frac12)^3$, the classes $c^\pm$ are arbitrary, and $(q^\sharp,Q^\sharp)$ are the net bounds of \cref{lem:p3-surgery} for $c_0=\frac12$ and $R_0=4$, the bounds of the sets of \cref{prop:p3-upper}; they are absolute constants, apart from their dependence on the constants of the proof of \cref{thm:p3-W}.
+\begin{lemma}[Strip estimate \stR, given \cref{thm:p3-W}]\label{lem:p3-strip}
+There is a constant $C$ such that for $0<\mathsf h\le\frac1{10}$, for every $V\in\cA_3(Q)$ which is equal to $c^\pm$ almost everywhere on $Q\cap\{\pm z>\mathsf h\}$, and for every integer $k\ge1$ with $6\mathsf hk\le1$,
+\begin{equation}\label{eq:p3-newstrip}
+ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)\ \le\ I(V;Q)+C\,\mathsf h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume $I(V;Q)<\infty$; then $J_\omega(V;Q)<\infty$. Let $\frac56\le\lambda<1$, $\mathsf h'=\mathsf h/\lambda\le\frac18$ and $V_\lambda(x)=V(\lambda x)$, a field in $\cA_3(\lambda^{-1}Q)$ which is equal to $c^\pm$ for $\pm z>\mathsf h'$, with $I(V_\lambda;Q)=\lambda^{-2}I(V;\lambda Q)\le\lambda^{-2}I(V;Q)$. Note that $k\le1/(5\mathsf h')$.
+
+\emph{A field on a torus.} Let $\mathbb T=\R^3/(4\Z)^3$, with the fundamental domain $[-2,2)^3$, and let $U$ be the field on $\mathbb T$ which is equal to $V_\lambda$ on $Q$, to $c^+$ on the rest of $\{0<z<2\}$, and to $c^-$ on the rest of $\{-2\le z\le0\}$. By \cref{lem:glue}, in which the closure of $Q$ lies in the domain $\lambda^{-1}Q$ of $V_\lambda$, we have $U\in\cA_3(\mathbb T)$ and $J_\omega(U;\mathbb T)<\infty$. On the faces $z=\pm\frac12$ of $Q$, and on its lateral faces at the heights $|z|>\mathsf h'$, the field $U$ has no jump. So outside $Q$ the jump set of $U$ consists, up to null sets, of a subset of the strips $|z|\le\mathsf h'$ of the four lateral faces, of total area at most $8\mathsf h'$, and of subsets of the planes $z=0$ and $z=2$. Let $\psi_1(z)=\min\{1,(2\mathsf h'-|z|)_+/\mathsf h'\}$, let $\phi\colon\R^2\to[0,1]$ be a Lipschitz function which is equal to one on $\mathsf s_1=[-\frac12,\frac12)^2$ and vanishes at the points farther than $\mathsf h$ from this square, and $\hat f(x)=\phi(x')\psi_1(z)$; this is a Lipschitz function on $\mathbb T$ with support in $(-1,1)^3$, on which $U$ jumps outside the closure of $Q$ only on the plane $z=0$. As $U=V_\lambda$ on $Q$ and $\tau_{3,s}\le C$,
+\begin{equation}\label{eq:p3-strip1}
+ \int_{J_U}\hat f\,\tau_{3,s}\,\dd\HH^2\le I(V_\lambda;Q)+C\cdot8\mathsf h'+C\big((1+2\mathsf h)^2-1\big)\le\lambda^{-2}I(V;Q)+C\mathsf h .
+\end{equation}
+
+\emph{Particles.} Let $X_N$ be the sets of \cref{prop:p3-upper} for $\mathbb T$ and $U$; they are $\frac12b$-separated and $4b$-covering in spacing units, and $h=(64/N)^{1/3}$. By \cref{lem:p3-toruslocal} and \eqref{eq:p3-liftrows},
+\begin{equation}\label{eq:p3-strip2}
+ \lim_{N\to\infty}h^2\sum_{x_i\in\tilde X_N}\hat f(x_i)\,w_i(\tilde X_N)=\int_{J_U}\hat f\,\tau_{3,s}\,\dd\HH^2 ,
+\end{equation}
+where $\hat f$ is taken with its support in $(-1,1)^3$; the scaled charges of the lifts are bounded on bounded sets, and their observed orientation fields $V_N$ converge to the lift of $U$ in $L^1$ on bounded sets.
+
+\emph{Surgery.} Fix an integer $T\ge T_0$ and $\varsigma\in(0,\varsigma_0]$. We apply \cref{lem:p3-surgery} to the flat configuration $h^{-1}\tilde X_N$ with spacing $1$, with $L=1/h$, with $\mathsf h'$ in the place of $\mathsf h$, and with $k$; this is possible for large $N$. In the coordinates of the torus the weight of that lemma is $\bar f(x)=\ind_{\mathsf s_1}(x')\psi_1(z)\le\hat f(x)$, and
+\[
+ h^2\sum_i\bar f(x_i)\,w_i(\tilde X_N)\ \ge\ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)-C\Big(T\varsigma+\frac1T+T^{4-s}+\mathsf h'\Big)-C_T\,\frac{h^3\,\mathsf J}{\mathsf h'}-C_Th .
+\]
+The sites counted in $\mathsf J$ lie in the two layers $\{|x'|_\infty\le\frac12+C_Th,\ \mathsf h'-C_Th\le\pm z\le2\mathsf h'+C_Th\}$. Those with $t_i>\delta_T$ number at most $C\delta_T^{-2}h^{-2}$, by \cref{prop:p3-recognition}(a) and the bound for the charges. For the others the field $V_N$ is constant on the ball of radius $\frac14bh$ about the site, at a distance larger than $\delta_T$ from $c^\pm$; these balls are disjoint, and the lift of $U$ is equal to $c^\pm$ on the layers enlarged by $bh$, except on a set of volume at most $C_Th$. So $h^3\mathsf J\le C\delta_T^{-2}h+C\delta_T^{-1}\big(\int\dG(V_N,U)+C_Th\big)\to0$, the integral being over a bounded set. Finally $0\le\hat f-\bar f\le1$, so by \eqref{eq:p3-flatW} and \cref{lem:p3-fluxes}
+\[
+ h^2\sum_i\bar f(x_i)\,w_i(\tilde X_N)\le h^2\sum_i\hat f(x_i)\,w_i(\tilde X_N)+Ch^2\big(\flux(\hat f)+\flux(\bar f)\big)\le h^2\sum_i\hat f(x_i)\,w_i(\tilde X_N)+C\mathsf h'+o(1).
+\]
+With \eqref{eq:p3-strip1} and \eqref{eq:p3-strip2} we obtain, as $N\to\infty$,
+\[
+ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)\le\lambda^{-2}I(V;Q)+C\mathsf h+C\big(T\varsigma+T^{-1}+T^{4-s}\big).
+\]
+Let $\varsigma\to0$, then $T\to\infty$ and $\lambda\to1$.
+\end{proof}
+\begin{proposition}[Lower semicontinuity at a step \stR, given \cref{thm:p3-W}]\label{prop:p3-steps}
+Let $V_0$ be the field on $Q$ which is equal to $c^\pm$ for $\pm z>0$. There is a constant $C$ such that for every $V\in\cA_3(Q)$, every $\mathsf h\in(0,\frac1{10}]$ and every integer $k\ge1$ with $6\mathsf hk\le1$
+\begin{equation}\label{eq:p3-steps}
+ I(V;Q)\ \ge\ S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)-C\,\mathsf h-C\,\bar\omega\Big(\frac{2\mathsf e}{\mathsf h}\Big),\qquad\mathsf e=\int_Q\dG(V,V_0)\,\dd x .
+\end{equation}
+Consequently, if $V_n\in\cA_3(Q)$ and $V_n\to V_0$ in $L^1(Q)$, then $\liminf_nI(V_n;Q)\ge\tau_{3,s}(c^-,c^+,e_3)$.
+\end{proposition}
+\begin{proof}
+We may assume $I(V;Q)<\infty$. Let $\mathsf T=T_3(V)\in BV(Q)$, with the precise representative $\tilde{\mathsf T}$. For all but countably many $z_0$ the plane $\{z=z_0\}$ meets $J_V$ in an $\HH^2$-null set, because $J_V$ is $\sigma$-finite for $\HH^2$; then $\HH^2$-almost every point of $Q\cap\{z=z_0\}$ is a point of approximate continuity of $\mathsf T$, because the approximate discontinuity set differs from the jump set by an $\HH^2$-null set \cite[Thm.~3.78]{AFP}, and the traces of $\mathsf T$ on this plane from both sides are equal to $\tilde{\mathsf T}$ there. For almost every $z_0$, moreover, $\tilde{\mathsf T}(\cdot,z_0)=\mathsf T(\cdot,z_0)$ almost everywhere on the plane, by Fubini's theorem. By Fubini's theorem again there are such numbers $z_+\in(\frac12\mathsf h,\mathsf h)$ and $z_-\in(-\mathsf h,-\frac12\mathsf h)$ with
+\[
+ \int_{Q\cap\{z=z_\pm\}}\dG(V,c^\pm)\,\dd x'\le\frac{2\mathsf e}{\mathsf h}.
+\]
+Let $V'$ be equal to $V$ on $\{z_-<z<z_+\}$, to $c^+$ on $\{z\ge z_+\}$ and to $c^-$ on $\{z\le z_-\}$. By \ref{bv:glue}, as in the proof of \cref{lem:glue}, $V'\in\cA_3(Q)$; its jump set consists of the part of $J_V$ between the two planes and of subsets of the two planes, on which the traces are $V(\cdot,z_\pm)$ and $c^\pm$ and the normal is $e_3$. By \cref{prop:p3-tension}(c) and by Jensen's inequality for the concave function $\omega$ on $[0,\pi]$,
+\[
+ I(V';Q)\le I(V;Q)+C\sum_\pm\int_{Q\cap\{z=z_\pm\}}\omega\big(\dG(V,c^\pm)\big)\,\dd x'\le I(V;Q)+2C\,\bar\omega\Big(\frac{2\mathsf e}{\mathsf h}\Big).
+\]
+As $V'=c^\pm$ for $\pm z>\mathsf h$, \eqref{eq:p3-steps} follows from \eqref{eq:p3-newstrip}. For the last assertion let $\gamma>0$; choose $\mathsf h$ with $C\mathsf h\le\gamma$ so small that $S^k_{q^\sharp,Q^\sharp}(c^-,c^+,e_3)\ge\tau_{3,s}(c^-,c^+,e_3)-\gamma$ for $k=\lfloor1/(6\mathsf h)\rfloor$ (\cref{prop:p3-tension}(a)); then $C\bar\omega(2\mathsf e_n/\mathsf h)\le\gamma$ for large $n$.
+\end{proof}
+\begin{remark}[Other cubes]\label{rem:p3-steps}
+Let $R$ be a rotation, $\nu=Re_3$, $x_0\in\R^3$ and $\ell>0$, and let $V$ be an admissible field on the cube $Q'=x_0+\ell RQ$. The field $V^\flat(y)=R^{-1}V(x_0+\ell Ry)$ belongs to $\cA_3(Q)$, and $I(V;Q')=\ell^2I(V^\flat;Q)$ by the invariance of $\tau_{3,s}$ under rotations (\cref{prop:p3-tension}(d)). So \eqref{eq:p3-steps} gives
+\[
+ I(V;Q')\ \ge\ \ell^2\Big[S^k_{q^\sharp,Q^\sharp}(R^{-1}c^-,R^{-1}c^+,e_3)-C\,\mathsf h-C\,\bar\omega\Big(\frac{2\mathsf e}{\mathsf h\,\ell^3}\Big)\Big],\qquad\mathsf e=\int_{Q'}\dG(V,V_0')\,\dd x ,
+\]
+where $V_0'$ is equal to $c^\pm$ for $\pm(x-x_0)\cdot\nu>0$; and the cell problems for $(R^{-1}c^-,R^{-1}c^+,e_3)$ in the axes $e_1,e_2$ and for $(c^-,c^+,\nu)$ in the axes $Re_1,Re_2$ coincide, so that the first term in the bracket increases to $\tau_{3,s}(c^-,c^+,\nu)$ as $k\to\infty$.
+\end{remark}
+\checked{The strip estimate is stated in \cite[Sect.~5]{OKU} with a sketch that modifies the recovery construction (reflection across the lateral sides, a common lattice phase, a direct switch outside the square). Here it is derived from statements that are already proved: the recovery on a flat torus (\cref{prop:p3-upper}), the flat lower bound for the complementary weight (\cref{prop:p3-flat-lower}), which localises the energy of the recovery sets, and the surgery of \cref{lem:p3-surgery}. The condition $6\mathsf hk\le1$ is that of the source. The source notes also that on a flat torus the recovery needs no commensurability of the periods with the lattice; this is contained in \cref{prop:p3-upper}, which holds for every compact manifold, and in \cref{prop:p3-torus}. \Cref{prop:p3-steps} is the lower semicontinuity of the interface energy at a single flat interface; no lower semicontinuity at other fields is known or used.}

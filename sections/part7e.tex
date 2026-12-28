@@ -1,0 +1,130 @@
+% ---------------------------------------------------------------------
+\section{The local energy: positivity and flattening}\label{sec:p2-local}
+The excess energy is the sum of the local energies \eqref{eq:p2-w}. To compare a piece of the surface with the strip problem this sum must be cut into pieces, and two things stand in the way: the numbers $w_i$ have no sign, and the surface is not flat. This section shows that the sum of the $w_i$ against a smooth mask is almost nonnegative, and that in a box of a suitable size the surface can be replaced by the plane. It corresponds to \cite[Sect.~6.1, 6.2, Part~M]{OKP}; the proof of the positivity is carried out directly on the surface, which makes the refined comparison of the source with the tangent plane unnecessary.
+
+Throughout, $\Phi$ satisfies \eqref{eq:p2-profile} and \eqref{eq:p2-p}, $X\subset M_{\mathsf H}$ is a finite set with separation at least $q$ and covering radius at most $Q$ in contact units, or $X$ is a set in the plane with these two properties, and
+\[
+ \varsigma_X=\mathsf a\sum_iw_i\,\delta_{x_i}
+\]
+is the \emph{signed energy measure} of $X$. Derivatives of functions on $M_{\mathsf H}$ are measured in the metric of $M_{\mathsf H}$. Constants depend on $\Phi$, $M$, $q$ and $Q$.
+
+\subsection{The Voronoi cells as a quadrature}
+\begin{lemma}[Quadrature \stR]\label{lem:p2-quad}
+Let $\eta\in C^2(M_{\mathsf H})$, and let $n_\eta$ be the number of the sites within $3Q$ of its support. Then
+\[
+ \Big|\sum_i\eta(x_i)\,|V_i|-\int\eta\,\dd A_{\mathsf H}\Big|\le C\big(\|D^2\eta\|_\infty+\mathsf H^{-2}\|D\eta\|_\infty\big)\,n_\eta .
+\]
+In the plane the term with $\mathsf H$ is absent.
+\end{lemma}
+\begin{proof}
+In normal coordinates at $x_i$, with $x_i=0$, Taylor's formula and $\dd A_{\mathsf H}=(1+O(\mathsf H^{-2}))\,\dd y$ give
+\[
+ \int_{V_i}(\eta-\eta(x_i))\,\dd A_{\mathsf H}=D\eta(x_i)\cdot\int_{V_i}y\,\dd y+O\big(\|D^2\eta\|_\infty+\mathsf H^{-2}\|D\eta\|_\infty\big),
+\]
+and this vanishes unless $x_i$ is counted in $n_\eta$. By the divergence theorem $\int_{V_i}y\,\dd y=\int_{\partial V_i}\frac12|y|^2\,\mathsf n\,\dd s$ with the exterior normal $\mathsf n$. By \cref{prop:p2-mesh}(a), $\partial V_i$ consists of the arcs $a=V_i\cap V_j$; and by the description of the bisectors in the proof of that proposition, on such an arc $\mathsf n$ is within $O(\mathsf H^{-2})$ of the unit vector $e_{ij}$ at $x_i$ in the direction of $x_j$. Since $|y|=\ell(y,x_i)=\ell(y,x_j)$ on $a$, the number $\mathsf E_a=\int_a\frac12\ell(y,x_i)^2\,\dd s$, with the arc length of $M_{\mathsf H}$, is the same for $i$ and for $j$, and
+\[
+ \sum_iD\eta(x_i)\cdot\int_{V_i}y\,\dd y=\sum_{a=V_i\cap V_j}\mathsf E_a\big(D\eta(x_i)\cdot e_{ij}+D\eta(x_j)\cdot e_{ji}\big)+O\big(\mathsf H^{-2}\|D\eta\|_\infty\,n_\eta\big).
+\]
+The bracket is the difference of the derivatives of $\eta$ along the shortest geodesic from $x_i$ to $x_j$ at its two ends, up to the sign; so it is at most $2Q\|D^2\eta\|_\infty$. The numbers $\mathsf E_a$ are bounded, and there are boundedly many arcs for each site.
+\end{proof}
+\noindent The first moments of the cells are of order one and do not cancel in general; what cancels is their sum, because the flux through a side of a cell is counted twice with opposite signs.
+
+\subsection{Masks see almost nonnegative energy}
+\begin{proposition}[Weighted positivity \stR, given \textup{(GM)}]\label{prop:p2-positivity}
+Let $p>4$. Let $\eta$ be a function of class $C^2$ with $0\le\eta\le1$, and let $n_\eta$ be the number of the sites within $3Q$ of its support. On $M_{\mathsf H}$, for the intrinsic and for the chord distance,
+\begin{equation}\label{eq:p2-positivity}
+ \sum_i\eta(x_i)\,w_i\ \ge\ -C\big(\|D^2\eta\|_\infty+\mathsf H^{-4/3}\big)(1+n_\eta),
+\end{equation}
+and in the plane, for $\eta$ with compact support, the same holds without the term $\mathsf H^{-4/3}$. In particular:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item in the plane, if $\eta$ is supported in a disc of radius $R\ge1$, the sum is at least $-CR^2\|D^2\eta\|_\infty$;
+\item on $M$, if $\eta$ is supported in a ball of radius $r$, $\mathsf a\le r\le\mathsf a^{1/3}$, and its second derivatives for the metric $g$ are at most $C_0r^{-2}$, then $\int\eta\,\dd\varsigma_X\ge-C\mathsf a$, with $C$ depending also on $C_0$;
+\item for a fixed $\eta\in C^2(M)$, $\eta\ge0$, $\int\eta\,\dd\varsigma_X\ge-C_\eta\,\mathsf a^{1/3}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $\varsigma=\sqrt\eta$. For a nonnegative function $\eta$ of class $C^2$ on a complete manifold, Taylor's formula along the geodesic in the direction of $-D\eta(x)$ gives $|D\eta|^2\le2\eta\|D^2\eta\|_\infty$; so $\varsigma$ is Lipschitz with constant at most $\|D^2\eta\|_\infty^{1/2}$. For two points
+\begin{equation}\label{eq:p2-sqrt}
+ \varsigma(x)\varsigma(y)=\tfrac12\big(\eta(x)+\eta(y)\big)-\tfrac12\big(\varsigma(x)-\varsigma(y)\big)^2 .
+\end{equation}
+
+\emph{Step 1: one Gaussian in the plane.} Let $P_i$ be finitely many points of the plane and $h\ge0$ a function of class $C^2$ with compact support, $\|D^2h\|_\infty\le\mathsf K$, $\mathsf F=\sqrt h$, and let $\mathsf n$ be the number of the points with $h(P_i)>0$. Let $v>0$, let $f=f_v$ be the function of \textup{(GM)} and $g_v=e^{-v|\cdot|^2}$. We claim that
+\begin{equation}\label{eq:p2-planarpos}
+\begin{aligned}
+ \sum_{i\ne j}\mathsf F(P_i)\mathsf F(P_j)\,g_v(P_i-P_j)\ \ge\ (\Theta(v)-1)\sum_ih(P_i)&+B_v\Big(\sum_ih(P_i)-\frac1{b_\triangle}\int h\Big)\\
+ &-C\mathsf K\,\mathsf M_2(v)\big(\mathsf n+|\supp h|\big),
+\end{aligned}
+\end{equation}
+with the moment bound $\mathsf M_2$ of \cref{lem:p2-moments}. Since $f\le g_v$ and $\mathsf F\ge0$, we may replace $g_v$ by $f$ on the left. As $\widehat f\ge0$,
+\[
+ 0\le\int\widehat f\,\Big|\Big(\sum_i\mathsf F(P_i)\delta_{P_i}-\frac{\mathsf F(u)}{b_\triangle}\dd u\Big)^{\!\wedge}\Big|^2,
+\]
+hence
+\[
+ \sum_{i,j}\mathsf F(P_i)\mathsf F(P_j)f(P_i-P_j)\ge\frac2{b_\triangle}\sum_i\mathsf F(P_i)(f*\mathsf F)(P_i)-\frac1{b_\triangle^2}\iint\mathsf F(u)\mathsf F(u')f(u-u')\,\dd u\,\dd u' .
+\]
+By \eqref{eq:p2-sqrt} for $h$, $\mathsf F(P_i)(f*\mathsf F)(P_i)=\int f(P_i-u)\big[\frac12(h(P_i)+h(u))-\frac12(\mathsf F(P_i)-\mathsf F(u))^2\big]\dd u$. As $f$ is radial, the first-order term of $h(u)-h(P_i)$ does not contribute, and the rest is at most $C\mathsf K|u-P_i|^2$; also $(\mathsf F(P_i)-\mathsf F(u))^2\le\mathsf K|u-P_i|^2$. So this number is $\widehat f(0)h(P_i)+O(\mathsf K\mathsf M_2)$ by \eqref{eq:p2-L5}. In the same way the double integral is at most $\widehat f(0)\int h+C\mathsf K\mathsf M_2|\supp h|$. Subtracting the diagonal $f(0)\sum_ih(P_i)$ and using $B_v=\widehat f(0)/b_\triangle$ and \eqref{eq:p2-GM-identity}, we get \eqref{eq:p2-planarpos}.
+
+\emph{Step 2: the plane.} Apply Step~1 to the points of $X$ in the support of $\eta$, with $h=\eta$ and $\mathsf F=\varsigma$. By \eqref{eq:p2-sqrt}, and since the kernel is symmetric and positive,
+\begin{equation}\label{eq:p2-symm}
+ \sum_{i\ne j}\eta(x_i)g_v(x_i-x_j)=\sum_{i\ne j}\tfrac12\big(\eta(x_i)+\eta(x_j)\big)g_v(x_i-x_j)\ge\sum_{i\ne j}\varsigma(x_i)\varsigma(x_j)g_v(x_i-x_j),
+\end{equation}
+the first sums being over all sites of $X$. Integrate against $\mu_\Phi$. The integral of $\mathsf M_2$ converges, because $\mathsf M_2(v)=v^{-2}$ for $v\le1$, $p>4$, and $\mathsf M_2(v)=ve^{-v}$ for $v>1$; the integrals of $\Theta(v)-1$ and of $B_v$ are $Z^\triangle_\Phi$ and $b_\triangle P^\triangle_\Phi$. So
+\[
+ \sum_i\eta(x_i)\sum_{j\ne i}\Phi(|x_i-x_j|)\ \ge\ Z^\triangle_\Phi\sum_i\eta(x_i)+P^\triangle_\Phi\Big(b_\triangle\sum_i\eta(x_i)-\int\eta\Big)-C\|D^2\eta\|_\infty\,(1+n_\eta),
+\]
+where the area of the support is at most $C n_\eta$ by the covering property. Adding the pressure terms, $\sum_i\eta(x_i)w_i\ge P^\triangle_\Phi\big(\sum_i\eta(x_i)|V_i|-\int\eta\big)-C\|D^2\eta\|_\infty(1+n_\eta)$, and \cref{lem:p2-quad} proves the assertion in the plane.
+
+\emph{Step 3: the surface.} Use the charts $P_z=\mathsf H\psi_z$, the numbers $\delta=\delta_v$ and $\mathsf L=\mathsf H\delta$, the weights $\mathsf w_z=\phi_{\mathsf L}\circ P_z$ and the averages $\langle\cdot\rangle$ of the proof of \cref{prop:p2-L7}. If $v\le1$ and $\mathsf H^2v\le\mathsf y_0$, we use only that the left-hand side of \eqref{eq:p2-symm} is nonnegative. For the other $v$, \eqref{eq:p2-L10}, multiplied by $\varsigma(x_i)\varsigma(x_j)$ and summed over the pairs $i\ne j$, gives
+\[
+ \sum_{i\ne j}\varsigma(x_i)\varsigma(x_j)e^{-vr_{ij}^2}\ge\Big\langle\sum_{i\ne j}(\mathsf w_z\varsigma)(x_i)\,(\mathsf w_z\varsigma)(x_j)\,g_v(P_zx_i-P_zx_j)\Big\rangle-C\delta^4\sum_{i\ne j}\varsigma(x_i)\varsigma(x_j)e^{-v\ell_{ij}^2/4}.
+\]
+As the sites are separated, the last sum is at most $C\mathsf M_0(v)\,n_\eta$ for $v\le1$ and at most $Ce^{-cv}n_\eta$ for $v\ge1$, $c=c(q)>0$. For each $z$ apply Step~1 with the function $h_z=(\mathsf w_z^2\eta)\circ P_z^{-1}$. In the metric of $M_{\mathsf H}$ the covariant Hessian of $P_z$ is $O(\delta/\mathsf H)$ on the support of $\mathsf w_z$, and $\mathsf w_z^2\circ P_z^{-1}=\phi^2(\cdot/\mathsf L)$; with $|D\eta|^2\le2\|D^2\eta\|_\infty$ and $\delta/\mathsf H\le\mathsf L^{-1}$ we get
+\[
+ \|D^2h_z\|_\infty\le C\big(\mathsf L^{-2}+\|D^2\eta\|_\infty\big).
+\]
+Now average over $z$. Since $P_z$ preserves area and by \eqref{eq:p2-L9}, the averages of $\sum_ih_z(P_zx_i)$ and of $\int h_z$ are $\sum_i\eta(x_i)(1+O(\delta^4))$ and $\int\eta\,(1+O(\delta^4))\,\dd A_{\mathsf H}$, and those of the number of the sites with $h_z(P_zx_i)>0$ and of the area of the support of $h_z$ are at most $Cn_\eta$. With $|\Theta(v)-1|+B_v\le C\mathsf M_0(v)$ this yields
+\[
+\begin{aligned}
+ \sum_{i\ne j}\eta(x_i)e^{-vr_{ij}^2}\ \ge\ (\Theta(v)-1)\sum_i\eta(x_i)&+B_v\Big(\sum_i\eta(x_i)-\frac1{b_\triangle}\int\eta\,\dd A_{\mathsf H}\Big)\\
+ &-C\big[\delta_v^4(\mathsf M_0(v)+e^{-cv})+(\mathsf L_v^{-2}+\|D^2\eta\|_\infty)\mathsf M_2(v)\big]\,n_\eta .
+\end{aligned}
+\]
+For $v\ge1$, $\delta_v^4=\mathsf L_v^{-2}=\mathsf H^{-4/3}$. For $v\le1$, $\delta_v^4\mathsf M_0=\mathsf L_v^{-2}\mathsf M_2=v^{-1}(\mathsf H^2v)^{-2/3}$, whose integral is at most $C\mathsf H^{-4/3}\int_{(0,1]}v^{-5/3}\dd\mu_\Phi\le C\mathsf H^{-4/3}$, as $p>\frac{10}3$; and in the range $v\le\mathsf y_0\mathsf H^{-2}$ the terms $(\Theta(v)-1)\sum_i\eta(x_i)$ and $B_v(\cdot)$ are at most $Cv^{-1}n_\eta$, with an integral of at most $C\mathsf H^{2-p}n_\eta\le C\mathsf H^{-4/3}n_\eta$. Integrating against $\mu_\Phi$ and adding the pressure terms as in Step~2, and with \cref{lem:p2-quad}, in which $\mathsf H^{-2}\|D\eta\|_\infty\le\|D^2\eta\|_\infty+\mathsf H^{-4}$, we obtain \eqref{eq:p2-positivity}.
+
+\emph{Step 4: the special cases.} In (a) $1+n_\eta\le CR^2$. In (b), in the metric of $M_{\mathsf H}$, $\|D^2\eta\|_\infty\le C_0\mathsf a^2r^{-2}$, $n_\eta\le C(r/\mathsf a)^2$ and $\mathsf H^{-4/3}n_\eta\le Cr^2\mathsf a^{-2/3}\le C$; multiply by $\mathsf a$. In (c) we may assume $\eta\le1$, after division by a constant; $n_\eta\le C\mathsf a^{-2}$, $\|D^2\eta\|_\infty\le C_\eta\mathsf a^2$, and the sum is at least $-C_\eta(1+\mathsf a^{4/3-2})$.
+\end{proof}
+\noindent No bound for the strain is assumed. The condition $p>4$ enters only through the second moment of the minorants near $v=0$.
+\begin{corollary}[The energy measure \stR, given \textup{(GM)}]\label{cor:p2-energymeasure}
+Let $p>4$, and let $X_N\subset M$ be sets with separation at least $q\mathsf a$, covering radius at most $Q\mathsf a$ and $\varsigma_{X_N}(M)\le C_0$, $\mathsf a\to0$. Then along a subsequence there is a measure $\lambda\ge0$ on $M$ with $\int\eta\,\dd\varsigma_{X_N}\to\int\eta\,\dd\lambda$ for every $\eta\in C^2(M)$, and $\lambda(M)=\lim\varsigma_{X_N}(M)$. The same holds on flat tori. In the plane let $\eta_0\in C^2_c(\R^2)$, $0\le\eta_0\le1$, let $X_n$ have separation at least $q\eps_n$ and covering radius at most $Q\eps_n$, $\eps_n\to0$, and let $\eps_n\sum_i\eta_0(x_i)w_i$ be bounded above; then along a subsequence the measures $\eps_n\sum_i\eta_0(x_i)w_i\,\delta_{x_i}$ converge in the same sense to a measure $\lambda\ge0$ whose total mass is the limit of these numbers.
+\end{corollary}
+\begin{proof}
+Let $\zeta\in C^2(M)$ with $\|\zeta\|_{C^2(M)}\le1$. The functions $\frac12(1\pm\zeta)$ have values in $[0,1]$ and second derivatives of norm at most one. In $M_{\mathsf H}$ these derivatives are at most $\mathsf a^2$, and there are at most $C\mathsf a^{-2}$ sites; so \eqref{eq:p2-positivity}, multiplied by $\mathsf a$, gives $\int(1\pm\zeta)\,\dd\varsigma_{X_N}\ge-C\mathsf a^{1/3}$ with a constant that does not depend on $\zeta$. Hence
+\[
+ \Big|\int\zeta\,\dd\varsigma_{X_N}\Big|\le\varsigma_{X_N}(M)+C\mathsf a^{1/3}\le C_0+C\qquad\text{for all }\zeta\text{ with }\|\zeta\|_{C^2(M)}\le1 .
+\]
+So the functionals $\eta\mapsto\int\eta\,\dd\varsigma_{X_N}$ are bounded in the dual of the separable space $C^2(M)$, and along a subsequence they converge at every $\eta\in C^2(M)$. By \cref{prop:p2-positivity}(c) the limit is nonnegative on nonnegative functions. So it is given by a measure $\lambda\ge0$, whose mass is the value at $\eta=1$. In the plane one uses the functions $\frac12\eta_0(1\pm\zeta)$ with $\zeta\in C^2(\R^2)$, $\|\zeta\|_{C^2}\le1$, and \eqref{eq:p2-positivity} in the units of $\eps_n$, in which the second derivatives are at most $C_{\eta_0}\eps_n^2$ and the number of the sites near the support of $\eta_0$ is at most $C_{\eta_0}\eps_n^{-2}$; the rest of the argument is the same.
+\end{proof}
+
+\subsection{Flattening a box}
+We use the chart of a point $c\in M$ at the radius $r$ of \cref{sec:p2-orientation}, with the coordinates $y$ on $\mathsf q_{12}$, $\eps=\mathsf a/r$ and $\varrho=r^2$; $y_k$ is the position of the site $x_k$. For the intrinsic and for the chord distance
+\begin{equation}\label{eq:p2-chartdist}
+ \big|\mathsf H\dist(x_k,x_l)-\eps^{-1}|y_k-y_l|\big|\le C\varrho\,\eps^{-1}|y_k-y_l| .
+\end{equation}
+The \emph{flattening} of $X$ at $c$ is the set $X^\flat\subset\R^2$ that consists of the points $y_k\in\mathsf q_{11}$ and of a maximal set of points of $\R^2\setminus\mathsf q_{11}$ at distance at least $\frac12q\eps$ from one another and from the points $y_k\in\mathsf q_{11}$. For small $r$ and $\eps$ it has separation at least $\frac12q\eps$ and covering radius at most $(2Q+1)\eps$. Its local energies $w_k(X^\flat)$, its strain $S^\flat$ and its microscopic orientation, with the tensor $\mathsf Y^\flat_{\rm obs}$, are formed with lengths in units of $\eps$; the sites of $X^\flat$ in $\mathsf q_{11}$ carry the indices of the sites of $X$.
+\begin{lemma}[Flattening \stR]\label{prop:p2-flattening}
+Let $p>3$. For small $r$ and $\eps$, uniformly in $c$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|w_k(X)-w_k(X^\flat)|\le C(\varrho+\eps^{p-2})$ for $y_k\in\mathsf q_{10}$; consequently, for every bounded function $f$ with support in $\mathsf q_5$,
+\[
+ \Big|\eps\sum_kf(y_k)\,w_k(X^\flat)-\frac1r\int f\circ y\ \dd\varsigma_X\Big|\le C\sup|f|\,\Big(\frac{r^3}{\mathsf a}+\eps^{p-3}\Big).
+\]
+\item $S^\flat(\mathsf q_8)\le C\big(S(\mathsf q_{12})+\varrho^2\eps^{-2}\big)$.
+\item $\displaystyle\int_{\mathsf q_8}|\mathsf Y_{\rm obs}-\mathsf Y^\flat_{\rm obs}|^2\,\dd y\le C\big(\varrho^2+\eps^2S(\mathsf q_{12})\big)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:p2-chartdist} the pair terms of the two rows for a site with $y_l\in\mathsf q_{11}$ differ by at most $C\varrho\,t|\Phi'(t)|$ at a distance comparable to $t=\eps^{-1}|y_k-y_l|$, and these differences add up to at most $C\varrho$, since $|\Phi'(t)|\le Ct^{-p-1}$. All other sites of $X$ and points of $X^\flat$ are at distance at least $c/\eps$ in contact units and contribute at most $C\eps^{p-2}$ to each row. The two Voronoi cells are determined by the sites within a bounded distance; in the coordinates $y/\eps$ the metric differs from the Euclidean one by $O(\varrho)$ in $C^3$, so by \eqref{eq:p2-almostflat} the bisectors are displaced by at most $C\varrho$, and the areas of the cells differ by at most $C\varrho$. The second assertion follows, because there are at most $C\eps^{-2}$ sites in $\mathsf q_5$, and $\eps\cdot\eps^{-2}\varrho=r^3/\mathsf a$.
+
+(b), (c) Let $\eps_*>0$ be a small constant, and call a site $x_i$ with $y_i\in\mathsf q_{9}$ \emph{fit} if $|\ell_e-1|\le\eps_*$ for all edges $e$ of $T$ with midpoint within $16Q$ of $x_i$ in $M_{\mathsf H}$. The number of the sites that are not fit is at most $C\eps_*^{-2}S(\mathsf q_{12})$. Let $x_i$ be fit. By \cref{lem:p2-develop}(b) there is a development $\delta$ on $B(x_i,12Q)$ with inverse branch $\iota$, and by \cref{lem:p2-regular}(b) and \cref{prop:p2-mesh}(d) the differentials of $\iota$ on adjacent triangles differ by at most $C(\eps_*+\mathsf H^{-2})$ in normal coordinates; so in these coordinates the sites within $10Q$ of $x_i$ are within $C(\eps_*+\mathsf H^{-2})$ of the points of a lattice $R^{-1}\Lambda$ through $x_i$, and in the coordinates $y/\eps$ within $C(\eps_*+\varrho)$. In the lattice $\Lambda$ every vertex of the Voronoi cell of a point has exactly three nearest lattice points, and the distance of all others is larger by a fixed amount; so for sets that are near to a lattice in a ball of radius $10Q$ about $x_i$ the faces at $x_i$ of every Delaunay triangulation, for the metric of $M_{\mathsf H}$ and for the Euclidean metric in the chart, are given by the six neighbours in cyclic order. Hence, if $\eps_*$ is small, the faces at $x_i$ of $T$ and of a Delaunay triangulation of $X^\flat$ have the same vertices. By \eqref{eq:p2-chartdist} the lengths of their edges satisfy $|\ell_e^\flat-\ell_e|\le C\varrho$, so $(\ell_e^\flat-1)^2\le2(\ell_e-1)^2+C\varrho^2$, and the polar rotations of the charts of the two faces with the same vertices, in the frames $E$ and $I$, differ by at most $C\varrho$. The edges of $X^\flat$ at a site that is not fit are bounded in length and in number. As there are at most $C\eps^{-2}$ sites, (b) follows. For (c) let $y\in\mathsf q_8$ lie in the face $\mathsf T$ of $T$ and in the face $\mathsf T'$ of the triangulation of $X^\flat$, and suppose that the vertices of both are fit. Then $\mathsf T'$ has the vertices of a face $\mathsf T''$ of $T$, and $\mathsf T''$ lies within $C\varrho$ of $\mathsf T'$ in contact units. So $\mathsf T$ and $\mathsf T''$ are two faces of $T$ at a distance of at most $C\varrho$; as the faces are uniformly shape regular, they are equal or have a common vertex. The rotations of adjacent faces, for charts that agree on the common edge, differ by at most $C\sum|\ell_e-1|+C\varrho$ with the sum over their edges; going around the common vertex we see that the two tensors at $y$ differ by at most $C(\varrho+\sum_e|\ell_e-1|)$, the sum over the edges of $T$ within $16Q$ of $y$ in contact units. The square of this bound has an integral of at most $C(\varrho^2+\eps^2S(\mathsf q_{12}))$ over $\mathsf q_8$, and the points for which one of the vertices is not fit form a set of area at most $C\eps^2S(\mathsf q_{12})$.
+\end{proof}

@@ -1,0 +1,49 @@
+% Cross-section of a rounded ridge, for "The Full 3D Theory" (definitive edition).
+% Compile: pdflatex rounding.tex
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{teal}{HTML}{006A69}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{rust}{HTML}{A14B1A}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, text=ink, >={Stealth[length=5pt]}, scale=1.25]
+% wedge with exterior angle beta = 70 degrees between the normals; slope tan(beta/2)
+\pgfmathsetmacro{\tb}{tan(35)}
+\pgfmathsetmacro{\rr}{1.0}
+% the polytope (below the wedge)
+\fill[pale] (-4.4,{-4.4*\tb}) -- (0,0) -- (4.4,{-4.4*\tb}) -- (4.4,-3.85) -- (-4.4,-3.85) -- cycle;
+\draw[ink, line width=.4pt, dashed] (-1.5,{-1.5*\tb}) -- (0,0) -- (1.5,{-1.5*\tb});
+% rounded curve: xi = -tan(beta/2) rho Psi(eta/rho), with Psi(t) = 3/8 + 3/4 t^2 - 1/8 t^4 on |t|<1
+\draw[teal, line width=1.1pt] (-4.4,{-4.4*\tb}) -- (-\rr,{-\rr*\tb});
+\draw[teal, line width=1.1pt] (\rr,{-\rr*\tb}) -- (4.4,{-4.4*\tb});
+\draw[rust, line width=1.1pt, domain=-1:1, samples=60, variable=\t]
+  plot ({\rr*\t},{-\tb*\rr*(0.375+0.75*\t*\t-0.125*\t*\t*\t*\t)});
+% normals
+\pgfmathsetmacro{\cx}{cos(55)} \pgfmathsetmacro{\cy}{sin(55)}
+\draw[->, ink] (-2.6,{-2.6*\tb}) -- ++({-0.9*\cx},{0.9*\cy}) node[above, inner sep=2pt] {$n_j$};
+\draw[->, ink] (2.6,{-2.6*\tb}) -- ++({0.9*\cx},{0.9*\cy}) node[above, inner sep=2pt] {$n_i$};
+\draw[->, rust] (0,{-\tb*\rr*0.375}) -- ++(0,0.95) node[above, inner sep=1pt] {$\nu$};
+\pgfmathsetmacro{\tq}{0.6}
+\pgfmathsetmacro{\sl}{-\tb*(1.5*\tq-0.5*\tq*\tq*\tq)}
+\pgfmathsetmacro{\nn}{sqrt(1+\sl*\sl)}
+\draw[->, rust] ({\rr*\tq},{-\tb*\rr*(0.375+0.75*\tq*\tq-0.125*\tq*\tq*\tq*\tq)}) -- ++({-0.9*\sl/\nn},{0.9/\nn});
+\draw[->, rust] ({-\rr*\tq},{-\tb*\rr*(0.375+0.75*\tq*\tq-0.125*\tq*\tq*\tq*\tq)}) -- ++({0.9*\sl/\nn},{0.9/\nn});
+% width of the rounded zone
+\draw[ink, line width=.3pt, dotted] (-\rr,{-\rr*\tb}) -- (-\rr,-1.32);
+\draw[ink, line width=.3pt, dotted] (\rr,{-\rr*\tb}) -- (\rr,-1.32);
+\draw[<->, ink, line width=.4pt] (-\rr,-1.32) -- (\rr,-1.32) node[midway, below, inner sep=2pt] {$2\rho$};
+% labels
+\node[rust, align=center] at (0,-2.25) {rounded ridge (developable):\\ $U^0_\rho=R(n_i\to\nu)\,c_{F_i}$ is parallel};
+\node[teal, align=center] at (2.85,-3.3) {flat part on $F_i$:\\ $U^0_\rho=c_{F_i}$};
+\node[teal, align=center] at (-2.7,-3.3) {flat part on $F_j$:\\ $U^0_\rho=c_{F_j}=u_{F_jF_i}c_{F_i}$};
+\node[ink] (rl) at (-1.75,0.42) {ridge $F_i\cap F_j$};
+\draw[ink, line width=.3pt] (rl.east) -- (-0.06,0.03);
+\node[ink] at (0.2,-3.3) {$P_\rho\subset P$};
+\fill[ink] (0,0) circle (1pt);
+\end{tikzpicture}
+\end{document}

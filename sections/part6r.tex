@@ -1,0 +1,54 @@
+% ---------------------------------------------------------------------
+\section{Register of Part VI}\label{sec:p3-register}
+This section lists the statements of Part~VI with the external hypotheses on which they rest. All of them are proved, in the sense of \cref{sec:p3-status}.
+
+\subsection{External hypotheses and the items of the source}
+The table names the main statements that rest on quoted results, the corresponding items of \cite{OKU}, and what is quoted. The notes after the statements give the details.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
+\toprule
+\textbf{Statement}&\textbf{In \cite{OKU}}&\textbf{Status and hypotheses}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{The weighted comparison} (\cref{sec:p3-W,sec:p3-W2,sec:p3-W3,sec:p3-W4})}\\[2pt]
+\cref{thm:p3-W}, \cref{lem:p3-credit,lem:p3-chart,prop:p3-P} \stR{} given \textup{(K1)--(K6)} & Thm.~3.1, Lemma~3.2 & Re-proved, with one external input: the six statements \textup{(K1)--(K6)} of \cite{Hal} listed in \cref{sec:p3-hales}. They were read in the published paper and are cited, not verified; they include the computer-assisted local optimality theorems of the proof of the Kepler conjecture. The threshold $s_0$ is an absolute constant, the same for all spaces (\cref{lem:p3-counting}); no value is computed.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Fixed geometry} (\cref{sec:p3-coframe,sec:p3-plate,sec:p3-lower,sec:p3-fields})}\\[2pt]
+\cref{thm:p3-coframe}, \cref{lem:p3-splitting}, \cref{prop:p3-disc}, \cref{prop:p3-localA}, \cref{cor:p3-admissible} \stR & Thm.~4.1, Sect.~4 & Re-proved in full: the splitting lemma, the estimate for discs, the local estimate and the blow-up argument. The theorem is a statement about pairs of fields; that such pairs can be measured from a configuration is \cref{prop:p3-measured}.\\[2pt]
+\cref{prop:p3-measured}, \cref{lem:p3-chartwindow}, \cref{lem:p3-mesh}, \cref{lem:p3-obs}, \cref{cor:p3-I3} \stR & Sect.~4 & Re-proved, given \cref{thm:p3-W}: the mesh on recognised patches, the flux identity, the lift of the orientation, the selection of the labels, and the resulting compactness and small-charge estimate \textup{(I3)}.\\[2pt]
+\multicolumn{3}{@{}l}{\emph{Moving shells} (\cref{sec:p3-moving,sec:p3-recovery,sec:p3-assembly})}\\[2pt]
+\cref{thm:p3-closure}, \cref{prop:p3-shelltensor}, \cref{prop:p3-atlas} \stR & Thm.~6.1, Sect.~6 & Re-proved, without a hypothesis. The part of the argument that concerns one convex body is \cref{thm:p3-flatchart,lem:p3-tensoratlas,thm:p3-polytope} in Part~III. The source uses a statement of Lebedeva and Petrunin \cite[Claim~4.9]{LP} there; it is replaced by \cref{prop:flatsigma}.\\[2pt]
+\cref{prop:p3-P3prime} \stR{} given \cref{thm:p3-W} & Thm.~1.1(ii) & The deduction is complete and its premises \cref{cor:p3-null,prop:p3-fit-from-energy,thm:p3-closure} are proved; the external input is \textup{(K1)--(K6)}.\\[2pt]
+\multicolumn{3}{@{}l}{\emph{Exponent, consequences, benchmarks} (\cref{sec:p3-exponent,sec:p3-consequences,sec:p3-geo-complements,sec:p3-tests})}\\[2pt]
+\cref{thm:p3-effective}, \cref{lem:p3-explicit} \stR & Thm.~11.1 & Re-proved for the present form of the comparison proof: the constants that matter are explicit, and the others are found by decidable tests on finitely many points. That an admissible choice exists is given \textup{(K1)--(K6)}; that every admissible choice gives a sufficient threshold is proved without them. The search has not been carried out and is far beyond practical reach.\\[2pt]
+\cref{thm:p3-finite} \stR & Thm.~10.3 & Re-proved, without a hypothesis, by the proof of \cref{thm:p3-polytope}.\\[2pt]
+\end{longtable}}
+
+\subsection{List of the statements}
+The following statements have complete proofs in Part~VI, which use only published results as cited and other statements of this list. Those marked \emph{given} rest on the named premises.
+\begin{description}[leftmargin=1.5em,font=\normalfont\itshape,itemsep=2pt]
+\item[Conventions, leading term, contacts.] \Cref{lem:p3-geometry,lem:p3-net,prop:p3-leading,cor:p3-constant,rem:p3-theta,lem:p3-isostatic,lem:p3-bonds,lem:p3-pressure-edge}.
+\item[Comparison.] \Cref{lem:p3-hausdorff,lem:p3-counting,lem:p3-reduction,lem:p3-stars}; \cref{lem:p3-credit,lem:p3-chart,prop:p3-P} given \textup{(K1)--(K6)}; \cref{lem:p3-barlow-cells,prop:p3-layers,lem:p3-inference,lem:p3-table,lem:p3-distorted,lem:p3-regdev}; \cref{lem:p3-local,lem:p3-model,lem:p3-cells,lem:p3-devcells,lem:p3-contact-remainder,prop:p3-short,lem:p3-stargraph,lem:p3-patch,lem:p3-relabel,prop:p3-band,lem:p3-cancel}; hence \cref{thm:p3-W} given \textup{(K1)--(K6)}. Given \cref{thm:p3-W}: \cref{prop:p3-positive,prop:p3-recognition,cor:p3-null,prop:p3-fit-from-energy,cor:p3-periodic} and the lower bound of \cref{prop:p3-torus}; \cref{rem:p3-strain} without the inputs \textup{(K1)--(K6)}. Further \cref{lem:p3-normal,prop:p3-window,lem:p3-tilt,lem:p3-straight} and \cref{ex:p3-truncation,ex:p3-pair}.
+\item[The frame theorem.] \Cref{lem:p3-splitting,prop:p3-disc,prop:p3-localA,thm:p3-coframe,cor:p3-admissible}; and, given \cref{thm:p3-W}, \cref{lem:p3-chartwindow,lem:p3-mesh,lem:p3-obs,prop:p3-measured,cor:p3-I3}, the last with its part (c) for flat configurations.
+\item[Rows and the tension.] \Cref{lem:p3-rows}; and \cref{prop:p3-tension}, whose part (b) is given \cref{thm:p3-W}; \cref{lem:p3-templates}.
+\item[The recovery.] \Cref{lem:p3-gridfield,lem:p3-leafmap,lem:p3-onemap}; and, given \cref{thm:p3-W}, which enters only through the bound $S^k_{q_*,Q_*}\ge-C/k$ of \cref{prop:p3-tension}(b) and through the definitions of the observed orientation, \cref{prop:p3-gridparticles,prop:p3-upper,lem:p3-strained,prop:p3-recfields}.
+\item[The lower bound in flat space.] \Cref{lem:p3-match,lem:p3-surgery,lem:p3-fluxes}; and, given \cref{thm:p3-W}, \cref{prop:p3-flat-lower,lem:p3-toruslocal,lem:p3-strip,prop:p3-steps,cor:p3-flat-boundary}.
+\item[The lower bound on a manifold and the plate theorem.] \Cref{lem:p3-transition,lem:p3-rounding} and \eqref{eq:p3-log-sum}; and, given \cref{thm:p3-W}, \cref{lem:p3-flatten,lem:p3-flatobs,lem:p3-newinter,prop:p3-lower}, \cref{thm:p3-plate}, and \cref{prop:p3-gamma,cor:p3-lsc}; hence the input \textup{(P3)}, \cref{prop:p3-P3}, with one threshold for all manifolds. Further, given \cref{thm:p3-W}, the complement \cref{cor:p3-allarrays} for configurations without net bounds.
+\item[Moving shells.] \Cref{lem:p3-shellmesh,lem:p3-shellframe,lem:p3-shellflux,lem:p3-sitetensor,prop:p3-shelltensor} for fitted chart sequences; \cref{lem:p3-dilation,prop:p3-atlas}; and \cref{thm:p3-closure}, by the results of \cref{sec:p3-flatchart,sec:atlas,sec:p3-singular,sec:p3-straight}. Hence the input \textup{(P3$'$)}, \cref{prop:p3-P3prime}, given \cref{thm:p3-W}, and with the same premise \cref{cor:p3-unconstrained}.
+\item[Recovery on rounded polytopes.] \Cref{lem:p3-rcharts,lem:p3-rsites,prop:p3-recovery,cor:p3-recovery}, for all $s>4$; they do not use \cref{thm:p3-W}.
+\item[Assembly.] \Cref{cor:p3-box,cor:p3-gap}, given \textup{(P3$'$)}.
+\item[Exponent and consequences.] \Cref{lem:p3-explicit,thm:p3-effective,prop:p3-affine,prop:p3-chord,cor:p3-round}, the existence of an admissible tuple in \cref{thm:p3-effective} given \textup{(K1)--(K6)}; and, given \cref{thm:p3-W}, \cref{rem:p3-exponent,cor:p3-c1}. Without a hypothesis: \cref{thm:p3-finite}.
+\item[Complements to the geometric theory.] \Cref{lem:p3-glue2,thm:p3-exactvol,prop:p3-order}, and \cref{rem:p3-mfold} for surfaces with $m$-fold orientations; these do not involve particles and extend Theorem~A to prescribed area \emph{and} volume in dimensions two and three.
+\item[Benchmarks and finite statements.] \Cref{ex:p3-torus-cancel,rem:p3-powers,prop:p3-sphere,cor:p3-vertex,rem:p3-link-examples,lem:p3-steiner,prop:p3-twin}; \cref{prop:p3-torus} (upper bound); \cref{cor:p3-gain} given \textup{(P3)} and \textup{(P3$'$)}.
+\end{description}
+
+\subsection{What the two inputs rest on}
+The dependencies of the two inputs for $d=3$ are as follows.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{The comparison theorem.} \Cref{thm:p3-W} carries everything: the lower bound \textup{(P3$'$)(i)} through \cref{cor:p3-null}, the recognition of the lattice (\cref{prop:p3-recognition}) on which both the fixed and the moving geometry depend, and the threshold $s_0$. It is proved in \cref{sec:p3-W,sec:p3-W2,sec:p3-W3} from the six statements \textup{(K1)--(K6)} of \cite{Hal}. What remains to be verified is that these statements hold as quoted in \cref{sec:p3-hales}; they belong to the published proof of the Kepler conjecture, and the local optimality theorems among them rest on the computer calculations of that proof. The threshold $s_0$ is not computed, because the proof uses compactness arguments; it is computable in principle (\cref{thm:p3-effective}). The statement implies that the face-centred cubic lattice is asymptotically optimal for the Riesz energy in $\R^3$ for $s\ge s_0$, up to an error of surface order (\cref{sec:whynot}).
+\item \emph{Fixed geometry.} Given the comparison, \textup{(P3)} requires the compactness statement \cref{thm:p3-coframe}, which is proved in \cref{sec:p3-coframe} together with the construction of the fields from a configuration (\cref{prop:p3-measured,cor:p3-I3}); and the identification \cref{thm:p3-plate} with the recovery \cref{prop:p3-upper}, which is proved in \cref{sec:p3-upper,sec:p3-gridfield,sec:p3-leaves,sec:p3-gridrows,sec:p3-count}, and the lower bound \cref{prop:p3-lower}, which is proved in \cref{sec:p3-flatlower,sec:p3-complements,sec:p3-lower}. The threshold is that of \cref{thm:p3-W}, which is the same for all manifolds, because the only hypotheses of the comparison on the space that involve constants are the conditions \textup{(G1)} and \textup{(G2)} of \cref{sec:p3-counting}, and their constants are fixed once (\cref{lem:p3-counting}). So \textup{(P3)} is proved, given \textup{(K1)--(K6)}: this is \cref{prop:p3-P3}.
+\item \emph{Moving geometry.} Given the comparison, \textup{(P3$'$)(ii)} requires \cref{prop:p3-fit-from-energy}, \cref{prop:p3-atlas} and \cref{thm:p3-polytope}, which are proved. So \textup{(P3$'$)} is proved, given \textup{(K1)--(K6)}: this is \cref{prop:p3-P3prime}.
+\item \emph{Recovery.} The sufficiency direction, \cref{prop:p3-recovery}, is proved in \cref{sec:p3-recovery} without any external input, for all $s>4$.
+\end{enumerate}
+The numerical checks that accompany Part~VI are described in \cref{app:comp}. They concern identities and constants; no proof depends on them.

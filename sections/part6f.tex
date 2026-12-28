@@ -1,0 +1,698 @@
+% ---------------------------------------------------------------------
+\section{Fixed geometry I: from recognition to the coframe limit}\label{sec:p3-coframe}
+On a fixed manifold the charges of \cref{thm:p3-W} are bounded after scaling, $h^2\sum_iq_i\le C$, along sequences of bounded scaled excess. This section turns the recognition of lattice patches (\cref{prop:p3-recognition}) into a limiting orientation field: compactness, vanishing of the diffuse covariant derivative, and a logarithmic lower bound for the measure of the jumps. It follows \cite[Sect.~4]{OKU}. The logarithmic gain comes from a ball construction, a method of Jerrard \cite{Jer} and Sandier \cite{San} which Lauteri and Luckhaus \cite{LaL} introduced for dislocations and which is also used in \cite{FGS,CoS}. The argument is local, in a coordinate cube.
+
+\subsection{Statement}
+Throughout, $Q_l(x)=x+(-l,l)^3$, $Q_l=Q_l(0)$, $\Phi(D)=D/\log(e/D)$, and $P(R)=\sum_j(R^\top e_j)^{\otimes4}$ is the tensor of the class of a rotation $R$; $P$ is a finite covering of $\SO(3)$ onto its image, the orbit $\cO_3$, with group $G_3$ (\cref{lem:stab}). A number $\mathsf h\ge1$ and a lattice $\Lambda\subset\R^3$ are fixed. Matrices carry the Euclidean norm, $|A|^2=\sum A_{\alpha j}^2$.
+
+Let $Q$ be an open cube with edges parallel to the axes and $\delta>0$. A \emph{pair with spacing $\delta$} on $Q$ consists of matrix fields $A\in L^2(Q;\R^{3\times3})$ and $B\in BV(Q;\R^{3\times3})\cap L^\infty$ and of finitely many points $z_i\in\R^3$ with the following properties. The rows of $A$ are regarded as one-forms.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The exterior derivative $\dd A$ of the rows, with the components $\partial_iA_{\cdot j}-\partial_jA_{\cdot i}$, is a measure of finite total variation.
+\item For each coordinate direction $k$ and almost every $s$, on the section $Q\cap\{x_k=s\}$ the curl of the tangential part of $A$ (the field of the two columns of $A$ other than the $k$-th, as a function of the two other coordinates) is a measure of finite total variation, concentrated on the union of the closed discs of radius $\mathsf h\delta$ about the projections of the points $z_i$ with $|z_{i,k}-s|<\mathsf h\delta$.
+\item \textup{(Quantisation.)} For each such section and every disc in it whose closure lies in the section and whose boundary does not meet these closed discs, the curl of the disc lies in $\delta\Lambda$. It suffices that this holds for almost every radius about every centre.
+\end{enumerate}
+The \emph{measure of the pair} is
+\begin{equation}\label{eq:p3-lambda-eps}
+ \lambda_\delta=|DB|+|\dd A|+\delta^{-1}|A-B|^2\,\dd x+\delta^2\sum_i\delta_{z_i},
+\end{equation}
+where $D$ is the full derivative. For a smooth metric $g$ with Christoffel symbols $\Gamma^k_{ij}$ and a matrix field $A$ of bounded variation, the \emph{covariant derivative} of the rows is the matrix-valued measure $(\nabla^g_iA)_{\alpha j}=\partial_iA_{\alpha j}-\sum_k\Gamma^k_{ij}A_{\alpha k}\,\LL^3$.
+\begin{theorem}[Coframe limit \stR]\label{thm:p3-coframe}
+In a coordinate cube $\Omega$ let $g=E^\top E$ be a smooth metric with $E$ a smooth field of matrices of positive determinant, bounded with its inverse and its derivatives. Let $\eps\downarrow0$, and for each $\eps$ let $A_\eps$, $B_\eps=R_\eps E$ with $R_\eps\in BV_{\rm loc}(\Omega;\SO(3))$, and finitely many points be given which form a pair with spacing $\eps$ on every open cube whose closure lies in $\Omega$, and whose measures $\lambda_\eps$ are bounded on compact subsets of $\Omega$ uniformly in $\eps$. Then, along a subsequence with $\lambda_\eps\rightharpoonup\lambda$ locally:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A_\eps$ and $B_\eps$ converge in $L^1_{\rm loc}$ to a common limit $A=RE$, $R\in BV_{\rm loc}(\Omega;\SO(3))$;
+\item the covariant derivative $\nabla^gA$ is concentrated on the jump set $J_A$: its absolutely continuous part and its Cantor part vanish, that is, $D^{\rm a}A=\Gamma\cdot A\,\LL^3$ and $D^{\rm c}A=0$;
+\item for every constant $C_*\ge2\sup|A|$, which is at least as large as all possible jumps,
+\begin{equation}\label{eq:p3-jump-log}
+ \Psi(|[A]|)\,\HH^2\res J_A\le C\lambda,\qquad\Psi(q)=q\log(eC_*/q),\quad\Psi(0)=0;
+\end{equation}
+\item \textup{(finite scale)} if, for one $\eps$, the fields and the points form a pair with spacing $\eps$ on the cube $Q_4$, $\|E-I\|_{C^1(Q_4)}\le C_Er^2$ and $d_0=\lambda_\eps(Q_4)+r+\eps$ is small, then
+\begin{equation}\label{eq:p3-finite-scale}
+ \inf_{R_*\in\SO(3)}\frac1{|Q_1|}\int_{Q_1}|A_\eps-R_*|\,\dd x\le C\big(\Phi(d_0)+\sqrt{\eps d_0}+r^2\big).
+\end{equation}
+\end{enumerate}
+The constants depend on $\mathsf h$, $\Lambda$, on the bounds for $E$ and, in \textup{(iii)}, on $C_*$.
+\end{theorem}
+The statement concerns the representatives $R_\eps$ themselves, before the quotient by $G_3$ is taken. The proof consists of an estimate for discs (\cref{prop:p3-disc}), a local estimate against an affine comparison field (\cref{prop:p3-localA}) and a blow-up argument (\cref{sec:p3-blowup}). That pairs with these properties can be measured from a configuration is \cref{prop:p3-measured}, which rests on a splitting lemma for functions whose gradient is a measure plus a divergence (\cref{lem:p3-splitting}).
+
+\subsection{A splitting lemma}\label{sec:p3-splitting}
+For a matrix field $V$ the divergence is taken along the rows, $(\operatorname{div}V)_i=\sum_k\partial_kV_{ik}$. The part of bounded variation in the following lemma is denoted by $\mathsf q$.
+\begin{lemma}[Splitting \stR]\label{lem:p3-splitting}
+There is an absolute constant $C$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $u\in L^2(\R^3)$ satisfy $\nabla u=\mu+\operatorname{div}V$ in the sense of distributions, where $\mu$ is an $\R^3$-valued measure of finite total variation $M$ and $V\in L^2(\R^3;\R^{3\times3})$, $N=\|V\|_2$. Then $u=\mathsf q+e$ with $\mathsf q,e\in L^2(\R^3)$ and
+\[
+ |D\mathsf q|(\R^3)\le CM,\qquad\|e\|_2\le CN .
+\]
+\item Let $l>0$, let $u\in L^2(Q_{2l})$ satisfy $\nabla u=\mu+\operatorname{div}V$ in $Q_{2l}$, with $\mu$ a measure on $Q_{2l}$ of total variation $M$ and $V\in L^2(Q_{2l})$, $N=\|V\|_2$, and let $\bar u$ be the mean of $u$ over $Q_{2l}$. Then $u=\bar u+\mathsf q+e$ on $Q_l$ with $|D\mathsf q|(Q_l)\le CM$ and $\|e\|_{L^2(Q_l)}\le CN$.
+\end{enumerate}
+\end{lemma}
+\noindent Under the dilation $x\mapsto lx$ the variation of the measure and of $\mathsf q$ scale with $l^2$ and the two $L^2$ norms with $l^{3/2}$; so in \textup{(b)} it suffices to treat $l=1$. The two bounds scale differently, and the decomposition is not obtained by a linear operation: the gradient part of a measure is in general not a measure. The lemma says that the part of $\mu$ which cannot be a gradient is paid for by $V$.
+\begin{proof}
+Until Step~6 we prove, under the assumptions of \textup{(a)},
+\begin{equation}\label{eq:p3-split-comb}
+ |D\mathsf q|(\R^3)+\|e\|_2^2\le C\,\mathcal B,\qquad\mathcal B=M+N^2 .
+\end{equation}
+In this proof $C$, $c$ denote absolute constants, and $B_\rho(x)$ is the open ball.
+
+\emph{Step 1: scales.} Let $b\in(0,10^{-4}]$ be a number to be fixed in Step~3, and $r_j=b^j$ for $j\in\Z$. Let $\kappa\in C^\infty_c(B_1(0))$ be a radial probability density with $\kappa\ge c_\kappa>0$ on $B_{1/2}(0)$, and $\kappa_r(x)=r^{-3}\kappa(x/r)$. Since $|1-\hat\kappa(\xi)|\le C|\xi|^2$ and $\sum_kr_k^2<\infty$ at the fine end, the products $\prod_{j<k\le n}\hat\kappa(r_k\xi)$ converge locally uniformly as $n\to\infty$; the convolutions $\kappa_{r_{j+1}}*\dots*\kappa_{r_n}$ are probability densities supported in the ball of radius $\sum_{k>j}r_k\le2br_j$, and they converge weakly to a probability measure $P_j$ supported in $\overline B_{2br_j}(0)$. It satisfies $P_j=\kappa_{r_{j+1}}*P_{j+1}$; so $P_j$ is a smooth density, $P_j(x)=r_j^{-3}P_0(x/r_j)$, and $|\widehat{P_0}(\xi)|\le\min\{1,C_b|\xi|^{-2}\}$. Put
+\[
+ v_j=P_j*\mu,\qquad\tau_j=|v_j|\,\dd x,\qquad V_j=P_j*V,\qquad u_j=P_j*u .
+\]
+The fields $v_j$, $V_j$, $u_j$ are smooth, the density $|v_j|$ is Lipschitz, $\nabla u_j=v_j+\operatorname{div}V_j$ pointwise, $v_j=\kappa_{r_{j+1}}*v_{j+1}$ and $u_j=\kappa_{r_{j+1}}*u_{j+1}$. We write $\tau_j$ also for the density $|v_j|$ and $\|\tau_j\|$ for its mass. Since $|v_j|\le\kappa_{r_{j+1}}*|v_{j+1}|$, the measures
+\[
+ \delta_j=\kappa_{r_{j+1}}*\tau_{j+1}-\tau_j
+\]
+are nonnegative, the masses $\|\tau_j\|\le M$ are nondecreasing in $j$, and by telescoping
+\begin{equation}\label{eq:p3-split-1}
+ \sum_j\|\delta_j\|\le M .
+\end{equation}
+Moreover, for every fixed integer $k$,
+\begin{equation}\label{eq:p3-split-2}
+ \sum_jr_j^2\|\nabla V_{j+k}\|_2^2\le C_{b,k}N^2 .
+\end{equation}
+Indeed, by Plancherel's theorem the left-hand side is $\int\sum_jr_j^2|\xi|^2|\widehat{P_0}(r_{j+k}\xi)|^2|\hat V(\xi)|^2\dd\xi$, and with $t_j=r_{j+k}|\xi|$ the sum is at most $b^{-2k}\sum_j\min\{t_j^2,C_b^2t_j^{-2}\}\le C_{b,k}$, the $t_j$ forming a geometric sequence.
+
+\emph{Step 2: a concentration functional.} For a finite positive measure $\nu$ and $r>0$ let
+\[
+ D_r\nu(x)=\frac1r\int e^{-|x-y|/r}\,\dd\nu(y),\qquad F(t)=1-(1+t)^{-1/2},\qquad w(t)=t(1+t)^{-3/2},
+\]
+and $I^G_r(\nu)=\int G(D_r\nu)\,\dd\nu$ for $G\in\{F,w\}$. We use the following elementary facts. For all $x,x'$ and $\rho>0$,
+\begin{equation}\label{eq:p3-split-3}
+ D_r\nu(x)\le e^{|x-x'|/r}D_r\nu(x'),\qquad\nu(B_\rho(x))\le e^{\rho/r}\,rD_r\nu(x),\qquad\nu(K)\le e^{\sqrt3}\,rD_r\nu(x)\ \ (x\in K),
+\end{equation}
+where $K$ is a cube of side $r$; and for the cubes $K$ of a grid of side $r$ and every $y$, $\sum_K\sup_{x\in K}e^{-|x-y|/r}\le C_0$. The functions $F$ and $w$ have values in $[0,1]$, $F$ is increasing, $F'(t)=\frac12(1+t)^{-3/2}$, $w'(t)=(1-\frac t2)(1+t)^{-5/2}$, so that
+\[
+ |G'(t)|\le(1+t)^{-3/2}=\frac{w(t)}t,\qquad F(t)-F(\tfrac t2)\ge\tfrac14w(t),\qquad F(\tfrac tb)-F(t)\le\frac{w(t)}{2b},
+\]
+the last two by integration of $F'$, which is decreasing. Further $|G(T)-G(t)|\le2(T-t)/T$ for $0\le t\le T$, $T>0$: for $t\ge T/2$ the difference is at most $(T-t)(1+T/2)^{-3/2}\le(T-t)\,2w(T/2)/T$, and for $t<T/2$ it is at most $1$.
+
+\emph{\textup{(a)} Removal of mass.} If $0\le\nu'\le\nu$ and $\nu-\nu'$ has mass $m$, then $|I^G_r(\nu)-I^G_r(\nu')|\le C_2m$. Indeed, we may assume $\nu\ne0$, so that $D_r\nu>0$; the difference is $\int G(D_r\nu)\,\dd(\nu-\nu')+\int\big(G(D_r\nu)-G(D_r\nu')\big)\dd\nu'$. The first integral is at most $m$. In the second, $D_r\nu'\le D_r\nu$, and by the last inequality for $G$ it is at most
+\[
+ 2\iint\frac{e^{-|x-y|/r}}{rD_r\nu(x)}\,\dd(\nu-\nu')(y)\,\dd\nu(x)\le2m\,\sup_y\sum_K\int_K\frac{e^{-|x-y|/r}}{rD_r\nu(x)}\,\dd\nu(x)\le2e^{\sqrt3}C_0\,m,
+\]
+because $rD_r\nu\ge e^{-\sqrt3}\nu(K)$ on each cube $K$ of the grid, by \eqref{eq:p3-split-3}.
+
+\emph{\textup{(b)} Transport.} Let $\gamma$ be a positive measure on $\R^3\times\R^3$ with marginals $\nu$ and $\tilde\nu$, concentrated on $\{|x-x'|\le ar\}$ with $a\le1$. Then $|I^G_r(\tilde\nu)-I^G_r(\nu)|\le C_3a\,I^w_r(\nu)$. Indeed, $D_r\tilde\nu(x')=r^{-1}\int e^{-|x'-y'|/r}\dd\gamma(y,y')$, and $\big||x'-y'|-|x-y|\big|\le2ar$ for $(x,x')$ and $(y,y')$ in the support; so $T=D_r\nu(x)$ and $\tilde T=D_r\tilde\nu(x')$ satisfy $e^{-2a}T\le\tilde T\le e^{2a}T$ for $\gamma$-almost every $(x,x')$. For $s$ between them $T|G'(s)|\le T(1+e^{-2a}T)^{-3/2}\le e^{3a}w(T)$, hence $|G(\tilde T)-G(T)|\le(e^{2a}-1)e^{3a}w(T)$, and the claim follows by integration against $\gamma$.
+
+\emph{\textup{(c)} One step.} Fix $j$ and let $\nu=\tau_{j+3}$, $r=r_j$, $D=D_r\nu$, $D'=D_{br}\nu$ and $X_j=\{D'>D/2\}$. We have $\tau_{j+2}=\kappa_{r_{j+3}}*\nu-\delta_{j+2}$, and $\kappa_{r_{j+3}}*\nu$ is a transport of $\nu$ over distances at most $r_{j+3}=b^3r$. By \textup{(a)} and \textup{(b)},
+\[
+ I^F_{r_j}(\tau_{j+2})\ge I^F_r(\nu)-C_3b^3I^w_r(\nu)-C_2\|\delta_{j+2}\|,\qquad I^w_{r_j}(\tau_{j+2})\le(1+C_3b^3)I^w_r(\nu)+C_2\|\delta_{j+2}\| .
+\]
+Next, $I^F_r(\nu)-I^F_{br}(\nu)=\int\big(F(D)-F(D')\big)\dd\nu$. Outside $X_j$ the integrand is at least $F(D)-F(D/2)\ge\frac14w(D)$. On $X_j$ we use $D'\le D/b$, which holds because $e^{-|x-y|/(br)}\le e^{-|x-y|/r}$; so the integrand is at least $-w(D)/(2b)$. Altogether, with $\Phi_j=I^F_{r_j}(\tau_{j+2})$, so that $\Phi_{j+1}=I^F_{br}(\nu)$,
+\[
+ \Phi_j-\Phi_{j+1}\ \ge\ \big(\tfrac14-C_3b^3\big)I^w_{r_j}(\tau_{j+3})-\frac1b\int_{X_j}w(D)\,\dd\tau_{j+3}-C_2\|\delta_{j+2}\| .
+\]
+Now $0\le\Phi_j\le M$ and $C_3b^3\le\frac18$. Summing over $j$ in a finite interval, then using \eqref{eq:p3-split-1} and the second inequality of the preceding display, we obtain for
+\[
+ d_j=D_{r_j}\tau_{j+2},\qquad S=\sum_j\int w(d_j)\,\dd\tau_{j+2}=\sum_jI^w_{r_j}(\tau_{j+2})
+\]
+the bound
+\begin{equation}\label{eq:p3-split-4}
+ S\le C\Big(M+\frac1b\sum_j\Xi_j\Big),\qquad\Xi_j=\int_{X_j}w\big(D_{r_j}\tau_{j+3}\big)\,\dd\tau_{j+3}.
+\end{equation}
+
+\emph{Step 3: the exceptional sets.} We show $\sum_j\Xi_j\le C_b\mathcal B$. Fix $j$, with $\nu,r,D,D'$ as in \textup{(c)}, and a grid of half-open cubes of side $r$. In each cube $K$ that meets $X_j$ choose a point $x\in X_j\cap K$ and put $m=rD(x)$. By \eqref{eq:p3-split-3}, $\nu(K)\le e^{\sqrt3}m$ and $D$ varies on $K$ by factors at most $e^{\sqrt3}$, so
+\[
+ \int_Kw(D)\,\dd\nu\le C\,m\,w(m/r)\le C\min\{m,\ m^2/r\}.
+\]
+Let $\ell=2b\log(4/b)$; then $\ell\le\frac1{100}$. From $D'(x)>D(x)/2$ we get $\int e^{-|x-y|/(br)}\dd\nu(y)>\frac12bm$. The part of this integral over $|x-y|\ge\ell r$ is at most $e^{-\ell(1/b-1)}\int e^{-|x-y|/r}\dd\nu\le\frac b4m$, because $\ell(\frac1b-1)\ge\log\frac4b$. Hence
+\begin{equation}\label{eq:p3-split-5}
+ \nu(B_{\ell r}(x))\ge\tfrac14bm,\qquad\nu(B_{r/10}(x))\le2m .
+\end{equation}
+Let $\mathsf K=\kappa_{r_j}*\kappa_{r_{j+1}}*\kappa_{r_{j+2}}*\kappa_{r_{j+3}}$, so that $v_{j-1}=\mathsf K*v_{j+3}$. The last three factors form a probability density supported in $B_{r/4}(0)$, and $\kappa_r\ge c_\kappa r^{-3}$ on $B_{r/2}(0)$; so $\mathsf K\ge c_\kappa r^{-3}$ on $B_{r/4}(0)$. The \emph{deficit} $\mathsf d=\mathsf K*\tau_{j+3}-\tau_{j-1}$ is a nonnegative function with integral $\|\tau_{j+3}\|-\|\tau_{j-1}\|$. Let $E_x=\int_{B_{r/10}(x)}\mathsf d$. A point lies in at most eight of the balls $B_{r/10}(x)$ belonging to one grid, so the sum of the numbers $E_x$ over all cubes and all $j$ is at most $8\sum_j(\|\tau_{j+3}\|-\|\tau_{j-1}\|)\le32M$.
+
+Choose $z_0\in B_{r/10}(x)$ with $\mathsf d(z_0)\le E_x/|B_{r/10}|$, and a unit vector $p$ with $v_{j-1}(z_0)=|v_{j-1}(z_0)|\,p$. Then $\mathsf d(z_0)=\int\mathsf K(z_0-y)\big(|v_{j+3}(y)|-p\cdot v_{j+3}(y)\big)\dd y$ with a nonnegative integrand, and $B_{r/10}(x)\subset B_{r/4}(z_0)$. With the lower bound for $\mathsf K$, the identity $\big|v-|v|p\big|^2=2|v|(|v|-p\cdot v)$, the Cauchy--Schwarz inequality and \eqref{eq:p3-split-5},
+\begin{equation}\label{eq:p3-split-6}
+ \int_{B_{r/10}(x)}\big|v_{j+3}-|v_{j+3}|\,p\big|\,\dd y\le\Big(2\nu(B_{r/10}(x))\Big)^{1/2}\Big(\int_{B_{r/10}(x)}(|v_{j+3}|-p\cdot v_{j+3})\Big)^{1/2}\le C\sqrt{mE_x}.
+\end{equation}
+Let $c_*>0$ be a small absolute constant, fixed below. If $E_x\ge c_*b^2m$, then $\int_Kw(D)\,\dd\nu\le Cm\le C_bE_x$, and the sum of these contributions is at most $C_bM$.
+
+Let $E_x<c_*b^2m$. Use coordinates $y=x+r(tp+z)$ with $t\in\R$ and $z\perp p$. Let $\psi\in C^\infty_c((-0.04,0.04))$ with $0\le\psi\le1$ and $\psi=1$ on $[-0.01,0.01]$. Let $\chi_0(\rho)=\bar\chi(\rho/\ell)$ with a fixed smooth nonincreasing $\bar\chi$ which is one on $[0,1]$ and zero on $[2,\infty)$, let $\beta\ge0$ be a fixed smooth radial function on the plane, supported in $\{0.02<|z|<0.04\}$, with integral one, and
+\[
+ \chi=\chi_0-c_\ell\beta,\qquad c_\ell=\int_{\R^2}\chi_0(|z|)\,\dd z\le4\pi\ell^2,\qquad\mathsf g(\rho)=\int_0^\rho\sigma\chi(\sigma)\,\dd\sigma .
+\]
+Then $\mathsf g(\rho)=\rho^2/2$ for $\rho\le\ell$ and $\mathsf g(\rho)=0$ for $\rho\ge0.04$, since the planar integral of $\chi$ vanishes. The field
+\[
+ \Phi_x(y)=\psi(t)\chi(|z|)\,p-\psi'(t)\,\frac{\mathsf g(|z|)}{|z|^2}\,z
+\]
+is smooth, supported in $B_{r/10}(x)$, bounded by an absolute constant $C_5$, and divergence-free: the planar divergence of $z\,\mathsf g(|z|)/|z|^2$ is $\mathsf g'(\rho)/\rho=\chi(\rho)$. Its component along $p$ is $\psi\chi$; it is one on $B_{\ell r}(x)$ and at least $-C_\beta\ell^2$ everywhere, since $\psi\chi_0\ge0$. As $u_{j+3}\in L^2$ is smooth and $\Phi_x$ is divergence-free with compact support, $\int\nabla u_{j+3}\cdot\Phi_x=0$, that is,
+\[
+ \int v_{j+3}\cdot\Phi_x\,\dd y=-\int(\operatorname{div}V_{j+3})\cdot\Phi_x\,\dd y\le Cr^{3/2}\|\nabla V_{j+3}\|_{L^2(B_{r/10}(x))} .
+\]
+On the other hand $v\cdot\Phi_x=|v|\,\psi\chi+(v-|v|p)\cdot\Phi_x$ for $v=v_{j+3}$, so by \eqref{eq:p3-split-5} and \eqref{eq:p3-split-6}
+\[
+ \int v_{j+3}\cdot\Phi_x\,\dd y\ge\nu(B_{\ell r}(x))-C_\beta\ell^2\nu(B_{r/10}(x))-C_5C\sqrt{mE_x}\ge\Big(\frac b4-2C_\beta\ell^2-C\sqrt{c_*}\,b\Big)m\ge\frac b8\,m,
+\]
+provided that $b$ is so small that $2C_\beta\ell^2=8C_\beta b^2\log^2(4/b)\le b/16$, and $C\sqrt{c_*}\le\frac1{16}$. This fixes $b$ and $c_*$ as absolute constants. Therefore $m\le C_br^{3/2}\|\nabla V_{j+3}\|_{L^2(B_{r/10}(x))}$ and
+\[
+ \int_Kw(D)\,\dd\nu\le C\frac{m^2}r\le C_b\,r_j^2\,\|\nabla V_{j+3}\|^2_{L^2(B_{r/10}(x))} .
+\]
+By the bounded overlap of the balls and \eqref{eq:p3-split-2} with $k=3$, the sum of these contributions over all cubes and all $j$ is at most $C_bN^2$. Thus $\sum_j\Xi_j\le C_b\mathcal B$, and by \eqref{eq:p3-split-4}
+\begin{equation}\label{eq:p3-split-S}
+ S\le C\,\mathcal B .
+\end{equation}
+From here on $b$ is fixed and the constants $C_b$ are absolute.
+
+\emph{Step 4: consequences.} Fix $j$ and write $r=r_j$, $d=d_j$, $\tau=\tau_{j+2}$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $|\{d_j\ge1\}|\le Cr_j^2\int w(d_j)\,\dd\tau_{j+2}$. Let $\eta$ be an absolute constant with $C_0e^{\sqrt3}\eta\le\frac12$, and $\tau^{\rm lo}$ the restriction of $\tau$ to $\{d\le\eta\}$. A grid cube $K$ that meets this set has $\tau(K)\le e^{\sqrt3}r\eta$ by \eqref{eq:p3-split-3}; hence $D_r\tau^{\rm lo}\le C_0e^{\sqrt3}\eta\le\frac12$ everywhere. If $d(x)\ge1$, then $D_r(\tau-\tau^{\rm lo})(x)\ge d(x)/2$, that is,
+\begin{gather*}
+ 1\le\frac2r\int_{\{d>\eta\}}\frac{e^{-|x-y|/r}}{d(x)}\,\dd\tau(y),\\
+ \frac1{d(x)}\le d(x)^{-1/2}\le e^{|x-y|/(2r)}d(y)^{-1/2}\le C_\eta\,e^{|x-y|/(2r)}w(d(y)),
+\end{gather*}
+where \eqref{eq:p3-split-3} and $t^{-1/2}\le(1+\eta^{-1})^{3/2}w(t)$ for $t>\eta$ were used. Integration over $x$ gives the claim, since $\int e^{-|x|/(2r)}\dd x=64\pi r^3$.
+\item $|v_{j+1}|\le Cr_j^{-2}d_j$ and $|v_j|\le Cr_j^{-2}\min\{d_{j-1},d_j\}$. Indeed $|v_{j+1}|\le\kappa_{r_{j+2}}*\tau_{j+2}\le Cr_{j+2}^{-3}\tau_{j+2}(B_{r_{j+2}}(x))\le Cr_j^{-2}d_j(x)$ by \eqref{eq:p3-split-3}; in the same way $|v_j|\le\kappa_{r_{j+1}}*\kappa_{r_{j+2}}*\tau_{j+2}\le Cr_j^{-2}d_j$ and $|v_j|\le\kappa_{r_{j+1}}*\tau_{j+1}\le Cr_{j+1}^{-3}\,e\,r_{j-1}d_{j-1}$.
+\item $\int w(d_j)\,\dd\tau_{j+1}\le C\int w(d_j)\,\dd\tau_{j+2}$, because $\tau_{j+1}\le\kappa_{r_{j+2}}*\tau_{j+2}$ and $w(d_j(x'))\le e^{5/2}w(d_j(x))$ for $|x-x'|\le r_j$.
+\end{enumerate}
+By \textup{(i)} and \eqref{eq:p3-split-S}, $\sum_jr_j^{-2}|\{d_j\ge1\}|\le C\mathcal B$.
+
+\emph{Step 5: reconstruction.} Let $\mathsf h_j=r_{j+1}$, let $\Gamma(x)=-1/(4\pi|x|)$ and $M_{\mathsf h}=\Gamma-\Gamma*\kappa_{\mathsf h}$. Then $\Delta M_{\mathsf h}=\delta_0-\kappa_{\mathsf h}$, and $M_{\mathsf h}$ vanishes outside $\overline B_{\mathsf h}(0)$ because $\kappa$ is radial with integral one; $|\nabla M_{\mathsf h}(x)|\le C|x|^{-2}$, and $D^2M_{\mathsf h}=\mathrm{p.v.}\,\mathsf k_{\mathsf h}+\frac13\delta_0I$ with a kernel supported in $\overline B_{\mathsf h}(0)$ and $|\mathsf k_{\mathsf h}(x)|\le C|x|^{-3}$. Since $u_j=\kappa_{\mathsf h_j}*u_{j+1}$,
+\[
+ u_{j+1}-u_j=\Delta M_{\mathsf h_j}*u_{j+1}=\nabla M_{\mathsf h_j}*\!\cdot\,v_{j+1}+D^2M_{\mathsf h_j}*\!:V_{j+1},
+\]
+where the vector and the matrix are contracted with the derivatives. Let $\zeta$ be a smooth nondecreasing function, zero on $(-\infty,1]$ and one on $[2,\infty)$, and $\chi_j=\zeta(d_j)$. For integers $j_1<j_2$ we sum over $j_1\le j<j_2$:
+\[
+ u_{j_2}-u_{j_1}=\mathsf q_{j_1,j_2}+e'_{j_1,j_2}+e''_{j_1,j_2},
+\]
+\begin{gather*}
+ \mathsf q_{j_1,j_2}=\sum_j\nabla M_{\mathsf h_j}*\!\cdot(\chi_jv_{j+1}),\qquad e'_{j_1,j_2}=\sum_j\nabla M_{\mathsf h_j}*\!\cdot\big((1-\chi_j)v_{j+1}\big),\\
+ e''_{j_1,j_2}=\sum_jD^2M_{\mathsf h_j}*\!:V_{j+1}.
+\end{gather*}
+\emph{The term $e''$.} The Fourier multiplier of $D^2M_{\mathsf h}*$ is $\frac{\xi\otimes\xi}{|\xi|^2}(1-\hat\kappa(\mathsf h\xi))$, and $(1-\hat\kappa(r_{j+1}\xi))\widehat{P_{j+1}}=\widehat{P_{j+1}}-\widehat{P_j}$. So the sum telescopes: $\widehat{e''_{j_1,j_2}}=\frac{\xi\otimes\xi}{|\xi|^2}:\hat V\,(\widehat{P_{j_2}}-\widehat{P_{j_1}})$. Hence $\|e''_{j_1,j_2}\|_2\le2N$, and $e''_{j_1,j_2}$ converges in $L^2$ as $j_2\to\infty$, $j_1\to-\infty$, since $\widehat{P_j}(\xi)=\widehat{P_0}(r_j\xi)$ tends to $1$, respectively to $0$ for $\xi\ne0$, boundedly.
+
+\emph{The term $e'$.} The fields $\mathsf g_j=(1-\chi_j)v_{j+1}$ vanish where $d_j\ge2$. By Step~4\,(ii),\,(iii) and $t\le3^{3/2}w(t)$ on $[0,2]$,
+\[
+ \mathsf h_j^2\|\mathsf g_j\|_2^2\le C\int_{\{d_j<2\}}d_j\,\dd\tau_{j+1}\le C\int w(d_j)\,\dd\tau_{j+2},\qquad\text{so}\qquad\sum_j\mathsf h_j^2\|\mathsf g_j\|_2^2\le CS .
+\]
+The multiplier of $\nabla M_{\mathsf h}*$ has modulus $|1-\hat\kappa(\mathsf h\xi)|/|\xi|\le\mathsf h\,a(\mathsf h|\xi|)$ with $a(t)=C\min\{t,t^{-1}\}$, and $\sum_ja(\mathsf h_j|\xi|)\le C$. By the Cauchy--Schwarz inequality in $j$ at each frequency, $\big|\sum_j\widehat{\nabla M_{\mathsf h_j}}\cdot\hat{\mathsf g}_j\big|^2\le C\sum_j\mathsf h_j^2|\hat{\mathsf g}_j|^2$. So $\|e'_{j_1,j_2}\|_2^2\le CS$, and the same estimate for the tails shows that $e'_{j_1,j_2}$ converges in $L^2$.
+
+\emph{The term $\mathsf q$.} We bound $\|\nabla\mathsf q_{j_1,j_2}\|_1$. The gradient of the $j$-th summand is $D^2M_{\mathsf h}*(\chi_jv_{j+1})$, $\mathsf h=\mathsf h_j$, contracted in one index. We commute $\chi_j$ with the convolution:
+\[
+ D^2M_{\mathsf h}*(\chi_jv_{j+1})(x)=\chi_j(x)\,\big(D^2M_{\mathsf h}*v_{j+1}\big)(x)+\int\mathsf k_{\mathsf h}(x-y)\big(\chi_j(y)-\chi_j(x)\big)v_{j+1}(y)\,\dd y ;
+\]
+the point mass in $D^2M_{\mathsf h}$ cancels. By \eqref{eq:p3-split-3}, $|\nabla d_j|\le d_j/r_j$, so $|\nabla\chi_j|\le C/r_j$, and $\nabla\chi_j=0$ outside $\{1\le d_j\le2\}$. If $|x-y|\le\mathsf h$ and $\chi_j(y)\ne\chi_j(x)$, the segment from $x$ to $y$ meets that set, so $\frac12\le d_j(y)\le4$. Hence the commutator is at most $\int_{|x-y|\le\mathsf h}\frac C{r_j|x-y|^2}\ind_{\{\frac12\le d_j\le4\}}(y)|v_{j+1}(y)|\,\dd y$ in modulus, and its $L^1$ norm is at most
+\[
+ \frac C{r_j}\,4\pi\mathsf h_j\,\tau_{j+1}\big(\{\tfrac12\le d_j\le4\}\big)\le C\int w(d_j)\,\dd\tau_{j+1}\le C\int w(d_j)\,\dd\tau_{j+2},
+\]
+because $w$ is bounded below on $[\frac12,4]$. The sum over $j$ is at most $CS$.
+
+For the main term let $\mathcal P=\nabla\Delta^{-1}\operatorname{div}$ be the orthogonal projection of $L^2(\R^3;\R^3)$ onto gradients. Then $D^2M_{\mathsf h}*=\mathcal P(I-\kappa_{\mathsf h}*)$ on vector fields. Since $v_{j+1}=\nabla u_{j+1}-\operatorname{div}V_{j+1}$, $\mathcal P\nabla u_{j+1}=\nabla u_{j+1}$ and $\kappa_{\mathsf h_j}*v_{j+1}=v_j$,
+\[
+ D^2M_{\mathsf h_j}*v_{j+1}=(I-\kappa_{\mathsf h_j}*)\nabla u_{j+1}-\mathcal P(I-\kappa_{\mathsf h_j}*)\operatorname{div}V_{j+1}=(v_{j+1}-v_j)+(I-\mathcal P)(I-\kappa_{\mathsf h_j}*)\operatorname{div}V_{j+1}.
+\]
+The last term, multiplied by $\chi_j$, has $L^1$ norm at most $|\{d_j\ge1\}|^{1/2}\,2\sqrt3\,\|\nabla V_{j+1}\|_2$; by Step~4\,(i), \eqref{eq:p3-split-2} and the Cauchy--Schwarz inequality the sum over $j$ is at most $C\big(\sum_jr_j^{-2}|\{d_j\ge1\}|\big)^{1/2}\big(\sum_jr_j^2\|\nabla V_{j+1}\|_2^2\big)^{1/2}\le CS^{1/2}N$. Finally, by summation by parts,
+\[
+ \sum_{j=j_1}^{j_2-1}\chi_j(v_{j+1}-v_j)=\chi_{j_2-1}v_{j_2}-\chi_{j_1}v_{j_1}+\sum_{j=j_1+1}^{j_2-1}(\chi_{j-1}-\chi_j)\,v_j .
+\]
+The two end terms have $L^1$ norms at most $M$ each. Where $\chi_{j-1}\ne\chi_j$, one of $d_{j-1},d_j$ is at least $1$ and one is at most $2$; so $|v_j|\le Cr_j^{-2}$ there by Step~4\,(ii), and the $L^1$ norm of the $j$-th switch is at most $Cr_j^{-2}\big(|\{d_{j-1}\ge1\}|+|\{d_j\ge1\}|\big)$. As $r_j^{-2}=b^{-2}r_{j-1}^{-2}$, the sum is at most $CS$ by Step~4\,(i). Altogether
+\[
+ \|\nabla\mathsf q_{j_1,j_2}\|_1\le2M+CS+CS^{1/2}N\le C\mathcal B\qquad\text{for all }j_1<j_2 .
+\]
+\emph{The limit.} As $j_2\to\infty$ and $j_1\to-\infty$ we have $u_{j_2}\to u$ and $u_{j_1}\to0$ in $L^2$, by Plancherel's theorem and dominated convergence. Let $e$ be the limit of $e'_{j_1,j_2}+e''_{j_1,j_2}$ and $\mathsf q=u-e$. Then $\mathsf q_{j_1,j_2}\to\mathsf q$ in $L^2$, $|D\mathsf q|(\R^3)\le C\mathcal B$ by the lower semicontinuity of the total variation, and $\|e\|_2^2\le2(CS+4N^2)\le C\mathcal B$. This is \eqref{eq:p3-split-comb}.
+
+\emph{Step 6: separate bounds; cubes.} \textup{(a)} If $N=0$, take $\mathsf q=u$, whose gradient is $\mu$. If $M=0$, then $\hat u=\frac{\xi\otimes\xi}{|\xi|^2}:\hat V$ because $u\in L^2$, so $\|u\|_2\le N$; take $\mathsf q=0$. If $MN>0$, apply \eqref{eq:p3-split-comb} to $tu$, $t\mu$, $tV$ with $t=M/N^2$, for which $\mathcal B=2M^2/N^2$, and divide the decomposition by $t$: $|D\mathsf q|\le2CM$ and $\|e\|_2^2\le2CN^2$.
+
+\textup{(b)} Let $l=1$. For $f\in L^6(Q_2)$ with mean $\bar f$ there is $X\in W^{1,6}_0(Q_2;\R^3)$ with $\operatorname{div}X=f-\bar f$ and $\|X\|_{W^{1,6}}\le C\|f\|_6$ \cite[Sect.~III.3]{Gal}. By Morrey's embedding $X$ is continuous with $\|X\|_\infty\le C\|f\|_6$, and it is a limit of test fields uniformly and in $W^{1,2}$. Hence
+\[
+ \int_{Q_2}(u-\bar u)f=\int_{Q_2}(u-\bar u)\operatorname{div}X=-\int X\cdot\dd\mu+\int V:\nabla X\le C(M+N)\|f\|_6,
+\]
+so $\|u-\bar u\|_{L^{6/5}(Q_2)}\le C(M+N)$. Let $\chi\in C^\infty_c(Q_2)$ with $\chi=1$ on $Q_1$ and $\tilde u=\chi(u-\bar u)$, extended by zero. Then $\tilde u\in L^2(\R^3)$ and
+\[
+ \nabla\tilde u=\chi\mu+\operatorname{div}(\chi V)+\mathsf f,\qquad\mathsf f=(u-\bar u)\nabla\chi-V\nabla\chi,\qquad\|\mathsf f\|_1+\|\mathsf f\|_{6/5}\le C(M+N).
+\]
+If $M\ge N$, apply \textup{(a)} with the measure $\chi\mu+\mathsf f\,\dd x$, of total variation at most $CM$, and the field $\chi V$. If $M<N$, write $\mathsf f=\operatorname{div}W$ with $W=\nabla\Delta^{-1}\mathsf f$ and $\|W\|_2\le C\|\mathsf f\|_{6/5}\le CN$, by the Sobolev inequality in its dual form, and apply \textup{(a)} with the measure $\chi\mu$ and the field $\chi V+W$. In both cases $\tilde u=\mathsf q+e$ with $|D\mathsf q|(\R^3)\le CM$ and $\|e\|_2\le CN$, and $u=\bar u+\tilde u$ on $Q_1$.
+\end{proof}
+\checked{The proof follows the argument of \cite[Sect.~4]{OKU}, with the constants and the intermediate inequalities written out. The lemma is equivalent, by duality, to the solvability of $\operatorname{div}\psi=\operatorname{div}g$ with $\psi$ bounded and of square-integrable gradient for bounded $g$ with square-integrable divergence, a statement of the type of the theorems of Bourgain and Brezis; no reference for the present form is known to us, and the proof above does not use those theorems.}
+
+\subsection{The estimate for discs}\label{sec:p3-disc}
+This subsection is planar. Let $\delta>0$, $\mathsf h\ge1$, and let $\Lambda\subset\R^3$ be a lattice whose nonzero vectors have length at least $c_0>0$. For a field $A$ of $3\times2$ matrices on a planar domain, with columns $A_{\cdot1},A_{\cdot2}$, the \emph{curl} is the $\R^3$-valued distribution $\partial_1A_{\cdot2}-\partial_2A_{\cdot1}$; for a test function $\phi$,
+\begin{equation}\label{eq:p3-curl-pair}
+ \langle\operatorname{curl}A,\phi\rangle=\int A\,\mathsf J\nabla\phi\,\dd x,\qquad\mathsf J(a,b)=(b,-a).
+\end{equation}
+Let $D_t(y)$ be the open disc of radius $t$ about $y$ and $D_t=D_t(0)$. On $D_{\mathsf b}$ we are given: a field $A\in L^2(D_{\mathsf b};\R^{3\times2})$ whose curl $\nu$ is an $\R^3$-valued measure of finite total variation; a field $B\in BV(D_{\mathsf b};\R^{3\times2})$; and finitely many points $y_i$ of the plane, with the \emph{marks} $\overline D_{\mathsf h\delta}(y_i)$. We assume:
+\begin{enumerate}[label=\textup{(\alph*)},start=2,nosep]
+\item $\nu$ is concentrated on the union of the marks;
+\item \textup{(quantisation)} $\nu(D)\in\delta\Lambda$ for every disc $D$, open or closed, with $\overline D\subset D_{\mathsf b}$ whose boundary does not meet the marks.
+\end{enumerate}
+In \textup{(c)} it suffices that the statement holds for almost every radius about every centre: if the boundary of $D_\rho(y)$ does not meet the marks, which are compact, then $\nu(D_{\rho'}(y))$ does not depend on $\rho'$ near $\rho$. The planar measure is
+\[
+ \mathsf M=|\nu|+|DB|+\delta^{-1}|A-B|^2\,\dd x+\delta\sum_i\delta_{y_i}.
+\]
+\begin{proposition}[Disc estimate \stR]\label{prop:p3-disc}
+There is a constant $C$, depending only on $\mathsf h$ and $c_0$, with the following property. If $m=\mathsf M(D_{\mathsf b})\le\mathsf b$ and $\mathsf h\delta<\mathsf b/32$, then
+\[
+ |\nu(D_t)|\le C\,\frac m{\log(e\mathsf b/m)}\qquad\text{for all }t\in(\tfrac{\mathsf b}2,\tfrac{5\mathsf b}8)\text{ outside a set of length at most }C\sqrt{\mathsf bm}.
+\]
+\end{proposition}
+\noindent The trivial bound is $|\nu(D_t)|\le m$. The gain of the logarithm expresses that a net curl $q$ in a disc forces the field $A-B$, or the variation of $B$, to be of size $|q|/\rho$ on the circles of all radii $\rho$ between the size of the group of marks that carries it and $\mathsf b$. The proof is a growth argument for discs of the kind used for vortices, with vector-valued weights.
+\begin{proof}
+Let $C_{\mathsf h}=\max\{2\mathsf h,1\}$. If $m=0$ then $\nu=0$ on $D_{\mathsf b}$. If $m\ge\mathsf b/(256C_{\mathsf h}^2)$, the trivial bound suffices. So let $0<m<\mathsf b/(256C_{\mathsf h}^2)$. Constants $C$ depend on $\mathsf h$ and $c_0$ only. We fix the numbers $\mathsf k=64$ and $\mathsf l=2^{15}$.
+
+\emph{Step 1: a test on a perforated annulus.} Let $y\in D_{\mathsf b}$ and $s>0$ with $\overline D_{7s/4}(y)\subset D_{\mathsf b}$, and let finitely many closed discs be given such that the set of the radii $t\in(\frac54s,\frac74s)$ for which the circle $\partial D_t(y)$ meets one of them has measure at most $s/4$. Let $\mathsf U$ be the complementary set of radii in $(\frac54s,\frac74s)$; it is open and of measure at least $s/4$. Choose a smooth $\theta\ge0$ with compact support in $\mathsf U$, integral one and $\theta\le8/s$, and let
+\[
+ \phi(x)=1-\int_0^{|x-y|}\theta(t)\,\dd t,\qquad W=\{x:\ |x-y|\in\mathsf U\}.
+\]
+Then $\phi$ is smooth with values in $[0,1]$, $\phi=1$ on $D_{5s/4}(y)$, $\phi=0$ outside $D_{7s/4}(y)$, $|\nabla\phi|\le8/s$, $\nabla\phi$ vanishes outside $W$, and $\phi$ is constant on each of the given discs, because it is constant on every interval of radii that contains no point of $\mathsf U$. We claim that for every $\eta>0$
+\begin{equation}\label{eq:p3-annulus}
+ \Big|\int\phi\,\dd\nu\Big|\le C_\eta\,\mathsf M(W)+\eta\,\delta,\qquad C_\eta=14+\frac{24\pi}\eta .
+\end{equation}
+By \eqref{eq:p3-curl-pair}, $\int\phi\,\dd\nu=\int(A-B)\,\mathsf J\nabla\phi\,\dd x+\int B\,\mathsf J\nabla\phi\,\dd x$. Since $\|\nabla\phi\|_2^2\le(8/s)^2\pi\big((\frac74)^2-(\frac54)^2\big)s^2=96\pi$, the first integral is at most $(96\pi)^{1/2}\|A-B\|_{L^2(W)}\le\eta\delta+\frac{24\pi}\eta\,\delta^{-1}\!\int_W|A-B|^2$. For the second, consider the field $\mathsf G(x)=B(x)(x-y)$ of bounded variation, whose derivative is $\partial_k\mathsf G=B_{\cdot k}+\sum_l(x-y)_l\,\partial_kB_{\cdot l}$. The field $\mathsf J\nabla\phi$ is smooth, compactly supported and divergence-free, so $\sum_k\int(\mathsf J\nabla\phi)_k\,\dd(\partial_k\mathsf G)=0$. Therefore
+\begin{gather*}
+ \int B\,\mathsf J\nabla\phi\,\dd x=-\sum_{k,l}\int(\mathsf J\nabla\phi)_k\,(x-y)_l\,\dd(\partial_kB_{\cdot l}),\\
+ \Big|\int B\,\mathsf J\nabla\phi\,\dd x\Big|\le\frac{7s}4\cdot\frac8s\,|DB|(W)=14\,|DB|(W).
+\end{gather*}
+This proves \eqref{eq:p3-annulus}. No inequality of Poincar\'e type on the perforated annulus is used.
+
+\emph{Step 2: families of discs.} Two closed discs $\overline D_{\rho_1}(x_1)$ and $\overline D_{\rho_2}(x_2)$ that intersect are contained in the closed disc of radius $\rho_1+\rho_2$ about $(\rho_1x_1+\rho_2x_2)/(\rho_1+\rho_2)$. \emph{Merging} a finite collection of closed discs means: as long as two of its discs intersect, replace them by this disc. The result is a collection of pairwise disjoint closed discs; each of the original discs lies in exactly one of them, two original discs that intersect lie in the same one, and the radius of a new disc is the sum of the radii of the original discs in it.
+
+Let $\mathsf N^0$ be the union of the marks with $y_i\in\overline D_{3\mathsf b/4}$, and let $\mathcal D_0$ be obtained by merging the discs $\overline D_{2\mathsf h\delta}(y_i)$ with $y_i\in\overline D_{3\mathsf b/4}$. To every closed disc $\Delta$ we attach its radius $r_\Delta$, its centre $x_\Delta$ and the vector $q_\Delta=\nu(\Delta\cap\mathsf N^0)$. The families $\mathcal D_1,\mathcal D_2,\dots$ are defined in Step~3; each $\mathcal D_k$ consists of pairwise disjoint closed discs, and each disc of $\mathcal D_k$ lies in a disc of $\mathcal D_{k+1}$. Let
+\[
+ R_k=\sum_{\Delta\in\mathcal D_k}r_\Delta,\qquad Q_k=\sum_{\Delta\in\mathcal D_k}|q_\Delta| .
+\]
+Then $R_0\le2\mathsf h\delta\,\#\{i:y_i\in\overline D_{3\mathsf b/4}\}\le2\mathsf hm$ and $Q_k\le|\nu|(D_{\mathsf b})\le m$ for all $k$. We note two properties, which hold for every $k$ for which all discs of $\mathcal D_k$ lie in $D_{\mathsf b}$:
+\begin{enumerate}[nosep]
+\item[\textup{($\alpha$)}] A mark that meets a disc $\Delta\in\mathcal D_k$ with $\Delta\subset D_{5\mathsf b/8}$ is contained in $\Delta$ and has distance at least $\mathsf h\delta$ from its boundary. Indeed, its centre $y_i$ is within $\mathsf h\delta<\mathsf b/32$ of $D_{5\mathsf b/8}$, so $\overline D_{2\mathsf h\delta}(y_i)$ lies in a disc of $\mathcal D_k$, which meets $\Delta$ and therefore is $\Delta$.
+\item[\textup{($\beta$)}] Consequently, for $\Delta\in\mathcal D_k$ with $\Delta\subset D_{5\mathsf b/8}$, the measure $\nu$ is concentrated in $\Delta$ on $\mathsf N^0$, $q_\Delta=\nu(\Delta)$, and $q_\Delta\in\delta\Lambda$ by \textup{(c)}. In particular $|q_\Delta|\ge c_0\delta$ if $q_\Delta\ne0$.
+\end{enumerate}
+
+\emph{Step 3: one generation.} Let $\mathcal D_k$ be given; its discs are called \emph{children} and are numbered by $j$, with radii $r_j$, centres $x_j$ and vectors $q_j$. The \emph{weight} of a child is $w_j=r_j+\mathsf l^k|q_j|$. For a child $i$ with $q_i\ne0$ let
+\[
+ \mathsf W_i(s)=\sum_{j:\,|x_j-x_i|\le s}w_j,\qquad s_i=\max\{s>0:\ \mathsf W_i(s)\ge s/\mathsf k\}.
+\]
+The maximum exists because $\mathsf W_i$ is nondecreasing and bounded; and since $\mathsf W_i$ is continuous from the right, $s_i\ge\mathsf kw_i>0$ and
+\begin{equation}\label{eq:p3-si}
+ \mathsf W_i(s_i)=\frac{s_i}{\mathsf k},\qquad\mathsf W_i(s)<\frac s{\mathsf k}\quad\text{for }s>s_i .
+\end{equation}
+Go through the children with $q_i\ne0$ in the order of decreasing $s_i$ and \emph{retain} $i$ if $\overline D_{2s_i}(x_i)$ meets none of the discs $\overline D_{2s_{i'}}(x_{i'})$ of the indices $i'$ retained before. Let $\mathcal D_{k+1}$ be the result of merging the children together with the discs $\overline D_{5s_i}(x_i)$ of the retained indices. Its discs are called \emph{parents}; the children of a parent are the discs of $\mathcal D_k$ contained in it, and $q_P=\sum q_j$ over the children of $P$: every mark of $\mathsf N^0$ lies in exactly one disc of $\mathcal D_0$, hence in exactly one child, and each child lies in exactly one parent, so $P\cap\mathsf N^0$ is the disjoint union of the sets $\Delta_j\cap\mathsf N^0$ over the children of $P$. The following holds.
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item If $i$ is not retained, there is a retained $i'$ with $s_{i'}\ge s_i$ and $|x_i-x_{i'}|\le2s_i+2s_{i'}\le4s_{i'}$.
+\item A child whose centre is within $5s_i$ of a retained centre $x_i$ meets $\overline D_{5s_i}(x_i)$, so it belongs to the same parent as the child $i$. In particular this holds for the children with centre in the \emph{core} $\overline D_{s_i}(x_i)$, and by \textup{(1)} every child $j$ with $q_j\ne0$ has its centre within $4s_i$ of a retained centre $x_i$ of its own parent.
+\item The discs $\overline D_{2s_i}(x_i)$ of the retained indices are pairwise disjoint.
+\end{enumerate}
+Fix a parent $P$, and let $R=\sum r_j$, $Q=\sum|q_j|$ over its children, $R'=r_P$, and let the sums $\sum_i$ run over the retained indices $i$ whose child belongs to $P$. By \textup{(3)} the cores are disjoint, and by \textup{(2)} the children with centres in them belong to $P$; with \eqref{eq:p3-si},
+\[
+ \sum_i\frac{s_i}{\mathsf k}=\sum_i\mathsf W_i(s_i)\le R+\mathsf l^kQ .
+\]
+By \textup{(2)} and \eqref{eq:p3-si}, $\mathsf l^kQ\le\sum_i\mathsf W_i(4s_i)<\sum_i4s_i/\mathsf k$. Hence, with $Q_{\rm core}$ the sum of $|q_j|$ over the children of $P$ with centre in one of the cores,
+\begin{equation}\label{eq:p3-gen}
+ R'\le R+5\sum_is_i\le(1+5\mathsf k)\big(R+\mathsf l^kQ\big),\qquad\mathsf l^kQ_{\rm core}\ge\sum_i\frac{s_i}{\mathsf k}-R\ge\frac{\mathsf l^kQ}4-R .
+\end{equation}
+Summing the first inequality over the parents, $R_{k+1}\le(1+5\mathsf k)(R_k+\mathsf l^km)$; as $(1+5\mathsf k)/\mathsf l<\frac1{100}$ and $R_0\le C_{\mathsf h}m$, induction gives
+\begin{equation}\label{eq:p3-Rk}
+ R_k\le C_{\mathsf h}\,\mathsf l^k\,m\qquad\text{for all }k\ge0 .
+\end{equation}
+Next, let $i$ be retained and $s=s_i$. A child $j$ that meets $\overline D_{2s}(x_i)$ has $|x_j-x_i|\le2s+r_j$, so $r_j\le\mathsf W_i(2s+r_j)<(2s+r_j)/\mathsf k$ by \eqref{eq:p3-si}, hence $r_j<2s/63$ and $|x_j-x_i|<3s$. The radii of these children add up to at most $\mathsf W_i(3s)<3s/\mathsf k$. Therefore:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep,resume]
+\item the children that meet the closed annulus $\frac54s\le|x-x_i|\le\frac74s$ block a set of radii of measure less than $6s/\mathsf k<s/4$; and the children with centre in the core lie in $D_{5s/4}(x_i)$.
+\end{enumerate}
+
+\emph{Step 4: contraction.} Let $P\in\mathcal D_{k+1}$ be a parent with $P\subset D_{5\mathsf b/8}$. For each retained $i$ of $P$ the disc $\overline D_{5s_i}(x_i)$ lies in $P$, and by \textup{(4)} Step~1 applies with $y=x_i$, $s=s_i$ and the children that meet the closed annulus. Let $\phi_i$ and $W_i$ be the cut-off and the set obtained. The function $\phi_i$ is constant on every child: on those that meet the annulus by Step~1, and on the others because they lie inside $D_{5s/4}(x_i)$ or outside $D_{7s/4}(x_i)$. It equals one on the children with centre in the core, by \textup{(4)}. The supports of the functions $\phi_i$ are disjoint by \textup{(3)}. By \textup{($\alpha$)}, applied to the disc $P$ of $\mathcal D_{k+1}$, a mark that meets $P$ is one of the marks of $\mathsf N^0$; the disc $\overline D_{2\mathsf h\delta}(y_i)$ about its centre lies in a disc of $\mathcal D_0$, hence in a child, and this child meets $P$, so it is a child of $P$. With \textup{($\beta$)} for $P$ and for its children, the measure $\nu$ is concentrated in $P$ on the union of the children, and $\nu(\Delta_j)=q_j$. Hence $\int\phi_i\,\dd\nu=\sum_j\phi_i(\Delta_j)\,q_j$, and
+\[
+ q_P=\sum_jq_j=\sum_i\int\phi_i\,\dd\nu+\sum_j\Big(1-\sum_i\phi_i(\Delta_j)\Big)q_j .
+\]
+The last sum has norm at most $Q-Q_{\rm core}$. In the first, each $i$ is a child with $q_i\ne0$, so $|q_i|\ge c_0\delta$ by \textup{($\beta$)}; by \eqref{eq:p3-annulus} with $\eta=c_0/20$,
+\[
+ \Big|\int\phi_i\,\dd\nu\Big|\le C\,\mathsf M(W_i)+\frac{|q_i|}{20},\qquad\sum_i|q_i|\le Q .
+\]
+With \eqref{eq:p3-gen} we obtain $|q_P|\le\frac45Q+\frac R{\mathsf l^k}+C\,\mathsf M(W_P)$, where $W_P=\bigcup_iW_i$, and then, since $2(1+5\mathsf k)/\mathsf l=\frac{642}{32768}<\frac1{50}$,
+\begin{equation}\label{eq:p3-contraction}
+ |q_P|+\frac{2r_P}{\mathsf l^{k+1}}\le\Big(\frac45+\frac1{50}\Big)Q+\Big(1+\frac1{50}\Big)\frac R{\mathsf l^k}+C\,\mathsf M(W_P)\le\frac78\sum_j\Big(|q_j|+\frac{2r_j}{\mathsf l^k}\Big)+C\,\mathsf M(W_P),
+\end{equation}
+the sum being over the children of $P$. On the left is the norm of a sum of vectors, on the right the sum of the norms; so the inequality allows arbitrary cancellation at later merges. If $P$ has no retained index, all its children have $q_j=0$, $P$ is one of them, and \eqref{eq:p3-contraction} holds trivially.
+
+The sets $W_i$ of all retained indices of all generations are pairwise disjoint. Within one generation this follows from \textup{(3)}, because $W_i\subset D_{2s_i}(x_i)$. A set $W_i$ of the generation $k$ lies in $\overline D_{5s_i}(x_i)$, hence in a disc of $\mathcal D_{k+1}$ and of every later family; and a set $W_{i'}$ of a later generation $k'$ meets no disc of $\mathcal D_{k'}$, by its definition in Step~1.
+
+\emph{Step 5: conclusion.} Let $n=\lfloor\log(\mathsf b/m)/(2\log\mathsf l)\rfloor$, so that $\mathsf l^n\le\sqrt{\mathsf b/m}$. By \eqref{eq:p3-Rk}, $R_k\le C_{\mathsf h}\sqrt{\mathsf bm}<\mathsf b/16$ for $k\le n$. Every disc of $\mathcal D_k$ contains a disc of $\mathcal D_0$ (a disc $\overline D_{5s_i}(x_i)$ contains the centre of the child $i$ and is merged with it), hence a point of $\overline D_{3\mathsf b/4}$, and has diameter at most $2R_k$; so all discs of $\mathcal D_k$, $k\le n$, lie in $D_{7\mathsf b/8}$, and \textup{($\alpha$)}, \textup{($\beta$)} are available. The set of the radii $t$ for which $\partial D_t$ meets a disc of $\mathcal D_n$ has measure at most $2R_n\le2C_{\mathsf h}\sqrt{\mathsf bm}$. Let $t\in(\frac{\mathsf b}2,\frac{5\mathsf b}8)$ be outside this set. Every disc of $\mathcal D_n$ lies in $D_t$ or outside $\overline D_t$. A mark that meets $D_t$ has its centre in $D_{3\mathsf b/4}$, so it lies in a disc of $\mathcal D_n$, which lies in $D_t$. Let $\mathcal T_k$ be the set of the discs of $\mathcal D_k$ that lie in a disc of $\mathcal D_n$ contained in $D_t$. Then $\nu(D_t)=\sum_{\Delta\in\mathcal T_k}q_\Delta$ for every $k\le n$, and
+\[
+ |\nu(D_t)|\le\Pi_k:=\sum_{\Delta\in\mathcal T_k}\Big(|q_\Delta|+\frac{2r_\Delta}{\mathsf l^k}\Big)\qquad(0\le k\le n).
+\]
+The discs of $\mathcal T_{k+1}$ are parents contained in $D_{5\mathsf b/8}$ whose children are the discs of $\mathcal T_k$. Summing \eqref{eq:p3-contraction} over them gives $\Pi_{k+1}\le\frac78\Pi_k+C\mathsf m_k$ with $\mathsf m_k$ the $\mathsf M$-measure of the union of their sets $W_P$; these sets are disjoint subsets of $D_{\mathsf b}$, so $\sum_k\mathsf m_k\le m$. Adding the inequalities, $\sum_{k=1}^n\Pi_k\le\frac78\sum_{k=0}^n\Pi_k+Cm$, that is,
+\[
+ (n+1)\,|\nu(D_t)|\le\sum_{k=0}^n\Pi_k\le8\,\Pi_0+Cm\le8\,(m+4\mathsf hm)+Cm .
+\]
+Finally $n+1\ge\log(\mathsf b/m)/(2\log\mathsf l)\ge c\log(e\mathsf b/m)$, because $\mathsf b/m\ge e$.
+\end{proof}
+\checked{The proof follows \cite[Sect.~4]{OKU}. Written out here are: the construction of the cut-off of Step~1 and the two constants of \eqref{eq:p3-annulus}; the properties \textup{($\alpha$)}, \textup{($\beta$)}, which justify that every disc in the trees of Step~5 carries its actual, quantised, curl; the covering properties \textup{(1)--(4)}; and the disjointness of the sets $W_i$. The contraction factor of the source is $\frac{17}{20}=1-\frac15+\frac1{20}$; here it is $\frac45=1-\frac14+\frac1{20}$, because the radius $4s_i$ is used in \eqref{eq:p3-gen}. The arithmetic is $\frac45+\frac1{50}=0.82<\frac78$ and $1+\frac1{50}<\frac74$.}
+
+
+\subsection{The local estimate against an affine field}\label{sec:p3-localA}
+\begin{proposition}[Local estimate \stR]\label{prop:p3-localA}
+Let $(A',B')$ be a pair with spacing $\delta$ on $Q_4$, with $\det B'>0$, and let $F$ be an affine matrix field with
+\[
+ \dd F=0,\qquad\|F\|_\infty+\|F^{-1}\|_\infty\le C_F,\qquad\|F-F_0\|_{C^1}\le C_Fr,\qquad\|B'^\top B'-F^\top F\|_\infty\le C_Fr^2,
+\]
+where $F_0=F(0)$ and $\det F>0$. There are $\mathsf D_0>0$ and $C$, depending only on $C_F$, $\mathsf h$ and $\Lambda$, such that if $\lambda_\delta(Q_4)+r+\delta\le\mathsf D\le\mathsf D_0$, then
+\begin{equation}\label{eq:p3-A}
+ \inf_{S\in\SO(3)}\frac1{|Q_1|}\int_{Q_1}|A'-SF|\,\dd x\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big).
+\end{equation}
+\end{proposition}
+With $F=I$ and $E=I+O(r^2)$ this is \eqref{eq:p3-finite-scale}.
+\begin{proof}
+Constants $C$ depend on $C_F$, $\mathsf h$, $\Lambda$. Note $r,\delta\le\mathsf D$, $\|A'-B'\|^2_{L^2(Q_4)}\le\delta\mathsf D$, and $|B'|\le C$ because $B'^\top B'$ is bounded.
+
+\emph{Step 1: a rotation.} The field $\mathsf N=B'F^{-1}$ satisfies $\mathsf N^\top\mathsf N=I+O(r^2)$ and $\det\mathsf N>0$, so it is pointwise within $Cr^2$ of $\SO(3)$; its variation on $Q_3$ is at most $C|DB'|(Q_4)+Cr\le C\mathsf D$, the derivative of $F^{-1}$ being $O(r)$. By the Sobolev--Poincar\'e inequality for functions of bounded variation \cite[Sect.~5.6]{EG}, $\|\mathsf N-\bar{\mathsf N}\|_{L^{3/2}(Q_3)}\le C\mathsf D$ for its mean $\bar{\mathsf N}$, which is therefore within $C\mathsf D$ of $\SO(3)$. So there is $R_*\in\SO(3)$ with
+\begin{equation}\label{eq:p3-Rstar}
+ \|B'-R_*F\|_{L^{3/2}(Q_3)}\le C\mathsf D ,\qquad\dd(R_*F)=0 .
+\end{equation}
+
+\emph{Step 2: slices.} Fix a coordinate direction, say the third, and write $x=(x',s)$. For almost every $s$ let $\nu_s$ be the curl of the tangential part of $A'(\cdot,s)$, and
+\[
+ \mathsf M_s=|\nu_s|+|D'B'_{\rm tan}(\cdot,s)|+\delta^{-1}|A'-B'|^2(\cdot,s)\,\dd x'+\delta\!\!\sum_{i:\,|z_{i,3}-s|<\mathsf h\delta}\!\!\delta_{y_i}
+\]
+the planar measure of \cref{sec:p3-disc} on the section $(-3,3)^2$, where $D'$ is the derivative in $x'$ and $y_i$ the projection of $z_i$. We assume $\mathsf h\mathsf D_0\le1$, so that $\mathsf h\delta\le1$. We claim
+\begin{equation}\label{eq:p3-slices}
+ \int_{-3}^3\mathsf M_s\big((-3,3)^2\big)\,\dd s\le2\mathsf h\,\lambda_\delta(Q_4).
+\end{equation}
+The last two terms of $\mathsf M_s$ integrate to at most $\delta^{-1}\|A'-B'\|_2^2$ and $2\mathsf h\delta\cdot\delta\,\#\{z_i\in Q_4\}$, the points in question having $|z_{i,3}|<3+\mathsf h\delta\le4$. For the first, let $\sigma=\partial_1A'_{\cdot2}-\partial_2A'_{\cdot1}$, a component of the measure $\dd A'$. For $\psi\in C^\infty_c((-3,3)^2;\R^3)$ and a bounded Borel function $\chi$ of $s$,
+\[
+ \int\psi(x')\chi(s)\cdot\dd\sigma(x',s)=\int\chi(s)\,\langle\nu_s,\psi\rangle\,\dd s ;
+\]
+for smooth $\chi$ this is Fubini's theorem applied to \eqref{eq:p3-curl-pair}, and it extends to bounded Borel $\chi$ because both sides are integrals of $\chi$ against finite measures on the line, the function $s\mapsto\langle\nu_s,\psi\rangle$ being integrable. Let $(\psi_n)$ be dense in the unit ball of $C_c((-3,3)^2;\R^3)$ and smooth. For almost every $s$, $|\nu_s|((-3,3)^2)=\sup_n\langle\nu_s,\psi_n\rangle$. For fixed $N$ let $E_n$ be the set of the $s$ at which $n$ is the first index among $1,\dots,N$ that realises $\max_{n\le N}\langle\nu_s,\psi_n\rangle$. Then
+\[
+ \int\max_{n\le N}\langle\nu_s,\psi_n\rangle\,\dd s=\sum_{n\le N}\int\psi_n(x')\ind_{E_n}(s)\cdot\dd\sigma\le|\sigma|(Q_3),
+\]
+and $N\to\infty$ gives $\int|\nu_s|((-3,3)^2)\,\dd s\le|\dd A'|(Q_3)$. The same argument applies to the derivatives $\partial_1B'$, $\partial_2B'$ and shows that almost every section of $B'$ is of bounded variation with $\int|D'B'(\cdot,s)|\,\dd s\le|DB'|(Q_3)$. This proves \eqref{eq:p3-slices}. By the definition of a pair, for almost every $s$ the hypotheses \textup{(b)}, \textup{(c)} of \cref{sec:p3-disc} hold on every disc in the section.
+
+\emph{Step 3: mollification in one plane.} Let $t=\mathsf D^{1/12}$, and let $\eta_t(x')=t^{-2}\eta_1(|x'|/t)$ with a fixed smooth nonincreasing $\eta_1$ which is constant on $[0,\frac12]$, zero on $[\frac58,\infty)$ and such that $\eta_1(|x'|)$ has integral one over the plane. Let $A^{(12)}$ be the convolution of $A'$ with $\eta_t$ in the variables $x'$. Its exterior derivative has the $(1,2)$-component
+\[
+ \mathsf g(x',s)=\int\eta_t(x'-y')\,\dd\nu_s(y')=\int_{t/2}^{5t/8}\big(-\eta_t'(\sigma)\big)\,\nu_s\big(D_\sigma(x')\big)\,\dd\sigma,\qquad|\eta_t'|\le Ct^{-3},
+\]
+for almost every $s$, since this component involves only derivatives in $x'$. We show
+\begin{equation}\label{eq:p3-g}
+ \|\mathsf g\|_{L^1(Q_2)}\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big).
+\end{equation}
+Let $\mathsf G$ be the set of the $s\in(-2,2)$ with $\mathsf M_s((-3,3)^2)\le\sqrt{\mathsf D}$; by \eqref{eq:p3-slices} its complement in $(-2,2)$ has measure at most $C\sqrt{\mathsf D}$.
+
+Let $s\in\mathsf G$ and $x'\in(-2,2)^2$. \Cref{prop:p3-disc} applies on the disc $D_t(x')$ with $\mathsf b=t$: indeed $m=\mathsf M_s(D_t(x'))\le\sqrt{\mathsf D}\le t$ and $\mathsf h\delta\le\mathsf h\mathsf D<t/32$ for small $\mathsf D_0$. The exceptional radii have measure at most $C\sqrt{tm}$, and there $|\nu_s(D_\sigma)|\le m$; on the other radii $|\nu_s(D_\sigma)|\le Cm/\log(et/m)$, and $\log(et/m)\ge\frac5{12}\log(e/\mathsf D)$ because $t/m\ge\mathsf D^{-5/12}$. Hence
+\[
+ |\mathsf g(x',s)|\le Ct^{-3}\Big(\frac{t\,m}{\log(e/\mathsf D)}+\sqrt{tm}\,m\Big)\le\frac{C\,t^{-2}\,\mathsf M_s(D_t(x'))}{\log(e/\mathsf D)},
+\]
+because $\sqrt{m/t}\le\mathsf D^{5/24}\le C/\log(e/\mathsf D)$. Since $\int t^{-2}\mathsf M_s(D_t(x'))\,\dd x'\le\pi\,\mathsf M_s((-3,3)^2)$, integration over $x'$ and over $s\in\mathsf G$ gives, with \eqref{eq:p3-slices}, the contribution $C\mathsf D/\log(e/\mathsf D)=C\Phi(\mathsf D)$ to \eqref{eq:p3-g}.
+
+Let $s\notin\mathsf G$. As $\dd(R_*F)=0$ pointwise, the tangential part of $R_*F$ has no curl in the section, and by \eqref{eq:p3-curl-pair}
+\begin{gather*}
+ \mathsf g(x',s)=\int(A'-R_*F)(y',s)\,\mathsf J\nabla\eta_t(x'-y')\,\dd y',\\
+ \int_{(-2,2)^2}|\mathsf g(x',s)|\,\dd x'\le\frac Ct\int_{(-3,3)^2}|A'-R_*F|(y',s)\,\dd y' .
+\end{gather*}
+Integrating over the complement of $\mathsf G$, a set of measure at most $C\sqrt{\mathsf D}$, and using H\"older's inequality with \eqref{eq:p3-Rstar},
+\[
+ \frac Ct\Big(\mathsf D^{1/6}\|B'-R_*F\|_{L^{3/2}(Q_3)}+\mathsf D^{1/4}\|A'-B'\|_{L^2(Q_3)}\Big)\le C\mathsf D^{13/12}+C\mathsf D^{1/6}\sqrt{\delta\mathsf D}\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big).
+\]
+This proves \eqref{eq:p3-g}.
+
+\emph{Step 4: the mollified field.} Let $A_t$ be the result of convolving $A'$ with $\eta_t$ successively in the three coordinate planes; the three operations commute, and $A_t=\rho_t*A'$ with a probability density $\rho_t$ which is even, supported in $B(0,2t)$ and bounded by $Ct^{-3}$: its value at $x$ is $\int\eta_t(a_1,a_2)\eta_t(x_1-a_1,b_3)\eta_t(x_2-a_2,x_3-b_3)\,\dd a_1\dd a_2\dd b_3$, an integral of a function bounded by $Ct^{-6}$ over a set of volume at most $Ct^3$. For the $(1,2)$-component of $\dd A_t$ perform the convolution in the plane of $x_1,x_2$ first; the two others are convolutions with probability measures, which do not increase the $L^1$ norm if the cube is enlarged by $2t$. With \eqref{eq:p3-g} and the same for the two other components,
+\begin{equation}\label{eq:p3-dAt}
+ \|\dd A_t\|_{L^1(Q_1)}\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big).
+\end{equation}
+The convolution with $\rho_t$ reproduces affine fields, and
+\begin{equation}\label{eq:p3-conv}
+ \|\rho_t*f\|_{L^{4/3}(Q_1)}\le Ct^{-3/4}\|f\|_{L^1(Q_3)},\qquad\|\rho_t*f-f\|_{L^1(Q_1)}\le2t\,|Df|(Q_3),
+\end{equation}
+by Young's inequality with $\|\rho_t\|_{4/3}\le\|\rho_t\|_\infty^{1/4}$, and for $f$ of bounded variation.
+
+\emph{Step 5: all derivatives.} Let $U=R_*^\top B'-F$ and $H=F_0^\top(R_*^\top A_t-F)$. From $B'=R_*(F+U)$,
+\[
+ 2\operatorname{sym}(F_0^\top U)=B'^\top B'-F^\top F-U^\top U+2\operatorname{sym}\big((F_0-F)^\top U\big).
+\]
+Here $\|U\|_{L^{3/2}(Q_3)}\le C\mathsf D$ by \eqref{eq:p3-Rstar} and $|U|\le C$, so $\|U^\top U\|_1\le C\|U\|_{3/2}^{3/2}\le C\mathsf D^{3/2}$, and the right-hand side has $L^1(Q_3)$ norm at most $C(r^2+\mathsf D^{3/2}+r\mathsf D)\le C\mathsf D^{3/2}$. Now $H=F_0^\top R_*^\top\rho_t*(A'-B')+\rho_t*(F_0^\top U)$, since $\rho_t*F=F$. By \eqref{eq:p3-conv},
+\[
+ \|\operatorname{sym}H\|_{L^{4/3}(Q_1)}\le C\|A'-B'\|_2+Ct^{-3/4}\mathsf D^{3/2}\le C\big(\sqrt{\delta\mathsf D}+\Phi(\mathsf D)\big).
+\]
+The rows of $H$ are constant combinations of the rows of $R_*^\top A_t-F$, so $\|\dd H\|_{L^1(Q_1)}\le C(\Phi(\mathsf D)+\sqrt{\delta\mathsf D})$ by \eqref{eq:p3-dAt}. For a skew matrix field $\mathsf K$ put $X_{ijk}=\partial_k\mathsf K_{ij}$ and $Y_{ijk}=X_{ijk}-X_{ikj}$, the components of $\dd\mathsf K$. Then $Y_{ijk}=X_{ijk}+X_{kij}$ and $2X_{ijk}=Y_{ijk}-Y_{kij}+Y_{jki}$: the full derivative of a skew field is a linear combination of the components of its exterior derivative. Apply this to $\mathsf K=\operatorname{skew}H$, for which $\dd\mathsf K=\dd H-\dd\operatorname{sym}H$. An integrable function defines an element of $W^{-1,4/3}(Q_1)$, the dual of $W^{1,4}_0(Q_1)$, with norm at most $C$ times its $L^1$ norm, by Morrey's embedding; and the derivatives of $\operatorname{sym}H$ have norm at most $\|\operatorname{sym}H\|_{4/3}$ in this space. Hence $\|DH\|_{W^{-1,4/3}(Q_1)}\le C(\Phi(\mathsf D)+\sqrt{\delta\mathsf D})$. For $f\in L^4(Q_1)$ with mean $\bar f$ there is $X\in W^{1,4}_0(Q_1;\R^3)$ with $\operatorname{div}X=f-\bar f$ and $\|X\|_{W^{1,4}}\le C\|f\|_4$ \cite[Sect.~III.3]{Gal}; testing with it gives, for the mean $\bar H$ of $H$ over $Q_1$,
+\[
+ \|H-\bar H\|_{L^{4/3}(Q_1)}\le C\|DH\|_{W^{-1,4/3}(Q_1)}\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big).
+\]
+
+\emph{Step 6: conclusion.} Let $C_1=R_*F_0^{-\top}\bar H$; then $A_t-R_*F-C_1=R_*F_0^{-\top}(H-\bar H)$. By \eqref{eq:p3-conv}, $\|A_t-A'\|_{L^1(Q_1)}\le2\|A'-B'\|_{L^1(Q_3)}+2t|DB'|(Q_3)\le C(\sqrt{\delta\mathsf D}+\mathsf D^{13/12})$. Hence
+\[
+ \|A'-R_*F-C_1\|_{L^1(Q_1)}\le C\big(\Phi(\mathsf D)+\sqrt{\delta\mathsf D}\big)=:\mathsf e ,\qquad|C_1|\le C\|R_*^\top A_t-F\|_{L^1(Q_1)}\le C\mathsf D .
+\]
+Let $\mathsf N_1=R_*+C_1F_0^{-1}$, a constant matrix. Since $C_1-C_1F_0^{-1}F=C_1F_0^{-1}(F_0-F)=O(\mathsf Dr)$, also $\|A'-\mathsf N_1F\|_{L^1(Q_1)}\le C\mathsf e$, and then $\|B'F^{-1}-\mathsf N_1\|_{L^1(Q_1)}\le C\mathsf e$. As $B'F^{-1}$ is pointwise within $Cr^2\le C\mathsf D^2$ of $\SO(3)$, the matrix $\mathsf N_1$ is within $C\mathsf e$ of some $S\in\SO(3)$, and $\|A'-SF\|_{L^1(Q_1)}\le C\mathsf e$.
+\end{proof}
+\checked{The proof follows \cite[Sect.~4]{OKU}. Written out here are the slicing inequality \eqref{eq:p3-slices}, the form of the mollifier, and the comparison of the exponents: $t^{-1}\mathsf D^{1/6}\mathsf D=\mathsf D^{13/12}$, $t^{-3/4}\mathsf D^{3/2}=\mathsf D^{23/16}$, $t\mathsf D=\mathsf D^{13/12}$, all of which are at most $C\Phi(\mathsf D)$, and $t^{-1}\mathsf D^{1/4}=\mathsf D^{1/6}\le1$.}
+
+\subsection{The blow-up argument}\label{sec:p3-blowup}
+\begin{proof}[Proof of \cref{thm:p3-coframe}]
+\emph{\textup{(i)}} The fields $B_\eps=R_\eps E$ are bounded, and their variations are locally bounded, by the assumed bound for $\lambda_\eps$. By the compactness theorem in $BV$ a subsequence converges in $L^1_{\rm loc}$ and almost everywhere to a field $B$ of locally bounded variation; $BE^{-1}$ is a rotation almost everywhere, so $B=RE$ with $R\in BV_{\rm loc}(\Omega;\SO(3))$. By the same bound, $\|A_\eps-B_\eps\|^2_{L^2(K)}\le C_K\eps$ for compact $K$; so $A_\eps\to A:=RE$ in $L^1_{\rm loc}$.
+
+\emph{\textup{(iv)}} This is \cref{prop:p3-localA} with $F=I$ and $\mathsf D=d_0$: the pair $(A_\eps,B_\eps)$ has $B_\eps^\top B_\eps=E^\top E=I+O(r^2)$, and $\det B_\eps>0$. The bound obtained is $C(\Phi(d_0)+\sqrt{\eps d_0})$.
+
+\emph{Affine comparison fields.} Fix $x$ and $r>0$ with $\overline Q_{4r}(x)\subset\Omega$. In the variable $y=(z-x)/r$ consider $A'(y)=A_\eps(x+ry)$ and $B'(y)=B_\eps(x+ry)$, with the points $(z_i-x)/r$. This is a pair with spacing $\delta=\eps/r$ on $Q_4$: derivatives are multiplied by $r$ and the volume by $r^{-3}$, the marks have the radius $\mathsf h\eps/r$, the curl of a disc is divided by $r$, and
+\[
+ \lambda_\delta(A',B')(Q_4)=r^{-2}\,\lambda_\eps\big(Q_{4r}(x)\big).
+\]
+With the Christoffel symbols $\Gamma^k_{ij}$ of $g$ and $F_0=E(x)$ let
+\[
+ F(y)_{\alpha j}=(F_0)_{\alpha j}+r\sum_{k,i}(F_0)_{\alpha k}\Gamma^k_{ij}(x)\,y_i,\qquad F_x(z)=F\big((z-x)/r\big).
+\]
+Then $\dd F=0$ because $\Gamma^k_{ij}=\Gamma^k_{ji}$; $F^\top F=g(x+ry)+O(r^2)=B'^\top B'+O(r^2)$ because $\partial_ig_{jl}=\sum_k(\Gamma^k_{ij}g_{kl}+\Gamma^k_{il}g_{jk})$; and the hypotheses of \cref{prop:p3-localA} hold with a constant $C_F$ that is uniform for $x$ in a compact subset of $\Omega$ and small $r$. Moreover
+\begin{equation}\label{eq:p3-covF}
+ \big(\nabla^g_iF_x\big)_{\alpha j}=(F_0)_{\alpha k}\Gamma^k_{ij}(x)-\Gamma^k_{ij}(z)F_x(z)_{\alpha k}=O(r)\qquad\text{on }Q_{4r}(x).
+\end{equation}
+Let $P_r=r+r^{-2}\lambda(\overline Q_{4r}(x))$. Since $\limsup_\eps\lambda_\eps(Q_{4r}(x))\le\lambda(\overline Q_{4r}(x))$, the proposition applies with $\mathsf D=2P_r$ for all small $\eps$ if $2P_r\le\mathsf D_0$. Letting $\eps\to0$ with $r$ fixed, so that $\delta\to0$ and $A'\to A(x+r\,\cdot)$ in $L^1(Q_1)$, and using the compactness of $\SO(3)$, we obtain
+\begin{equation}\label{eq:p3-B}
+ \inf_{S\in\SO(3)}\frac1{|Q_r|}\int_{Q_r(x)}|A-SF_x|\,\dd z\le C\,\Phi(P_r)\qquad\text{whenever }2P_r\le\mathsf D_0 .
+\end{equation}
+
+\emph{\textup{(ii)} The diffuse part.} Let $\mu=|\nabla^gA|$, and let $\nabla^gA=\vartheta\mu$ with $|\vartheta|=1$. Let $\Sigma$ be the set of the points where $\limsup_{\sigma\to0}\mu(B_\sigma(x))/\sigma^2>0$. It is a countable union of sets of locally finite $\HH^2$-measure \cite[Ch.~2]{AFP}, so it is a Lebesgue null set, and the absolutely continuous part and the Cantor part of $DA$ vanish on it by \ref{bv:structure}. Suppose that $\nabla^gA$ does not vanish on the complement of $J_A$. Then $\mu(\Omega\setminus(\Sigma\cup J_A))>0$, and by the differentiation theory of Radon measures there is a point $x$ outside $\Sigma$, in the support of $\mu$, with the following properties:
+\begin{gather*}
+ \frac{\mu(B_\sigma(x))}{\sigma^2}\to0,\qquad\frac1{\mu(B_\sigma(x))}\int_{B_\sigma(x)}|\vartheta-\vartheta(x)|\,\dd\mu\to0\qquad(\sigma\to0),\\
+ \lambda(B_\sigma(x))+\sigma^3\le C_x\,\mu(B_\sigma(x))\quad\text{for small }\sigma .
+\end{gather*}
+(The derivatives of $\lambda$ and of the Lebesgue measure with respect to $\mu$ are finite $\mu$-almost everywhere.) There are arbitrarily small $r$ with
+\begin{equation}\label{eq:p3-doubling}
+ \mu(B_{8r}(x))\le16^4\mu(B_{r/2}(x)):
+\end{equation}
+otherwise $\mu(B_{\rho/16}(x))<16^{-4}\mu(B_\rho(x))$ for all small $\rho$, hence $\mu(B_\sigma(x))\le C\sigma^4$, which contradicts $\sigma^3\le C_x\mu(B_\sigma(x))$. For these $r$, since $\overline Q_{4r}(x)\subset B_{8r}(x)$,
+\[
+ P_r\le r^{-2}\big(r^3+\lambda(B_{8r}(x))\big)\le C_x\,\frac{\mu(B_{8r}(x))}{r^2}\longrightarrow0 .
+\]
+Let $\psi$ be a cut-off with $\psi=1$ on $B_{r/2}(x)$, support in $B_r(x)$ and $|\nabla\psi|\le C/r$, and test $\nabla^gA$ with $\psi\,\vartheta(x)$. On the one hand
+\[
+ \int\psi\,\vartheta(x)\cdot\dd\nabla^gA=\int\psi\,\vartheta(x)\cdot\vartheta\,\dd\mu\ge\mu(B_{r/2}(x))-\int_{B_r(x)}|\vartheta-\vartheta(x)|\,\dd\mu=\mu(B_{r/2}(x))-o\big(\mu(B_r(x))\big).
+\]
+On the other hand let $S$ be a rotation that realises the infimum in \eqref{eq:p3-B}. Then $\nabla^gA=\nabla^g(A-SF_x)+S\nabla^gF_x$; the last term is $O(r)$ by \eqref{eq:p3-covF} and contributes at most $Cr^4$. In $\nabla^g(A-SF_x)=D(A-SF_x)-\Gamma\cdot(A-SF_x)$ the derivative is moved to the test function, by the definition of the distributional derivative, and the connection is bounded. With $B_r(x)\subset Q_r(x)$ and \eqref{eq:p3-B},
+\[
+ \int\psi\,\vartheta(x)\cdot\dd\nabla^gA\le\frac Cr\int_{Q_r(x)}|A-SF_x|\,\dd z+Cr^4\le Cr^2\Phi(P_r)+Cr^4\le C_x\,\mu(B_{8r}(x))\Big(\frac1{\log(e/P_r)}+r\Big),
+\]
+where $r^2P_r\le C_x\mu(B_{8r}(x))$ and $r^3\le C_x\mu(B_r(x))$ were used. The two bounds and \eqref{eq:p3-doubling} give $\mu(B_{r/2}(x))\,(1-o(1))\le o(1)\,\mu(B_{r/2}(x))$ along the chosen radii, which is impossible because $\mu(B_{r/2}(x))>0$. So $\nabla^gA$ is concentrated on $J_A$.
+
+\emph{\textup{(iii)} The jump part.} The jump set $J_A$ is the union of the sets $J_j=\{|[A]|\ge1/j\}$, which are countably $\HH^2$-rectifiable with $\HH^2(J_j\cap K)\le j\,|DA|(K)$ \cite[Sect.~3.7]{AFP}. Differentiating $\lambda$ with respect to the Radon measure $\HH^2\res J_j$, whose density is one at almost every point of $J_j$, we find that for $\HH^2$-almost every $x\in J_j$ the limit
+\[
+ \mathsf p(x)=\lim_{\sigma\to0}\frac{\lambda(B_\sigma(x))}{\pi\sigma^2}
+\]
+exists and is finite, and $\mathsf p\,\HH^2\res J_j\le\lambda$. Let $x$ be such a point which is also an approximate jump point of $A$: the functions $A(x+r\,\cdot)$ converge in $L^1(Q_1)$, as $r\to0$, to the function equal to the traces $A^+$ and $A^-$ on the two halves of the cube cut off by the plane through the centre orthogonal to the normal. Since $\overline Q_{4r}(x)\subset B_{8r}(x)$, $\limsup_rP_r\le64\pi\,\mathsf p(x)$. If $128\pi\mathsf p(x)<\mathsf D_0$, then \eqref{eq:p3-B} holds for small $r$; the two halves have equal volume and $F_x\to F_0$ uniformly, so the left-hand side of \eqref{eq:p3-B} has lower limit at least $\min_S\frac12\big(|A^+-SF_0|+|A^--SF_0|\big)\ge\frac12|[A]|(x)$. Hence
+\[
+ |[A]|(x)\le2C\,\Phi\big(64\pi\,\mathsf p(x)\big)\le\frac{C\,\mathsf p(x)}{\log(e/\mathsf p(x))} ,
+\]
+in particular $\mathsf p(x)>0$. The function $\Psi$ is increasing on $[0,C_*]$, and $\Psi\big(C\mathsf p/\log(e/\mathsf p)\big)\le C'\mathsf p$ for small $\mathsf p$; so $\Psi(|[A]|(x))\le C\mathsf p(x)$. If $128\pi\mathsf p(x)\ge\mathsf D_0$, the same holds because $\Psi\le C_*$. Therefore $\Psi(|[A]|)\,\HH^2\res J_j\le C\,\mathsf p\,\HH^2\res J_j\le C\lambda$, and $j\to\infty$ gives \eqref{eq:p3-jump-log}.
+\end{proof}
+\begin{corollary}[The limit is an admissible orientation field \stR]\label{cor:p3-admissible}
+In the situation of \cref{thm:p3-coframe} let $U$ be the orientation field on $\Omega$ whose tensor in the coordinates is $\mathsf T=\sum_\alpha A^\alpha\otimes A^\alpha\otimes A^\alpha\otimes A^\alpha$, where $A^\alpha$ are the rows of $A$; in the frame of $E$ it is $P(R)$. Then $U\in\cA_3(\Omega')$ in the sense of \cref{def:admissible} for every open set $\Omega'$ whose closure is a compact subset of $\Omega$, and $U\in\cA_3(\Omega)$ if the measures $\lambda_\eps$ are bounded on $\Omega$ uniformly in $\eps$; $J_U\subset J_A$ up to an $\HH^2$-null set; and
+\[
+ \Psi\big(c\,\theta_U\big)\,\HH^2\res J_U\le C\lambda
+\]
+with a constant $c>0$.
+\end{corollary}
+\begin{proof}
+The components of $\mathsf T$ are polynomials in the entries of the bounded field $A$ of bounded variation. By the chain rule in $BV$ \cite[Thm.~3.96]{AFP}, $\mathsf T$ is of bounded variation, its jump set is contained in $J_A$ up to a null set, and the diffuse part of its derivative is $\sum_{\alpha,j}\frac{\partial\mathsf T}{\partial A_{\alpha j}}D^{\rm d}A_{\alpha j}$, where $D^{\rm d}A=\Gamma\cdot A\,\LL^3$ by \cref{thm:p3-coframe}(ii). By the Leibniz rule for the Levi-Civita connection this is the statement that the diffuse part of the covariant derivative of $\mathsf T$ vanishes. So $\nabla\mathsf T$ is a pure jump measure. Its total variation is finite on $\Omega'$ because $A\in BV(\Omega')$; and if $\lambda_\eps(\Omega)\le C$, then $|DB_\eps|(\Omega)\le C$, so $A\in BV(\Omega)$ by the lower semicontinuity of the variation. Here the covariant tensor $\mathsf T$ is identified with a section of $\Sym^4TM$ by the metric, and $\HH^2$ may be taken for the Euclidean or for the Riemannian metric, at the cost of the constants. At a jump point the two traces of $\mathsf T$ are the tensors of the rotations $R^\pm=A^\pm E^{-1}$, and the distance $\theta_U$ of their classes modulo $G_3$ is at most the angle between $R^+$ and $R^-$, which is at most $C|R^+-R^-|\le C|[A]|$. As $\Psi$ is increasing on $[0,C_*]$, the estimate follows from \eqref{eq:p3-jump-log} with $c=1/C$.
+\end{proof}
+\subsection{The measured fields}\label{sec:p3-measured}
+This subsection constructs, from a configuration with small scaled charges, a pair of fields in the sense of the preceding subsections. The data are the following.
+
+\emph{The space and the chart.} $(\mathsf M,d)$ is a compact Riemannian three-manifold with its geodesic distance, or its image under a smooth isometric embedding with the chord distance, or a flat torus, or $\R^3$. Let $x_0\in\mathsf M$ and $0<r\le r_{\mathsf M}$, where $r_{\mathsf M}$ is so small that the normal coordinates $u$ centred at $x_0$ are defined on the ball of radius $24r_{\mathsf M}$, and so small that the quantities $C\varrho$ which occur in the proofs below, with their constants $C$ depending on $\mathsf M$, are at most $\frac1{100}$, uniformly in $x_0$. In the rescaled coordinates $y=u/r$ on $Q_{12}$ the metric, with lengths measured in units of $r$, has smooth coefficients $g(y)$ with
+\begin{equation}\label{eq:p3-chartmetric}
+ \|g-I\|_{C^1(Q_{12})}\le C_{\mathsf M}\varrho,\qquad\varrho=r^2,
+\end{equation}
+and bounded higher derivatives, as in the proof of \cref{lem:p3-normal}. Let $E=g^{1/2}$ be the symmetric positive square root; its rows are an orthonormal coframe, $\|E-I\|_{C^1}\le C\varrho$, and the Christoffel symbols are $O(\varrho)$. In flat space $g=I$, $E=I$ and $\varrho=0$, for every $r>0$.
+
+\emph{The configuration.} $X$ is a set of sites with spacing $h$ which is $c_0$-separated and $R_0$-covering in contact units, $s\ge s_0$, and $Y$, the charges $q_i$ and the marks are those of \cref{thm:p3-W}. The site errors $t_i$ are those of \cref{sec:p3-recognition} for the matching radius $\mathsf r=12$, so that $n_{\mathsf r}=45$. We write $n=45$, $y_k$ for the chart position of a site $k$, and
+\[
+ \eps=\frac hr,\qquad\mathsf c=\frac br=v^{-1/3}\eps,\qquad\mathsf m=\eps^2\!\!\sum_{k:\,y_k\in Q_{12}}\!\!q_k,\qquad b_0=\mathsf m+\varrho+\eps .
+\]
+So $\mathsf c$ is the contact length in the chart, and $\mathsf cL=\eps L_3$; we take $\Lambda=L_3$. Constants $C$ depend on $\mathsf M$, $c_0$, $R_0$ and on the constants fixed in the proof of \cref{thm:p3-W}; we assume $\eps\le\eps_1$ for a small $\eps_1$ of the same kind. Then no site is marked, $Z=\emptyset$, by \cref{prop:p3-recognition}(c).
+
+\emph{Good sites.} Let $\eps_{\rm g}\in(0,\eps_{\mathsf r}]$ be a small constant, fixed in \cref{lem:p3-mesh}. An original site $i$ is \emph{good} if $t_i\le\eps_{\rm g}$, and \emph{bad} otherwise. By \cref{prop:p3-recognition}(a), for small $\eps$,
+\begin{equation}\label{eq:p3-badcount}
+ \#\{i\ \text{bad},\ y_i\in Q_{11}\}\le\eps_{\rm g}^{-2}\!\!\sum_{y_i\in Q_{11}}\!\!t_i^2\le C\,\frac{\mathsf m}{\eps^2},\qquad\eps^3\!\!\sum_{i\ \text{good},\,y_i\in Q_{11}}\!\!\tilde e_i^{\,2}\le C\eps\,b_0,\qquad\tilde e_i:=t_i+\eps\varrho ,
+\end{equation}
+the number of the sites in $Q_{12}$ being at most $C\eps^{-3}$.
+\begin{lemma}[Chart windows \stR]\label{lem:p3-chartwindow}
+For a site $i$ with $y_i\in Q_{11}$ and a dyadic scale $D$ with $\varkappa_0D\,\mathsf c\le\frac1{20}$, the map $\omega_i(p)=\mathsf c^{-1}E(y_i)\big(y(p)-y_i\big)$ on $B(i,\varkappa_0D)$ is a window with error at most $\bar\eta_D=C\varkappa_0D\,\eps\varrho$.
+\end{lemma}
+\begin{proof}
+Let $\rho=2\varkappa_0D\mathsf c\le\frac1{10}$ and $|\cdot|_i=|E(y_i)\,\cdot\,|$. By \eqref{eq:p3-chartmetric}, $|g(y)-g(y_i)|\le C\varrho\rho$ on the Euclidean ball $\mathsf B=B(y_i,3\rho)$, so for a curve in $\mathsf B$ the length in the metric $g$ and the length in the norm $|\cdot|_i$ differ by a factor in $[1-C\varrho\rho,1+C\varrho\rho]$. Let $y,y'\in B(y_i,\rho)$. The segment between them gives $d_g(y,y')\le(1+C\varrho\rho)|y-y'|_i$ for the geodesic distance in units of $r$. In particular $d_g(y,y')\le2\rho(1+C\varrho)$. A curve from $y$ to $y'$ that leaves $\mathsf B$, in the chart or outside it, contains two arcs which join $B(y_i,\rho)$ to the sphere of radius $3\rho$; their lengths add up to at least $4\rho(1-C\varrho)$, which is larger. So the curves of nearly minimal length stay in $\mathsf B$, and as the segment is shortest for the norm $|\cdot|_i$, $d_g(y,y')\ge(1-C\varrho\rho)|y-y'|_i$. In the same way a point with $|y-y_i|>\rho$ has $d_g(y_i,y)\ge\rho(1-C\varrho)>\varkappa_0D\mathsf c$; so the ball $B(i,\varkappa_0D)$ corresponds to a subset of $B(y_i,\rho)$, on which $\omega_i$ changes the distances in contact units by factors in $[1-C\varrho\rho,1+C\varrho\rho]$, and the image of $\omega_i$ contains the ball of radius $\varkappa_0D(1-C\varrho\rho)$. For the chord distance use in addition the second line of \cref{lem:p3-normal}, which changes distances by a factor $1+O((\rho r)^2)$. In flat space $\omega_i$ is an isometry.
+\end{proof}
+\noindent\emph{Cells.} A \emph{tetrahedral cell} is a set of four sites that are mutually in contact. An \emph{octahedral cell} is a set of six sites that can be divided into three pairs such that two sites of the set are in contact exactly if they do not form one of the pairs. A cell is \emph{admitted} if all its sites are good and lie in $Q_{11}$. The \emph{simplices} of a tetrahedral cell consist of the one simplex with the vertices $y_k$, $k$ in the cell; those of an octahedral cell $\sigma$ are the eight simplices spanned by the point $\mathsf c_\sigma=\frac16\sum_{k\in\sigma}y_k$ and the points $y_k$ of three sites of $\sigma$ that are mutually in contact. The mean is taken in the chart. Let $\mathfrak M$ be the set of the simplices of the admitted cells and $\mathsf G_{\mathfrak M}$ their union. A triangular face of a simplex of $\mathfrak M$ is \emph{interior} if it is a face of two simplices of $\mathfrak M$ and \emph{exposed} otherwise.
+
+In label space let $\mathcal K_L$ be the complex of the Delaunay cells of $L$, regular tetrahedra and octahedra of edge one (\cref{lem:p3-barlow-cells} for the cubic stacking), and $\mathcal K_L'$ its subdivision in which every octahedron is divided into eight simplices from its centre. Both are invariant under the group $\mathsf G\ltimes L$ of the automorphisms of $L$. The simplices of $\mathcal K'_L$ have two shapes; a piecewise affine map on $\mathcal K_L'$ that moves the vertices by at most $\varsigma$ changes the gradient on every simplex by at most $C_\triangle\varsigma$.
+\begin{lemma}[The mesh on recognised patches \stR]\label{lem:p3-mesh}
+There are constants $C_1$, $\eps_{\rm g}$, $\eps_1$ and $C$ such that for $\eps\le\eps_1$ the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Patches.)} For every good site $i$ with $y_i\in Q_{11}$ there are a set $\mathcal S^i\ni i$ of sites, a bijection $\mathsf z_i\colon\mathcal S^i\to L\cap B(0,15)$ with $\mathsf z_i(i)=0$ and $U_i\in\SO(3)$ such that: every site $k$ with $|y_k-y_i|\le5\mathsf c$ belongs to $\mathcal S^i$; for $k,k'\in\mathcal S^i$ with $|\mathsf z_i(k)|\le14$, the pair $\{k,k'\}$ is a contact exactly if $|\mathsf z_i(k)-\mathsf z_i(k')|=1$; and
+\begin{equation}\label{eq:p3-meshfit}
+ \big|\mathsf c^{-1}E(y_i)(y_k-y_i)-U_i\mathsf z_i(k)\big|\le e_i:=C_1\tilde e_i\le\frac1{4C_2}\qquad(k\in\mathcal S^i),
+\end{equation}
+where $C_2=8C_\triangle$.
+\item \textup{(Cells.)} Let $i$ be as in \textup{(a)}. A set $\sigma$ of sites of $\mathcal S^i$ with labels of norm at most $13$ is a tetrahedral, respectively octahedral, cell exactly if $\mathsf z_i(\sigma)$ is the vertex set of a tetrahedron, respectively of an octahedron, of $\mathcal K_L$.
+\item \textup{(The patch map.)} Let $\mathcal K^i$ be the set of the simplices of $\mathcal K_L'$ whose cells have all vertices of norm at most $13$, and $\Phi_i$ the map on their union which is affine on each of them, maps a vertex $\mathsf z_i(k)$ to $y_k$ and the centre of an octahedron to the mean of the images of its six vertices. With $\mathbb A_i(a)=y_i+\mathsf cE(y_i)^{-1}U_ia$,
+\begin{gather*}
+ |D\Phi_i-\mathsf cE(y_i)^{-1}U_i|\le C\mathsf c\,e_i\quad\text{on every simplex},\\
+ \Phi_i=\mathbb A_i\circ(\mathrm{id}+\psi_i),\qquad\Lip(\psi_i)\le\tfrac14\ \text{on }B(0,11),
+\end{gather*}
+$\Phi_i$ is injective on $B(0,11)$, and $\Phi_i(B(0,11))\supset\mathbb A_i(B(0,5))\supset\{y:\ |y-y_i|\le4\mathsf c\}$.
+\item \textup{(Transitions.)} If $i,i'$ are good sites with $y_i,y_{i'}\in Q_{11}$, $i'\in\mathcal S^i$ and $|\mathsf z_i(i')|\le10$, there is $A\in G_3$ with $\mathsf z_i(k)=\mathsf z_i(i')+A\,\mathsf z_{i'}(k)$ for all $k\in\mathcal S^{i'}$ with $|\mathsf z_{i'}(k)|\le2$, and $|U_{i'}-U_iA|\le C(\tilde e_i+\tilde e_{i'})$. Consequently $\Phi_i(a)=\Phi_{i'}\big(A^{-1}(a-\mathsf z_i(i'))\big)$ for $a$ in the cells of $\mathcal K_L$ with the vertex $\mathsf z_i(i')$.
+\item \textup{(The mesh.)} Two distinct simplices of $\mathfrak M$ have disjoint interiors, and if they meet, their intersection is a common face. If $i$ is a good site with $y_i\in Q_{11}$, every simplex of $\mathfrak M$ that meets $\{|y-y_i|\le4\mathsf c\}$ is the image under $\Phi_i$ of a simplex of $\mathcal K^i$ in $B(0,11)$.
+\item \textup{(Holes.)} Every point of $Q_{10}\setminus\mathsf G_{\mathfrak M}$ and every exposed face that meets $Q_{10}$ lies within $C\mathsf c$ of $y_k$ for a bad site $k$ with $y_k\in Q_{11}$. Consequently $|Q_{10}\setminus\mathsf G_{\mathfrak M}|\le C\eps\mathsf m$, and the exposed faces that meet $Q_{10}$ have total area at most $C\mathsf m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{\textup{(a)}} Let $D=D_{\mathsf r}$. By \cref{lem:p3-chartwindow}, $\omega_i$ is a window at this scale with error $\bar\eta=C\eps\varrho\le\eta_*$. As $t_i<1$, all sites in $B(i,\rho_{\mathsf r})$ belong to $Y_*$, are regular and of cubic type, $X$ and $Y$ have the same sites there, and the strains of the contacts in this ball are at most $t_i\le\eps_{\mathsf r}$ (proof of \cref{prop:p3-recognition}(b)). So \cref{lem:p3-patch} applies to $\omega_i$ with $i_0=i$ and $n=45$: \eqref{eq:p3-patchsmall} holds because $10C_{\mathsf c}n^2(\eps_{\mathsf r}+6\bar\eta)\le\frac1{600}+C\eps\le\frac1{100}$. Let $\mathsf z$, $U$ be as provided there, $U_i=U$, and let $\mathcal S^i$ be the set of the $k\in\mathcal S_n$ with $|\mathsf z(k)|\le15$, with $\mathsf z_i=\mathsf z$ on it. Part (c) of that lemma gives $\mathsf z(\mathcal S_n)\supset L\cap B(0,15)$ and $L\cap B(0,14)\subset\mathsf z(\mathcal S_{42})$, and that $\mathcal S_n$ contains the sites within $12$ of $i$. Its part (a) is the estimate $|\omega_i(k)/(1-\bar\eta)-U\mathsf z(k)|\le10C_{\mathsf c}n^2(t_i+6\bar\eta)$ for $k\in\mathcal S_n$, and $|\omega_i(k)|\le2n$ there; this gives \eqref{eq:p3-meshfit} with a suitable $C_1$. A site with $|y_k-y_i|\le5\mathsf c$ has distance at most $5(1+C\varrho)\le6$ contact lengths from $i$, so it lies in $\mathcal S_n$, and $|\mathsf z(k)|\le|\omega_i(k)|+e_i\le7$. Part (b) gives the statement on the contacts, the sites with labels of norm at most $14$ being in $\mathcal S_{n-1}$. Replacing $(\mathsf z,U)$ by $(-\mathsf z,-U)$ if necessary, $\det U_i=1$. Finally we choose $\eps_{\rm g}$ and $\eps_1$ so small that $C_1(\eps_{\rm g}+\eps_1)\le1/(4C_2)$.
+
+\emph{\textup{(b)}} By (a), the contacts among the sites with labels of norm at most $13$ correspond to the pairs of labels at distance one. Four points of $L$ at mutual distance one are the vertices of a tetrahedron of $\mathcal K_L$ (\cref{lem:p3-barlow-cells}). In an octahedral cell let $a,a'$ be one of the three pairs; their labels are not at distance one and have four common neighbours in $L$. Two points of $L$ at distance $\sqrt3$ have two common neighbours and two points at distance $2$ have one, as one checks for the vectors $(2,1,1)/\sqrt2$ and $(2,2,0)/\sqrt2$, to which all others are equivalent under $\mathsf G$; so the distance is $\sqrt2$, and the four common neighbours are the other vertices of the octahedron with this diagonal (\cref{lem:p3-barlow-cells}). The converse is clear.
+
+\emph{\textup{(c)}} The cells of $\mathcal K^i$ have their vertices in $\mathsf z_i(\mathcal S^i)$, so $\Phi_i$ is defined, and their union contains $B(0,13-\sqrt2)\supset B(0,11)$. By \eqref{eq:p3-meshfit}, $\Phi_i$ and $\mathbb A_i$ differ at the vertices of $\mathcal K_L$ by at most $\mathsf c\,|E(y_i)^{-1}|\,e_i\le2\mathsf ce_i$, and then also at the centres of the octahedra. Hence the bound for $D\Phi_i$, with the constant $2C_\triangle$, and for $\psi_i=\mathbb A_i^{-1}\circ\Phi_i-\mathrm{id}$, which moves the vertices by at most $|E(y_i)|\,|E(y_i)^{-1}|\,e_i\le2e_i$, we get $|D\psi_i|\le2C_\triangle e_i\le C_2e_i\le\frac14$. On the convex set $B(0,11)$ this gives $\Lip(\psi_i)\le\frac14$, so $\mathrm{id}+\psi_i$ is injective there; and for $|p|\le5$ the map $a\mapsto p-\psi_i(a)$ is a contraction of $\overline B(0,10)$ into itself, because $\psi_i(0)=0$; its fixed point is a preimage of $p$. Finally $|E(y_i)(y-y_i)|\le4\mathsf c\,(1+C\varrho)\le5\mathsf c$ if $|y-y_i|\le4\mathsf c$.
+
+\emph{\textup{(d)}} Let $\mathcal T$ be the set of the $k\in\mathcal S^{i'}$ with $|\mathsf z_{i'}(k)|\le3$. In the notation of \cref{lem:p3-patch} for the two sites, $i'$ is joined to $i$ by at most $30$ contacts and the sites of $\mathcal T$ to $i'$ by at most $9$, because $L\cap B(0,r/3)$ is contained in the image of $\mathcal S_r$; so the sites of $\mathcal T$ belong to the set $\mathcal S_{39}$ of $i$. By the estimate of \cref{lem:p3-patch}(a) for the site $i$ on its set $\mathcal S_n$, of which \eqref{eq:p3-meshfit} is the restriction to $\mathcal S^i$, by \eqref{eq:p3-meshfit} for $i'$, and by $|E(y_{i'})E(y_i)^{-1}-I|\le C\varrho\mathsf c$, the labels $\mathsf z_i(k)$ of these sites, taken in $\mathcal S_n$, satisfy $|\mathsf z_i(k)-\mathsf z_i(i')|\le3+e_{i'}+2e_i+C\eps\varrho\le3.9$, hence $|\mathsf z_i(k)|\le14$ and $\mathcal T\subset\mathcal S^i$. By (a) for both sites the contacts in $\mathcal T$ correspond to the pairs at distance one in both labellings. \Cref{lem:p3-relabel} with $R=2$ gives $A\in\mathsf G$ with $\mathsf z_i(k)=\mathsf z_i(i')+A\mathsf z_{i'}(k)$ for $|\mathsf z_{i'}(k)|\le2$. For the twelve sites $k$ in contact with $i'$ the same two estimates give $|U_{i'}\mathsf z-U_iA\mathsf z|\le e_{i'}+2e_i+C\eps\varrho$ for the twelve spokes $\mathsf z=\mathsf z_{i'}(k)$; as $\sum\mathsf z\otimes\mathsf z=4I$, $|U_{i'}-U_iA|\le C(\tilde e_i+\tilde e_{i'})$. Both frames being proper and the error small, $\det A=1$. A cell of $\mathcal K_L$ with the vertex $\mathsf z_i(i')$ is the image under $a\mapsto\mathsf z_i(i')+Aa$ of a cell with the vertex $0$, whose vertices have norm at most $\sqrt2$; on it the two maps of the last assertion are affine on the simplices of $\mathcal K_L'$ and agree at the vertices and at the centre.
+
+\emph{\textup{(e)}} First, every simplex of $\mathfrak M$ has diameter at most $2\mathsf c$. Let $\sigma$ be an admitted cell and $j\in\sigma$. A contact has length at most $(1+\delta)(1+C\varrho)\mathsf c$ in the chart, and every site of $\sigma$ is joined to $j$ by at most two contacts; so the sites of $\sigma$ are within $5\mathsf c$ of $y_j$ and belong to $\mathcal S^j$ by (a). By the statement of (a) on the contacts, the labels $\mathsf z_j$ of the sites in contact with $j$ have norm one, and the label of the site opposite to $j$ in an octahedral cell is at distance one from such a label. So the labels of $\sigma$ have norm at most $2$, (b) applies, the simplices of $\sigma$ are images under $\Phi_j$ of simplices of $\mathcal K^j$, and their diameters are at most $\sqrt2\,\mathsf c\,(1+C\varrho)(1+Ce_j)\le2\mathsf c$ by (c). Now let $\tau\in\mathfrak M$ meet $\{|y-y_i|\le4\mathsf c\}$. The sites of the cell of $\tau$ are within $8\mathsf c$ of $y_i$, hence within $10$ contact lengths of $i$; they belong to $\mathcal S^i$, and by \eqref{eq:p3-meshfit} their labels have norm at most $8(1+C\varrho)+\frac14\le9$. By (b) the cell is $\mathsf z_i^{-1}$ of a cell of $\mathcal K_L$, and by the definition of $\Phi_i$ the simplex $\tau$ is the image of a simplex of $\mathcal K^i$ contained in $B(0,9+\sqrt2)\subset B(0,11)$. If two simplices of $\mathfrak M$ meet, let $i$ be a site of the cell of the first; it meets $\{|y-y_i|\le2\mathsf c\}$, and so does the second. Both are images under the injective map $\Phi_i$ of simplices of the complex $\mathcal K'_L$; this gives the first statement.
+
+\emph{\textup{(f)}} Let $y\in Q_{10}$, and suppose that all sites $k$ with $|y_k-y|\le C_{\rm h}\mathsf c$ are good, where $C_{\rm h}=4R_0+20$. We show $y\in\mathsf G_{\mathfrak M}$. There is a site $k_1$ within $R_0$ contact lengths of the point $y$, so $|y_{k_1}-y|\le2R_0\mathsf c$. Let $\mathsf T$ be the set of the $t\in[0,1]$ such that the point $y(t)=y_{k_1}+t(y-y_{k_1})$ lies in $\Phi_k(\overline B(0,2))$ for a site $k$ with $|y_k-y(t)|\le3\mathsf c$. All such $k$ are good. The set $\mathsf T$ contains $0$ and is closed. Let $t\in\mathsf T$, with the site $k$. Then $|y(t)-y_k|\le2.2\,\mathsf c$ by the bound for $D\Phi_k$. A point $y'$ of the segment within $\mathsf c/2$ of $y(t)$ lies in $\{|y'-y_k|\le4\mathsf c\}$, hence $y'=\Phi_k(a)$ with $|a|\le10$ by (c), and then $|a|\le4$ because $\Phi_k(0)=y_k$, $|y'-y_k|\le2.7\,\mathsf c$ and $\Phi_k$ increases distances by at least the factor $\frac34\mathsf c/|E(y_k)|\ge0.7\,\mathsf c$. The point $a$ lies in a cell of $\mathcal K_L$; let $\mathsf z_k(k')$ be one of its vertices, so that $|a-\mathsf z_k(k')|\le\sqrt2$ and $|\mathsf z_k(k')|\le7$. The image of this cell contains $y'$; its sites have labels of norm at most $9$, and they are within $C_{\rm h}\mathsf c$ of $y$, hence good; so by (b) it is an admitted cell and $y'\in\mathsf G_{\mathfrak M}$. Moreover, by (d), $y'=\Phi_{k'}\big(A^{-1}(a-\mathsf z_k(k'))\big)\in\Phi_{k'}(\overline B(0,2))$, and $|y_{k'}-y'|\le2\mathsf c$. So $\mathsf T$ is open in $[0,1]$, $\mathsf T=[0,1]$, and $y=y(1)\in\mathsf G_{\mathfrak M}$. An exposed face that meets $Q_{10}$ has points of $Q_{10}\setminus\mathsf G_{\mathfrak M}$ arbitrarily near, by (e). The counts follow from \eqref{eq:p3-badcount}, the separation of the sites and the bound $2\mathsf c$ for the diameters.
+\end{proof}
+\emph{The observed orientation.} For a good site $i$ let $\mathsf f_i$ be an orthonormal frame of the tangent space at $x_i$, let $\omega^{\rm nc}_i=b^{-1}\exp_{x_i}^{-1}$ be the window of normal coordinates in this frame (\cref{lem:p3-normal}), and $U^{\rm nc}_i$ a frame provided by \cref{lem:p3-patch} for this window, as in \cref{prop:p3-recognition}(b). The \emph{observed frame} at $i$ is $\mathsf f_iU^{\rm nc}_i$, and the \emph{observed orientation} at $i$ is its class modulo signed permutations of its three vectors; the set of the frames that can be obtained in this way does not depend on $\mathsf f_i$. At a point $p$ of $\mathsf M$ whose nearest original site $i$ is good, the observed orientation is the parallel transport of the observed orientation at $i$ along the shortest geodesic from $x_i$ to $p$; elsewhere it is a fixed measurable field of classes. This is the definition used from here on. It makes the description of \cref{sec:p3-recognition} precise; the field depends on the constant $\eps_{\rm g}$, which is fixed once and for all in the proof of \cref{prop:p3-measured}, and on the choice of the frames $U^{\rm nc}_i$ within the tolerance of \cref{lem:p3-patch}, and all statements below hold for every such choice. In the chart, $\mathsf T_{\rm obs}(y)$ denotes its tensor $\sum_j(Ev_j)^{\otimes4}$ in the frame $E$, where $v_j$ are the vectors of a representing frame, orthonormal for the metric $g$, in the coordinates $y$. In flat space the observed frame at a point is the frame $U_i$ of the nearest site.
+\begin{lemma}[The observed orientation in the chart \stR]\label{lem:p3-obs}
+If the nearest original site $i$ of a point $y\in Q_{10}$ is good, then $|\mathsf T_{\rm obs}(y)-P(U_i^\top)|\le C\tilde e_i$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf G_i(\mathsf v)=y(\exp_{x_i}(\mathsf f_i\mathsf v))-y_i$ for $\mathsf v\in\R^3$ small. In the coordinates $y$ a geodesic $\gamma$ satisfies $\ddot\gamma^k=-\Gamma^k_{ab}\dot\gamma^a\dot\gamma^b$ with $|\Gamma|\le C\varrho$ in units of $r$; so $|\mathsf G_i(\mathsf v)-\mathsf J_i\mathsf v/r|\le C\varrho|\mathsf v|^2/r^2$, where $\mathsf J_i$ is the matrix of the frame $\mathsf f_i$ in the coordinates $y$, scaled so that $O_i:=E(y_i)\mathsf J_i$ is orthogonal. For a site $k$ within $16$ contact lengths of $i$, $\mathsf v_k=b\,\omega^{\rm nc}_i(k)$, this gives $|\omega_i(k)-O_i\omega^{\rm nc}_i(k)|\le C\eps\varrho$. Let $(\mathsf z^{\rm nc},U^{\rm nc})$ and $(\mathsf z_i,U_i)$ be the labels and frames of the two windows. By \cref{lem:p3-relabel}, as in \cref{lem:p3-mesh}(d), $\mathsf z^{\rm nc}=A\mathsf z_i$ on the labels of norm at most $3$ with $A\in\mathsf G$; and the two estimates of \cref{lem:p3-patch}(a) give $|U_i\mathsf z-O_iU^{\rm nc}A\mathsf z|\le C\tilde e_i$ for the twelve spokes, the error of the window of normal coordinates being $O(h^2)$. So $|U_i-O_iU^{\rm nc}A|\le C\tilde e_i$. The vectors $v_j$ of the observed frame at $x_i$, normalised for the metric $g$, have $E(y_i)v_j=O_iU^{\rm nc}e_j$, so its tensor is $P((O_iU^{\rm nc})^\top)=P((O_iU^{\rm nc}A)^\top)$, within $C\tilde e_i$ of $P(U_i^\top)$. The parallel transport from $x_i$ to the point $y$, over a distance at most $C\mathsf c$ in the chart, changes the components in the frame $E$ by at most $C\varrho\mathsf c$, the connection form of this frame being $O(\varrho)$.
+\end{proof}
+\begin{proposition}[Measured fields \stR, given \cref{thm:p3-W}]\label{prop:p3-measured}
+In the situation described above there are constants $\mathsf h$ and $C$ such that for $\eps\le\eps_1$ there are $R_\eps\in BV(Q_4;\SO(3))$, $A_\eps\in L^\infty(Q_4;\R^{3\times3})$ and finitely many points $z_j$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $A_\eps$, $B_\eps=R_\eps E$ and the points $z_j$ form a pair with spacing $\eps$ on $Q_4$, for $\mathsf h$ and $\Lambda=L_3$, and its measure satisfies $\lambda_\eps(Q_4)\le Cb_0$.
+\item $\int_{Q_4}|P(R_\eps)-\mathsf T_{\rm obs}|^2\,\dd y\le C\eps b_0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the fields on the mesh.} Let $\tau\in\mathfrak M$, let $\sigma$ be its cell and $i\in\sigma$. By \cref{lem:p3-mesh}(e), $\tau=\Phi_i(\tau_L)$ for a simplex $\tau_L$ of $\mathcal K^i$. Let
+\[
+ \zeta^i=\mathsf c\,\Phi_i^{-1},\qquad F=F^i_\tau=D\zeta^i=\mathsf c\,(D\Phi_i)^{-1}\quad\text{on }\tau ;
+\]
+$\zeta^i$ is the affine map on $\tau$ which takes the vertices $y_k$ to the scaled labels $\mathsf c\,\mathsf z_i(k)\in\eps\Lambda$. By \cref{lem:p3-mesh}(c) and \eqref{eq:p3-chartmetric}, $|F E(y)^{-1}-U_i^\top|\le C\tilde e_i$ for $y\in\tau$. Let
+\[
+ F E(y)^{-1}=R(y)\big(I+S(y)\big),\qquad R(y)\in\SO(3),\quad S(y)\ \text{symmetric},
+\]
+be the polar decomposition. Then, on $\tau$,
+\begin{equation}\label{eq:p3-RS}
+ |R-U_i^\top|+|S|\le C\tilde e_i,\qquad|\nabla R|+|\nabla S|\le C\varrho .
+\end{equation}
+For another site $i'$ of $\sigma$, $\zeta^{i}=A\zeta^{i'}+\mathrm{const}$ on $\tau$ with $A\in G_3$, by \cref{lem:p3-mesh}(d); so $F^{i}=AF^{i'}$, $R^{i}=AR^{i'}$, and $S$ is the same. Let $L_R(W)=\frac{\dd}{\dd\sigma}P(R\exp(\sigma W))|_{\sigma=0}$ for skew $W$, and $x\wedge x'=x\otimes x'-x'\otimes x$. We define, on $\tau$,
+\[
+ \mathsf T=P(R),\qquad V_{ab}=L_R\big((SEe_a)\wedge E^{-\top}e_b\big)\quad(a,b=1,2,3),
+\]
+and $\mathsf T=0$, $V=0$ outside $\mathsf G_{\mathfrak M}$. Since $P(AR)=P(R)$ for $A\in G_3$, both are independent of the choice of $i$. By \eqref{eq:p3-RS}, \eqref{eq:p3-badcount} and the bounded number of the simplices at a site,
+\begin{equation}\label{eq:p3-Sbounds}
+ \int_{Q_{10}}|V|^2\le C\!\int_{\mathsf G_{\mathfrak M}\cap Q_{10}}\!|S|^2\le C\eps^3\sum_i\tilde e_i^{\,2}\le C\eps b_0,\qquad\sum_{\Sigma}\int_\Sigma\mathsf t^2\,\dd\HH^2\le C\eps^2\sum_i\tilde e_i^{\,2}\le Cb_0,
+\end{equation}
+where the second sum is over the interior faces $\Sigma$ that meet $Q_{10}$ and $\mathsf t=|S^-|+|S^+|$ on $\Sigma$, the values being those on the two sides. Let $y\in\tau$ and let $j$ be the nearest original site of $y$; it is within $2\mathsf c$ of $y$. If $j$ is good, then $|\mathsf T_{\rm obs}(y)-P(U_j^\top)|\le C\tilde e_j$ by \cref{lem:p3-obs}, $|\mathsf T(y)-P(U_i^\top)|\le C\tilde e_i$ by \eqref{eq:p3-RS}, and $P(U_j^\top)=P((U_jA^{-1})^\top)$ is within $C(\tilde e_i+\tilde e_j)$ of $P(U_i^\top)$ by \cref{lem:p3-mesh}(d). The points whose nearest site is bad and the points outside the mesh form a set of volume at most $C\eps\mathsf m$, by \eqref{eq:p3-badcount} and \cref{lem:p3-mesh}(f). Hence
+\begin{equation}\label{eq:p3-TTobs}
+ \int_{Q_{10}}|\mathsf T-\mathsf T_{\rm obs}|^2\le C\eps^3\sum_i\tilde e_i^{\,2}+C\eps\mathsf m\le C\eps b_0 .
+\end{equation}
+
+\emph{Step 2: the flux identity.} We claim that in $Q_{10}$, for every component of the tensor,
+\begin{equation}\label{eq:p3-DT}
+ \partial_a\mathsf T=\sum_b\partial_bV_{ab}+\mu_a,\qquad|\mu|(Q_{10})\le Cb_0 .
+\end{equation}
+Both fields are smooth on each simplex and vanish outside the mesh; so $\mu$ consists of an absolutely continuous part, which is $O(\varrho)$ by \eqref{eq:p3-RS}, of a part on the exposed faces, which is bounded by $C$ times their area, at most $C\mathsf m$ by \cref{lem:p3-mesh}(f), and of the part $\big(\xi_a[\mathsf T]-\sum_b\xi_b[V_{ab}]\big)\HH^2$ on the interior faces, where $\xi$ is the unit conormal and $[\cdot]$ the jump. Let $\Sigma$ be an interior face of $\tau^-$ and $\tau^+$. It has at least two sites among its vertices; let $i$ be one of them. By \cref{lem:p3-mesh}(e) both simplices are images under $\Phi_i$, and $\zeta^i$ is continuous across $\Sigma$. So the tangential derivatives of $\zeta^i$ agree, $[F]=\mathsf a\otimes\xi$ for a vector $\mathsf a$, and
+\[
+ R^+(I+S^+)-R^-(I+S^-)=[FE^{-1}]=\mathsf a\otimes\mathsf n,\qquad\mathsf n=E^{-\top}\xi .
+\]
+On the plane $\mathsf n^\perp$ the rotations $R^\pm$ differ by at most $\mathsf t$; as they are proper, $|R^+-R^-|\le C\mathsf t$, by the cross product; and then $|\mathsf a|\le C\mathsf t$. Write $R^+=R^-\exp W$ with $W$ skew, $|W|\le C\mathsf t$, and $\mathsf v=(R^-)^\top\mathsf a$. Expanding, $W+S^+-S^-=\mathsf v\otimes\mathsf n+O(\mathsf t^2)$, whose symmetric and skew parts are
+\[
+ [S]=\operatorname{sym}(\mathsf v\otimes\mathsf n)+O(\mathsf t^2),\qquad W=\operatorname{skew}(\mathsf v\otimes\mathsf n)+O(\mathsf t^2),\qquad[\mathsf T]=L_{R^-}(W)+O(\mathsf t^2).
+\]
+On the other hand $\sum_b\xi_bV_{ab}=L_R\big((SEe_a)\wedge\mathsf n\big)$, and $|L_{R^+}-L_{R^-}|\le C\mathsf t$, so
+\begin{align*}
+ \sum_b\xi_b[V_{ab}]&=L_{R^-}\big(([S]Ee_a)\wedge\mathsf n\big)+O(\mathsf t^2)=L_{R^-}\big(\tfrac12(\mathsf n\cdot Ee_a)\,\mathsf v\wedge\mathsf n\big)+O(\mathsf t^2)\\
+ &=\xi_a\,L_{R^-}\big(\operatorname{skew}(\mathsf v\otimes\mathsf n)\big)+O(\mathsf t^2),
+\end{align*}
+because $(\operatorname{sym}(\mathsf v\otimes\mathsf n)x)\wedge\mathsf n=\frac12(\mathsf n\cdot x)\,\mathsf v\wedge\mathsf n$, $\mathsf n\cdot Ee_a=\xi_a$ and $\mathsf v\wedge\mathsf n=2\operatorname{skew}(\mathsf v\otimes\mathsf n)$. Hence the density on $\Sigma$ is $O(\mathsf t^2)$, and \eqref{eq:p3-DT} follows from \eqref{eq:p3-Sbounds}.
+
+\emph{Step 3: a rotation field of bounded variation.} By \eqref{eq:p3-DT}, \eqref{eq:p3-Sbounds} and \cref{lem:p3-splitting}(b), applied on $Q_{10}$ to the components of $\mathsf T$ with $l=5$, there is a tensor field $\mathsf T_1$ on $Q_5$ with
+\[
+ |D\mathsf T_1|(Q_5)\le Cb_0,\qquad\|\mathsf T-\mathsf T_1\|^2_{L^2(Q_5)}\le C\eps b_0 .
+\]
+Let $\rho_0>0$ be such that the nearest point projection $\pi$ onto the compact orbit $\cO_3$ is smooth on its neighbourhood of radius $2\rho_0$, and $\mathsf f=\dist(\mathsf T_1,\cO_3)$, a function of bounded variation with $|D\mathsf f|\le|D\mathsf T_1|$. Since $\mathsf T\in\cO_3$ on the mesh, $|\{\mathsf f>\rho_0\}|\le\rho_0^{-2}\|\mathsf T-\mathsf T_1\|_2^2+|Q_5\setminus\mathsf G_{\mathfrak M}|\le C\eps b_0$. By the coarea formula there is $\rho\in(\rho_0,2\rho_0)$ such that $\{\mathsf f>\rho\}$ has perimeter at most $Cb_0$ in $Q_5$. Let $\mathsf T_2=\pi(\mathsf T_1)$ on $\{\mathsf f\le\rho\}$ and $\mathsf T_2=\tau_3$ on $\{\mathsf f>\rho\}$. Here $\pi$ may be replaced by a smooth bounded map on the whole space of tensors that agrees with it on the neighbourhood of radius $\rho$. By the chain rule \cite[Thm.~3.96]{AFP} and \ref{bv:glue}, $\mathsf T_2\in BV(Q_5;\cO_3)$ with $|D\mathsf T_2|\le Cb_0$; and $\|\mathsf T_2-\mathsf T\|_2^2\le C\eps b_0$, because $|\pi(\mathsf T_1)-\mathsf T|\le2|\mathsf T_1-\mathsf T|$ where $\mathsf T\in\cO_3$.
+
+The map $P\colon\SO(3)\to\cO_3$ is a covering with $24$ sheets: its fibres are the cosets of $G_3$ (\cref{lem:stab}), and it is an immersion (proof of \cref{lem:compare}). Cover $\cO_3$ by finitely many balls $\mathfrak B_1,\dots,\mathfrak B_m$ of a radius $\bar\rho$, with centres $\tau^{(a)}\in\cO_3$, such that on the concentric balls of radius $2\bar\rho$ there are smooth maps $\mathsf s_a$ into $\SO(3)$ with $P\circ\mathsf s_a=\mathrm{id}$ on $\cO_3$. By the coarea formula for the functions $|\mathsf T_2-\tau^{(a)}|$ there are $\rho_a\in(\bar\rho,2\bar\rho)$ such that the sets $\{|\mathsf T_2-\tau^{(a)}|<\rho_a\}$ have perimeter at most $Cb_0$. Let $\mathsf E_a$ be the set where $a$ is the first index with $|\mathsf T_2-\tau^{(a)}|<\rho_a$, and $R_\eps=\mathsf s_a(\mathsf T_2)$ on $\mathsf E_a$; every point belongs to one of these sets, which have finite perimeter. Then, by the chain rule and \ref{bv:glue} again, the maps $\mathsf s_a$ being extended as before,
+\begin{equation}\label{eq:p3-Reps}
+ R_\eps\in BV(Q_5;\SO(3)),\qquad P(R_\eps)=\mathsf T_2,\qquad|DR_\eps|(Q_5)+\eps^{-1}\|P(R_\eps)-\mathsf T\|^2_{L^2(Q_5)}\le Cb_0 .
+\end{equation}
+With \eqref{eq:p3-TTobs} this proves \textup{(ii)}.
+
+\emph{Step 4: selection of the labels.} Let $\mathsf w$ be the measure $|DR_\eps|+\eps^{-1}\big(|P(R_\eps)-\mathsf T|^2+|S|^2\ind_{\mathsf G_{\mathfrak M}}\big)\dd y$ on $Q_5$; $\mathsf w(Q_5)\le Cb_0$ by \eqref{eq:p3-Reps} and \eqref{eq:p3-Sbounds}. Let $\alpha>0$ be a small constant, fixed below. For a simplex $\tau\in\mathfrak M$ with barycentre $\mathsf c_\tau$ let $\mathfrak B_\tau$ be the ball of radius $2\mathsf c$ about $\mathsf c_\tau$; it contains $\tau$, and $|\mathsf c_\tau-y_i|\le\mathsf c$ for the sites $i$ of $\tau$, the diameter of $\tau$ being at most $1.2\,\mathsf c$. The simplex \emph{survives} if $\mathfrak B_\tau\subset Q_5\cap\mathsf G_{\mathfrak M}$ and $\mathsf w(\mathfrak B_\tau)\le\alpha\eps^2$. Let $\tau$ survive, let $i$ be a site of $\tau$ and $\mathsf m_\tau$ the mean of $R_\eps$ over $\mathfrak B_\tau$. By the Poincar\'e inequality \ref{bv:compact},
+\begin{equation}\label{eq:p3-ballmean}
+ \frac1{|\mathfrak B_\tau|}\int_{\mathfrak B_\tau}|R_\eps-\mathsf m_\tau|\le C\alpha,\qquad\frac1{|\mathfrak B_\tau|}\int_{\mathfrak B_\tau}|P(R_\eps)-\mathsf T|\le C\sqrt\alpha .
+\end{equation}
+Every simplex $\tau'$ that meets $\mathfrak B_\tau$ is the image under $\Phi_i$ of a simplex of $\mathcal K^i$ (\cref{lem:p3-mesh}(e)). Let $F^i_{\tau'}=\mathsf c\,(D\Phi_i)^{-1}$ on $\tau'$ and $R^i_{\tau'}$ its polar rotation as in Step~1; then $|R^i_{\tau'}-U_i^\top|\le C\tilde e_i$ by \cref{lem:p3-mesh}(c). For a site $i''$ of the cell of $\tau'$, \cref{lem:p3-mesh}(d) gives $F^i_{\tau'}=A''F^{i''}_{\tau'}$ with $A''\in G_3$, so $\mathsf T=P(R^i_{\tau'})$ on $\tau'$. Hence $|\mathsf T-P(U_i^\top)|\le C\tilde e_i$ on $\mathfrak B_\tau$. By \eqref{eq:p3-ballmean} there is a point of $\mathfrak B_\tau$ at which $|R_\eps-\mathsf m_\tau|\le C\alpha$ and $|P(R_\eps)-P(U_i^\top)|\le C(\sqrt\alpha+\tilde e_i)$. By \cref{lem:compare} there is $A\in G_3$ with $|R_\eps-AU_i^\top|\le C(\sqrt\alpha+\tilde e_i)$ at this point, and therefore
+\begin{equation}\label{eq:p3-select}
+ |\mathsf m_\tau-A\,U_i^\top|\le C_3\big(\sqrt\alpha+\eps_{\rm g}+\eps_1\big).
+\end{equation}
+Let $\mathsf g_0>0$ be the least distance of two distinct elements of $G_3$; for $A\ne A'$ in $G_3$ and a rotation $U$, $|AU-A'U|=|A-A'|\ge\mathsf g_0$. We fix $\alpha$, and decrease $\eps_{\rm g}$ and $\eps_1$, so that the right-hand side of \eqref{eq:p3-select} is at most $\mathsf g_0/8$ and $C\alpha\le\mathsf g_0/8$ in \eqref{eq:p3-ballmean}. Then $A=A_{\tau,i}$ is unique. We put
+\[
+ A_\eps=A_{\tau,i}\,F^i_\tau\quad\text{on a surviving simplex }\tau,\qquad A_\eps=0\quad\text{on the rest of }Q_4 .
+\]
+This does not depend on $i$: for another site $i'$ of $\tau$, $F^{i'}=A'^{-1}F^i$ and $|U_{i'}^\top-A'^{-1}U_i^\top|\le C(\tilde e_i+\tilde e_{i'})$ with $A'\in G_3$ by \cref{lem:p3-mesh}(d), so $A_{\tau,i}A'$ satisfies \eqref{eq:p3-select} for $i'$ with the right-hand side $\mathsf g_0/8+C(\eps_{\rm g}+\eps_1)\le\mathsf g_0/4$, and $A_{\tau,i'}=A_{\tau,i}A'$ because distinct elements of $G_3$ are at distance at least $\mathsf g_0$. The constants are fixed in this order: $C_1$, $C_\triangle$ and $C_3$ do not depend on $\alpha$, $\eps_{\rm g}$, $\eps_1$; then $\alpha$ is chosen; then $\eps_{\rm g}$ and $\eps_1$, on which the constants of \eqref{eq:p3-badcount} and of \cref{lem:p3-mesh}(f) depend; then $\mathsf g_1$ and $\mathsf h$ below. Let $\tau,\tau'$ be surviving simplices with a common site $i$. The balls $\mathfrak B_\tau,\mathfrak B_{\tau'}$ have the radius $2\mathsf c$ and centres at distance at most $2\mathsf c$, so their intersection has at least a fixed fraction of their volume, and \eqref{eq:p3-ballmean} gives $|\mathsf m_\tau-\mathsf m_{\tau'}|\le C\alpha$. With \eqref{eq:p3-select} for both, in the labels of $i$, $|A_{\tau,i}-A_{\tau',i}|<\mathsf g_0$ if $\alpha$ is small, hence
+\begin{equation}\label{eq:p3-consistent}
+ A_{\tau,i}=A_{\tau',i}\qquad\text{for surviving simplices }\tau,\tau'\text{ with a common site }i .
+\end{equation}
+
+\emph{Step 5: the pair.} Let $\mathcal N$ be the complement in $Q_4$ of the union of the surviving simplices. A simplex of $\mathfrak M$ that meets $Q_4$ and does not survive lies within $C\mathsf c$ of a bad site, or its ball has $\mathsf w$-measure larger than $\alpha\eps^2$; the balls having bounded overlap, the number of these simplices is at most $C\mathsf m/\eps^2+C\mathsf w(Q_5)/(\alpha\eps^2)\le Cb_0/\eps^2$. With \cref{lem:p3-mesh}(f), there are a constant $\mathsf h$ and at most $Cb_0/\eps^2$ balls $B(z_j,\frac12\mathsf h\eps)$ which cover the closed simplices that meet $Q_4$ and do not survive, the set $Q_4\setminus\mathsf G_{\mathfrak M}$ and the exposed faces that meet $Q_4$. Hence
+\[
+ \eps^2\,\#\{z_j\}\le Cb_0,\qquad|\mathcal N|\le C\eps b_0 .
+\]
+\emph{The exterior derivative.} $A_\eps$ is constant on each surviving simplex. Let $\Sigma$ be a common triangular face of two surviving simplices and $i$ a site of $\Sigma$. By \eqref{eq:p3-consistent}, $A_\eps=D(A\zeta^i)$ on both, with the same $A$, and $\zeta^i=\mathsf c\,\Phi_i^{-1}$ is continuous across $\Sigma$; so the jump of $A_\eps$ is of the form $\mathsf a\otimes\xi$ and contributes nothing to $\dd A_\eps$. Therefore $\dd A_\eps$ is a measure carried by those faces of surviving simplices that are not faces of two surviving simplices; these lie in the balls $B(z_j,\frac12\mathsf h\eps)$, their number is at most $Cb_0/\eps^2$, and the total variation is at most $C\eps^2\cdot b_0/\eps^2=Cb_0$. This is \textup{(a)} of the definition of a pair. On a plane $\{y_k=s\}$ that contains no vertex and no edge of the mesh, which is the case for all but finitely many $s$, the tangential part of $A_\eps$ is piecewise constant on polygons, its curl is carried by the sections of the faces, and by the same argument only the faces just described contribute. Their sections lie in the sections of the balls $B(z_j,\frac12\mathsf h\eps)$, hence in the discs of \textup{(b)}.
+
+\emph{Quantisation.} Fix such a plane and a disc $\mathsf D$ in it as in \textup{(c)}. Its boundary does not meet the closed discs of radius $\mathsf h\eps$ about the projections of the points $z_j$; so every point of the circle lies in a surviving simplex and in no simplex of $\mathfrak M$ that does not survive, and the faces which the circle crosses are common faces of two surviving simplices. For all but finitely many radii about a given centre the circle avoids the sections of the edges and crosses the sections of the faces transversally. Then it runs through a cyclic sequence of surviving simplices $\tau_1,\dots,\tau_N$, $\tau_{N+1}=\tau_1$, passing from $\tau_j$ to $\tau_{j+1}$ at a point $p_j$ of a common face $\Sigma_j$. By Green's formula on the pieces of the disc in the polygons, on each of which the tangential part of $A_\eps$ is constant, the curl of $\mathsf D$ is the circulation of $A_\eps$ along the circle. On $\tau_j$ let $\zeta_j=A_{\tau_j,i_j}\zeta^{i_j}$ with a site $i_j$ of $\tau_j$; it is an affine map with $D\zeta_j=A_\eps$ which takes the sites of $\tau_j$ into $\mathsf c\,L=\eps\Lambda$. Let $i$ be a site of $\Sigma_j$. By the independence of the choice of the site and by \eqref{eq:p3-consistent}, $\zeta_j$ and $\zeta_{j+1}$ differ from $A_{\tau_j,i}\zeta^i$, a continuous map on $\tau_j\cup\tau_{j+1}$, by constants; so $\zeta_{j+1}-\zeta_j$ is a constant $\mathsf k_j$ on $\Sigma_j$, and $\mathsf k_j\in\eps\Lambda$ because both maps take the site $i$ into $\eps\Lambda$. The circulation is
+\[
+ \sum_{j=1}^N\big(\zeta_j(p_j)-\zeta_j(p_{j-1})\big)=\sum_{j=1}^N\big(\zeta_j(p_j)-\zeta_{j+1}(p_j)\big)=-\sum_{j=1}^N\mathsf k_j\in\eps\Lambda,
+\]
+with $p_0=p_N$. This is \textup{(c)}, for all but finitely many radii about every centre, which suffices.
+
+\emph{The measure.} $|DB_\eps|\le C|DR_\eps|+C\varrho\le Cb_0$, $|\dd A_\eps|\le Cb_0$ and $\eps^2\#\{z_j\}\le Cb_0$. Let $\tau$ survive, with a site $i$ and $A=A_{\tau,i}$. Let $\mathsf g_1\le\mathsf g_0/8$ be such that $P$ is injective on the ball of radius $2\mathsf g_1$ about any rotation, with $|R'-R''|\le C|P(R')-P(R'')|$ there (\cref{lem:compare}). At the points of $\tau$ with $|R_\eps-\mathsf m_\tau|\le\mathsf g_1$, both $R_\eps$ and $AR^i$ are within $2\mathsf g_1$ of $AU_i^\top$, for a suitable choice of $\alpha$, $\eps_{\rm g}$, $\eps_1$ in \eqref{eq:p3-select}; so $|R_\eps-AR^i|\le C|P(R_\eps)-\mathsf T|$ and
+\[
+ |A_\eps-R_\eps E|=|AR^i(I+S)E-R_\eps E|\le C\big(|S|+|P(R_\eps)-\mathsf T|\big).
+\]
+The other points of $\tau$ form a set of volume at most $\mathsf g_1^{-1}\int_{\mathfrak B_\tau}|R_\eps-\mathsf m_\tau|\le C\eps\,|DR_\eps|(\mathfrak B_\tau)$, on which $|A_\eps-R_\eps E|\le C$. Summing over the surviving simplices, with the bounded overlap of the balls, and adding the set $\mathcal N$, on which $A_\eps=0$,
+\[
+ \int_{Q_4}|A_\eps-R_\eps E|^2\le C\eps\,\mathsf w(Q_5)+C|\mathcal N|\le C\eps b_0 .
+\]
+Altogether $\lambda_\eps\le Cb_0$.
+\end{proof}
+\checked{The construction is that of \cite[Sect.~4]{OKU}. The cells are defined here by the contacts, so that the mesh does not depend on the choice of labels, and the relabelling on overlaps is \cref{lem:p3-relabel}; the windows are those of the chart (\cref{lem:p3-chartwindow}), so that one system of coordinates is used from the beginning, and the comparison with normal coordinates at the sites enters only in \cref{lem:p3-obs}. The flux identity of Step~2 is verified to first order as in the source.}
+\begin{corollary}[Compactness and the estimate for small charges \stR, given \cref{thm:p3-W}]\label{cor:p3-I3}
+Let $\mathsf M$ be as above and $s\ge s_0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In the chart of a point $x_0$ at a radius $r\le r_{\mathsf M}$, with $\eps=h/r$ and $\mathsf b=\mathsf m+r+\eps$ small, there is a rotation $R_*$ such that the mean over $Q_1$ of the distance $\dG$ between the observed orientation and the field with the constant tensor $P(R_*)$ in the frame $E$ is at most
+\[
+ C\Big[\frac{\mathsf b}{\log(e/\mathsf b)}+\sqrt{\eps\mathsf b}+r^2\Big];
+\]
+in flat space the terms $r$ and $r^2$ are omitted.
+\item Let $\mathsf M$ be compact and oriented, a manifold or a flat torus, and let $X_h$ be configurations on $\mathsf M$ with $h\to0$, uniformly separated and covering in contact units, with $h^2\sum_iq_i\le C$. Then a subsequence of their observed orientation fields converges in $L^1(\mathsf M)$, for the distance $\dG$, to an admissible field $U\in\cA_3(\mathsf M)$. If moreover the measures $h^2\sum_iq_i\delta_{x_i}$ converge weakly to $\vartheta$, then $\Psi(c\,\theta_U)\,\HH^2\res J_U\le C\vartheta$ with constants $c,C>0$, where $\Psi(q)=q\log(eC_*/q)$ for a fixed constant $C_*$ that bounds $2\sup|RE|$ in all charts.
+\item \textup{(Flat configurations.)} Let $X_n\subset\R^3$ be sets of sites with spacings $\eps_n\to0$, uniformly separated and covering in contact units, and let $O\subset\R^3$ be a bounded open set such that the scaled charges $\eps_n^2\sum_{x_i\in O}q_i$ are bounded. Then a subsequence of the observed orientation fields converges in $L^1_{\rm loc}(O)$, for the distance $\dG$, to a field $V$ which belongs to $\cA_3(O')$ for every open set $O'$ whose closure is a compact subset of $O$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) By \cref{prop:p3-measured} and \cref{thm:p3-coframe}(iv), with $d_0=\lambda_\eps(Q_4)+r+\eps\le C\mathsf b$, there is $R_*\in\SO(3)$ with $\int_{Q_1}|A_\eps-R_*|\le C(\Phi(C\mathsf b)+\sqrt{\eps\mathsf b})$. Further $\int_{Q_1}|A_\eps-R_\eps E|\le C\sqrt{\eps b_0}$, $|E-I|\le Cr^2$, and $\int_{Q_1}|P(R_\eps)-\mathsf T_{\rm obs}|\le C\sqrt{\eps b_0}$. Hence the mean of $|\mathsf T_{\rm obs}-P(R_*)|$ over $Q_1$ is at most the asserted bound, and \cref{lem:compare} converts it into the distance of the classes.
+
+(b) Cover $\mathsf M$ by finitely many charts of a fixed radius $r$ whose cubes $Q_1$ still cover; the closure of $Q_1$ is a compact subset of $Q_4$, so that \cref{cor:p3-admissible} applies on $Q_1$, and the estimate \eqref{eq:p3-jump-log} holds with one constant $C_*$ for all charts, with a constant $C$ depending on it, because $\log(eC'/q)\le(1+\log(C'/C_*))\log(eC_*/q)$ for $q\le C_*\le C'$. In each of them $b_0\le C(r)$, the pairs of \cref{prop:p3-measured} have bounded measures on $Q_4$, and \cref{thm:p3-coframe}(i),(ii) and \cref{cor:p3-admissible} give a subsequence along which $R_\eps E\to A$ in $L^1$ with an admissible limit, while $P(R_\eps)-\mathsf T_{\rm obs}\to0$ in $L^2$ by \cref{prop:p3-measured}(ii). So the observed orientation fields converge in each chart to the admissible field with the tensor $\sum_\alpha(A^\alpha)^{\otimes4}$; these limits agree on overlaps, being limits of one field, and define $U\in\cA_3(\mathsf M)$.
+
+For the last assertion let $x\in\mathsf M$ and $r$ be small, and use the chart of $x$ at the radius $r$. There $\mathsf m=r^{-2}h^2\sum q_k$ over the sites in the chart cube $Q_{12}$, which lies in the ball $B(x,Cr)$, and $\lambda_\eps(Q_4)\le C(\mathsf m+r^2+\eps)$. Along a further subsequence the measures $\lambda_\eps$ converge to a measure $\lambda$ on $Q_4$ with $\lambda(Q_2)\le C\big(r^{-2}\vartheta(\overline B(x,Cr))+r^2\big)$. By \cref{cor:p3-admissible} on the subcube $\overline Q_1$, and since areas in the chart are areas in $\mathsf M$ divided by $r^2$,
+\[
+ \int_{J_U\cap B(x,r)}\Psi(c\,\theta_U)\,\dd\HH^2\le C\big(\vartheta(\overline B(x,Cr))+r^4\big).
+\]
+Let $K\subset\mathsf M$ be compact and cover it by balls $B(x_j,r)$ such that the balls $B(x_j,Cr)$ have bounded overlap; their number is at most $C r^{-3}$. Summing, $\int_{J_U\cap K}\Psi(c\,\theta_U)\,\dd\HH^2\le C\vartheta(K_{Cr})+Cr$, where $K_{Cr}$ is the closed neighbourhood of radius $Cr$, and $r\to0$ gives the claim for $K$, hence for all Borel sets.
+
+(c) Let $O'$ be as in the statement, and let $r>0$ be so small that the cube of side $24r$ about every point $x$ of the closure of $O'$ lies in $O$. In the chart of $x$ at the radius $r$, in which $g=I$, $E=I$ and $\varrho=0$, we have $\mathsf m\le r^{-2}\eps_n^2\sum_{x_i\in O}q_i$ and $b_0=\mathsf m+\eps_n/r$; so the pairs of \cref{prop:p3-measured} have bounded measures on $Q_4$, and as in (b) a subsequence of the observed orientation fields converges in $L^1$ on the cube of side $2r$ about $x$ to a field which is admissible there. Finitely many of these cubes cover the closure of $O'$; the limits agree on the overlaps, and a field whose tensor is of bounded variation with a pure jump derivative on each of finitely many open sets has these properties on their union. An exhaustion of $O$ by such sets $O'$ and a diagonal sequence give the convergence in $L^1_{\rm loc}(O)$.
+\end{proof}
+\noindent \Cref{cor:p3-I3} is the property \textup{(I3)} of \cref{sec:p3-plate}. The inequality in its part \textup{(b)} is the lower bound $c\,\omega(\theta)$ for the density of the limiting energy on the jump set, up to the comparison of the charges with the energy (\cref{prop:p3-positive}). A lower bound with the sharp constant for the energies of cut domains, and the matching construction, are separate; they are the subject of the next section.
