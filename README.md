@@ -3,6 +3,7 @@
 - **Author:** Daniel O'Keeffe ([ORCID 0009-0003-1160-8898](https://orcid.org/0009-0003-1160-8898))
 - **Status:** preprint, 28 December 2026, not peer reviewed
 - **Paper:** [The_Full_3D_Theory.pdf](The_Full_3D_Theory.pdf) (421 pages)
+- **Website:** [crystal-curvature-atlas.lovable.app](https://crystal-curvature-atlas.lovable.app), with the full paper as web pages and a search box for its 341 numbered statements
 - **Permanent record:** [doi:10.5281/zenodo.25718422](https://doi.org/10.5281/zenodo.25718422)
 
 A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces.
