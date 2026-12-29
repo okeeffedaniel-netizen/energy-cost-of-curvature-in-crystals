@@ -7,9 +7,27 @@
 - **On Hexagon:** [hexagon:2612.10383](https://hexagonmath.org/2612.10383)
 - **Website:** [crystal-curvature-atlas.lovable.app](https://crystal-curvature-atlas.lovable.app), with the full paper as web pages and a search box for its 341 numbered statements
 
-A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces.
+A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces. It covers face-centred cubic (fcc) crystals in three-dimensional spaces and triangular crystals on surfaces.
 
-## Questions this paper answers
+## Three-dimensional crystals: questions this paper answers
+
+### Is the face-centred cubic (fcc) lattice the best arrangement of repelling particles in three dimensions?
+
+For steep repulsion, yes, up to an error smaller than the energy of a grain boundary. Take N particles in a flat periodic box in three dimensions that repel each other with energy r^(−s), an inverse power law (the Riesz energy). For all sufficiently large s, the face-centred cubic lattice (also spelled face-centered cubic) is asymptotically optimal: for large N, the lowest possible energy agrees with that of the lattice up to such an error. The paper assumes six statements from [Hales' proof of the Kepler conjecture (2005)](https://doi.org/10.4007/annals.2005.162.1065) and does not compute how large s must be (Theorem 36.1 and Proposition 45.3). The leading term was announced earlier by [D. Goel (2026)](https://doi.org/10.5281/zenodo.25432981).
+
+### What does curvature cost a three-dimensional crystal?
+
+A next-order term in the energy. In a curved three-dimensional space (a three-manifold), such as the three-dimensional sphere S³ (the 3-sphere or hypersphere), a face-centred cubic crystal cannot keep one direction. It breaks into grains, and this adds a positive term of order N^((s+2)/3) to the lowest energy of N particles with repulsion r^(−s). It comes after the leading term, which is of order N^(1+s/3) (Theorem 36.1, under the same assumptions).
+
+### Is there a Read–Shockley law in three dimensions?
+
+Yes, up to constant factors. Take two face-centred cubic crystals that meet at a grain boundary, and let θ be the smallest rotation that lines them up. The grain boundary energy per unit area lies between two constant multiples of θ log(eπ/θ), the law that [Read and Shockley (1950)](https://doi.org/10.1103/PhysRev.78.275) found from dislocations. Here it is derived from the energy of the particles (Theorem 36.1, under the same assumptions).
+
+### Which four-dimensional shapes let a cubic crystal avoid the cost of curvature?
+
+Exactly three families of convex polytopes. The full classification is: the four-dimensional boxes, among them the tesseract (four-dimensional cube, hypercube), one right simplex, and the prisms over one tetrahedron, a disphenoid. Of the six regular four-dimensional polytopes only the tesseract qualifies. The 5-cell, 16-cell, 24-cell, 120-cell and 600-cell do not. Among all the shapes that qualify, the tesseract holds the most volume for its area (Theorems 10.1 and 17.1, Proposition 11.1). This part is proved in full, without the assumptions above.
+
+## Crystals on surfaces, and the general rule
 
 ### How many defects does a crystal on a sphere need?
 
@@ -27,7 +45,7 @@ Near a point where the curvature has size κ, the least grain boundary cost in a
 
 Only certain polytopes. Take smooth convex surfaces of fixed area whose volume stays above a floor. Their cost can tend to zero exactly when they approach a polytope whose corner deficits are all multiples of 60 degrees (Theorem 14.1). The regular tetrahedron, octahedron and icosahedron qualify. The cube and the dodecahedron do not.
 
-One dimension higher, for convex bodies in four-dimensional space, exactly three families qualify: the boxes, one right simplex, and the prisms over one tetrahedron, a disphenoid (Theorems 10.1 and 17.1). Among these, the four-dimensional cube holds the most volume for its area (Proposition 11.1).
+One dimension higher, in four-dimensional space, exactly three families qualify. They are listed above, under three-dimensional crystals.
 
 ### What does curvature add to the energy of N repelling particles?
 
@@ -94,4 +112,4 @@ O'Keeffe, D. (2026). *The Full 3D Theory: the energy cost of curvature in two- a
 
 ## Keywords
 
-crystallization, curved crystals, grain boundaries, grain boundary scars, defects, curvature, holonomy, Riesz energy, generalized Thomson problem, functions of bounded variation, convex polytopes, sphere packing, Kepler conjecture
+crystallization, three-dimensional crystals, face-centred cubic lattice, face-centered cubic (fcc), curved crystals, grain boundaries, Read–Shockley law, grain boundary scars, defects, curvature, holonomy, Riesz energy, next-order term, generalized Thomson problem, hypersphere, functions of bounded variation, convex polytopes, four-dimensional polytopes, tesseract, hypercube, sphere packing, Kepler conjecture
