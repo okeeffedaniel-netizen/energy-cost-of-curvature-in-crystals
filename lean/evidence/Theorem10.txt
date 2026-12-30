@@ -1,0 +1,213 @@
+CrystalLean.Classification.Polytope.theorem_10_1 {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  Compatible P ↔ Listed P
+'CrystalLean.Classification.Polytope.theorem_10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrystalLean.Classification.Polytope.theorem_10_1_explicit {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  Compatible P ↔
+    ∃ o Q s,
+      0 < s ∧
+        have D := fun x => o + Q (s • x);
+        (∃ l, (∀ (i : Fin 4), 0 < l i) ∧ D '' {x | ∀ (i : Fin 4), x.ofLp i ∈ Set.Icc 0 (l i)} = P) ∨
+          D '' {x | (∀ (i : Fin 4), 0 ≤ x.ofLp i) ∧ ∑ i, x.ofLp i ≤ 1} = P ∨
+            ∃ L,
+              0 < L ∧
+                D ''
+                    {x |
+                      |x.ofLp 1| ≤ x.ofLp 0 ∧ x.ofLp 0 ≤ x.ofLp 2 ∧ x.ofLp 0 ≤ 1 - x.ofLp 2 ∧ x.ofLp 3 ∈ Set.Icc 0 L} =
+                  P
+'CrystalLean.Classification.Polytope.theorem_10_1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrystalLean.Classification.Polytope.three_families_at {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty)
+  {x : E} (hx : x ∈ regularBoundary P) {f : FaceKey P} (hf : f.through x) : CommonFrameAt x f ↔ Listed P
+'CrystalLean.Classification.Polytope.three_families_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def CrystalLean.Classification.E : Type :=
+EuclideanSpace ℝ (Fin 4)
+def CrystalLean.Classification.Polytope.FiniteHull : Set E → Prop :=
+fun P => ∃ s, s.Finite ∧ (convexHull ℝ) s = P
+def CrystalLean.Classification.Polytope.Compatible : Set E → Prop :=
+fun P => ∃ x ∈ regularBoundary P, ∃ f, f.through x ∧ CommonFrameAt x f
+def CrystalLean.Classification.Polytope.CommonFrameAt : {P : Set E} → E → FaceKey P → Prop :=
+fun {P} x f =>
+  ∃ a,
+    OrientedFrame f.n a ∧
+      ∀ (γ : ↑unitInterval → E),
+        Continuous γ →
+          (∀ (u : ↑unitInterval), γ u ∈ regularBoundary P) →
+            PiecewiseSmooth P γ →
+              γ 0 = x → γ 1 = x → ∃ T, ChartTransport P γ f f T ∧ CrystalLean.Faithfulness.G3 (tangentMatrix a T)
+def CrystalLean.Classification.Polytope.regularBoundary : Set E → Set E :=
+fun P => frontier P \ skeleton P
+def CrystalLean.Classification.Polytope.skeleton : Set E → Set E :=
+fun P => Set.extremePoints ℝ P ∪ {x | ∃ v w, Edge P v w ∧ x ∈ segment ℝ ↑v ↑w}
+def CrystalLean.Classification.Polytope.Edge : (P : Set E) → Vertex P → Vertex P → Prop :=
+fun P x y => x ≠ y ∧ IsExposed ℝ P (segment ℝ ↑x ↑y)
+def CrystalLean.Classification.ModelUnfolding.OrientedFrame : E → (Fin 3 → E) → Prop :=
+fun n a => Triad n a ∧ (frameMatrix n a).det = 1
+def CrystalLean.Classification.ModelUnfolding.Triad : E → (Fin 3 → E) → Prop :=
+fun n a => Orthonormal ℝ a ∧ ∀ (i : Fin 3), inner ℝ n (a i) = 0
+def CrystalLean.Classification.ModelUnfolding.frameVectors : E → (Fin 3 → E) → Fin 4 → E :=
+fun n a => Fin.snoc a n
+def CrystalLean.Classification.ModelUnfolding.tangentMatrix : (Fin 3 → E) →
+  (E ≃ₗᵢ[ℝ] E) → CrystalLean.Faithfulness.Mat :=
+fun a T => Matrix.of fun i j => inner ℝ (a i) (T (a j))
+def CrystalLean.Faithfulness.G3 : CrystalLean.Faithfulness.Mat → Prop :=
+fun g =>
+  Matrix.det g = 1 ∧
+    ∃ σ s,
+      (∀ (j : CrystalLean.Faithfulness.Axis), s j ^ 2 = 1) ∧
+        ∀ (i j : CrystalLean.Faithfulness.Axis), g i j = if i = σ j then s j else 0
+def CrystalLean.Classification.ModelUnfolding.SmoothArc : Set E → (↑unitInterval → E) → Prop :=
+fun P γ =>
+  ∀ (C : FoldChart P),
+    ∃ u,
+      ContDiffOn ℝ (↑⊤) u (Subtype.val '' γ ⁻¹' C.domain) ∧
+        ∀ (t : ↑unitInterval), γ t ∈ C.domain → u ↑t = C.unfoldPoint (γ t)
+inductive CrystalLean.Classification.ModelUnfolding.PiecewiseSmooth : Set E → (↑unitInterval → E) → Prop
+number of parameters: 1
+constructors:
+CrystalLean.Classification.ModelUnfolding.PiecewiseSmooth.arc : ∀ {P : Set E} {γ : ↑unitInterval → E},
+  SmoothArc P γ → PiecewiseSmooth P γ
+CrystalLean.Classification.ModelUnfolding.PiecewiseSmooth.join : ∀ {P : Set E} {γ δ ζ : ↑unitInterval → E},
+  PiecewiseSmooth P γ →
+    PiecewiseSmooth P δ →
+      ∀ (c : ℝ),
+        0 < c →
+          c < 1 →
+            (∀ (t u : ↑unitInterval), ↑u = c * ↑t → ζ u = γ t) →
+              (∀ (t u : ↑unitInterval), ↑u = c + (1 - c) * ↑t → ζ u = δ t) → PiecewiseSmooth P ζ
+def CrystalLean.Classification.ModelUnfolding.ChartTransport : (P : Set E) →
+  (↑unitInterval → E) → FaceKey P → FaceKey P → (E ≃ₗᵢ[ℝ] E) → Prop :=
+fun P γ f g T =>
+  Continuous γ ∧
+    (∀ (u : ↑unitInterval), RegularAt P (γ u)) ∧
+      ∃ N t C F, InCharts γ N t C ∧ F 0 = f ∧ F N = g ∧ (∀ i ≤ N, (F i).through (γ (t i))) ∧ unfoldProduct C F N = T
+def CrystalLean.Classification.ModelUnfolding.InCharts : {P : Set E} →
+  (↑unitInterval → E) → ℕ → (ℕ → ↑unitInterval) → (ℕ → FoldChart P) → Prop :=
+fun {P} γ N t C => t 0 = 0 ∧ Monotone t ∧ t N = 1 ∧ ∀ i < N, ∀ u ∈ Set.Icc (t i) (t (i + 1)), γ u ∈ (C i).domain
+def CrystalLean.Classification.ModelUnfolding.unfoldProduct : {P : Set E} →
+  (ℕ → FoldChart P) → (ℕ → FaceKey P) → ℕ → E ≃ₗᵢ[ℝ] E :=
+fun {P} C F x => Nat.brecOn x (unfoldProduct._f C F)
+def CrystalLean.Classification.ModelUnfolding.FoldChart.transport : {P : Set E} →
+  FoldChart P → FaceKey P → FaceKey P → E ≃ₗᵢ[ℝ] E :=
+fun {P} C f g => (C.frame f).trans (C.frame g).symm
+def CrystalLean.Classification.Listed : Set E → Prop :=
+fun P => ∃ M o Q s, Model M ∧ 0 < s ∧ (fun x => o + Q (s • x)) '' M = P
+inductive CrystalLean.Classification.Model : Set E → Prop
+number of parameters: 0
+constructors:
+CrystalLean.Classification.Model.box : ∀ (l : Fin 4 → ℝ), (∀ (i : Fin 4), 0 < l i) → Model (BoxGraph.brick l)
+CrystalLean.Classification.Model.simplex : Model SimplexModelHull.region
+CrystalLean.Classification.Model.prism : ∀ (L : ℝ), 0 < L → Model (PrismModelHull.region L)
+def CrystalLean.Classification.BoxGraph.brick : (BoxGraph.I → ℝ) → Set E :=
+fun l => {x | ∀ (i : BoxGraph.I), x.ofLp i ∈ Set.Icc 0 (l i)}
+def CrystalLean.Classification.SimplexModelHull.region : Set E :=
+{x | (∀ (i : Fin 4), 0 ≤ x.ofLp i) ∧ ∑ i, x.ofLp i ≤ 1}
+def CrystalLean.Classification.PrismModelHull.region : ℝ → Set E :=
+fun L => {x | |x.ofLp 1| ≤ x.ofLp 0 ∧ x.ofLp 0 ≤ x.ofLp 2 ∧ x.ofLp 0 ≤ 1 - x.ofLp 2 ∧ x.ofLp 3 ∈ Set.Icc 0 L}
+CrystalLean.Classification.Polytope.FiniteHull.regular_iff {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty)
+  {x : E} : RegularAt P x ↔ x ∈ regularBoundary P
+CrystalLean.Classification.ModelUnfolding.FoldChart.intrinsic_ball {P : Set E} {x : E} (C : FoldChart P)
+  (h : FiniteHull P) (hi : (interior P).Nonempty) (hx : x ∈ C.source) :
+  ∃ r > 0,
+    frontierBall P x r ⊆ C.source ∧
+      Set.BijOn C.unfoldPoint (frontierBall P x r) (↑C.tangent ∩ Metric.ball (C.unfoldPoint x) r) ∧
+        ∀ y ∈ frontierBall P x r,
+          ∀ z ∈ frontierBall P x r, frontierDistance P y z = edist (C.unfoldPoint y) (C.unfoldPoint z)
+'CrystalLean.Classification.ModelUnfolding.FoldChart.intrinsic_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CrystalLean.Classification.ModelUnfolding.FoldChart.transition_local {P : Set E} {x : E} {f : FaceKey P}
+  (C D : FoldChart P) (hfin : {q | Facet P q.1 q.2}.Finite) (hr : RegularAt P x) (hc : x ∈ C.domain) (hd : x ∈ D.domain)
+  (hf : f.through x) :
+  ∃ U,
+    IsOpen U ∧
+      x ∈ U ∧
+        ∀ y ∈ U,
+          RegularAt P y → (C.transition D f) (C.unfoldPoint y - C.unfoldPoint x) = D.unfoldPoint y - D.unfoldPoint x
+CrystalLean.Classification.Polytope.FiniteHull.unique_transport {P : Set E} (h : FiniteHull P)
+  (hi : (interior P).Nonempty) {γ : ↑unitInterval → E} (hc : Continuous γ)
+  (hr : ∀ (u : ↑unitInterval), γ u ∈ regularBoundary P) {f g : FaceKey P} (hf : f.through (γ 0))
+  (hg : g.through (γ 1)) : ∃! T, ChartTransport P γ f g T
+CrystalLean.Classification.Polytope.FiniteHull.join_regular {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty)
+  {x y : E} (hx : x ∈ regularBoundary P) (hy : y ∈ regularBoundary P) :
+  ∃ γ, Continuous γ ∧ (∀ (u : ↑unitInterval), γ u ∈ regularBoundary P) ∧ PiecewiseSmooth P γ ∧ γ 0 = x ∧ γ 1 = y
+CrystalLean.Classification.ModelUnfolding.RidgeWalk.realize_smooth {P : Set E} {x y : E} {f g : FaceKey P}
+  {T : E ≃ₗᵢ[ℝ] E} (w : RidgeWalk P f.n f.b g.n g.b T) (h : FiniteHull P)
+  (centers : ∀ (f g : FaceKey P), Adjacent P f.n f.b g.n g.b → ∃ z ∈ P, ∀ (k : FaceKey P), k.through z ↔ k = f ∨ k = g)
+  (hx : RegularAt P x) (hy : RegularAt P y) (hf : f.through x) (hg : g.through y) :
+  ∃ γ, γ 0 = x ∧ γ 1 = y ∧ ChartTransport P γ f g T ∧ PiecewiseSmooth P γ
+CrystalLean.Classification.ModelUnfolding.ChartTransport.g3_iff {a : Fin 3 → E} {T : E ≃ₗᵢ[ℝ] E} {P : Set E}
+  {γ : ↑unitInterval → E} {f : FaceKey P} (ht : ChartTransport P γ f f T) (hi : (interior P).Nonempty)
+  (ha : Triad f.n a) : CrystalLean.Faithfulness.G3 (tangentMatrix a T) ↔ ⇑T '' lines a = lines a
+CrystalLean.Classification.Polytope.common_frame_iff {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) {x : E}
+  (hx : x ∈ regularBoundary P) {f : FaceKey P} (hf : f.through x) : CommonFrameAt x f ↔ PathTriads P
+CrystalLean.Classification.Polytope.compatible_iff_facets {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  Compatible P ↔ HasRidgeTriads P
+CrystalLean.Classification.Polytope.FiniteHull.edgeFans {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  EdgeFans P
+CrystalLean.Classification.Polytope.Frames.measured_edges {P : Set E} (F : Frames P) (h : FiniteHull P)
+  (hi : (interior P).Nonempty) : ∃ t, Measured F t ∧ SymmetricTurns t ∧ FacetAxes t
+CrystalLean.Classification.Polytope.VertexSection.triangle_count {P : Set E} {v : Vertex P}
+  [Fintype (VertexSection.Ray v)] [Fintype (VertexSection.Panel v)]
+  [(w : VertexSection.Ray v) → Fintype (VertexSection.Side w)]
+  [(q : VertexSection.Panel v) → Fintype (VertexSection.Corner q)] (h : FiniteHull P) (hi : (interior P).Nonempty)
+  {a b : VertexSection.Ray v} (hab : a ≠ b) :
+  2 * (↑(Fintype.card (VertexSection.Ray v)) - 2) ≤ ∑ q, (↑(Fintype.card (VertexSection.Corner q)) - 2)
+CrystalLean.Classification.Polytope.exists_angle_transform : ∃ L, L Real.pi = 180 ∧ L CrystalLean.Bridges.angleA = 52
+CrystalLean.Census.weighted_triangle (L : ℝ →ₗ[ℚ] ℝ) (hp : L Real.pi = 180) (ha : L CrystalLean.Bridges.angleA = 52)
+  {u v w : E} {a b c : ℤ} (hu : inner ℝ u u = ↑a) (hv : inner ℝ v v = ↑b) (hw : inner ℝ w w = ↑c)
+  (h : SimpleVertex.InChart u v w) (hi : LinearIndependent ℝ ![u, v, w]) :
+  25 ≤
+      L (CrystalLean.Census.rayAngle u v w) / ↑(CrystalLean.Census.weight a) +
+          L (CrystalLean.Census.rayAngle v u w) / ↑(CrystalLean.Census.weight b) +
+        L (CrystalLean.Census.rayAngle w u v) / ↑(CrystalLean.Census.weight c) ∧
+    (L (CrystalLean.Census.rayAngle u v w) / ↑(CrystalLean.Census.weight a) +
+            L (CrystalLean.Census.rayAngle v u w) / ↑(CrystalLean.Census.weight b) +
+          L (CrystalLean.Census.rayAngle w u v) / ↑(CrystalLean.Census.weight c) =
+        25 →
+      a ≠ 2 ∧
+        b ≠ 2 ∧
+          c ≠ 2 ∧
+            (inner ℝ u v = if a = 1 ∧ b = 1 then 0 else 1) ∧
+              (inner ℝ u w = if a = 1 ∧ c = 1 then 0 else 1) ∧
+                (inner ℝ v w = if b = 1 ∧ c = 1 then 0 else 1) ∧
+                  L (CrystalLean.Census.rayAngle u v w) + L (CrystalLean.Census.rayAngle v u w) +
+                      L (CrystalLean.Census.rayAngle w u v) =
+                    210)
+CrystalLean.Classification.Polytope.VertexSection.weighted_polygon {P : Set E} {v : Vertex P} {n : E} {b : ℝ}
+  (s : VertexSection v) (h : FiniteHull P) (hi : (interior P).Nonempty) {F : Frames P} {t : Turns P} (hm : Measured F t)
+  (hf : Facet P n b) (hv : inner ℝ n ↑v = b) (L : ℝ →ₗ[ℚ] ℝ) (hp : L Real.pi = 180)
+  (ha : L CrystalLean.Bridges.angleA = 52) [Fintype (VertexSection.Neighbor v n b)] :
+  25 * (↑(Fintype.card (VertexSection.Neighbor v n b)) - 2) ≤
+      ∑ w, L (opening v (↑w) n b) / ↑(CrystalLean.Census.weight (Polytope.sq (t v ↑w))) ∧
+    (∑ w, L (opening v (↑w) n b) / ↑(CrystalLean.Census.weight (Polytope.sq (t v ↑w))) =
+        25 * (↑(Fintype.card (VertexSection.Neighbor v n b)) - 2) →
+      ∑ w, L (opening v (↑w) n b) = 210 * (↑(Fintype.card (VertexSection.Neighbor v n b)) - 2) ∧
+        (∀ (w : VertexSection.Neighbor v n b), Polytope.sq (t v ↑w) ≠ 2) ∧
+          ∀ (x y : VertexSection.Neighbor v n b),
+            x ≠ y →
+              inner ℝ (scaled t v ↑x) (scaled t v ↑y) =
+                if Polytope.sq (t v ↑x) = 1 ∧ Polytope.sq (t v ↑y) = 1 then 0 else 1)
+CrystalLean.Classification.Polytope.VertexSection.vertex_bound {P : Set E} {v : Vertex P} {F : Frames P} {t : Turns P}
+  [Fintype (VertexSection.Ray v)] [Fintype (VertexSection.Panel v)]
+  [(w : VertexSection.Ray v) → Fintype (VertexSection.Side w)]
+  [(q : VertexSection.Panel v) → Fintype (VertexSection.Corner q)] (h : FiniteHull P) (hi : (interior P).Nonempty)
+  (hm : Measured F t) {a b : VertexSection.Ray v} (hab : a ≠ b) :
+  Fintype.card (VertexSection.Ray v) ≤ 5 ∧
+    (Fintype.card (VertexSection.Ray v) = 5 →
+      (∀ (w : VertexSection.Ray v), t v ↑w = 0 ∨ t v ↑w = 4) ∧
+        ∑ w, (360 - 30 * ↑(units (t v ↑w))) = 1260 ∧ VertexSection.Products t v)
+CrystalLean.Classification.Polytope.Ordered.valence {P : Set E} {t : Turns P} {v : Vertex P} {n : ℕ}
+  {g : Fin n → Vertex P} (s : Ordered t v g) (h : FiniteHull P) (hi : (interior P).Nonempty) {F : Frames P}
+  (hm : Measured F t) :
+  n ≤ 5 ∧
+    (n = 5 →
+      (∀ (i : Fin n), t v (g i) = 0 ∨ t v (g i) = 4) ∧
+        ∑ i, (360 - 30 * ↑(units (t v (g i)))) = 1260 ∧ VertexSection.Products t v)
+CrystalLean.Classification.Polytope.Ordered.sharp_five {P : Set E} {t : Turns P} {v : Vertex P} {f : Fin 5 → Vertex P}
+  (s : Ordered t v f) (h : FiniteHull P) (hi : (interior P).Nonempty) {F : Frames P} (hm : Measured F t) :
+  t v ∘ f = ![0, 0, 4, 4, 4] ∧ SimpleVertex.Short (scaled t v ∘ f)
+CrystalLean.Classification.Polytope.Frames.classify {P : Set E} (F : Frames P) (h : FiniteHull P)
+  (hi : (interior P).Nonempty) : Listed P
+CrystalLean.Classification.Listed.paths {P : Set E} (h : Listed P) : PathTriads P
+theorem CrystalLean.Classification.Polytope.theorem_10_1 : ∀ {P : Set E},
+  FiniteHull P → (interior P).Nonempty → (Compatible P ↔ Listed P) :=
+fun {P} h hi => Iff.trans (compatible_iff h hi) (path_classification h hi)

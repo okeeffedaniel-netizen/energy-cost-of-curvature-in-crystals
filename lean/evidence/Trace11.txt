@@ -1,0 +1,167 @@
+Used CrystalLean.Classification.Polytope.FiniteHull.edgeFans
+Used CrystalLean.Classification.Polytope.VertexSection.vertex_bound
+Used CrystalLean.Census.weighted_triangle
+Used CrystalLean.Classification.ModelUnfolding.ChartTransport.unique
+Used CrystalLean.Classification.Polytope.theorem_10_1
+Used CrystalLean.Classification.Polytope.Frames.classify
+Used CrystalLean.Shell.surface_brick
+Used CrystalLean.Shell.volume_brick
+Used CrystalLean.Shell.surface_halfspaces
+Used CrystalLean.Shell.volumeRatio_similarity
+Used CrystalLean.Classification.SimplexModelHull.surface_region
+Used CrystalLean.Classification.PrismModelHull.surface_region
+Used CrystalLean.Classification.PrismModelHull.volume_region
+Used CrystalLean.Classification.SimplexModelHull.volume_region
+Used CrystalLean.Ratios.box_optimum
+Used CrystalLean.Ratios.prism_optimum
+Used CrystalLean.Ratios.prism_below_cube
+Used CrystalLean.Classification.Polytope.listed_ratio
+Independent of CrystalLean.Classification.Polytope.SphericalLinks
+Independent of CrystalLean.Classification.Polytope.classification_from_links
+Independent of CrystalLean.Classification.Polytope.LinkFibres
+Independent of CrystalLean.Classification.Polytope.DegreeFibre
+Independent of CrystalLean.Shell.b3_from_recovery
+Independent of CrystalLean.Shell.b4_from_cube_recovery
+Checked 2098 project constants from 142 modules.
+CrystalLean.AngleSplit
+CrystalLean.AngleTransform
+CrystalLean.Axes
+CrystalLean.BoundaryCover
+CrystalLean.BoxGraph
+CrystalLean.BoxHull
+CrystalLean.BoxTriads
+CrystalLean.BrickMeasure
+CrystalLean.Bridges
+CrystalLean.Census
+CrystalLean.ClassificationLinks
+CrystalLean.ContainingFacet
+CrystalLean.CornerCases
+CrystalLean.CubeExact
+CrystalLean.CubeFiber
+CrystalLean.CubeHausdorff
+CrystalLean.CubeHolonomy
+CrystalLean.CubeMeasure
+CrystalLean.CubeRatio
+CrystalLean.CubeShell
+CrystalLean.CubeSteiner
+CrystalLean.CubeSymmetry
+CrystalLean.CubicAngles
+CrystalLean.CubicCosts
+CrystalLean.CycleAngles
+CrystalLean.Dihedral
+CrystalLean.DirectStars
+CrystalLean.EdgeCircuits
+CrystalLean.EdgeMeridians
+CrystalLean.FaceMetric
+CrystalLean.FacetArea
+CrystalLean.FacetAxes
+CrystalLean.FacetCorner
+CrystalLean.FacetSection
+CrystalLean.FacetWalk
+CrystalLean.Faithfulness
+CrystalLean.FamilyGraph
+CrystalLean.FanMetric
+CrystalLean.FanSymm
+CrystalLean.FiniteFacets
+CrystalLean.FiniteHalfspaces
+CrystalLean.FiveExclusion
+CrystalLean.FiveRays
+CrystalLean.FiveShort
+CrystalLean.FiveStar
+CrystalLean.FiveSupports
+CrystalLean.FourStar
+CrystalLean.GramCases
+CrystalLean.GramCorners
+CrystalLean.GramMetric
+CrystalLean.GramRecognition
+CrystalLean.IndexedSectors
+CrystalLean.LinkCount
+CrystalLean.LinkHeight
+CrystalLean.LinkStars
+CrystalLean.MeridianAngles
+CrystalLean.MeridianCircuit
+CrystalLean.MeridianFrames
+CrystalLean.ModelUnfolding
+CrystalLean.NonobtuseQuad
+CrystalLean.OrderedRays
+CrystalLean.PathClassification
+CrystalLean.PathCriterion
+CrystalLean.PolyClassification
+CrystalLean.PolyCycle
+CrystalLean.PolyGraph
+CrystalLean.PolyIncidence
+CrystalLean.PolyPairs
+CrystalLean.PolyRays
+CrystalLean.PolySubface
+CrystalLean.PolygonCycle
+CrystalLean.PolygonDegree
+CrystalLean.PolygonSum
+CrystalLean.Polygonal
+CrystalLean.PrismCongruence
+CrystalLean.PrismCoordinates
+CrystalLean.PrismEmbedding
+CrystalLean.PrismGraph
+CrystalLean.PrismModelHull
+CrystalLean.PrismSurface
+CrystalLean.PrismTriads
+CrystalLean.PrismVolume
+CrystalLean.Projected
+CrystalLean.PyramidAngles
+CrystalLean.RatioOrder
+CrystalLean.Ratios
+CrystalLean.RayCoordinates
+CrystalLean.RegularBoundary
+CrystalLean.RegularCenters
+CrystalLean.RegularConcat
+CrystalLean.RegularExclusion
+CrystalLean.RegularOffEdges
+CrystalLean.RegularPath
+CrystalLean.RegularTransitions
+CrystalLean.RegularUnique
+CrystalLean.RidgeConnected
+CrystalLean.RidgeWalk
+CrystalLean.SectorBuild
+CrystalLean.SectorFrame
+CrystalLean.SectorMotion
+CrystalLean.SectorOpening
+CrystalLean.ShellModel
+CrystalLean.ShellNormals
+CrystalLean.ShellProjection
+CrystalLean.ShellScale
+CrystalLean.SimilarityRatio
+CrystalLean.SimilarityTools
+CrystalLean.SimilarityTriads
+CrystalLean.SimpleDeficit
+CrystalLean.SimpleFacets
+CrystalLean.SimpleOpening
+CrystalLean.SimplexArea
+CrystalLean.SimplexCharts
+CrystalLean.SimplexGraph
+CrystalLean.SimplexModelHull
+CrystalLean.SimplexTriads
+CrystalLean.SimplexVolume
+CrystalLean.SmoothRealization
+CrystalLean.StarPolygon
+CrystalLean.Stars
+CrystalLean.SupportedAxes
+CrystalLean.SweepCount
+CrystalLean.SweepCrossing
+CrystalLean.Theorem10
+CrystalLean.ThreeFamilies
+CrystalLean.TransverseCycle
+CrystalLean.TransverseEdges
+CrystalLean.TransverseFacets
+CrystalLean.TransverseFrame
+CrystalLean.TransverseOpening
+CrystalLean.TransverseSection
+CrystalLean.TriadCoordinates
+CrystalLean.Valence
+CrystalLean.VertexWeights
+CrystalLean.VolumeRatios
+CrystalLean.WalkRealization
+CrystalLean.WeightedCycle
+CrystalLean.WeightedEstimate
+CrystalLean.WeightedPolygon
+CrystalLean.WeightedRotation
+CrystalLean.WeightedSection
+CrystalLean.WeightedTriangle

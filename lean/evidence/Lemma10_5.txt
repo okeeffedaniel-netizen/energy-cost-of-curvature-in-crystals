@@ -1,0 +1,36 @@
+CrystalLean.Classification.Polytope.lemma_10_5 {P S : Set CrystalLean.Classification.E} (h : FiniteHull P)
+  (hi : (interior P).Nonempty) (hp : Compatible P) (he : IsExposed ℝ P S)
+  (hd : Module.finrank ℝ ↥(vectorSpan ℝ S) = 2) : RectangleFace P S ∨ TriangleFace P S
+'CrystalLean.Classification.Polytope.lemma_10_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CrystalLean.Classification.Polytope.TriangleFace : Set CrystalLean.Classification.E →
+  Set CrystalLean.Classification.E → Prop :=
+fun P S =>
+  ∃ a b c,
+    Edge P a b ∧
+      Edge P a c ∧
+        Edge P b c ∧
+          S = (convexHull ℝ) {↑a, ↑b, ↑c} ∧
+            (FaceAngles (↑a) (↑b) (↑c) (Real.pi / 2) (Real.pi / 4) (Real.pi / 4) ∨
+              FaceAngles (↑a) (↑b) (↑c) (Real.pi / 3) (Real.pi / 3) (Real.pi / 3) ∨
+                FaceAngles (↑a) (↑b) (↑c) CrystalLean.Bridges.angleA CrystalLean.Bridges.angleA
+                    CrystalLean.Bridges.angleG ∧
+                  edgeDeficit a b = Real.pi / 2 ∧
+                    edgeDeficit a c = 2 * Real.pi / 3 ∧
+                      edgeDeficit b c = 2 * Real.pi / 3 ∧ dist ↑b ↑c = dist ↑a ↑c ∧ dist ↑a ↑b = 2 * dist ↑a ↑c / √3)
+def CrystalLean.Classification.Polytope.RectangleFace : Set CrystalLean.Classification.E →
+  Set CrystalLean.Classification.E → Prop :=
+fun P S =>
+  ∃ a b c d,
+    Edge P a b ∧
+      Edge P a c ∧
+        Edge P b d ∧
+          Edge P c d ∧
+            b ≠ c ∧ a ≠ d ∧ inner ℝ (↑b - ↑a) (↑c - ↑a) = 0 ∧ ↑d - ↑c = ↑b - ↑a ∧ S = (convexHull ℝ) {↑a, ↑b, ↑c, ↑d}
+def CrystalLean.Classification.Polytope.FaceAngles : CrystalLean.Classification.E →
+  CrystalLean.Classification.E → CrystalLean.Classification.E → ℝ → ℝ → ℝ → Prop :=
+fun a b c x y z =>
+  EuclideanGeometry.angle b a c = x ∧ EuclideanGeometry.angle a b c = y ∧ EuclideanGeometry.angle a c b = z
+CrystalLean.Shell.convex_similar_admissible_iff (P : Body) (hc : Convex ℝ ↑P) (hi : (interior ↑P).Nonempty) {A v : ℝ}
+  (hA : 0 < A) :
+  (∃ o Q s K, 0 < s ∧ (fun x => o + Q (s • x)) '' ↑P = ↑K ∧ admissible A v K) ↔ v / A ^ (4 / 3) ≤ volumeRatio ↑P
+'CrystalLean.Shell.convex_similar_admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+✔ [6749/6756] Built CrystalLean.FaceLabels (3.4s)
+✔ [6751/6756] Built CrystalLean.ConvexArea (3.4s)
+✔ [6753/6756] Built CrystalLean.FaceExhaustion (3.8s)
+✔ [6755/6756] Built CrystalLean.TwoFaces (1.0s)
+Build completed successfully (6756 jobs).

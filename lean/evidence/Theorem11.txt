@@ -1,0 +1,165 @@
+CrystalLean.Classification.Polytope.theorem_A_v {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  (Compatible P ↔ Listed P) ∧ (Compatible P → volumeRatio P ≤ 1 / 16 ∧ (volumeRatio P = 1 / 16 ↔ IsRegularCube P))
+'CrystalLean.Classification.Polytope.theorem_A_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrystalLean.Classification.Polytope.theorem_A_v_explicit {P : Set E} (h : FiniteHull P) (hi : (interior P).Nonempty) :
+  (Compatible P ↔
+      ∃ o Q s,
+        0 < s ∧
+          have D := fun x => o + Q (s • x);
+          (∃ l, (∀ (i : Fin 4), 0 < l i) ∧ D '' {x | ∀ (i : Fin 4), x.ofLp i ∈ Set.Icc 0 (l i)} = P) ∨
+            D '' {x | (∀ (i : Fin 4), 0 ≤ x.ofLp i) ∧ ∑ i, x.ofLp i ≤ 1} = P ∨
+              ∃ L,
+                0 < L ∧
+                  D ''
+                      {x |
+                        |x.ofLp 1| ≤ x.ofLp 0 ∧
+                          x.ofLp 0 ≤ x.ofLp 2 ∧ x.ofLp 0 ≤ 1 - x.ofLp 2 ∧ x.ofLp 3 ∈ Set.Icc 0 L} =
+                    P) ∧
+    (Compatible P →
+      have η :=
+        (MeasureTheory.volume P).toReal /
+          (ENNReal.ofReal (Real.pi / 6) * (MeasureTheory.Measure.hausdorffMeasure 3) (frontier P)).toReal ^ (4 / 3);
+      η ≤ 1 / 16 ∧
+        (η = 1 / 16 ↔ ∃ o Q s, 0 < s ∧ (fun x => o + Q (s • x)) '' {x | ∀ (i : Fin 4), x.ofLp i ∈ Set.Icc 0 1} = P))
+'CrystalLean.Classification.Polytope.theorem_A_v_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrystalLean.Classification.Polytope.proposition_11_1 :
+  IsGreatest (volumeRatio '' {P | IsBox P}) (1 / 16) ∧
+    IsGreatest (volumeRatio '' {P | IsPrism P}) Ratios.prismMax ∧
+      (∀ (P : Set E), SimilarTo SimplexModelHull.region P → volumeRatio P = 1 / 24) ∧
+        (∀ (L : ℝ),
+            0 < L →
+              ∀ (P : Set E),
+                SimilarTo (PrismModelHull.region L) P → (volumeRatio P = Ratios.prismMax ↔ L = Ratios.bestLength)) ∧
+          (∀ (P : Set E), IsBox P → (volumeRatio P = 1 / 16 ↔ IsRegularCube P)) ∧
+            ∀ (P : Set E), CompatiblePolytope P → volumeRatio P ≤ 1 / 16 ∧ (volumeRatio P = 1 / 16 ↔ IsRegularCube P)
+'CrystalLean.Classification.Polytope.proposition_11_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CrystalLean.Classification.Polytope.CompatiblePolytope : Set E → Prop :=
+fun P => FiniteHull P ∧ (interior P).Nonempty ∧ Compatible P
+def CrystalLean.Classification.Polytope.SimilarTo : Set E → Set E → Prop :=
+fun M P => ∃ o Q s, 0 < s ∧ (fun x => o + Q (s • x)) '' M = P
+def CrystalLean.Classification.Polytope.IsRegularCube : Set E → Prop :=
+fun P => SimilarTo (solidCube 4) P
+def CrystalLean.Classification.Polytope.IsPrism : Set E → Prop :=
+fun P => ∃ L, 0 < L ∧ SimilarTo (PrismModelHull.region L) P
+def CrystalLean.Classification.Polytope.IsBox : Set E → Prop :=
+fun P => ∃ l, (∀ (i : Fin 4), 0 < l i) ∧ SimilarTo (BoxGraph.brick l) P
+def CrystalLean.Shell.surface : Set V → ENNReal :=
+fun K => ENNReal.ofReal (Real.pi / 6) * (MeasureTheory.Measure.hausdorffMeasure 3) (frontier K)
+def CrystalLean.Shell.volumeRatio : Set V → ℝ :=
+fun P => Ratios.eta (MeasureTheory.volume P).toReal (surface P).toReal
+def CrystalLean.Ratios.eta : ℝ → ℝ → ℝ :=
+fun V A => V / A ^ (4 / 3)
+def CrystalLean.Ratios.prismMax : ℝ :=
+(3 / 2) ^ (1 / 3) / (16 * √2)
+def CrystalLean.Ratios.bestLength : ℝ :=
+1 / (2 * √2)
+CrystalLean.Shell.volumeRatio_similarity (P : Set V) (o : V) (Q : V ≃ₗᵢ[ℝ] V) {s : ℝ} (hs : 0 < s) :
+  volumeRatio ((fun x => o + Q (s • x)) '' P) = volumeRatio P
+CrystalLean.Shell.surface_halfspaces.{u_1} {ι : Type u_1} [Fintype ι] {P : Set V} {N : ι → V} {B : ι → ℝ}
+  (hP : P = {x | ∀ (i : ι), inner ℝ (N i) x ≤ B i}) (hu : ∀ (i : ι), ‖N i‖ = 1)
+  (hi : ∃ y, ∀ (i : ι), inner ℝ (N i) y < B i) (hn : Function.Injective N) :
+  surface P = ∑ i, area3 (patch P (N i) (B i))
+CrystalLean.Shell.volume_brick {l : Fin 4 → ℝ} (hl : ∀ (i : Fin 4), 0 < l i) :
+  MeasureTheory.volume (BoxGraph.brick l) = ENNReal.ofReal (l 0 * l 1 * l 2 * l 3)
+CrystalLean.Shell.surface_brick {l : Fin 4 → ℝ} (hl : ∀ (i : Fin 4), 0 < l i) :
+  surface (BoxGraph.brick l) = ENNReal.ofReal (Ratios.boxArea (l 0) (l 1) (l 2) (l 3))
+CrystalLean.Classification.SimplexModelHull.volume_region : MeasureTheory.volume SimplexModelHull.region = 1 / 24
+CrystalLean.Classification.SimplexModelHull.surface_region : surface SimplexModelHull.region = 1
+CrystalLean.Classification.PrismModelHull.volume_region {L : ℝ} (hL : 0 ≤ L) :
+  MeasureTheory.volume (PrismModelHull.region L) = ENNReal.ofReal (L / 12)
+CrystalLean.Classification.PrismModelHull.surface_region {L : ℝ} (hL : 0 < L) :
+  surface (PrismModelHull.region L) = ENNReal.ofReal (1 / 6 + √2 * L)
+CrystalLean.Classification.StandardSimplex.volume_region (n : ℕ) :
+  MeasureTheory.volume (StandardSimplex.region n) = 1 / ↑n.factorial
+CrystalLean.Classification.Polytope.listed_surface {P : Set E} (h : Listed P) : 0 < surface P ∧ surface P < ⊤
+CrystalLean.Shell.similar_admissible_iff (P : Body) (hc : Convex ℝ ↑P) (hp : 0 < surface ↑P) (hf : surface ↑P < ⊤)
+  {A v : ℝ} (hA : 0 < A) :
+  (∃ o Q s K, 0 < s ∧ (fun x => o + Q (s • x)) '' ↑P = ↑K ∧ admissible A v K) ↔ v / A ^ (4 / 3) ≤ volumeRatio ↑P
+CrystalLean.Classification.Polytope.Selected.box {A v : ℝ} {K : Body} (h : Selected A v K) (hA : 0 < A)
+  (hr : Ratios.prismMax < v / A ^ (4 / 3)) : IsBox ↑K
+CrystalLean.Classification.Polytope.selected_iff {A v : ℝ} (hA : 0 < A) :
+  (∃ K, Selected A v K) ↔ v / A ^ (4 / 3) ≤ 1 / 16
+CrystalLean.Classification.Polytope.critical_iff {A v : ℝ} {K : Body} (hA : 0 < A) (hr : v / A ^ (4 / 3) = 1 / 16) :
+  Selected A v K ↔ ∃ o Q, (fun x => o + Q x) '' ↑(regularCube A) = ↑K
+CrystalLean.Classification.Polytope.prism_admissible_iff {A v : ℝ} (hA : 0 < A) :
+  (∃ K, IsPrism ↑K ∧ admissible A v K) ↔ v / A ^ (4 / 3) ≤ Ratios.prismMax
+CrystalLean.Classification.Polytope.simplex_admissible_iff {A v : ℝ} (hA : 0 < A) :
+  (∃ K, SimilarTo SimplexModelHull.region ↑K ∧ admissible A v K) ↔ v / A ^ (4 / 3) ≤ 1 / 24
+CrystalLean.Classification.Polytope.unique_shape_iff {A v : ℝ} (hA : 0 < A) :
+  (∃ B, Selected A v B ∧ ∀ (K : Body), Selected A v K → SimilarTo ↑B ↑K) ↔ v / A ^ (4 / 3) = 1 / 16
+'CrystalLean.Classification.Polytope.unique_shape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure CrystalLean.Shell.FixedComparison (A v s : ℝ) (S : Set Body) (f g : Body → ENNReal) (c C : ENNReal) : Prop
+number of parameters: 8
+fields:
+  CrystalLean.Shell.FixedComparison.incl : S ⊆ {K | admissible A v K}
+  CrystalLean.Shell.FixedComparison.c0 : c ≠ 0
+  CrystalLean.Shell.FixedComparison.ct : c ≠ ⊤
+  CrystalLean.Shell.FixedComparison.C0 : C ≠ 0
+  CrystalLean.Shell.FixedComparison.Ct : C ≠ ⊤
+  CrystalLean.Shell.FixedComparison.cmp : ∀ K ∈ S, c * f K ≤ g K ∧ g K ≤ C * f K
+  CrystalLean.Shell.FixedComparison.fixed : ∀ K ∈ S, Filter.Tendsto (fun n => D A s n K) Filter.atTop (nhds ↑(g K))
+constructor:
+  CrystalLean.Shell.FixedComparison.mk {A v s : ℝ} {S : Set Body} {f g : Body → ENNReal} {c C : ENNReal}
+    (incl : S ⊆ {K | admissible A v K}) (c0 : c ≠ 0) (ct : c ≠ ⊤) (C0 : C ≠ 0) (Ct : C ≠ ⊤)
+    (cmp : ∀ K ∈ S, c * f K ≤ g K ∧ g K ≤ C * f K)
+    (fixed : ∀ K ∈ S, Filter.Tendsto (fun n => D A s n K) Filter.atTop (nhds ↑(g K))) : FixedComparison A v s S f g c C
+structure CrystalLean.Shell.MovingInput (A v s : ℝ) (Compatible : Body → Prop) : Prop
+number of parameters: 4
+fields:
+  CrystalLean.Shell.MovingInput.nonneg : ∀ (k : ℕ → ℕ) (B : ℕ → Body) (K : Body),
+      StrictMono k →
+        (∀ (i : ℕ), admissible A v (B i)) →
+          Filter.Tendsto B Filter.atTop (nhds K) → 0 ≤ Filter.liminf (fun i => D A s (k i) (B i)) Filter.atTop
+  CrystalLean.Shell.MovingInput.rigidity : ∀ (k : ℕ → ℕ) (B : ℕ → Body) (K : Body),
+      StrictMono k →
+        (∀ (i : ℕ), admissible A v (B i)) →
+          Filter.Tendsto B Filter.atTop (nhds K) →
+            Filter.Tendsto (fun i => Shell.scaled A s (k i) (B i)) Filter.atTop (nhds 0) → Compatible K
+constructor:
+  CrystalLean.Shell.MovingInput.mk {A v s : ℝ} {Compatible : Body → Prop}
+    (nonneg :
+      ∀ (k : ℕ → ℕ) (B : ℕ → Body) (K : Body),
+        StrictMono k →
+          (∀ (i : ℕ), admissible A v (B i)) →
+            Filter.Tendsto B Filter.atTop (nhds K) → 0 ≤ Filter.liminf (fun i => D A s (k i) (B i)) Filter.atTop)
+    (rigidity :
+      ∀ (k : ℕ → ℕ) (B : ℕ → Body) (K : Body),
+        StrictMono k →
+          (∀ (i : ℕ), admissible A v (B i)) →
+            Filter.Tendsto B Filter.atTop (nhds K) →
+              Filter.Tendsto (fun i => Shell.scaled A s (k i) (B i)) Filter.atTop (nhds 0) → Compatible K) :
+    MovingInput A v s Compatible
+CrystalLean.Shell.b3_from_recovery {A v s : ℝ} {S : Set Body} {f g : Body → ENNReal} {c C : ENNReal} {K : Body}
+  (hv : 0 < v) (F : FixedComparison A v s S f g c C) (H : MovingInput A v s CompatibleBody)
+  (recov : admissible A v K → Listed ↑K → Relaxation.relaxed S K f = 0) :
+  have T := {B | admissible A v B};
+  have fits := admissible A v K ∧ Listed ↑K;
+  0 ≤ Relaxation.lower T K (D A s) ∧
+    Relaxation.lower T K (D A s) ≤ Relaxation.upper S K (D A s) ∧
+      Relaxation.upper S K (D A s) ≤ ↑(Relaxation.relaxed S K g) ∧
+        c * Relaxation.relaxed S K f ≤ Relaxation.relaxed S K g ∧
+          Relaxation.relaxed S K g ≤ C * Relaxation.relaxed S K f ∧
+            (Relaxation.lower T K (D A s) = 0 ↔ fits) ∧
+              (Relaxation.upper S K (D A s) = 0 ↔ fits) ∧
+                (Relaxation.relaxed S K g = 0 ↔ fits) ∧ (Relaxation.relaxed S K f = 0 ↔ fits)
+'CrystalLean.Shell.b3_from_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+CrystalLean.Shell.b4_from_cube_recovery {A v s : ℝ} {S : Set Body} {f g : Body → ENNReal} {c C : ENNReal} (hA : 0 < A)
+  (hv : 0 < v) (hs : 0 < s) (hfloor : v ≤ A ^ (4 / 3) / 16) (F : FixedComparison A v s S f g c C)
+  (H : MovingInput A v s CompatibleBody) (recov : Relaxation.relaxed S (regularCube A) f = 0) :
+  (∀ (N : ℕ), 2 ≤ N → ∃ K ∈ normalized A v, ∃ X, X.card = N ∧ ↑X ⊆ frontier ↑K ∧ setEnergy s X = sInf (costs A v s N)) ∧
+    (∀ (N : ℕ), ∃ K, Minimizes A v s N K) ∧
+      ∀ (M : ℕ → Body),
+        (∀ (n : ℕ), Minimizes A v s n (M n)) →
+          Filter.Tendsto (fun n => Shell.scaled A s n (M n)) Filter.atTop (nhds 0) ∧
+            (∀ (k : ℕ → ℕ) (u : ℕ → V) (K : Body),
+                Filter.Tendsto k Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun i => translate (u i) (M (k i))) Filter.atTop (nhds K) →
+                    Selected A v K ∧ Listed ↑K) ∧
+              (v = A ^ (4 / 3) / 16 → Filter.Tendsto (fun n => orbitDist (regularCube A) (M n)) Filter.atTop (nhds 0))
+'CrystalLean.Shell.b4_from_cube_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CrystalLean.Classification.Polytope.theorem_A_v : ∀ {P : Set E},
+  FiniteHull P →
+    (interior P).Nonempty →
+      (Compatible P ↔ Listed P) ∧
+        (Compatible P → volumeRatio P ≤ 1 / 16 ∧ (volumeRatio P = 1 / 16 ↔ IsRegularCube P)) :=
+fun {P} h hi => ⟨theorem_10_1 h hi, fun hc => listed_ratio ((theorem_10_1 h hi).mp hc)⟩
