@@ -3,11 +3,18 @@
 - **Author:** Daniel O'Keeffe ([ORCID 0009-0003-1160-8898](https://orcid.org/0009-0003-1160-8898))
 - **Status:** preprint, second version of 28 December 2026, not peer reviewed
 - **Paper:** [The_Full_3D_Theory.pdf](The_Full_3D_Theory.pdf) (421 pages)
+- **Lean 4:** Theorem 10.1 is formally verified ([what is checked and what is not](#lean-4-verification))
 - **Permanent record:** [doi:10.5281/zenodo.25718421](https://doi.org/10.5281/zenodo.25718421) (all versions)
 - **On Hexagon:** [hexagon:2612.10383](https://hexagonmath.org/2612.10383)
 - **Website:** [crystal-curvature-atlas.lovable.app](https://crystal-curvature-atlas.lovable.app), with the full paper as web pages and a search box for its 341 numbered statements
 
 A crystal is a repeating pattern of particles. In flat space the pattern can keep one direction everywhere. On a curved surface or in a curved space it usually cannot: it breaks into grains that point different ways, and the grain boundaries between them cost energy. This paper works out when that cost vanishes, how large it is, which shapes avoid it, and how many defects it forces. It covers face-centred cubic (fcc) crystals in three-dimensional spaces and triangular crystals on surfaces.
+
+## Lean 4 verification
+
+[![Lean proof](https://github.com/okeeffedaniel-netizen/energy-cost-of-curvature-in-crystals/actions/workflows/lean.yml/badge.svg)](https://github.com/okeeffedaniel-netizen/energy-cost-of-curvature-in-crystals/actions/workflows/lean.yml)
+
+Theorem 10.1, the classification of the four-dimensional shapes, is formally verified in Lean 4. So far 17 of the paper's 304 statements are fully checked. Theorems A, B and C as a whole are not. The proof files, with a table of what is checked and what is still open, are in the folder [lean](lean/README.md). GitHub rebuilds them automatically.
 
 ## Three-dimensional crystals: questions this paper answers
 
@@ -25,7 +32,7 @@ Yes, up to constant factors. Take two face-centred cubic crystals that meet at a
 
 ### Which four-dimensional shapes let a cubic crystal avoid the cost of curvature?
 
-Exactly three families of convex polytopes. The full classification is: the four-dimensional boxes, among them the tesseract (four-dimensional cube, hypercube), one right simplex, and the prisms over one tetrahedron, a disphenoid. Of the six regular four-dimensional polytopes only the tesseract qualifies. The 5-cell, 16-cell, 24-cell, 120-cell and 600-cell do not. Among all the shapes that qualify, the tesseract holds the most volume for its area (Theorems 10.1 and 17.1, Proposition 11.1). This part is proved in full, without the assumptions above.
+Exactly three families of convex polytopes. The full classification is: the four-dimensional boxes, among them the tesseract (four-dimensional cube, hypercube), one right simplex, and the prisms over one tetrahedron, a disphenoid. Of the six regular four-dimensional polytopes only the tesseract qualifies. The 5-cell, 16-cell, 24-cell, 120-cell and 600-cell do not. Among all the shapes that qualify, the tesseract holds the most volume for its area (Theorems 10.1 and 17.1, Proposition 11.1). This part is proved in full, without the assumptions above, and Theorem 10.1 is also formally verified in Lean 4.
 
 ## Crystals on surfaces, and the general rule
 
@@ -92,6 +99,7 @@ The picture of a crystal that sheds curvature by becoming faceted also comes fro
 | `The_Full_3D_Theory.pdf` | the paper |
 | `The_Full_3D_Theory.tex`, `sections/`, `figures/` | its LaTeX source |
 | `verification/` | seven check programs in Python, with their logs |
+| `lean/` | the Lean 4 proof files, what they check and what is still open |
 | `CITATION.cff` | citation details that GitHub and reference managers can read |
 
 To typeset the paper, run `pdflatex The_Full_3D_Theory.tex` three times in this folder. To run the checks, see [verification/README.txt](verification/README.txt); they need Python 3 with numpy and scipy.
@@ -112,4 +120,4 @@ O'Keeffe, D. (2026). *The Full 3D Theory: the energy cost of curvature in two- a
 
 ## Keywords
 
-crystallization, three-dimensional crystals, face-centred cubic lattice, face-centered cubic (fcc), curved crystals, grain boundaries, Read–Shockley law, grain boundary scars, defects, curvature, holonomy, Riesz energy, next-order term, generalized Thomson problem, hypersphere, functions of bounded variation, convex polytopes, four-dimensional polytopes, tesseract, hypercube, sphere packing, Kepler conjecture
+crystallization, three-dimensional crystals, face-centred cubic lattice, face-centered cubic (fcc), curved crystals, grain boundaries, Read–Shockley law, grain boundary scars, defects, curvature, holonomy, Riesz energy, next-order term, generalized Thomson problem, hypersphere, functions of bounded variation, convex polytopes, four-dimensional polytopes, tesseract, hypercube, sphere packing, Kepler conjecture, formal verification, Lean 4
