@@ -1,0 +1,88 @@
+# Rebuilds the Lean proofs in the folder "lean" from scratch on GitHub's own
+# machines, lists the axioms they use and replays them in Lean's kernel.
+name: Lean proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Rebuild and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v5
+
+      - name: Install Lean, fetch compiled Mathlib, build every proof file
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+
+      - name: No placeholder, added axiom or shortcut in the source
+        run: |
+          if grep -rnwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|skipKernelTC" CrystalLean CrystalLean.lean; then
+            echo "::error::The source contains a word that must not occur in a finished proof."
+            exit 1
+          fi
+
+      - name: Only Lean's three standard axioms are used
+        run: |
+          lake env lean Audit.lean > "$RUNNER_TEMP/audit.txt"
+          tail -n 3 "$RUNNER_TEMP/audit.txt"
+
+      - name: Replay every proof file in Lean's kernel
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          lake env leanchecker -v CrystalLean 2>&1 | tee "$RUNNER_TEMP/replay.txt"
+          test "$(grep -c '^replaying CrystalLean' "$RUNNER_TEMP/replay.txt")" -ge "$(ls CrystalLean/*.lean | wc -l)"
+
+      - name: Print the main statements and trace what they use
+        run: |
+          for f in Inspect10 Inspect11 InspectFaces Trace10 Trace11; do
+            lake env lean "$f.lean" > "$RUNNER_TEMP/$f.txt"
+          done
+          sed '/three_families_at/,$d' "$RUNNER_TEMP/Inspect10.txt"
+
+      - name: Write the summary
+        run: |
+          {
+            echo "## All proof files were rebuilt from scratch and passed"
+            echo
+            echo "- $(lake env lean --version)"
+            echo "- $(ls CrystalLean/*.lean | wc -l) proof files built and replayed in Lean's kernel"
+            tail -n 3 "$RUNNER_TEMP/audit.txt" | sed 's/^/- /'
+            echo
+            echo "### Theorem 10.1 as Lean prints it"
+            echo
+            echo '```'
+            sed '/three_families_at/,$d' "$RUNNER_TEMP/Inspect10.txt"
+            echo '```'
+            echo
+            echo "See lean/README.md for what these statements mean and for what is still open."
+          } >> "$GITHUB_STEP_SUMMARY"
